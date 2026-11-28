@@ -46,7 +46,7 @@ internal val syntheticHooks: Map<String, Set<String>> = mapOf(
         "Lcom/facebook/screenshot/ScreenshotContentObserver;->onChange(ZLandroid/net/Uri;)V",
         "LX/8xp;->onScreenCaptured()V",
         "LX/4nW;->A00(Landroid/view/Window;)V",
-    ),
+    ) + SYNTHETIC_RECORDING_SITES,
     "screenshot_viewers" to screenshotViewerHooks(),
     HIDE_READ_RECEIPTS to setOf(SYNTHETIC_CHAT_SEEN),
     REPLY_READ to setOf(SYNTHETIC_SEND_EVENT),

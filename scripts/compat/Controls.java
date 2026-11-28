@@ -84,6 +84,7 @@ final class Controls {
         found.get("ai_summary").addAll(aiSummary(classes));
         found.get("xhe_audio").addAll(shareCopies(classes));
         found.get("disappearing_swipe").addAll(disappearingSwipeStarts(classes));
+        found.get("allow_screenshot").addAll(screenRecordingSites(classes));
         found.get("recent_media").addAll(recentMediaDetectors(classes));
         found.get("instants_button").addAll(instantsButtonAttaches(classes));
         found.get("save_voice").addAll(voiceDownloads(classes));

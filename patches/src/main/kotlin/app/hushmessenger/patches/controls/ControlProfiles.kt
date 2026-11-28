@@ -67,7 +67,11 @@ internal val PROFILE_347617503 = ControlProfile(
         "ai_tab" to setOf("LX/1oj;->A03(LX/1oj;)Z"),
         "ai_toolbar" to setOf("LX/2UT;->A06()Z"),
         "allow_screenshot" to setOf(
-            "LX/5rb;->A00(Landroid/view/Window;)V", "LX/ARG;->onScreenCaptured()V", "LX/fHf;->run()V",
+            "LX/5rb;->A00(Landroid/view/Window;)V", "LX/6As;->accept(Ljava/lang/Object;)V",
+            "LX/ARG;->onScreenCaptured()V", "LX/fHf;->run()V",
+            "Lcom/facebook/messaging/chatheads/service/ChatHeadService;->A0a(Landroid/content/Intent;)V",
+            "Lcom/facebook/messaging/quicksnap/consumption/viewer/uicomponents/MsgrInstantsFilterDetailsSheet;->A03()V",
+            "Lcom/facebook/screenshot/ScreenRecordContentObserver;->onChange(ZLandroid/net/Uri;)V",
             "Lcom/facebook/screenshot/ScreenshotContentObserver;->onChange(ZLandroid/net/Uri;)V",
         ),
         "analytics_uploads" to setOf(
@@ -462,7 +466,11 @@ internal val PROFILE_347617497 = ControlProfile(
         "ai_tab" to setOf("LX/1p8;->A03(LX/1p8;)Z"),
         "ai_toolbar" to setOf("LX/2Us;->A06()Z"),
         "allow_screenshot" to setOf(
-            "LX/5us;->A00(Landroid/view/Window;)V", "LX/ATz;->onScreenCaptured()V", "LX/YiL;->run()V",
+            "LX/5us;->A00(Landroid/view/Window;)V", "LX/6EA;->accept(Ljava/lang/Object;)V",
+            "LX/ATz;->onScreenCaptured()V", "LX/YiL;->run()V",
+            "Lcom/facebook/messaging/chatheads/service/ChatHeadService;->A0a(Landroid/content/Intent;)V",
+            "Lcom/facebook/messaging/quicksnap/consumption/viewer/uicomponents/MsgrInstantsFilterDetailsSheet;->A03()V",
+            "Lcom/facebook/screenshot/ScreenRecordContentObserver;->onChange(ZLandroid/net/Uri;)V",
             "Lcom/facebook/screenshot/ScreenshotContentObserver;->onChange(ZLandroid/net/Uri;)V",
         ),
         "analytics_uploads" to setOf(

@@ -35,8 +35,12 @@ hook ai_summary LX/5ur;->A04(Lcom/facebook/messaging/model/threadkey/ThreadKey;L
 hook ai_tab LX/1p8;->A03(LX/1p8;)Z
 hook ai_toolbar LX/2Us;->A06()Z
 hook allow_screenshot LX/5us;->A00(Landroid/view/Window;)V
+hook allow_screenshot LX/6EA;->accept(Ljava/lang/Object;)V
 hook allow_screenshot LX/ATz;->onScreenCaptured()V
 hook allow_screenshot LX/YiL;->run()V
+hook allow_screenshot Lcom/facebook/messaging/chatheads/service/ChatHeadService;->A0a(Landroid/content/Intent;)V
+hook allow_screenshot Lcom/facebook/messaging/quicksnap/consumption/viewer/uicomponents/MsgrInstantsFilterDetailsSheet;->A03()V
+hook allow_screenshot Lcom/facebook/screenshot/ScreenRecordContentObserver;->onChange(ZLandroid/net/Uri;)V
 hook allow_screenshot Lcom/facebook/screenshot/ScreenshotContentObserver;->onChange(ZLandroid/net/Uri;)V
 hook analytics_uploads LX/0dM;->onStartCommand(Landroid/content/Intent;II)I
 hook analytics_uploads LX/0dM;->onStartJob(Landroid/app/job/JobParameters;)Z
