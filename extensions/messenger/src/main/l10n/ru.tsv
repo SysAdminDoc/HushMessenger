@@ -605,6 +605,8 @@ tab_settings_show_pending_on	Вкладка настроек появится п
 tab_settings_show_pending_off	Вкладка настроек исчезнет после перезапуска Messenger
 tab_instants_show_pending_on	Вкладка Instants появится после перезапуска Messenger
 tab_instants_show_pending_off	Вкладка Instants исчезнет после перезапуска Messenger
+tab_menu_show_pending_on	Вкладка «Меню» появится после перезапуска Messenger
+tab_menu_show_pending_off	Вкладка «Меню» исчезнет после перезапуска Messenger
 tab_notifications_pending_on	Вкладка «Уведомления» скроется после перезапуска Messenger
 tab_notifications_pending_off	Вкладка «Уведомления» вернётся после перезапуска Messenger
 tab_stories_pending_on	Вкладка «Истории» скроется после перезапуска Messenger
@@ -925,6 +927,8 @@ tab_settings_show.title	Показать вкладку настроек
 tab_settings_show.description	Добавляет собственную вкладку настроек Messenger в конец панели внизу, с вашим фото на ней, чтобы настройки аккаунта были в одном нажатии. Перезапустите Messenger, чтобы увидеть вкладку.
 tab_instants_show.title	Показать вкладку Instants
 tab_instants_show.description	Добавляет Instants в середину панели внизу, где Messenger показывает её в некоторых аккаунтах. Включите ещё «Скрыть кнопку Instants», чтобы убрать + с экрана «Чаты». Перезапустите Messenger, чтобы увидеть вкладку.
+tab_menu_show.title	Показать вкладку «Меню»
+tab_menu_show.description	Добавляет собственную вкладку «Меню» Messenger на панель внизу в аккаунтах, где вместо неё есть боковое меню. Перезапустите Messenger, чтобы увидеть вкладку.
 tab_badges.title	Скрыть счётчики на вкладках
 tab_badges.description	Скрывает красные точки и числа на вкладках внизу и на кнопке Facebook вверху. Включите «Оставить» для тех, которые вам нужны. Перезапустите Messenger, чтобы увидеть изменение.
 hide_tab_labels.title	Скрыть подписи вкладок
@@ -965,6 +969,9 @@ business_suggestions.title	Скрыть подсказки компаний пр
 business_suggestions.description	Скрывает подсказки от компаний, которые появляются, пока вы печатаете.
 event_prompts.title	Скрыть предложения мероприятий
 event_prompts.description	Скрывает рекламные предложения мероприятий внутри чатов.
+# context: hide_add_friend, the Conversations switch that hides the Add friend button Messenger puts in the top bar of a chat with someone who isn't a friend. Use Messenger's own label for that button.
+hide_add_friend.title	Скрыть «Добавить в друзья»
+hide_add_friend.description	Убирает кнопку «Добавить в друзья» с верхней панели чата с человеком, который не у вас в друзьях. Добавить его по-прежнему можно со страницы сведений о чате.
 typing.title	Скрыть индикатор набора
 typing.description	Не даёт Messenger показывать другим, что вы печатаете, даже в чатах со сквозным шифрованием.
 use_system_emoji.title	Системные эмодзи

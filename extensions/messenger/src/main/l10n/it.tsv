@@ -605,6 +605,8 @@ tab_settings_show_pending_on	La scheda delle impostazioni compare dopo il riavvi
 tab_settings_show_pending_off	La scheda delle impostazioni sparisce dopo il riavvio di Messenger
 tab_instants_show_pending_on	La scheda Instants compare dopo il riavvio di Messenger
 tab_instants_show_pending_off	La scheda Instants sparisce dopo il riavvio di Messenger
+tab_menu_show_pending_on	La scheda Menu compare dopo il riavvio di Messenger
+tab_menu_show_pending_off	La scheda Menu sparisce dopo il riavvio di Messenger
 tab_notifications_pending_on	La scheda Notifiche sparisce dopo il riavvio di Messenger
 tab_notifications_pending_off	La scheda Notifiche torna dopo il riavvio di Messenger
 tab_stories_pending_on	La scheda Storie sparisce dopo il riavvio di Messenger
@@ -925,6 +927,8 @@ tab_settings_show.title	Mostra la scheda delle impostazioni
 tab_settings_show.description	Mette la scheda delle impostazioni di Messenger alla fine della barra in basso, con la tua immagine sopra, così le impostazioni dell'account sono a un tocco. Riavvia Messenger per vedere la scheda.
 tab_instants_show.title	Mostra la scheda Instants
 tab_instants_show.description	Mette Instants al centro della barra in basso, dove Messenger lo ha su alcuni account. Attiva anche Nascondi il pulsante Instants per togliere il + da Chat. Riavvia Messenger per vedere la scheda.
+tab_menu_show.title	Mostra la scheda Menu
+tab_menu_show.description	Mette la scheda Menu di Messenger nella barra in basso sugli account che ricevono invece il menu laterale. Riavvia Messenger per vedere la scheda.
 tab_badges.title	Nascondi i badge delle schede
 tab_badges.description	Nasconde i pallini rossi e i numeri sulle schede in basso e sul pulsante Facebook in alto. Attiva Mantieni per quelli che vuoi ancora. Riavvia Messenger per vedere la modifica.
 hide_tab_labels.title	Nascondi le etichette delle schede
@@ -965,6 +969,9 @@ business_suggestions.title	Nascondi suggerimenti aziendali
 business_suggestions.description	Nasconde i suggerimenti delle aziende che compaiono mentre scrivi.
 event_prompts.title	Nascondi gli inviti agli eventi
 event_prompts.description	Nasconde gli inviti promozionali agli eventi dentro le chat.
+# context: hide_add_friend, the Conversations switch that hides the Add friend button Messenger puts in the top bar of a chat with someone who isn't a friend. Use Messenger's own label for that button.
+hide_add_friend.title	Nascondi Aggiungi agli amici
+hide_add_friend.description	Toglie il pulsante Aggiungi agli amici dalla barra in alto di una chat con qualcuno che non è tra i tuoi amici. Puoi ancora aggiungerlo dalla pagina dei dettagli della chat.
 typing.title	Nascondi l'indicatore di scrittura
 typing.description	Impedisce a Messenger di mostrare agli altri quando stai scrivendo, anche nelle chat crittografate end-to-end.
 use_system_emoji.title	Usa le emoji di sistema

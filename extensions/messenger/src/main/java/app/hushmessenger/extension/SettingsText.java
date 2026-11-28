@@ -707,6 +707,8 @@ final class SettingsText {
         ENGLISH.put("tab_settings_show_pending_off", "The settings tab goes away after Messenger restarts");
         ENGLISH.put("tab_instants_show_pending_on", "The Instants tab shows after Messenger restarts");
         ENGLISH.put("tab_instants_show_pending_off", "The Instants tab goes away after Messenger restarts");
+        ENGLISH.put("tab_menu_show_pending_on", "The Menu tab shows after Messenger restarts");
+        ENGLISH.put("tab_menu_show_pending_off", "The Menu tab goes away after Messenger restarts");
         ENGLISH.put("tab_notifications_pending_on", "The Notifications tab is hidden after Messenger restarts");
         ENGLISH.put("tab_notifications_pending_off", "The Notifications tab comes back after Messenger restarts");
         ENGLISH.put("tab_stories_pending_on", "The Stories tab is hidden after Messenger restarts");

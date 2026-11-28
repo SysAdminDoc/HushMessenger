@@ -605,6 +605,8 @@ tab_settings_show_pending_on	Разделът с настройки се пок�
 tab_settings_show_pending_off	Разделът с настройки изчезва след рестарт на Messenger
 tab_instants_show_pending_on	Разделът Instants се показва след рестарт на Messenger
 tab_instants_show_pending_off	Разделът Instants изчезва след рестарт на Messenger
+tab_menu_show_pending_on	Разделът Меню се показва след рестарт на Messenger
+tab_menu_show_pending_off	Разделът Меню изчезва след рестарт на Messenger
 tab_notifications_pending_on	Разделът Известия се скрива след рестарт на Messenger
 tab_notifications_pending_off	Разделът Известия се връща след рестарт на Messenger
 tab_stories_pending_on	Разделът Истории се скрива след рестарт на Messenger
@@ -925,6 +927,8 @@ tab_settings_show.title	Показване на раздела с настрой
 tab_settings_show.description	Слага собствения раздел с настройки на Messenger в края на лентата долу, с вашата снимка, за да са настройките на акаунта ви на едно докосване разстояние. Рестартирайте Messenger, за да видите раздела.
 tab_instants_show.title	Показване на раздела Instants
 tab_instants_show.description	Слага Instants в средата на лентата долу, където Messenger го има в някои акаунти. Включете и Скриване на бутона Instants, за да махнете + от Чатове. Рестартирайте Messenger, за да видите раздела.
+tab_menu_show.title	Показване на раздела Меню
+tab_menu_show.description	Слага собствения раздел Меню на Messenger в лентата долу в акаунтите, които вместо него получават странично меню. Рестартирайте Messenger, за да видите раздела.
 tab_badges.title	Скриване на значките на разделите
 tab_badges.description	Скрива червените точки и броячите по разделите долу и по бутона Facebook горе. Включете съответното Запазване на значката за тези, които още искате. Рестартирайте Messenger, за да видите промяната.
 hide_tab_labels.title	Скриване на имената на разделите
@@ -965,6 +969,9 @@ business_suggestions.title	Без бизнес предложения при п�
 business_suggestions.description	Скрива бизнес предложенията, които изскачат, докато пишете.
 event_prompts.title	Скриване на подканите за събития
 event_prompts.description	Скрива подканите с промоции на събития в чатовете.
+# context: hide_add_friend, the Conversations switch that hides the Add friend button Messenger puts in the top bar of a chat with someone who isn't a friend. Use Messenger's own label for that button.
+hide_add_friend.title	Скриване на „Добави като приятел“
+hide_add_friend.description	Махва бутона „Добави като приятел“ от горната лента на чат с човек, с когото не сте приятели. Пак можете да го добавите от страницата с подробности за чата.
 typing.title	Скриване на индикатора за писане
 typing.description	Не позволява на Messenger да показва на другите, че пишете, дори в чатове, шифровани от край до край.
 use_system_emoji.title	Системни емоджи

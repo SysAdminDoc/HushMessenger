@@ -605,6 +605,8 @@ tab_settings_show_pending_on	Tab cài đặt hiện ra sau khi khởi động l�
 tab_settings_show_pending_off	Tab cài đặt biến mất sau khi khởi động lại Messenger
 tab_instants_show_pending_on	Tab Instants hiện ra sau khi khởi động lại Messenger
 tab_instants_show_pending_off	Tab Instants biến mất sau khi khởi động lại Messenger
+tab_menu_show_pending_on	Tab 'Menu' hiện ra sau khi khởi động lại Messenger
+tab_menu_show_pending_off	Tab 'Menu' biến mất sau khi khởi động lại Messenger
 tab_notifications_pending_on	Ẩn tab 'Thông báo' sau khi khởi động lại Messenger
 tab_notifications_pending_off	Hiển thị lại tab 'Thông báo' sau khi khởi động lại Messenger
 tab_stories_pending_on	Ẩn tab 'Tin' sau khi khởi động lại Messenger
@@ -925,6 +927,8 @@ tab_settings_show.title	Hiện tab cài đặt
 tab_settings_show.description	Đưa tab cài đặt của Messenger vào cuối thanh điều hướng dưới cùng, kèm ảnh của bạn, để cài đặt tài khoản chỉ cách một lần nhấn. Khởi động lại Messenger để thấy tab.
 tab_instants_show.title	Hiện tab Instants
 tab_instants_show.description	Đưa Instants vào giữa thanh điều hướng dưới cùng, đúng chỗ Messenger đặt nó trên một số tài khoản. Bật thêm 'Ẩn nút Instants' để bỏ nút + khỏi 'Đoạn chat'. Khởi động lại Messenger để thấy tab.
+tab_menu_show.title	Hiện tab 'Menu'
+tab_menu_show.description	Đưa tab 'Menu' của chính Messenger vào thanh điều hướng dưới cùng trên những tài khoản nhận menu bên thay cho tab này. Khởi động lại Messenger để thấy tab.
 tab_badges.title	Ẩn huy hiệu tab
 tab_badges.description	Ẩn các chấm đỏ và số trên các tab dưới cùng và nút Facebook ở trên cùng. Bật tùy chọn 'Giữ lại' tương ứng để giữ lại các huy hiệu cần thiết. Có hiệu lực sau khi khởi động lại Messenger.
 hide_tab_labels.title	Ẩn nhãn các tab
@@ -965,6 +969,9 @@ business_suggestions.title	Ẩn gợi ý nhập liệu của doanh nghiệp
 business_suggestions.description	Ẩn các gợi ý của doanh nghiệp bật lên khi nhập văn bản.
 event_prompts.title	Ẩn nhắc nhở sự kiện
 event_prompts.description	Ẩn lời nhắc quảng cáo sự kiện trong phòng chat.
+# context: hide_add_friend, the Conversations switch that hides the Add friend button Messenger puts in the top bar of a chat with someone who isn't a friend. Use Messenger's own label for that button.
+hide_add_friend.title	Ẩn nút Thêm bạn bè
+hide_add_friend.description	Bỏ nút Thêm bạn bè khỏi thanh trên cùng của đoạn chat với người không phải bạn bè của bạn. Bạn vẫn có thể thêm họ từ trang chi tiết của đoạn chat.
 typing.title	Ẩn trạng thái 'Đang nhập…'
 typing.description	Ngăn Messenger hiển thị trạng thái đang nhập của bạn cho người khác, áp dụng cả cho các phòng chat mã hóa đầu cuối.
 use_system_emoji.title	Sử dụng biểu tượng cảm xúc hệ thống

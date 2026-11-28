@@ -605,6 +605,8 @@ tab_settings_show_pending_on	แท็บการตั้งค่าจะแ
 tab_settings_show_pending_off	แท็บการตั้งค่าจะหายไปหลังจากเริ่มต้น Messenger ใหม่
 tab_instants_show_pending_on	แท็บ Instants จะแสดงขึ้นหลังจากเริ่มต้น Messenger ใหม่
 tab_instants_show_pending_off	แท็บ Instants จะหายไปหลังจากเริ่มต้น Messenger ใหม่
+tab_menu_show_pending_on	แท็บเมนูจะแสดงขึ้นหลังจากเริ่มต้น Messenger ใหม่
+tab_menu_show_pending_off	แท็บเมนูจะหายไปหลังจากเริ่มต้น Messenger ใหม่
 tab_notifications_pending_on	แท็บการแจ้งเตือนจะถูกซ่อนหลังจากเริ่มต้น Messenger ใหม่
 tab_notifications_pending_off	แท็บการแจ้งเตือนจะกลับมาแสดงหลังจากเริ่มต้น Messenger ใหม่
 tab_stories_pending_on	แท็บสตอรี่จะถูกซ่อนหลังจากเริ่มต้น Messenger ใหม่
@@ -925,6 +927,8 @@ tab_settings_show.title	แสดงแท็บการตั้งค่า
 tab_settings_show.description	เพิ่มแท็บการตั้งค่าของ Messenger ไว้ท้ายแถบด้านล่าง พร้อมรูปของคุณ เพื่อให้เข้าถึงการตั้งค่าบัญชีได้ด้วยการแตะครั้งเดียว เริ่มต้น Messenger ใหม่อีกครั้งเพื่อดูแท็บนี้
 tab_instants_show.title	แสดงแท็บ Instants
 tab_instants_show.description	วาง Instants ไว้ตรงกลางแถบด้านล่าง ตรงที่ Messenger วางไว้ในบางบัญชี เปิด ซ่อนปุ่ม Instants ด้วยเพื่อเอาปุ่ม + ออกจากแชท เริ่มต้น Messenger ใหม่อีกครั้งเพื่อดูแท็บนี้
+tab_menu_show.title	แสดงแท็บเมนู
+tab_menu_show.description	วางแท็บเมนูของ Messenger เองไว้ในแถบด้านล่าง สำหรับบัญชีที่ได้เมนูด้านข้างแทน เริ่มต้น Messenger ใหม่อีกครั้งเพื่อดูแท็บนี้
 tab_badges.title	ซ่อนป้ายแจ้งเตือนบนแท็บ
 tab_badges.description	ซ่อนจุดสีแดงและตัวเลขแจ้งเตือนบนแท็บด้านล่างและปุ่ม Facebook ด้านบน โดยสวิตช์ย่อยด้านล่างสามารถเลือกเปิดไว้ตามต้องการได้ มีผลหลังจากเริ่มต้น Messenger ใหม่
 hide_tab_labels.title	ซ่อนชื่อแท็บ
@@ -965,6 +969,9 @@ business_suggestions.title	ซ่อนคำแนะนำการพิม�
 business_suggestions.description	ซ่อนคำแนะนำธุรกิจที่ปรากฏขึ้นขณะที่คุณกำลังพิมพ์
 event_prompts.title	ซ่อนการแจ้งเตือนกิจกรรม
 event_prompts.description	ซ่อนข้อความโปรโมตกิจกรรมภายในแชท
+# context: hide_add_friend, the Conversations switch that hides the Add friend button Messenger puts in the top bar of a chat with someone who isn't a friend. Use Messenger's own label for that button.
+hide_add_friend.title	ซ่อนปุ่มเพิ่มเพื่อน
+hide_add_friend.description	นำปุ่มเพิ่มเพื่อนออกจากแถบด้านบนของแชทกับคนที่ไม่ได้เป็นเพื่อนกับคุณ คุณยังเพิ่มเขาเป็นเพื่อนได้จากหน้ารายละเอียดของแชท
 typing.title	ซ่อนสถานะกำลังพิมพ์
 typing.description	ผู้อื่นจะไม่เห็นว่าคุณกำลังพิมพ์อยู่ รวมถึงในแชทที่เข้ารหัสแบบต้นทางถึงปลายทาง
 use_system_emoji.title	ใช้อิโมจิของระบบ

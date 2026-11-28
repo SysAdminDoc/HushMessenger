@@ -177,6 +177,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         EMOJI_SEARCH -> validateEmojiSearch()
         TAB_BADGES -> validateTabBadges()
         TAB_CONFIG -> validateTabConfig()
+        TAB_MENU_FLAG -> validateMenuTabFlag()
         TAB_LABELS -> validateTabLabels()
         TAB_ICONS -> validateTabIcons()
         FACEBOOK_BADGE -> validateFacebookBadge()
@@ -352,6 +353,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             EMOJI_SEARCH -> method.injectEmojiSearch()
             TAB_BADGES -> method.injectTabBadges()
             TAB_CONFIG -> method.injectTabConfig()
+            TAB_MENU_FLAG -> method.injectMenuTabFlag()
             TAB_LABELS -> method.injectTabLabels()
             TAB_ICONS -> method.injectTabIcons()
             FACEBOOK_BADGE -> method.injectFacebookBadge()
@@ -797,6 +799,8 @@ val showSettingsTabPatch = controlPatch("tab_settings_show", "Show settings tab"
 @Suppress("unused")
 val showInstantsTabPatch = controlPatch("tab_instants_show", "Show Instants tab", "Puts Instants in the middle of the bar at the bottom, where Messenger has it on some accounts. Turn on Hide the Instants button too to take the + out of Chats. Restart Messenger to see the tab.", "Tab bar", TAB_CONFIG)
 @Suppress("unused")
+val showMenuTabPatch = controlPatch("tab_menu_show", "Show Menu tab", "Puts Messenger's own Menu tab in the bar at the bottom on accounts that get the side menu instead. Restart Messenger to see the tab.", "Tab bar", TAB_MENU_FLAG, TAB_CONFIG)
+@Suppress("unused")
 val hideNotificationsTabPatch = controlPatch("tab_notifications", "Hide Notifications tab", "Hides the Notifications tab in the bar at the bottom. Restart Messenger to see the tab go.", "Tab bar", TAB_NOTIFICATIONS, TAB_CONFIG)
 @Suppress("unused")
 val hideStoriesTabPatch = controlPatch("tab_stories", "Hide Stories tab", "Hides the Stories tab in the bar at the bottom. Restart Messenger to see the tab go.", "Tab bar", TAB_CONFIG)
@@ -920,7 +924,7 @@ val chatJumpPatch = controlPatch("chat_jump", "Jump to the first message or a da
     CHAT_JUMP)
 @Suppress("unused")
 val allowLandscapePatch = controlPatch("landscape", "Allow landscape",
-    "Lets Messenger turn sideways with your phone, for a wider keyboard and bigger photos and videos. It follows your phone's auto-rotate setting. Calls, the camera, payments and a few other screens stay upright. Restart Messenger after you change it.", "Conversations",
+    "Lets Messenger turn sideways with your phone, for a wider keyboard and bigger photos and videos. It follows your phone's auto-rotate setting. Calls, the camera, payments and a few other screens stay upright. Restart Messenger after you change it.", "Theme",
     LANDSCAPE_LOCK, LANDSCAPE_MEDIA)
 @Suppress("unused")
 val chatBarPlusPatch = controlPatch("chat_bar_plus", "Chat bar buttons in the + menu",
@@ -935,6 +939,9 @@ val callCaptionsPatch = controlPatch("call_captions", "Live captions on calls",
 @Suppress("unused")
 val hideCallButtonsPatch = controlPatch("hide_call_buttons", "Hide call buttons",
     "Takes the audio and video call buttons out of a chat's top bar, business chats and the New message screen, so you can't tap one by accident. Calls still ring, and you can still join one that's going.", "Calls", HIDE_CALL_BAR, HIDE_CALL_LISTS)
+@Suppress("unused")
+val hideAddFriendPatch = controlPatch("hide_add_friend", "Hide Add friend",
+    "Takes the Add friend button out of the top bar of a chat with someone you aren't friends with. You can still add them from the chat's details page.", "Conversations", HIDE_CALL_BAR)
 @Suppress("unused")
 val callConfirmPatch = controlPatch("call_confirm", "Ask before a call",
     "Tapping an audio or video call button asks first, so a stray tap doesn't ring anyone. That covers a chat's top bar, the menu on someone's picture, business chats and the New message screen. Call starts it, Cancel doesn't. Calls coming in aren't affected.", "Calls", HIDE_CALL_BAR, CALL_BUTTON_BUILT, PROFILE_MENU_CALL)

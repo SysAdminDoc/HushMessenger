@@ -339,6 +339,7 @@ hook tab_bar_scroll_away LX/4i2;->A03(Landroid/view/View;LX/4i2;I)Z
 hook tab_config LX/1qo;->A02(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;)LX/1rI;
 hook tab_icons LX/205;->A02(Lcom/facebook/auth/usersession/FbUserSession;LX/205;Lcom/google/common/collect/ImmutableList;IZ)Lcom/google/common/collect/ImmutableList;
 hook tab_labels LX/20c;-><init>(LX/20Q;Ljava/lang/String;Ljava/lang/String;Z)V
+hook tab_menu_flag LX/1qt;->A02(Lcom/facebook/auth/usersession/FbUserSession;)Z
 hook tab_notifications LX/1p8;->A09(LX/1p8;)Z
 hook tab_people LX/1p8;->A0E(LX/1p8;)Z
 hook tab_swipe LX/1jx;->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;

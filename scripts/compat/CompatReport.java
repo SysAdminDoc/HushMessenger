@@ -189,6 +189,7 @@ public class CompatReport {
         PATCHES.put("Show People tab", List.of("tab_config"));
         PATCHES.put("Show settings tab", List.of("tab_config"));
         PATCHES.put("Show Instants tab", List.of("tab_config"));
+        PATCHES.put("Show Menu tab", List.of("tab_menu_flag", "tab_config"));
         PATCHES.put("Hide Notifications tab", List.of("tab_notifications", "tab_config"));
         PATCHES.put("Hide Stories tab", List.of("tab_config"));
         PATCHES.put("Hide tab labels", List.of("tab_labels"));
@@ -263,6 +264,7 @@ public class CompatReport {
         PATCHES.put("Record calls", List.of("call_recording"));
         PATCHES.put("Live captions on calls", List.of("call_recording"));
         PATCHES.put("Hide call buttons", List.of("hide_call_bar", "hide_call_lists"));
+        PATCHES.put("Hide Add friend", List.of("hide_call_bar"));
         PATCHES.put("Ask before a call", List.of("hide_call_bar", "call_button_built", "profile_menu_call"));
         PATCHES.put("Allow screenshots", List.of("allow_screenshot", "screenshot_viewers"));
         PATCHES.put("Block screenshots in chats", List.of("secure_chat"));
