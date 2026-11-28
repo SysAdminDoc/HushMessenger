@@ -475,6 +475,11 @@ pause_help	«Приостановить все изменения» на вре�
 account_help	Ваши настройки действуют для всех аккаунтов Messenger в этой установке.
 missing	Не хватает функции?
 missing_help	Выберите её в Morphe Manager и пропатчите Messenger заново. Одно только обновление источника патчей не добавляет новые функции.
+# context: app_lock, the App tab row that opens Messenger's own App lock page. App lock is Messenger's name for that page and for its row under Privacy and safety, so use Messenger's words for both.
+app_lock	Блокировка приложения
+app_lock_help	Открывает страницу «Блокировка приложения» самого Messenger, чтобы вы могли включить или выключить блокировку, даже если в разделе «Конфиденциальность и безопасность» её нет.
+app_lock_unavailable	Страница «Блокировка приложения» не найдена в этой версии Messenger. Поищите её в разделе «Конфиденциальность и безопасность» в настройках Messenger.
+app_lock_failed	Блокировка Messenger не открылась
 log_out	Выйти
 log_out_help	Выполняет выход из этого аккаунта на этом телефоне так же, как «Выйти» в самом Messenger.
 log_out_unavailable	В этой сборке не найдена кнопка «Выйти» Messenger, поэтому используйте ту, что в меню Messenger.

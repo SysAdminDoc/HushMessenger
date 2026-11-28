@@ -475,6 +475,11 @@ pause_help	Sospendi tutte le modifiche disattiva per ora ogni controllo. Le tue 
 account_help	Le tue scelte valgono per ogni account Messenger in questa installazione.
 missing	Manca un controllo?
 missing_help	Selezionalo in Morphe Manager e patcha di nuovo Messenger. Aggiornare solo la fonte delle patch non aggiunge nuovi controlli.
+# context: app_lock, the App tab row that opens Messenger's own App lock page. App lock is Messenger's name for that page and for its row under Privacy and safety, so use Messenger's words for both.
+app_lock	Blocco app
+app_lock_help	Apre la pagina Blocco app di Messenger, così puoi attivare o disattivare il blocco anche quando Privacy e sicurezza non la mostra.
+app_lock_unavailable	La pagina Blocco app di Messenger non è stata trovata in questa versione. Cercala in Privacy e sicurezza nelle impostazioni di Messenger.
+app_lock_failed	Blocco app di Messenger non si è aperto
 log_out	Esci
 log_out_help	Ti disconnette da questo account su questo telefono, come fa l'opzione Esci di Messenger.
 log_out_unavailable	L'opzione Esci di Messenger non è stata trovata in questa build, quindi usa quella nel menu di Messenger.

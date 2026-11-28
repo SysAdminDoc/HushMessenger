@@ -43,6 +43,7 @@ public class ToastLengthTest {
         "theme_accent_saved", "theme_accent_saved_on", "theme_pasted", "theme_pasted_on",
         "own_chat_sounds_saved", "own_chat_sounds_removed", "own_chat_sounds_remove_failed", "own_chat_sounds_not_sound",
         "own_chat_sounds_unreadable", "own_chat_sounds_not_saved", "own_chat_sounds_busy", "own_chat_sounds_timeout",
+        "app_lock_failed",
     };
 
     @Test public void everyToastFitsOnTwoLinesInEveryLanguage() {

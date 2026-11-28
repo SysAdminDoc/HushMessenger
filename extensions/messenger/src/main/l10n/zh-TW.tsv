@@ -475,6 +475,11 @@ pause_help	「暫停所有變更」會暫時停用所有控制項，並保留你
 account_help	你的設定會套用至此安裝版本中的所有 Messenger 帳號。
 missing	找不到控制項？
 missing_help	請在 Morphe Manager 中選取該修補功能，並重新修補 Messenger。只更新修補來源不會新增控制項。
+# context: app_lock, the App tab row that opens Messenger's own App lock page. App lock is Messenger's name for that page and for its row under Privacy and safety, so use Messenger's words for both.
+app_lock	應用程式鎖定
+app_lock_help	開啟 Messenger 自己的應用程式鎖定頁面，即使隱私與安全沒有顯示它，你也能開啟或關閉鎖定。
+app_lock_unavailable	這個版本找不到 Messenger 的應用程式鎖定頁面。請到 Messenger 設定的隱私與安全中查看。
+app_lock_failed	無法開啟應用程式鎖定頁面
 log_out	登出
 log_out_help	在此手機上登出這個帳號，方式與 Messenger 本身的「登出」相同。
 log_out_unavailable	此版本中找不到 Messenger 的「登出」，請改用 Messenger 選單中的登出。

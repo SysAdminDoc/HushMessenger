@@ -475,6 +475,11 @@ pause_help	'Tüm değişiklikleri duraklat' şimdilik tüm kontrolleri kapatır.
 account_help	Seçimlerin bu kurulumdaki tüm Messenger hesapları için geçerlidir.
 missing	Bir kontrol mü eksik?
 missing_help	Onu Morphe Manager'da seç ve Messenger'ı yeniden yamala. Yalnızca yama kaynağını güncellemek yeni kontrol eklemez.
+# context: app_lock, the App tab row that opens Messenger's own App lock page. App lock is Messenger's name for that page and for its row under Privacy and safety, so use Messenger's words for both.
+app_lock	Uygulama kilidi
+app_lock_help	Messenger'ın kendi Uygulama kilidi sayfasını açar, böylece Gizlilik ve güvenlik göstermese bile kilidi açıp kapatabilirsiniz.
+app_lock_unavailable	Messenger'ın Uygulama kilidi sayfası bu sürümde bulunamadı. Messenger ayarlarında Gizlilik ve güvenlik bölümüne bakın.
+app_lock_failed	Uygulama kilidi sayfası açılmadı
 log_out	Çıkış yap
 log_out_help	Bu telefonda bu hesaptan, Messenger'ın kendi Çıkış yap seçeneğiyle aynı şekilde çıkış yapar.
 log_out_unavailable	Bu sürümde Messenger'ın Çıkış yap seçeneği bulunamadı, Messenger'ın menüsündekini kullan.

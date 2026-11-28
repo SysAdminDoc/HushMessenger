@@ -475,6 +475,11 @@ pause_help	"หยุดการเปลี่ยนแปลงทั้ง�
 account_help	ตัวเลือกของคุณจะถูกนำไปใช้กับทุกบัญชี Messenger ในการติดตั้งนี้
 missing	หาตัวควบคุมไม่เจอใช่ไหม?
 missing_help	เลือกตัวควบคุมนั้นใน Morphe Manager แล้วทำการแพตช์ Messenger ใหม่อีกครั้ง การอัปเดตเฉพาะแหล่งที่มาของแพตช์จะไม่เพิ่มตัวควบคุมใหม่
+# context: app_lock, the App tab row that opens Messenger's own App lock page. App lock is Messenger's name for that page and for its row under Privacy and safety, so use Messenger's words for both.
+app_lock	ล็อกแอป
+app_lock_help	เปิดหน้าล็อกแอปของ Messenger เอง เพื่อให้คุณเปิดหรือปิดการล็อกได้ แม้ความเป็นส่วนตัวและความปลอดภัยจะไม่แสดงหน้านี้
+app_lock_unavailable	ไม่พบหน้าล็อกแอปของ Messenger ในเวอร์ชันนี้ ลองดูที่ความเป็นส่วนตัวและความปลอดภัยในการตั้งค่าของ Messenger
+app_lock_failed	เปิดหน้าล็อกแอปของ Messenger ไม่ได้
 log_out	ออกจากระบบ
 log_out_help	ออกจากระบบของบัญชีนี้บนโทรศัพท์เครื่องนี้ เช่นเดียวกับตัวเลือกออกจากระบบของ Messenger เอง
 log_out_unavailable	ไม่พบตัวเลือกออกจากระบบของ Messenger ในบิลด์นี้ โปรดใช้จากเมนูของ Messenger แทน

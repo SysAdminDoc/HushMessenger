@@ -475,6 +475,11 @@ pause_help	'Tạm dừng mọi thay đổi' sẽ tạm thời vô hiệu hóa t�
 account_help	Cài đặt của bạn sẽ được áp dụng cho tất cả tài khoản Messenger trong phiên bản đã cài đặt này.
 missing	Không tìm thấy điều khiển?
 missing_help	Vui lòng chọn tính năng vá đó trong Morphe Manager và vá lại Messenger. Chỉ cập nhật nguồn vá sẽ không thêm điều khiển mới.
+# context: app_lock, the App tab row that opens Messenger's own App lock page. App lock is Messenger's name for that page and for its row under Privacy and safety, so use Messenger's words for both.
+app_lock	Khóa ứng dụng
+app_lock_help	Mở trang Khóa ứng dụng của chính Messenger để bạn có thể bật hoặc tắt khóa, ngay cả khi Quyền riêng tư và an toàn không hiển thị trang này.
+app_lock_unavailable	Không tìm thấy trang Khóa ứng dụng của Messenger trong bản này. Hãy xem trong Quyền riêng tư và an toàn ở phần cài đặt của Messenger.
+app_lock_failed	Không mở được Khóa ứng dụng
 log_out	Đăng xuất
 log_out_help	Đăng xuất tài khoản này trên điện thoại này, cách thức giống với tính năng 'Đăng xuất' của chính Messenger.
 log_out_unavailable	Không tìm thấy tính năng 'Đăng xuất' của Messenger trong phiên bản này, vui lòng sử dụng tính năng đăng xuất trong menu của Messenger.

@@ -1912,6 +1912,18 @@ public final class SettingsActivity extends Activity {
         ui.add(help, ui.text(text.get("missing_help"), 13, ui.muted, false), 6);
         ui.add(usage, help, 12);
         section(content, "usage", usage);
+        // #256: Messenger's own App lock page. Messenger hides its Privacy and safety row on some accounts and phones while
+        // a lock already on keeps locking, so this is the way back to its switch. A build without the page says where to look.
+        LinearLayout appLock = linkPanel("app_lock", "app_lock", SettingsIcons.LOCK, true, this::openAppLock);
+        if (!AppLock.available(this)) {
+            appLock.setOnClickListener(null);
+            appLock.setEnabled(false);
+            appLock.setClickable(false);
+            appLock.getChildAt(0).setAlpha(0.38f);
+            ((TextView) appLock.getChildAt(1)).setText(text.get("app_lock_unavailable"));
+            appLock.setContentDescription(text.get("app_lock") + ". " + text.get("app_lock_unavailable"));
+        }
+        addOverview(content, appLock, 16, false);
         // #88: Messenger's own Log out, no dialog in front of it. A build the patch found none in says where to go instead.
         // Log out acts on the spot, so it gets no chevron.
         LinearLayout logOut = linkPanel("log_out", "log_out", SettingsIcons.PERSON, false, this::logOut);
@@ -2580,6 +2592,16 @@ public final class SettingsActivity extends Activity {
             // Android can refuse a launch it would otherwise resolve. The page and the platform's message stay out of the log.
             android.util.Log.w("HushMessenger", "The phone refused to open a web page from settings");
             feedback(text.get("page_blocked"), Toast.LENGTH_LONG);
+        }
+    }
+
+    /** #256: opens Messenger's App lock page over settings, so Back from it lands here again. Nothing reads the lock. */
+    private void openAppLock() {
+        try { startActivity(AppLock.page(this)); }
+        catch (android.content.ActivityNotFoundException | SecurityException error) {
+            // The platform's message can name the component, so only the fact goes in the log.
+            android.util.Log.w("HushMessenger", "Messenger's App lock page didn't open: " + error.getClass().getSimpleName());
+            feedback(text.get("app_lock_failed"), Toast.LENGTH_SHORT);
         }
     }
 

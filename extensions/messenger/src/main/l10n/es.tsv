@@ -475,6 +475,11 @@ pause_help	Pausar todos los cambios desactiva todos los controles por ahora. Tus
 account_help	Tus opciones se aplican a todas las cuentas de Messenger de esta instalación.
 missing	¿Falta un control?
 missing_help	Elígelo en Morphe Manager y vuelve a parchear Messenger. Actualizar solo la fuente de parches no añade controles nuevos.
+# context: app_lock, the App tab row that opens Messenger's own App lock page. App lock is Messenger's name for that page and for its row under Privacy and safety, so use Messenger's words for both.
+app_lock	Bloqueo de la app
+app_lock_help	Abre la página Bloqueo de la app del propio Messenger, para que puedas activar o desactivar el bloqueo aunque Privacidad y seguridad no la muestre.
+app_lock_unavailable	No se encontró la página Bloqueo de la app de Messenger en esta versión. Búscala en Privacidad y seguridad, en la configuración de Messenger.
+app_lock_failed	No se abrió Bloqueo de la app
 log_out	Cerrar sesión
 log_out_help	Cierra la sesión de esta cuenta en este teléfono, igual que la opción Cerrar sesión de Messenger.
 log_out_unavailable	No se encontró la opción Cerrar sesión de Messenger en esta versión, así que usa la del menú de Messenger.

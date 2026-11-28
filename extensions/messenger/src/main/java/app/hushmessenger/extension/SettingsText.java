@@ -576,6 +576,10 @@ final class SettingsText {
         ENGLISH.put("account_help", "Your choices apply to every Messenger account in this installation.");
         ENGLISH.put("missing", "Missing a control?");
         ENGLISH.put("missing_help", "Pick it in Morphe Manager and patch Messenger again. Updating the patch source alone doesn't add new controls.");
+        ENGLISH.put("app_lock", "App lock");
+        ENGLISH.put("app_lock_help", "Opens Messenger's own App lock page, so you can turn the lock on or off even when Privacy and safety doesn't show it.");
+        ENGLISH.put("app_lock_unavailable", "Messenger's App lock page wasn't found in this build. Look under Privacy and safety in Messenger's settings.");
+        ENGLISH.put("app_lock_failed", "Messenger's App lock page didn't open");
         ENGLISH.put("log_out", "Log out");
         ENGLISH.put("log_out_help", "Signs you out of this account on this phone, the same way Messenger's own Log out does.");
         ENGLISH.put("log_out_unavailable", "Messenger's Log out wasn't found in this build, so use the one in Messenger's menu.");

@@ -475,6 +475,11 @@ pause_help	Пауза на всички промени изключва врем
 account_help	Изборът ви важи за всеки акаунт в Messenger в тази инсталация.
 missing	Липсва функция?
 missing_help	Изберете я в Morphe Manager и приложете корекциите към Messenger отново. Само обновяването на източника на корекции не добавя нови функции.
+# context: app_lock, the App tab row that opens Messenger's own App lock page. App lock is Messenger's name for that page and for its row under Privacy and safety, so use Messenger's words for both.
+app_lock	Заключване на приложението
+app_lock_help	Отваря страницата Заключване на приложението на самия Messenger, за да можете да включите или изключите заключването, дори когато Поверителност и безопасност не я показва.
+app_lock_unavailable	Страницата Заключване на приложението на Messenger не е намерена в тази версия. Потърсете я в Поверителност и безопасност в настройките на Messenger.
+app_lock_failed	Заключването на Messenger не се отвори
 log_out	Изход
 log_out_help	Излизате от този акаунт на този телефон по същия начин, както с Изход на самия Messenger.
 log_out_unavailable	Изход на Messenger не е намерен в тази версия, затова използвайте този в менюто на Messenger.
