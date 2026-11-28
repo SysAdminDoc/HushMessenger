@@ -734,6 +734,14 @@ auto_reply_remove	Kaldır
 auto_reply_add	Yanıt ekle
 auto_reply_save	Kaydet
 auto_reply_groups	Grup sohbetlerinde de yanıtla
+auto_reply_wait_title	Bir sohbet ne sıklıkla yanıt alır
+auto_reply_wait_0	Her mesaj
+auto_reply_wait_1	Dakikada bir
+auto_reply_wait_5	5 dakikada bir
+auto_reply_wait_15	15 dakikada bir
+auto_reply_wait_60	Saatte bir
+auto_reply_wait_picked	Otomatik yanıt: %1$s
+auto_reply_wait_help	Her yanıt görünmez bir işaretle biter, bu yüzden bu işareti taşıyan bir mesaj başka bir otomatik yanıttan gelmiştir ve hiç yanıtlanmaz. Bir yanıttan sonraki 2 saniye içinde gelen ya da o sohbette son yanıtlanan mesajı tekrarlayan bir mesaj da yanıtlanmaz. Bir sohbet dakikada en fazla 5 yanıt alır, böylece iki telefon birbirine durmadan yanıt veremez.
 auto_reply_full	Saklanabilecek en fazla yanıt bu kadar (%s)
 auto_reply_saved	Kaydedilen yanıtlar: %s
 auto_reply_saved_none	Kayıtlı yanıt yok, hiçbir şey yanıtlanmaz
@@ -954,7 +962,7 @@ disappearing_swipe.description	Bir sohbetin altında yukarı kaydırmak artık k
 message_actions.title	Mesaj işlemlerini özelleştir
 message_actions.description	Bir mesaja basılı tuttuğunda çıkan işlemlerin sırasını seç ve kullanmadıklarını gizle, gönderdiğin ve aldığın mesajlar için ayrı ayrı. İlk birkaçı mesajın altındaki satırda, kalanı Diğer altında görünür. Bir mesaja bir kez basılı tut, işlemleri aşağıda görünür.
 auto_reply.title	Otomatik yanıt
-auto_reply.description	Seçtiğin kelimeleri içeren bir mesajı, kelimeleri boş bırakırsan da her mesajı aşağıda yazdığın bir yanıtla cevaplar. Yanıtlar Messenger'ın kendi bildirim yanıtıyla gider, şifreli sohbetlerde de çalışır ve her sohbete en fazla beş dakikada bir gönderilir. Gruplara izin vermezsen yalnızca birebir sohbetlerde çalışır. Kaybolan mesajları açık olan bir sohbete Messenger bildirim yanıtı sunmaz, bu yüzden o sohbet yanıtlanmaz.
+auto_reply.description	Seçtiğin kelimeleri içeren bir mesajı, kelimeleri boş bırakırsan da her mesajı aşağıda yazdığın bir yanıtla cevaplar. Yanıtlar Messenger'ın kendi bildirim yanıtıyla gider, şifreli sohbetlerde de çalışır ve başka bir bekleme süresi seçmedikçe her sohbete beş dakikada bir gönderilir. Gruplara izin vermezsen yalnızca birebir sohbetlerde çalışır. Kaybolan mesajları açık olan bir sohbete Messenger bildirim yanıtı sunmaz, bu yüzden o sohbet yanıtlanmaz.
 text_style.title	Kalın ve italik metin
 text_style.description	Yazdığın kelimeleri seç ve açılan menüden Kalın veya İtalik'i seç (üç noktanın arkasında olabilir). Geri almak için yeniden seç. Kalın, A'dan Z'ye harfleri (aksanlı olanlar da) ve rakamları değiştirir. İtalik yalnızca harfleri değiştirir, diğer alfabeler olduğu gibi kalır. Bunlar özel Unicode harfleri olduğu için her telefonda görünür, ama ekran okuyucular onları tuhaf okuyabilir.
 quiet_calls.title	Gelen aramaları sessize al

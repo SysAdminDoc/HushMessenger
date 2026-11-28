@@ -734,6 +734,14 @@ auto_reply_remove	移除
 auto_reply_add	新增回覆
 auto_reply_save	儲存
 auto_reply_groups	也回覆群組聊天室
+auto_reply_wait_title	聊天室多久收到一次回覆
+auto_reply_wait_0	每則訊息
+auto_reply_wait_1	每分鐘一次
+auto_reply_wait_5	每 5 分鐘一次
+auto_reply_wait_15	每 15 分鐘一次
+auto_reply_wait_60	每小時一次
+auto_reply_wait_picked	自動回覆：%1$s
+auto_reply_wait_help	每則回覆結尾都有一個看不見的標記，所以帶有這個標記的訊息來自其他自動回覆，永遠不會被回覆。在回覆後 2 秒內傳來的訊息，或重複該聊天室上一則已回覆訊息的訊息，也不會被回覆。每個聊天室每分鐘最多收到 5 則回覆，所以兩支手機不會一直互相回覆。
 auto_reply_full	已達可儲存的回覆上限（%s 則）
 auto_reply_saved	已儲存回覆：%s
 auto_reply_saved_none	尚未儲存任何回覆，因此不會自動回覆
@@ -954,7 +962,7 @@ disappearing_swipe.description	在聊天室底部向上滑動時，不再啟用�
 message_actions.title	自訂訊息動作
 message_actions.description	選擇按住訊息時出現的動作順序，並隱藏你用不到的動作，傳送與收到的訊息分開設定。前幾個會顯示在訊息下方那一列，其餘的在「更多」裡。按住一則訊息一次，它的動作就會顯示在下方。
 auto_reply.title	自動回覆
-auto_reply.description	訊息包含你指定的關鍵字時，傳送下方設定的回覆；若關鍵字留空，則回覆所有訊息。回覆透過 Messenger 本身的通知回覆功能傳送，加密聊天室也適用，每個聊天室每五分鐘最多回覆一次。預設僅回覆一對一聊天室，除非你允許群組。啟用限時訊息的聊天室無法使用 Messenger 的通知回覆，因此不會自動回覆。
+auto_reply.description	訊息包含你指定的關鍵字時，傳送下方設定的回覆；若關鍵字留空，則回覆所有訊息。回覆透過 Messenger 本身的通知回覆功能傳送，加密聊天室也適用，每個聊天室每五分鐘回覆一次，除非你在下方選擇其他間隔。預設僅回覆一對一聊天室，除非你允許群組。啟用限時訊息的聊天室無法使用 Messenger 的通知回覆，因此不會自動回覆。
 text_style.title	粗體與斜體文字
 text_style.description	選取你輸入的文字，再於彈出的選單中選擇「粗體」或「斜體」（可能藏在三點選單中）。再次選取即可復原。「粗體」會轉換 A 到 Z 的字母（含帶重音符號的字母）及數字；「斜體」僅轉換字母，其他文字系統保持原樣。這些是特殊 Unicode 字元，因此任何手機都能顯示，但螢幕閱讀器可能會以不自然的方式朗讀。
 quiet_calls.title	將來電設為靜音

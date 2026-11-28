@@ -734,6 +734,14 @@ auto_reply_remove	Quitar
 auto_reply_add	Añadir una respuesta
 auto_reply_save	Guardar
 auto_reply_groups	Responder también en chats de grupo
+auto_reply_wait_title	Cada cuánto recibe respuesta un chat
+auto_reply_wait_0	Cada mensaje
+auto_reply_wait_1	Una vez por minuto
+auto_reply_wait_5	Una vez cada 5 minutos
+auto_reply_wait_15	Una vez cada 15 minutos
+auto_reply_wait_60	Una vez por hora
+auto_reply_wait_picked	Respuesta automática: %1$s
+auto_reply_wait_help	Cada respuesta termina con una marca invisible, así que un mensaje que la lleva viene de otra respuesta automática y nunca se responde. Tampoco se responde un mensaje que llega en los 2 segundos siguientes a una respuesta, ni uno que repite el último mensaje respondido en ese chat. Un chat recibe como máximo 5 respuestas por minuto, así que dos teléfonos no pueden quedarse respondiéndose.
 auto_reply_full	Ese es el máximo de respuestas que guarda (%s)
 auto_reply_saved	Respuestas guardadas: %s
 auto_reply_saved_none	Sin respuestas guardadas, no se responde a nada
@@ -954,7 +962,7 @@ disappearing_swipe.description	Deslizar hacia arriba en la parte inferior de un 
 message_actions.title	Personalizar las acciones de los mensajes
 message_actions.description	Elige el orden de las acciones que aparecen al mantener presionado un mensaje y oculta las que no uses, por separado para los mensajes que enviaste y los que recibiste. Las primeras aparecen en la fila debajo del mensaje y el resto en Más. Mantén presionado un mensaje una vez y sus acciones aparecerán abajo.
 auto_reply.title	Respuesta automática
-auto_reply.description	Responde a un mensaje con una respuesta que escribes abajo cuando contiene las palabras que elijas, o a cualquier mensaje si dejas las palabras vacías. Las respuestas se envían con la opción de responder desde la notificación de Messenger, también en chats cifrados, como máximo una vez cada cinco minutos por chat. Solo en chats individuales, a menos que permitas los grupos. En un chat con mensajes temporales activados, Messenger no ofrece responder desde la notificación, así que ese chat no recibe respuesta.
+auto_reply.description	Responde a un mensaje con una respuesta que escribes abajo cuando contiene las palabras que elijas, o a cualquier mensaje si dejas las palabras vacías. Las respuestas se envían con la opción de responder desde la notificación de Messenger, también en chats cifrados, una vez cada cinco minutos por chat, a menos que elijas otra espera abajo. Solo en chats individuales, a menos que permitas los grupos. En un chat con mensajes temporales activados, Messenger no ofrece responder desde la notificación, así que ese chat no recibe respuesta.
 text_style.title	Texto en negrita y cursiva
 text_style.description	Selecciona palabras que escribiste y elige Negrita o Cursiva en el menú que aparece (puede estar detrás de los tres puntos). Elígelo otra vez para deshacerlo. Negrita cambia las letras de la A a la Z (los acentos no son problema) y los dígitos. Cursiva cambia solo las letras, y los demás alfabetos se quedan como están. Son letras Unicode especiales, así que se ven en cualquier teléfono, pero los lectores de pantalla pueden leerlas de forma extraña.
 quiet_calls.title	Llamadas entrantes en silencio

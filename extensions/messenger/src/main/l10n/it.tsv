@@ -734,6 +734,14 @@ auto_reply_remove	Rimuovi
 auto_reply_add	Aggiungi una risposta
 auto_reply_save	Salva
 auto_reply_groups	Rispondi anche nelle chat di gruppo
+auto_reply_wait_title	Ogni quanto una chat riceve risposta
+auto_reply_wait_0	Ogni messaggio
+auto_reply_wait_1	Una volta al minuto
+auto_reply_wait_5	Una volta ogni 5 minuti
+auto_reply_wait_15	Una volta ogni 15 minuti
+auto_reply_wait_60	Una volta all'ora
+auto_reply_wait_picked	Risposta automatica: %1$s
+auto_reply_wait_help	Ogni risposta finisce con un segno invisibile, quindi un messaggio che lo contiene arriva da un'altra risposta automatica e non riceve mai risposta. Nemmeno un messaggio che arriva entro 2 secondi da una risposta, o che ripete l'ultimo messaggio a cui si è risposto in quella chat. Una chat riceve al massimo 5 risposte al minuto, così due telefoni non possono rispondersi all'infinito.
 auto_reply_full	È il numero massimo di risposte che tiene (%s)
 auto_reply_saved	Risposte salvate: %s
 auto_reply_saved_none	Nessuna risposta salvata: non si risponde a nulla
@@ -954,7 +962,7 @@ disappearing_swipe.description	Scorrere in su in fondo a una chat non attiva pi�
 message_actions.title	Personalizza le azioni dei messaggi
 message_actions.description	Scegli l'ordine delle azioni che ottieni tenendo premuto un messaggio, e nascondi quelle che non usi, separatamente per i messaggi che hai inviato e quelli che hai ricevuto. Le prime compaiono nella riga sotto il messaggio e le altre sotto Altro. Tieni premuto un messaggio una volta e le sue azioni compaiono qui sotto.
 auto_reply.title	Risposta automatica
-auto_reply.description	Risponde a un messaggio con una risposta che scrivi qui sotto quando contiene parole che scegli, o a qualsiasi messaggio se lasci vuote le parole. Le risposte partono tramite la risposta dalla notifica di Messenger, anche nelle chat crittografate, al massimo una volta ogni cinque minuti per chat. Solo chat individuali, a meno che tu consenta i gruppi. Una chat con i messaggi effimeri attivi non riceve da Messenger la risposta dalla notifica, quindi non riceve risposta.
+auto_reply.description	Risponde a un messaggio con una risposta che scrivi qui sotto quando contiene parole che scegli, o a qualsiasi messaggio se lasci vuote le parole. Le risposte partono tramite la risposta dalla notifica di Messenger, anche nelle chat crittografate, una volta ogni cinque minuti per chat, a meno che tu scelga un'altra attesa qui sotto. Solo chat individuali, a meno che tu consenta i gruppi. Una chat con i messaggi effimeri attivi non riceve da Messenger la risposta dalla notifica, quindi non riceve risposta.
 text_style.title	Testo in grassetto e corsivo
 text_style.description	Seleziona le parole che hai scritto e scegli Grassetto o Corsivo nel menu che compare (può essere dietro i tre puntini). Sceglilo di nuovo per annullare. Il grassetto cambia le lettere dalla A alla Z (gli accenti vanno bene) e le cifre. Il corsivo cambia solo le lettere, e gli altri alfabeti restano come sono. Sono lettere Unicode speciali, quindi si vedono su qualsiasi telefono, ma gli screen reader potrebbero leggerle in modo strano.
 quiet_calls.title	Chiamate in arrivo silenziose

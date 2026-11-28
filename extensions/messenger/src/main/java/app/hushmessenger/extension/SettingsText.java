@@ -836,6 +836,14 @@ final class SettingsText {
         ENGLISH.put("auto_reply_add", "Add a reply");
         ENGLISH.put("auto_reply_save", "Save");
         ENGLISH.put("auto_reply_groups", "Answer in group chats too");
+        ENGLISH.put("auto_reply_wait_title", "How often a chat gets an answer");
+        ENGLISH.put("auto_reply_wait_0", "Every message");
+        ENGLISH.put("auto_reply_wait_1", "Once a minute");
+        ENGLISH.put("auto_reply_wait_5", "Once every 5 minutes");
+        ENGLISH.put("auto_reply_wait_15", "Once every 15 minutes");
+        ENGLISH.put("auto_reply_wait_60", "Once an hour");
+        ENGLISH.put("auto_reply_wait_picked", "Auto reply: %1$s");
+        ENGLISH.put("auto_reply_wait_help", "Every answer ends in an invisible mark, so a message carrying one came from another auto reply and is never answered. Neither is a message that comes within 2 seconds of an answer, or one that repeats the last message answered there. A chat gets at most 5 answers a minute, so two phones can't keep answering each other.");
         ENGLISH.put("auto_reply_full", "That's the most replies it keeps (%s)");
         ENGLISH.put("auto_reply_saved", "Replies saved: %s");
         ENGLISH.put("auto_reply_saved_none", "No replies saved, so nothing gets answered");
