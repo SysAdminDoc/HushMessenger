@@ -2032,7 +2032,7 @@ public final class SettingsActivity extends Activity {
             ProblemReport.patchedFrom(HostScreens.originalBuild(), Settings.preview), Build.MANUFACTURER, Build.MODEL,
             Build.VERSION.RELEASE, Build.VERSION.SDK_INT, Settings.preferences.getBoolean("paused", false), CrashGuard.isSafeMode(), on,
             GalleryPicker.reportLine(), LastCrash.read(getFilesDir(), System.currentTimeMillis()), reportNotifications(),
-            ProblemReport.errors(installedControls, Settings::lastActive, failures));
+            ProblemReport.errors(installedControls, Settings::lastActive, failures), LinkPlayerSheet.reportLine());
     }
 
     /** Whether Messenger's notifications can pop up, for the report: Android's switches and each channel's importance. */
