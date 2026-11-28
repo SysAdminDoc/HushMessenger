@@ -83,6 +83,7 @@ public final class SettingsActivity extends Activity {
     private final SeeThroughTabBarRow seeThroughLevels = new SeeThroughTabBarRow(this);
     private final StoryRowSizeRow storyRowSizes = new StoryRowSizeRow(this);
     private final AutoReplyWaitRow autoReplyWaits = new AutoReplyWaitRow(this);
+    private final EmojiFontRow emojiFont = new EmojiFontRow(this);
     private final CallRecordingRow callRecording = new CallRecordingRow(this);
     private final SpecialContactsRow specialContacts = new SpecialContactsRow(this);
     private final QuietModeRow quietMode = new QuietModeRow(this);
@@ -138,7 +139,7 @@ public final class SettingsActivity extends Activity {
     static final int UNDO_MILLIS = 10_000;
     static final int SAVE_CHOICES = 7101, READ_CHOICES = 7102, PICK_FONT = 7103, PICK_AUTO_REPLY_PICTURE = 7104, SAVE_MESSAGE_LOG = 7105,
         PICK_HOME_HEADER = 7106, PICK_TAB_ICON = 7107, PICK_RECORDING_FOLDER = 7108, SAVE_THEME = 7109, READ_THEME = 7110,
-        PICK_HOME_HEADER_FONT = 7111, PICK_CHAT_SOUND = 7112;
+        PICK_HOME_HEADER_FONT = 7111, PICK_CHAT_SOUND = 7112, PICK_EMOJI_FONT = 7113;
     /**
      * The switch for each way back in (#22, HushFacebook#146), and the help and reason each was built with. Turning one
      * way off can change what the others say or whether they can turn off, so they're rebuilt when that changes.
@@ -1016,6 +1017,9 @@ public final class SettingsActivity extends Activity {
         }
         // The header is drawn once as the chat list opens, so new words or a new picture wait for a restart.
         if (Settings.installed.contains(HomeHeader.KEY)) values.put(HomeHeader.KEY, HomeHeader.inUse(this));
+        // Messenger loads its emoji font once a run, so a picked emoji font waits for a restart while Use system emoji is on.
+        if (Settings.installed.contains("use_system_emoji") && Settings.wouldUse("use_system_emoji"))
+            values.put(OwnEmojiFont.NAME_KEY, OwnEmojiFont.inUse(this));
         // The bar at the bottom is built once as Messenger opens, so a picked tab icon waits for a restart too.
         if (Settings.installed.contains(TabIcons.KEY)) values.put(TabIcons.KEY, TabIcons.inUse(this));
         // Messenger reads the encrypted chats' mute check as it starts, so Log chats that don't notify waits for one there.
@@ -1199,7 +1203,7 @@ public final class SettingsActivity extends Activity {
                     || StoryEye.OWNER.equals(spec[0]) || SpecialContacts.KEY.equals(spec[0]) || CallCaptions.KEY.equals(spec[0])
                     || MenuBlur.KEY.equals(spec[0]) || "hide_read_receipts".equals(spec[0]) || CallRecording.KEY.equals(spec[0])
                     || RefreshRate.KEY.equals(spec[0]) || ChatJump.KEY.equals(spec[0]) || SeeThroughTabBar.KEY.equals(spec[0])
-                    || StoryRowSize.KEY.equals(spec[0]) || TabSwipe.KEY.equals(spec[0])
+                    || StoryRowSize.KEY.equals(spec[0]) || TabSwipe.KEY.equals(spec[0]) || "use_system_emoji".equals(spec[0])
                     || ("allow_screenshot".equals(spec[0]) && Build.VERSION.SDK_INT >= 29)) {
                 // Below the row, where TalkBack reaches them: the row's label column hides its descendants.
                 LinearLayout wrapper = ui.column();
@@ -1245,6 +1249,7 @@ public final class SettingsActivity extends Activity {
                 else if (RefreshRate.KEY.equals(spec[0])) refreshRates.addTo(wrapper);
                 else if (SeeThroughTabBar.KEY.equals(spec[0])) seeThroughLevels.addTo(wrapper);
                 else if (StoryRowSize.KEY.equals(spec[0])) storyRowSizes.addTo(wrapper);
+                else if ("use_system_emoji".equals(spec[0])) emojiFont.addTo(wrapper);
                 else if (TabSwipe.KEY.equals(spec[0])) {
                     ui.add(wrapper, controlRow(TabFollow.KEY, text.format(TabFollow.KEY), text.format("tab_swipe_follow_help"), false), 8);
                     ui.add(wrapper, controlRow(TabSlide.KEY, text.format(TabSlide.KEY), text.format("tab_bar_slide_help"), false), 8);
@@ -2153,6 +2158,10 @@ public final class SettingsActivity extends Activity {
         }
         if (request == PICK_HOME_HEADER_FONT) {
             homeHeader.fontResult(result, data);
+            return;
+        }
+        if (request == PICK_EMOJI_FONT) {
+            emojiFont.fontResult(result, data);
             return;
         }
         if (request == PICK_TAB_ICON) {

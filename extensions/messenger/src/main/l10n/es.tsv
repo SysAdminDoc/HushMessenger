@@ -327,6 +327,18 @@ home_header_font_help	Solo el texto del encabezado usa esta fuente. El resto de 
 home_header_font_saved	Fuente guardada.
 home_header_font_removed	Fuente quitada.
 home_header_font_remove_failed	No se pudo quitar la fuente.
+emoji_font	Tu propia fuente de emojis
+emoji_font_none	Los emojis usan el conjunto del teléfono. Elige una fuente de emojis .ttf de hasta %1$d MB para usar la tuya.
+emoji_font_using	Los emojis usan %1$s.
+emoji_font_missing	La copia de %1$s que guardó HushMessenger ya no está, así que los emojis usan los del teléfono. Vuelve a elegir el archivo.
+emoji_font_choose	Elegir una fuente de emojis
+emoji_font_remove	Quitar la fuente de emojis
+emoji_font_help	Funciona con Usar los emojis del sistema activado. Messenger la usa después de reiniciar. Guardar opciones en un archivo no incluye esta fuente, así que vuelve a elegirla después de restaurar.
+emoji_font_saved	Fuente de emojis guardada.
+emoji_font_removed	Fuente de emojis quitada.
+emoji_font_remove_failed	No se pudo quitar la fuente de emojis.
+emoji_font_no_emoji	Esa fuente no tiene emojis. Tus emojis no cambiaron.
+emoji_font_too_large	La fuente pasa de %1$d MB. Tus emojis no cambiaron.
 tab_icons_help	Cada pestaña recibe un icono sencillo de contorno en el color que Messenger ya usa. Elige una imagen para cualquier pestaña y pon la tuya en su lugar. Una imagen cuadrada con fondo transparente queda mejor. Las imágenes pueden pesar hasta %1$d MB.
 tab_icons_choose	Elegir
 tab_icons_remove	Quitar

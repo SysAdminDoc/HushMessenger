@@ -2650,6 +2650,17 @@ public final class Settings {
             if (systemEmojiMissing) return null;
             if (systemEmoji != null) return systemEmoji;
             try {
+                // #255: an emoji font picked in settings takes the phone's place. One that won't load leaves the phone's.
+                java.io.File own = OwnEmojiFont.picked(appContext);
+                android.graphics.Typeface picked = own == null ? null : OwnEmojiFont.load(own);
+                if (picked != null) {
+                    systemEmojiShaped = null;
+                    systemEmojiSource = own.getPath();
+                    systemEmoji = picked;
+                    logEmoji("your own emoji font, source " + own.getPath());
+                    return picked;
+                }
+                if (own != null) android.util.Log.w("HushMessenger", "use_system_emoji: your own emoji font didn't load, using the phone's");
                 // Samsung, many other phones and emoji modules draw emoji with a font other than NotoColorEmoji.ttf (#25).
                 String font = systemEmojiFont;
                 android.graphics.Typeface shaped = font == null ? shapedEmojiTypeface() : null;

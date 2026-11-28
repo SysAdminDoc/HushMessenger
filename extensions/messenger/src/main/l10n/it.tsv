@@ -327,6 +327,18 @@ home_header_font_help	Solo le parole dell'intestazione usano questo font. Il res
 home_header_font_saved	Font salvato.
 home_header_font_removed	Font rimosso.
 home_header_font_remove_failed	Impossibile rimuovere il font.
+emoji_font	Il tuo font per le emoji
+emoji_font_none	Le emoji usano il set del telefono. Scegli un font di emoji .ttf fino a %1$d MB per usarne uno tuo.
+emoji_font_using	Le emoji usano %1$s.
+emoji_font_missing	La copia di %1$s di HushMessenger non c'è più, quindi le emoji usano il set del telefono. Scegli di nuovo il file.
+emoji_font_choose	Scegli un font per le emoji
+emoji_font_remove	Rimuovi il font delle emoji
+emoji_font_help	Funziona con Usa le emoji di sistema attivo. Messenger lo usa dopo un riavvio. Salva le scelte in un file non include questo font, quindi sceglilo di nuovo dopo un ripristino.
+emoji_font_saved	Font delle emoji salvato.
+emoji_font_removed	Font delle emoji rimosso.
+emoji_font_remove_failed	Impossibile rimuovere il font delle emoji.
+emoji_font_no_emoji	Quel font non ha emoji. Emoji invariate.
+emoji_font_too_large	Il file supera i %1$d MB. Emoji invariate.
 tab_icons_help	Ogni scheda riceve un'icona semplice a contorno, nel colore che Messenger usa già. Scegli un'immagine per una scheda qualsiasi per metterci la tua. Una quadrata con lo sfondo trasparente rende al meglio. Le immagini possono arrivare a %1$d MB.
 tab_icons_choose	Scegli
 tab_icons_remove	Rimuovi

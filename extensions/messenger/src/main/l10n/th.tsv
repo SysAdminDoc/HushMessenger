@@ -327,6 +327,18 @@ home_header_font_help	ฟอนต์นี้ใช้กับข้อคว�
 home_header_font_saved	บันทึกฟอนต์แล้ว
 home_header_font_removed	ลบฟอนต์แล้ว
 home_header_font_remove_failed	ไม่สามารถลบฟอนต์ได้
+emoji_font	ฟอนต์อิโมจิของคุณเอง
+emoji_font_none	อิโมจิใช้ชุดของโทรศัพท์ เลือกฟอนต์อิโมจิ .ttf ขนาดไม่เกิน %1$d MB เพื่อใช้ของคุณเอง
+emoji_font_using	อิโมจิใช้ %1$s
+emoji_font_missing	ไฟล์ %1$s ของ HushMessenger หายไป อิโมจิจึงกลับไปใช้ชุดของโทรศัพท์ โปรดเลือกไฟล์อีกครั้ง
+emoji_font_choose	เลือกฟอนต์อิโมจิ
+emoji_font_remove	ลบฟอนต์อิโมจิ
+emoji_font_help	ใช้ได้เมื่อเปิด "ใช้อิโมจิของระบบ" อยู่ Messenger จะใช้ฟอนต์นี้หลังรีสตาร์ท "บันทึกการตั้งค่าลงไฟล์" ไม่ได้เก็บฟอนต์นี้ไว้ จึงต้องเลือกใหม่หลังกู้คืน
+emoji_font_saved	บันทึกฟอนต์อิโมจิแล้ว
+emoji_font_removed	ลบฟอนต์อิโมจิแล้ว
+emoji_font_remove_failed	ไม่สามารถลบฟอนต์อิโมจิได้
+emoji_font_no_emoji	ฟอนต์นี้ไม่มีอิโมจิ อิโมจิของคุณไม่เปลี่ยน
+emoji_font_too_large	ไฟล์ฟอนต์เกิน %1$d MB อิโมจิของคุณไม่เปลี่ยน
 tab_icons_help	ทุกแท็บจะได้ไอคอนลายเส้นเรียบง่ายในสีที่ Messenger ใช้อยู่แล้ว เลือกรูปภาพให้แท็บใดก็ได้เพื่อใส่รูปของคุณแทน รูปสี่เหลี่ยมจัตุรัสที่มีพื้นหลังโปร่งใสจะดูดีที่สุด รูปภาพมีขนาดได้ถึง %1$d MB
 tab_icons_choose	เลือก
 tab_icons_remove	เอาออก

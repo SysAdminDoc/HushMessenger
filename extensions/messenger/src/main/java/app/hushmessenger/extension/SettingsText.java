@@ -428,6 +428,18 @@ final class SettingsText {
         ENGLISH.put("home_header_font_saved", "Font saved.");
         ENGLISH.put("home_header_font_removed", "Font removed.");
         ENGLISH.put("home_header_font_remove_failed", "Couldn't remove the font.");
+        ENGLISH.put("emoji_font", "Your own emoji font");
+        ENGLISH.put("emoji_font_none", "Emoji use the phone's own set. Choose a .ttf emoji font of up to %1$d MB to use yours instead.");
+        ENGLISH.put("emoji_font_using", "Emoji use %1$s.");
+        ENGLISH.put("emoji_font_missing", "HushMessenger's copy of %1$s is gone, so emoji use the phone's set. Choose the file again.");
+        ENGLISH.put("emoji_font_choose", "Choose an emoji font");
+        ENGLISH.put("emoji_font_remove", "Remove the emoji font");
+        ENGLISH.put("emoji_font_help", "Works while Use system emoji is on. Messenger picks it up after a restart. Save choices to a file leaves this font out, so choose it again after a restore.");
+        ENGLISH.put("emoji_font_saved", "Emoji font saved.");
+        ENGLISH.put("emoji_font_removed", "Emoji font removed.");
+        ENGLISH.put("emoji_font_remove_failed", "Couldn't remove the emoji font.");
+        ENGLISH.put("emoji_font_no_emoji", "That font has no emoji. Your emoji didn't change.");
+        ENGLISH.put("emoji_font_too_large", "That font is over %1$d MB. Your emoji didn't change.");
         ENGLISH.put("tab_icons_help", "Every tab gets a plain outlined icon in the color Messenger already uses. Pick a picture for any tab to put your own there instead. A square one with a see-through background looks best. Pictures can be up to %1$d MB.");
         ENGLISH.put("tab_icons_choose", "Choose");
         ENGLISH.put("tab_icons_remove", "Remove");

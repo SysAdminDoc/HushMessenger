@@ -327,6 +327,18 @@ home_header_font_help	只有標題的文字會使用這個字型，Messenger 的
 home_header_font_saved	字型已儲存。
 home_header_font_removed	字型已移除。
 home_header_font_remove_failed	無法移除字型。
+emoji_font	你自己的表情符號字型
+emoji_font_none	表情符號目前使用手機內建的樣式。選擇不超過 %1$d MB 的 .ttf 表情符號字型，即可使用你自己的。
+emoji_font_using	表情符號使用 %1$s。
+emoji_font_missing	HushMessenger 儲存的 %1$s 副本已遺失，因此表情符號改用手機內建的樣式。請重新選取檔案。
+emoji_font_choose	選擇表情符號字型
+emoji_font_remove	移除表情符號字型
+emoji_font_help	需開啟「使用系統表情符號」才有作用，Messenger 重新啟動後才會套用。「將設定儲存至檔案」不會包含這個字型，還原後請重新選擇。
+emoji_font_saved	表情符號字型已儲存。
+emoji_font_removed	表情符號字型已移除。
+emoji_font_remove_failed	無法移除表情符號字型。
+emoji_font_no_emoji	該字型沒有表情符號。你的表情符號未變更。
+emoji_font_too_large	該字型檔案超過 %1$d MB。你的表情符號未變更。
 tab_icons_help	每個分頁都會換成簡單的線條圖示，顏色沿用 Messenger 原本的。想換成自己的圖片，就為該分頁挑一張。背景透明的正方形圖片最好看。圖片最大 %1$d MB。
 tab_icons_choose	選擇
 tab_icons_remove	移除

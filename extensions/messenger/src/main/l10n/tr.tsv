@@ -327,6 +327,18 @@ home_header_font_help	Bu yazı tipini yalnızca başlıktaki yazı kullanır. Me
 home_header_font_saved	Yazı tipi kaydedildi.
 home_header_font_removed	Yazı tipi kaldırıldı.
 home_header_font_remove_failed	Yazı tipi kaldırılamadı.
+emoji_font	Kendi emoji yazı tipin
+emoji_font_none	Emojiler telefonun kendi setini kullanır. Kendi emojilerini kullanmak için en fazla %1$d MB boyutunda bir .ttf emoji yazı tipi seç.
+emoji_font_using	Emojiler %1$s ile görünür.
+emoji_font_missing	HushMessenger'daki %1$s kopyası artık yok, bu yüzden emojiler telefonun setini kullanır. Dosyayı yeniden seç.
+emoji_font_choose	Emoji yazı tipi seç
+emoji_font_remove	Emoji yazı tipini kaldır
+emoji_font_help	'Sistem emojilerini kullan' açıkken çalışır. Messenger onu yeniden başlatmadan sonra kullanır. 'Seçimleri dosyaya kaydet' bu yazı tipini almaz, bu yüzden geri yükledikten sonra yeniden seç.
+emoji_font_saved	Emoji yazı tipi kaydedildi.
+emoji_font_removed	Emoji yazı tipi kaldırıldı.
+emoji_font_remove_failed	Emoji yazı tipi kaldırılamadı.
+emoji_font_no_emoji	Bu yazı tipinde emoji yok. Emojilerin değişmedi.
+emoji_font_too_large	Dosya %1$d MB'tan büyük. Emojilerin değişmedi.
 tab_icons_help	Her sekme, Messenger'ın zaten kullandığı renkte sade bir çizgi simge alır. İstediğin sekme için bir resim seçerek kendi resmini koy. Saydam arka planlı kare bir resim en iyi görüneni. Resimler en fazla %1$d MB olabilir.
 tab_icons_choose	Seç
 tab_icons_remove	Kaldır

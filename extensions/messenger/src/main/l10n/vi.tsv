@@ -327,6 +327,18 @@ home_header_font_help	Chỉ chữ trên tiêu đề dùng phông này. Phần c�
 home_header_font_saved	Đã lưu phông chữ.
 home_header_font_removed	Đã xóa phông chữ.
 home_header_font_remove_failed	Không thể xóa phông chữ.
+emoji_font	Phông biểu tượng cảm xúc của riêng bạn
+emoji_font_none	Biểu tượng cảm xúc đang dùng bộ của điện thoại. Chọn phông biểu tượng cảm xúc .ttf tối đa %1$d MB để dùng phông của bạn.
+emoji_font_using	Biểu tượng cảm xúc đang dùng %1$s.
+emoji_font_missing	Bản sao %1$s của HushMessenger đã mất, nên biểu tượng cảm xúc dùng bộ của điện thoại. Hãy chọn lại tệp.
+emoji_font_choose	Chọn phông biểu tượng cảm xúc
+emoji_font_remove	Xóa phông biểu tượng cảm xúc
+emoji_font_help	Hoạt động khi 'Sử dụng biểu tượng cảm xúc hệ thống' đang bật. Messenger dùng phông này sau khi khởi động lại. 'Lưu cài đặt vào tệp' không lưu phông này, nên hãy chọn lại sau khi khôi phục.
+emoji_font_saved	Đã lưu phông biểu tượng cảm xúc.
+emoji_font_removed	Đã xóa phông biểu tượng cảm xúc.
+emoji_font_remove_failed	Không thể xóa phông biểu tượng cảm xúc.
+emoji_font_no_emoji	Phông này không có biểu tượng cảm xúc.
+emoji_font_too_large	Tệp vượt quá %1$d MB. Biểu tượng cảm xúc không đổi.
 tab_icons_help	Mỗi tab nhận một biểu tượng nét đơn giản theo màu Messenger đang dùng. Chọn một ảnh cho tab bất kỳ để đặt ảnh của bạn vào đó. Ảnh vuông có nền trong suốt trông đẹp nhất. Ảnh có thể nặng tối đa %1$d MB.
 tab_icons_choose	Chọn
 tab_icons_remove	Bỏ
