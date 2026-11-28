@@ -169,6 +169,7 @@ final class Controls {
         found.get("auto_reply").addAll(messageLogHooks(classes));
         found.get("unsent_recall").addAll(unsentRecall(classes));
         found.get("unsent_clear").addAll(unsentClear(classes));
+        found.get("message_log_media").addAll(messageLogMedia(classes));
         found.get("quiet_log_check").addAll(quietLogCheck(classes));
         found.get("quiet_log_drop").addAll(quietLogDrop(classes));
         found.get("chat_channel_keep").addAll(chatChannelKeep(classes));

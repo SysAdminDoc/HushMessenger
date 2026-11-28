@@ -12,6 +12,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -34,6 +35,8 @@ import java.util.concurrent.TimeUnit;
  * In an encrypted chat the picture's address isn't a server's but one Messenger serves from inside the app, naming the
  * preview first and the file itself second, and it stands for a video as well as a photo, since a video arrives behind
  * its preview picture. That file is read through Messenger's own server off its thread, and the bytes say what it is.
+ * A video or voice clip sent on its own gets no such address, since Messenger builds one only for a picture, so the
+ * translator that turns the push into a message asks here first and builds one for a clip the log keeps (#239).
  */
 final class MessageLogAttachment {
     private MessageLogAttachment() {}
@@ -180,7 +183,7 @@ final class MessageLogAttachment {
         }
         Object image = only(attachment, IMAGE_DATA);
         String address = image == null ? null : largest(image);
-        if (address == null) return null;
+        if (address == null) return heldFor(attachment);
         // An encrypted chat's picture may be a video's preview, so it's carried with either switch on and sorted later.
         if (inApp(address)) return kept(PHOTO) || kept(VIDEO) ? new Found(inAppAddresses(address), null) : null;
         return kept(PHOTO) ? new Found(address, PHOTO) : null;
@@ -205,6 +208,138 @@ final class MessageLogAttachment {
         String itself = new Uri.Builder().scheme(uri.getScheme()).encodedAuthority(uri.getEncodedAuthority())
             .appendPath(path.get(0)).appendPath(path.get(2)).encodedQuery(uri.getEncodedQuery()).build().toString();
         return new String[] {itself, address};
+    }
+
+    /** One clip on its way through the encrypted chat translator, and whether its address was asked for. */
+    private static final class Clip {
+        final Object attachment;
+        boolean asked;
+
+        Clip(Object attachment) {
+            this.attachment = attachment;
+        }
+    }
+
+    /** The clip the translator is on, from its attachment's note to its picture, on the translator's own thread. */
+    private static final ThreadLocal<Clip> CLIP = new ThreadLocal<>();
+    /** Clips' addresses held for when their message is logged, at most this many, the oldest dropped first. */
+    static final int MAX_HELD = 32;
+    /** The held addresses, by everything the attachment says in words, which its message's copy says the same way. */
+    private static final Map<String, String[]> HELD = Collections.synchronizedMap(new LinkedHashMap<String, String[]>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, String[]> eldest) {
+            return size() > MAX_HELD;
+        }
+    });
+    /** The text fields of each attachment class looked at, weak on the class like {@link #FIELDS}. */
+    private static final Map<Class<?>, Field[]> TEXT_FIELDS = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * An encrypted chat's push for a video or voice clip gets no in-app address: Messenger's translator builds one only
+     * for a picture. It hands its attachment here before asking whether it's one, and a clip the log keeps is noted.
+     */
+    static void noteEncrypted(Object attachment) {
+        String kind = attachment == null ? null : clipKind(attachment);
+        if (kind == null || !kept(kind)) CLIP.remove();
+        else CLIP.set(new Clip(attachment));
+    }
+
+    /**
+     * Messenger's answer to whether the attachment it just handed over is a picture. A noted clip it said no to gets -1,
+     * which has Messenger build the address it builds for a picture, after checking the push carries what that needs.
+     */
+    static int answerEncrypted(int answer) {
+        Clip clip = CLIP.get();
+        if (clip == null) return answer;
+        if (answer != 0) {
+            CLIP.remove();
+            return answer;
+        }
+        clip.asked = true;
+        return -1;
+    }
+
+    /**
+     * The picture Messenger built at the end of that block. A clip's goes back as null, so its attachment leaves with no
+     * picture as it would have, and the address in it is held for the message's log entry. Anything else goes back as is.
+     */
+    static Object pictureEncrypted(Object image) {
+        Clip clip = CLIP.get();
+        if (clip == null || !clip.asked) return image;
+        CLIP.remove();
+        try {
+            String address = image == null ? null : largest(image);
+            String key = textOf(clip.attachment);
+            if (inApp(address) && key != null) HELD.put(key, inAppAddresses(address));
+        } catch (Throwable unreadable) {
+            Settings.hookFailedPrivately(MessageLog.KEY, "Can't read an encrypted clip's address", unreadable);
+        }
+        return null;
+    }
+
+    /** The address held for [attachment]'s clip, with no kind, since the file read says what it is. Null for none. */
+    private static Found heldFor(Object attachment) {
+        if (!kept(VIDEO) && !kept(AUDIO)) return null;
+        String key = textOf(attachment);
+        String[] addresses = key == null ? null : HELD.get(key);
+        return addresses == null ? null : new Found(addresses, null);
+    }
+
+    /** VIDEO or AUDIO by the type [attachment] names, or null for anything else. */
+    static String clipKind(Object attachment) {
+        if (!ATTACHMENT.equals(attachment.getClass().getName())) return null;
+        try {
+            for (Field field : textFields(attachment.getClass())) {
+                Object value = field.get(attachment);
+                if (!(value instanceof String)) continue;
+                String type = (String) value;
+                if (type.startsWith("video/")) return VIDEO;
+                if (type.startsWith("audio/")) return AUDIO;
+            }
+        } catch (IllegalAccessException sealed) {
+            return null;
+        }
+        return null;
+    }
+
+    /** Every text [attachment] holds, in its fields' order, or null when it holds none. */
+    static String textOf(Object attachment) {
+        if (attachment == null) return null;
+        StringBuilder text = new StringBuilder();
+        boolean any = false;
+        try {
+            for (Field field : textFields(attachment.getClass())) {
+                Object value = field.get(attachment);
+                if (value != null) any = true;
+                text.append(value).append((char) 0);
+            }
+        } catch (IllegalAccessException sealed) {
+            return null;
+        }
+        return any ? text.toString() : null;
+    }
+
+    private static Field[] textFields(Class<?> type) {
+        Field[] known = TEXT_FIELDS.get(type);
+        if (known != null) return known;
+        List<Field> text = new ArrayList<>();
+        for (Field field : type.getDeclaredFields()) {
+            if (field.getType() != String.class || java.lang.reflect.Modifier.isStatic(field.getModifiers())) continue;
+            try {
+                field.setAccessible(true);
+            } catch (RuntimeException sealed) {
+                continue;
+            }
+            text.add(field);
+        }
+        Field[] found = text.toArray(NONE);
+        TEXT_FIELDS.put(type, found);
+        return found;
+    }
+
+    /** Forgets every held address and the clip in hand, for tests. */
+    static void forgetHeld() {
+        HELD.clear();
+        CLIP.remove();
     }
 
     /** Every address [video] carries that's the message's own, or null when it carries none. */

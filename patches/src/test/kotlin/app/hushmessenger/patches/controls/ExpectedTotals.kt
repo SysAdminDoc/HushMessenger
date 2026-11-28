@@ -18,10 +18,11 @@ internal object ExpectedTotals {
      * or hands back, the attachment chip's editor included (#236), two send a preview card's TikTok and Instagram links past the link player (#246), one holds the first send to someone who isn't a friend (#207), eight hand
      * Remove contact the four contact menus' rows and taps (#253), four read the flags that move the chat bar's
      * buttons into the + menu (#241), and four keep a screen recording out of the bubble's and Instants sheet's window
-     * locks and the recording notices (#262), and one answers the flag that picks the Menu tab over the side menu (#207), and
-     * six gate the Customize button on the six kinds of chat details page (#207).
+     * locks and the recording notices (#262), one answers the flag that picks the Menu tab over the side menu (#207),
+     * six gate the Customize button on the six kinds of chat details page (#207), and one gives an encrypted chat's
+     * video or voice clip the in-app address a picture gets (#239).
      */
-    const val HOOKS_588 = 365
+    const val HOOKS_588 = 366
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 333
+    const val DISCOVERY_FIXTURE_HOOKS = 334
 }

@@ -73,6 +73,7 @@ public class MessageLogAttachmentTest {
         MessageLog.retryLater = delay -> { };
         MessageLog.retry();
         MessageLog.forgetCaptures();
+        MessageLogAttachment.forgetHeld();
         Settings.hookErrors.clear();
         MessageLog.vault = new MessageLogTest.SoftwareVault();
         logFile().delete();
@@ -104,6 +105,7 @@ public class MessageLogAttachmentTest {
         MessageLogAttachment.openInApp = openInApp;
         TamServer.files.clear();
         TamServer.opened.clear();
+        MessageLogAttachment.forgetHeld();
         MessageLog.retryLater = retryLater;
         logFile().delete();
         MessageLogMedia.deleteAll(Settings.appContext);
@@ -431,9 +433,112 @@ public class MessageLogAttachmentTest {
 
     /** An encrypted chat's photo or video as its notification has it: the in-app address at every size, with no sizes. */
     private static Message encryptedMessage() {
+        return Message.with(Attachment.image(encryptedPicture()));
+    }
+
+    /** The picture Messenger builds for an encrypted chat's push, the in-app address at every size. */
+    private static ImageData encryptedPicture() {
         String address = inAppAddress();
-        return Message.with(Attachment.image(ImageData.of(AttachmentImageMap.of(new ImageUrl(0, 0, address)),
-            AttachmentImageMap.of(new ImageUrl(0, 0, address), new ImageUrl(0, 0, address)))));
+        return ImageData.of(AttachmentImageMap.of(new ImageUrl(0, 0, address)),
+            AttachmentImageMap.of(new ImageUrl(0, 0, address), new ImageUrl(0, 0, address)));
+    }
+
+    /**
+     * A clip through the encrypted chat translator the way the patched one runs it: its attachment noted, the picture
+     * question answered, and the picture built for it handed back. Returns what the translator stores.
+     */
+    private static Object throughTheTranslator(Attachment pushed, int stockAnswer, ImageData built) {
+        Settings.encryptedMediaAttachment(pushed);
+        int answer = Settings.encryptedMediaAddress(stockAnswer);
+        return answer == 0 ? "skipped" : Settings.encryptedMediaImage(built);
+    }
+
+    /**
+     * An encrypted chat's video push gets no in-app address of its own (#239): the translator builds one only for a
+     * picture. The clip is answered as one, its picture goes back as nothing so the attachment stays as Messenger made
+     * it, and the address waits for the message, whose copy of the attachment says the same words.
+     */
+    @Test public void anEncryptedChatsVideoClipGetsThePicturesAddress() throws Exception {
+        Attachment pushed = Attachment.pushed(ID, "video/mp4");
+        Settings.encryptedMediaAttachment(pushed);
+        assertEquals(-1, Settings.encryptedMediaAddress(0));
+        assertNull(Settings.encryptedMediaImage(encryptedPicture()));
+        assertNull(MessageLogAttachment.found(Message.with(Attachment.pushed("mid.other", "video/mp4"))));
+        MessageLogAttachment.Found found = MessageLogAttachment.found(Message.with(Attachment.pushed(ID, "video/mp4")));
+        assertNotNull(found);
+        assertNull(found.kind);
+        assertArrayEquals(new String[] {fileItselfAddress(), inAppAddress()}, found.addresses);
+        byte[] movie = mp4("soun", "vide");
+        TamServer.files.put(FILE_TOKEN, movie);
+        MessageLog.storeNow(null, THREAD, ID);
+        assertEquals(nameOf(MessageLogAttachment.VIDEO), MessageLogAttachment.keepNow(THREAD, ID, found));
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertEquals(MessageLogAttachment.VIDEO, kept.mediaType);
+        assertArrayEquals(movie, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** A voice clip takes the same road and is kept as voice, on the voice switch. */
+    @Test public void anEncryptedChatsVoiceClipIsKeptAsVoice() throws Exception {
+        assertNull(throughTheTranslator(Attachment.pushed(ID, "audio/mpeg"), 0, encryptedPicture()));
+        MessageLogAttachment.Found found = MessageLogAttachment.found(Message.with(Attachment.pushed(ID, "audio/mpeg")));
+        assertNotNull(found);
+        TamServer.files.put(FILE_TOKEN, mp4("soun"));
+        MessageLog.storeNow(null, THREAD, ID);
+        assertEquals(nameOf(MessageLogAttachment.AUDIO), MessageLogAttachment.keepNow(THREAD, ID, found));
+        assertEquals(MessageLogAttachment.AUDIO, MessageLog.entries().get(0).mediaType);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** A picture, and anything that isn't a clip, gets Messenger's own answer and keeps the picture it built. */
+    @Test public void anEncryptedChatsPictureIsLeftAsMessengerBuiltIt() {
+        ImageData built = encryptedPicture();
+        Settings.encryptedMediaAttachment(Attachment.pushed(ID, "image/jpeg"));
+        assertEquals(1, Settings.encryptedMediaAddress(1));
+        assertSame(built, Settings.encryptedMediaImage(built));
+        assertEquals("skipped", throughTheTranslator(Attachment.pushed(ID, "application/octet-stream"), 0, built));
+        assertEquals("skipped", throughTheTranslator(Attachment.pushed(ID, null), 0, built));
+        assertEquals("skipped", throughTheTranslator(null, 0, built));
+        assertNull(MessageLogAttachment.found(Message.with(Attachment.pushed(ID, "image/jpeg"))));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** Each clip waits on its own switch, and with the log off nothing in the translator changes. */
+    @Test public void anEncryptedClipWaitsOnItsOwnSwitch() {
+        ImageData built = encryptedPicture();
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_VIDEOS, false).commit();
+        assertEquals("skipped", throughTheTranslator(Attachment.pushed(ID, "video/mp4"), 0, built));
+        assertSame(built, Settings.encryptedMediaImage(built));
+        assertNull(throughTheTranslator(Attachment.pushed(ID, "audio/mpeg"), 0, built));
+        Settings.preferences.edit().putBoolean(MessageLog.KEY, false).commit();
+        assertEquals("skipped", throughTheTranslator(Attachment.pushed("mid.101", "audio/mpeg"), 0, built));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /**
+     * A clip whose push lacked what the address needs never reaches the picture: the patched translator skips the block.
+     * The next attachment's note forgets it, so a later picture keeps the one Messenger built.
+     */
+    @Test public void aClipWhoseBlockWasSkippedIsForgottenAtTheNextAttachment() {
+        Settings.encryptedMediaAttachment(Attachment.pushed(ID, "video/mp4"));
+        assertEquals(-1, Settings.encryptedMediaAddress(0));
+        ImageData built = encryptedPicture();
+        Settings.encryptedMediaAttachment(Attachment.pushed("mid.101", "image/jpeg"));
+        assertEquals(1, Settings.encryptedMediaAddress(1));
+        assertSame(built, Settings.encryptedMediaImage(built));
+        assertNull(MessageLogAttachment.found(Message.with(Attachment.pushed(ID, "video/mp4"))));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** Held addresses are capped, the oldest let go first, so clips whose message never logs don't pile up. */
+    @Test public void heldClipAddressesAreCapped() {
+        for (int i = 0; i <= MessageLogAttachment.MAX_HELD; i++) {
+            assertNull(throughTheTranslator(Attachment.pushed("mid." + i, "video/mp4"), 0, encryptedPicture()));
+        }
+        assertNull(MessageLogAttachment.found(Message.with(Attachment.pushed("mid.0", "video/mp4"))));
+        assertNotNull(MessageLogAttachment.found(Message.with(Attachment.pushed("mid.1", "video/mp4"))));
+        assertNotNull(MessageLogAttachment.found(Message.with(Attachment.pushed("mid." + MessageLogAttachment.MAX_HELD,
+            "video/mp4"))));
     }
 
     /**

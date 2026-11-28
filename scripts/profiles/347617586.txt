@@ -240,6 +240,7 @@ hook message_actions_more LX/6pz;->Eoz(LX/1PS;LX/5Du;LX/H8b;LX/BFb;)V
 hook message_log Lcom/facebook/messaging/notify/type/NewMessageNotification;-><init>(Lcom/facebook/messaging/accountswitch/model/MessengerAccountType;Lcom/facebook/messaging/model/messages/Message;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/9SU;LX/5Wm;Lcom/facebook/messaging/push/flags/ServerMessageAlertFlags;Lcom/facebook/push/constants/PushProperty;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZZZZZZZ)V
 hook message_log_button LX/2UT;->DDe()Ljava/util/List;
 hook message_log_click LX/2UT;->ETa(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;I)V
+hook message_log_media LX/AWg;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/AWb;)Lcom/facebook/messaging/model/messages/Message;
 hook moments LX/Htb;->A05()Z
 hook moments LX/KDD;->A05()Z
 hook mqtt_telemetry LX/13J;->A0N(Ljava/lang/String;)V

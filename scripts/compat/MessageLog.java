@@ -336,6 +336,121 @@ final class MessageLog {
     }
 
     static final String PARTICIPANT_INFO = "Lcom/facebook/messaging/model/messages/ParticipantInfo;";
+    static final String ENCRYPTED_TRANSLATOR_TAG = "MsysNotPresentedNotificationToMessageTranslator";
+    static final String ENCRYPTED_ATTACHMENT = "Lcom/facebook/messaging/model/attachment/Attachment;";
+    static final String ENCRYPTED_IMAGE_DATA = "Lcom/facebook/messaging/model/attachment/ImageData;";
+
+    /** Whether [i] calls something returning [returns] with [params], where a null parameter takes any type. */
+    static boolean encryptedMediaCall(Instruction i, List<String> params, String returns) {
+        if (!(i instanceof ReferenceInstruction r) || !(r.getReference() instanceof MethodReference m) || !returns.equals(m.getReturnType())) return false;
+        var types = refParams(m);
+        if (types.size() != params.size()) return false;
+        for (int at = 0; at < types.size(); at++) if (params.get(at) != null && !params.get(at).equals(types.get(at))) return false;
+        return true;
+    }
+
+    /**
+     * message_log_media: the encrypted chat translator's picture block, in the one class with a method that loads the
+     * translator's log tag. Its (ParticipantInfo, ...)Message method makes one static (Attachment)Z check whose answer
+     * goes straight to an if-eqz; the block under it builds one in-app (session, kind, preview, file, pk)Uri and ends with
+     * the ImageData put, from the answer's own register, right where the if-eqz lands; the check takes one register,
+     * nothing jumps onto the check, the answer, the if-eqz or into the block, and the register fits eight bits. The
+     * block's only branches are if-eqz null checks onto a throw, on a register the block doesn't write first or right
+     * after the iget-object that fills it from one it doesn't, with both in four bits for that read. Mirrors
+     * MessageLogEncryptedMedia.kt.
+     */
+    static List<Method> messageLogMedia(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            boolean tagged = false;
+            for (var method : cls.getMethods()) if (method.getImplementation() != null && stringsOf(method).contains(ENCRYPTED_TRANSLATOR_TAG)) tagged = true;
+            if (!tagged) continue;
+            for (var method : cls.getMethods()) if (encryptedMediaSite(method)) found.add(method);
+        }
+        return found.size() == 1 ? found : List.of();
+    }
+
+    static boolean encryptedMediaSite(Method method) {
+        var types = refParams(method);
+        if (!MESSAGE_TYPE.equals(method.getReturnType()) || types.isEmpty() || !PARTICIPANT_INFO.equals(types.get(0))) return false;
+        var code = instructions(method);
+        if (code.isEmpty()) return false;
+        int check = -1, checks = 0;
+        for (int at = 0; at + 2 < code.size(); at++) {
+            var call = code.get(at);
+            if ((call.getOpcode() != Opcode.INVOKE_STATIC && call.getOpcode() != Opcode.INVOKE_STATIC_RANGE) ||
+                !encryptedMediaCall(call, List.of(ENCRYPTED_ATTACHMENT), "Z")) continue;
+            var result = code.get(at + 1);
+            var branch = code.get(at + 2);
+            if (result.getOpcode() != Opcode.MOVE_RESULT || branch.getOpcode() != Opcode.IF_EQZ ||
+                ((OneRegisterInstruction) result).getRegisterA() != ((OneRegisterInstruction) branch).getRegisterA()) continue;
+            check = at;
+            checks++;
+        }
+        if (checks != 1) return false;
+        var call = code.get(check);
+        if (!(call instanceof FiveRegisterInstruction five && five.getRegisterCount() == 1) &&
+            !(call instanceof RegisterRangeInstruction range && range.getRegisterCount() == 1)) return false;
+        int decision = check + 2;
+        int register = ((OneRegisterInstruction) code.get(decision)).getRegisterA();
+        int[] addresses = new int[code.size() + 1];
+        for (int i = 0; i < code.size(); i++) addresses[i + 1] = addresses[i] + code.get(i).getCodeUnits();
+        int target = encryptedMediaTarget(code, addresses, decision);
+        if (target < 0) return false;
+        int store = target - 1;
+        if (store <= decision) return false;
+        var put = code.get(store);
+        if (put.getOpcode() != Opcode.IPUT_OBJECT || !(((ReferenceInstruction) put).getReference() instanceof FieldReference field) ||
+            !ENCRYPTED_IMAGE_DATA.equals(field.getType()) || ((TwoRegisterInstruction) put).getRegisterA() != register) return false;
+        int uris = 0;
+        var uriParams = Arrays.asList(BUBBLE_SESSION, null, "Ljava/lang/String;", "Ljava/lang/String;", "J");
+        for (int at = decision + 1; at < store; at++) if (encryptedMediaCall(code.get(at), uriParams, "Landroid/net/Uri;")) uris++;
+        if (uris != 1) return false;
+        var targets = mediaTargets(method);
+        for (int at = check; at <= store; at++) if (targets.contains(at)) return false;
+        if (register > 255) return false;
+        // The block's only branches are null checks onto a throw, each one the decision can make itself.
+        for (int at = decision + 1; at < store; at++) {
+            var instruction = code.get(at);
+            if (instruction.getOpcode() == Opcode.THROW) return false;
+            if (!(instruction instanceof OffsetInstruction)) continue;
+            if (instruction.getOpcode() != Opcode.IF_EQZ) return false;
+            int thrown = encryptedMediaTarget(code, addresses, at);
+            if (thrown < 0 || !encryptedMediaThrowAt(code, thrown)) return false;
+            int tested = ((OneRegisterInstruction) instruction).getRegisterA();
+            if (tested == register) return false;
+            var before = code.get(at - 1);
+            boolean load = at - 1 > decision && before.getOpcode() == Opcode.IGET_OBJECT && ((TwoRegisterInstruction) before).getRegisterA() == tested;
+            int read = load ? ((TwoRegisterInstruction) before).getRegisterB() : tested;
+            for (int i = decision + 1; i < (load ? at - 1 : at); i++) if (encryptedMediaWrites(code.get(i), read)) return false;
+            if (load && (register > 15 || read > 15)) return false;
+        }
+        return true;
+    }
+
+    /** The index the branch at [at] lands on, or -1. */
+    static int encryptedMediaTarget(List<Instruction> code, int[] addresses, int at) {
+        int landing = addresses[at] + ((OffsetInstruction) code.get(at)).getCodeOffset();
+        for (int i = 0; i < code.size(); i++) if (addresses[i] == landing) return i;
+        return -1;
+    }
+
+    /** Whether [at] starts a static call, its result and a throw of that result. */
+    static boolean encryptedMediaThrowAt(List<Instruction> code, int at) {
+        if (at + 2 >= code.size()) return false;
+        var call = code.get(at).getOpcode();
+        var made = code.get(at + 1);
+        var thrown = code.get(at + 2);
+        return (call == Opcode.INVOKE_STATIC || call == Opcode.INVOKE_STATIC_RANGE) && made.getOpcode() == Opcode.MOVE_RESULT_OBJECT &&
+            thrown.getOpcode() == Opcode.THROW && ((OneRegisterInstruction) made).getRegisterA() == ((OneRegisterInstruction) thrown).getRegisterA();
+    }
+
+    /** Whether [i] writes [register], either half of a wide pair included. */
+    static boolean encryptedMediaWrites(Instruction i, int register) {
+        if (!i.getOpcode().setsRegister()) return false;
+        int written = ((OneRegisterInstruction) i).getRegisterA();
+        return written == register || i.getOpcode().setsWideRegister() && written + 1 == register;
+    }
 
     /**
      * quiet_log_drop: the notification manager's one (session, new-message notification)V method that logs itself as

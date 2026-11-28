@@ -1513,6 +1513,37 @@ public final class Settings {
         else INCOMING_LINK.set(link);
     }
 
+    /**
+     * The encrypted chat translator's attachment, right before Messenger asks whether it's a picture, then that answer,
+     * then the picture it built. Together they give a video or voice clip the log keeps the in-app address Messenger
+     * builds only for a picture (#239). Off, Pause and safe mode answer as Messenger did and hand the picture back.
+     */
+    public static void encryptedMediaAttachment(Object attachment) {
+        try {
+            MessageLogAttachment.noteEncrypted(attachment);
+        } catch (Throwable unreadable) {
+            hookFailedPrivately(MessageLog.KEY, "Can't read an encrypted chat's attachment", unreadable);
+        }
+    }
+
+    public static int encryptedMediaAddress(int answer) {
+        try {
+            return MessageLogAttachment.answerEncrypted(answer);
+        } catch (Throwable unreadable) {
+            hookFailedPrivately(MessageLog.KEY, "Can't answer for an encrypted chat's attachment", unreadable);
+            return answer;
+        }
+    }
+
+    public static Object encryptedMediaImage(Object image) {
+        try {
+            return MessageLogAttachment.pictureEncrypted(image);
+        } catch (Throwable unreadable) {
+            hookFailedPrivately(MessageLog.KEY, "Can't read an encrypted chat's picture", unreadable);
+            return image;
+        }
+    }
+
     static MessageLogAttachment.Found takeIncomingMessageMedia() {
         MessageLogAttachment.Found found = INCOMING_MEDIA.get();
         INCOMING_MEDIA.remove();
