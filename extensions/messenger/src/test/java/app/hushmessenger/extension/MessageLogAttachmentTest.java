@@ -193,7 +193,8 @@ public class MessageLogAttachmentTest {
     /** Only the signed address the message came with. A file already on the phone is Messenger's to hand out, not ours. */
     @Test public void anAddressThatIsntTheMessagesOwnIsLeftAlone() {
         for (String address : new String[] {"file:///data/data/com.facebook.orca/clip.mp4", "content://media/external/audio/1",
-            "http://cdn.example.com/audio.mp4", "content://com.example.other.tam-attachment/4096/a/b"}) {
+            "http://cdn.example.com/audio.mp4", "content://com.example.other.tam-attachment/4096/a/b",
+            "msys://com.example.other.tam-attachment/4096/a/b", "msys://ae-media/4096/a/b"}) {
             assertNull(address, MessageLogAttachment.found(Message.with(Attachment.audio(new AudioData(Uri.parse(address))))));
             assertNull(address, MessageLogAttachment.found(Message.with(Attachment.image(ImageData.of(null,
                 AttachmentImageMap.of(new ImageUrl(1440, 1920, address)))))));
@@ -429,6 +430,11 @@ public class MessageLogAttachmentTest {
             + FILE_TOKEN + "?" + QUERY;
     }
 
+    /** The same address the way Messenger writes it on accounts moved to its newer media store (#239). */
+    private static String msysAddress() {
+        return inAppAddress().replace("content://", "msys://");
+    }
+
     /** The same address with the file's own token alone, which is the one asked first. */
     private static String fileItselfAddress() {
         return "content://" + Settings.appContext.getPackageName() + ".tam-attachment/" + PK + "/" + FILE_TOKEN + "?" + QUERY;
@@ -571,6 +577,26 @@ public class MessageLogAttachmentTest {
         assertTrue(Settings.hookErrors.isEmpty());
     }
 
+    /**
+     * #239: on accounts Messenger has moved to its newer media store, the same picture's address starts msys:// rather
+     * than content://, and nothing on the phone opens that. It's read at the content:// address with the same server and
+     * tokens, the file itself first, and kept at full size.
+     */
+    @Test public void anEncryptedChatsPhotoAtItsMsysAddressIsKept() throws Exception {
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        ImageData picture = ImageData.of(AttachmentImageMap.of(new ImageUrl(0, 0, msysAddress())),
+            AttachmentImageMap.of(new ImageUrl(0, 0, msysAddress())));
+        MessageLogAttachment.Found found = MessageLogAttachment.found(Message.with(Attachment.image(picture)));
+        assertNotNull(found);
+        assertArrayEquals(new String[] {fileItselfAddress(), inAppAddress()}, found.addresses);
+        MessageLog.storeNow(null, THREAD, ID);
+        assertEquals(nameOf(MessageLogAttachment.PHOTO), MessageLogAttachment.keepNow(THREAD, ID, found));
+        assertEquals(List.of(fileItselfAddress()), TamServer.opened);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
     /** A video arrives behind its preview picture's address, and the file read says it's a video, so it plays as one. */
     @Test public void anEncryptedChatsVideoIsKeptAsAVideo() throws Exception {
         byte[] movie = mp4("soun", "vide");
@@ -671,6 +697,24 @@ public class MessageLogAttachmentTest {
         assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, kept.media));
         assertEquals(List.of(fileItselfAddress()), TamServer.opened);
         assertEquals(List.of(), asked);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** The lookup's address on an account moved to Messenger's newer media store starts msys://, and is kept all the same. */
+    @Test public void anEncryptedVideoLookedUpAtItsMsysAddressIsKept() throws Exception {
+        MessageLogAttachment.fetchOn = Runnable::run;
+        byte[] movie = mp4("soun", "vide");
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, movie);
+        Settings.incomingMessageId(ID);
+        Settings.recordReceivedMessage("Sent a video", THREAD);
+        MessageLog.drain();
+        Settings.encryptedMediaLookedUp(new LookupRow(ID), Uri.parse(msysAddress()));
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals(MessageLogAttachment.VIDEO, kept.mediaType);
+        assertArrayEquals(movie, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertEquals(List.of(fileItselfAddress()), TamServer.opened);
         assertTrue(Settings.hookErrors.isEmpty());
     }
 

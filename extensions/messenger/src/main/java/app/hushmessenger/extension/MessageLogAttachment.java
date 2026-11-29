@@ -201,12 +201,20 @@ final class MessageLogAttachment {
         return kept(PHOTO) ? new Found(address, PHOTO) : null;
     }
 
-    /** Whether [address] is one Messenger serves from inside this app, the way it hands over an encrypted chat's media. */
+    /**
+     * Whether [address] is one Messenger serves from inside this app, the way it hands over an encrypted chat's media.
+     * Messenger writes it as content:// or, on the accounts it has moved to its newer media store, msys://, with the
+     * same server, message and tokens either way (#239). Only the content:// one opens, so that's the one read.
+     */
     static boolean inApp(String address) {
         Context context = Settings.appContext;
-        return context != null && address != null
-            && address.startsWith("content://" + context.getPackageName() + IN_APP_SERVER + "/");
+        if (context == null || address == null) return false;
+        String server = context.getPackageName() + IN_APP_SERVER + "/";
+        return address.startsWith(CONTENT + server) || address.startsWith(MSYS + server);
     }
+
+    private static final String CONTENT = "content://";
+    private static final String MSYS = "msys://";
 
     /**
      * The addresses to read in-app media at [address] from, best first. Messenger's address names the message, then the
@@ -214,12 +222,13 @@ final class MessageLogAttachment {
      * So the file itself is asked for on its own first, and the address as it came follows for when it can't be had.
      */
     static String[] inAppAddresses(String address) {
-        Uri uri = Uri.parse(address);
+        String readable = address.startsWith(MSYS) ? CONTENT + address.substring(MSYS.length()) : address;
+        Uri uri = Uri.parse(readable);
         List<String> path = uri.getPathSegments();
-        if (path.size() < 3) return new String[] {address};
+        if (path.size() < 3) return new String[] {readable};
         String itself = new Uri.Builder().scheme(uri.getScheme()).encodedAuthority(uri.getEncodedAuthority())
             .appendPath(path.get(0)).appendPath(path.get(2)).encodedQuery(uri.getEncodedQuery()).build().toString();
-        return new String[] {itself, address};
+        return new String[] {itself, readable};
     }
 
     /** One clip on its way through the encrypted chat translator, and whether its address was asked for. */
@@ -377,7 +386,12 @@ final class MessageLogAttachment {
     static void lookedUp(Object row, Object address) {
         if (row == null || address == null || !(kept(PHOTO) || kept(VIDEO))) return;
         String at = address.toString();
-        if (!inApp(at)) return;
+        if (!inApp(at)) {
+            // Only its kind, since the address itself holds the keys to the file.
+            android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was looked up at a "
+                + Uri.parse(at).getScheme() + " address the log doesn't read");
+            return;
+        }
         java.util.Set<String> words = wordsOf(row);
         if (words.isEmpty()) return;
         Found found = new Found(inAppAddresses(at), null, true);
