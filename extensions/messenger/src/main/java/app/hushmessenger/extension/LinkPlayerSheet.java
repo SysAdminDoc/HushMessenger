@@ -60,6 +60,8 @@ final class LinkPlayerSheet {
     static final long POLL_MS = 500;
     /** How long a framed embed gets to start before the window reads how its video is doing, for a problem report. */
     static final long CHECK_MS = 8000;
+    /** How often a framed embed is asked, until then, whether its page came up with no video in it (#269). */
+    static final long WATCH_MS = 1000;
     private static final int MAX_CHECK_CHARS = 80;
     /** The last such reading, "Facebook: 400x225, 3 s in, ready 4, 80 frames, 0 dropped", or empty. */
     private static volatile String lastCheck = "";
@@ -98,6 +100,8 @@ final class LinkPlayerSheet {
 
     /** How many times a page has been put in the frame, which stays at one across a full-screen round trip. */
     int loads;
+    /** How many times the framed embed has been asked whether it has a video, since the page went in. */
+    int watches;
     int state = -1;
     String videoTitle = "";
     boolean fullScreen;
@@ -368,8 +372,33 @@ final class LinkPlayerSheet {
         if (embed.ownControls) frame.loadDataWithBaseURL(currentHost(), youtubeDocument(page), "text/html", "utf-8", null);
         else if (embed.framed) {
             frame.loadDataWithBaseURL(currentHost(), frameDocument(page), "text/html", "utf-8", null);
+            watches = 0;
+            handler.postDelayed(this::watchFrame, WATCH_MS);
             handler.postDelayed(this::checkVideo, CHECK_MS);
         } else frame.loadUrl(page);
+    }
+
+    /**
+     * Asks the framed embed whether its page came up with no video in it (#269). Facebook answers a video it won't show
+     * in a frame, one shared with friends only, taken down or kept off other sites, with a "Video Unavailable" page and
+     * no player at all, so the link goes on to the Facebook app, where the viewer's own account can open it.
+     */
+    private void watchFrame() {
+        if (closed || frame == null) return;
+        watches++;
+        frame.evaluateJavascript("hushGone()", this::onFrameAnswer);
+    }
+
+    /** The frame's answer: "true" once its page has loaded with no video, "false" once it has one, null before that. */
+    void onFrameAnswer(String answer) {
+        if (closed) return;
+        if ("true".equals(answer)) {
+            android.util.Log.w("HushMessenger", LinkPlayer.KEY + ": " + embed.platform
+                + "'s frame has no video to play, so the link goes to the app");
+            handOff(link);
+        } else if (!"false".equals(answer) && watches * WATCH_MS < CHECK_MS) {
+            handler.postDelayed(this::watchFrame, WATCH_MS);
+        }
     }
 
     /**
@@ -410,6 +439,9 @@ final class LinkPlayerSheet {
      * load and every half second, since the plugin builds its box late and may build it again.
      *
      * <p>hushVideo reads the frame's video: its size, how far in it is, and how many of its frames were drawn or dropped.
+     *
+     * <p>hushGone (#269) says whether the frame's page loaded with no video in it. Facebook writes its player into the
+     * page it serves, so once that page has loaded, no video means it put up "Video Unavailable" instead.
      */
     static String frameDocument(String page) {
         return "<!doctype html><html><head><meta charset='utf-8'>"
@@ -426,6 +458,9 @@ final class LinkPlayerSheet {
             + "e.setAttribute('data-hush-fit','');e.style.setProperty('padding-bottom','0','important');"
             + "e.style.setProperty('height','100vh','important');}return;}}catch(x){}}"
             + "document.getElementById('f').addEventListener('load',hushFit);setInterval(hushFit,500);"
+            + "var hushLoaded=false;document.getElementById('f').addEventListener('load',function(){hushLoaded=true;});"
+            + "function hushGone(){try{if(!hushLoaded)return null;var d=document.getElementById('f').contentDocument;"
+            + "return d?!d.querySelector('video'):null;}catch(x){return null;}}"
             + "function hushVideo(){try{var d=document.getElementById('f').contentDocument,"
             + "v=d&&d.querySelector('video');if(!v)return 'no video';"
             + "var q=v.getVideoPlaybackQuality?v.getVideoPlaybackQuality():null;"

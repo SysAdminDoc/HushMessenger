@@ -430,7 +430,8 @@ public class LinkPlayerTest {
         // went: frames decoded and not drawn, or none decoded.
         LinkPlayerSheet facebook = open("https://www.facebook.com/watch?v=1234567890");
         idle(LinkPlayerSheet.CHECK_MS - 500);
-        assertNull("Read only once the video has had time to start", shadowOf(facebook.frame).getLastEvaluatedJavascript());
+        assertNotEquals("Read only once the video has had time to start", "hushVideo()",
+            shadowOf(facebook.frame).getLastEvaluatedJavascript());
         idle(1000);
         assertEquals("hushVideo()", shadowOf(facebook.frame).getLastEvaluatedJavascript());
         assertTrue(LinkPlayerSheet.frameDocument("https://www.facebook.com/plugins/video.php?href=x").contains("function hushVideo()"));
@@ -447,6 +448,48 @@ public class LinkPlayerTest {
         LinkPlayerSheet tiktok = open("https://www.tiktok.com/@someone/video/7312345678901234567");
         idle(LinkPlayerSheet.CHECK_MS + 500);
         assertNull("An embed that is the page itself is never read", shadowOf(tiktok.frame).getLastEvaluatedJavascript());
+    }
+
+    @Test public void aFacebookVideoItsFrameWontShowGoesOnToTheApp() {
+        // #269: a video Facebook won't show in a frame comes up as "Video Unavailable" with no player in the page.
+        String shared = "https://www.facebook.com/share/v/1AbCdEfGh/";
+        LinkPlayerSheet facebook = open(shared);
+        assertTrue(LinkPlayerSheet.frameDocument("https://www.facebook.com/plugins/video.php?href=x").contains("function hushGone()"));
+        idle(LinkPlayerSheet.WATCH_MS + 100);
+        assertEquals("Asked as soon as the page can have loaded", "hushGone()", shadowOf(facebook.frame).getLastEvaluatedJavascript());
+        facebook.onFrameAnswer("null");
+        assertSame("A page still loading is left to load", facebook, LinkPlayerSheet.showing);
+        assertNull(shadowOf(activity).getNextStartedActivity());
+        facebook.onFrameAnswer("true");
+        assertNull("No player in the page closes the window", LinkPlayerSheet.showing);
+        android.content.Intent opened = shadowOf(activity).getNextStartedActivity();
+        assertNotNull("and the link goes on to the app", opened);
+        assertEquals(Uri.parse(shared), opened.getData());
+    }
+
+    @Test public void aFacebookFrameWithAVideoIsLeftToPlay() {
+        LinkPlayerSheet facebook = open("https://www.facebook.com/watch?v=1234567890");
+        idle(LinkPlayerSheet.WATCH_MS + 100);
+        facebook.onFrameAnswer("false");
+        idle(LinkPlayerSheet.CHECK_MS);
+        assertSame(facebook, LinkPlayerSheet.showing);
+        assertNull(shadowOf(activity).getNextStartedActivity());
+        assertEquals("Once it has a video it's only read for the report", "hushVideo()",
+            shadowOf(facebook.frame).getLastEvaluatedJavascript());
+        // An answer after the window closed changes nothing.
+        facebook.close();
+        facebook.onFrameAnswer("true");
+        assertNull(shadowOf(activity).getNextStartedActivity());
+    }
+
+    @Test public void aFrameThatNeverSaysStopsBeingAskedOnceTheVideoIsRead() {
+        LinkPlayerSheet facebook = open("https://www.facebook.com/watch?v=1234567890");
+        for (int i = 0; i < 20; i++) {
+            idle(LinkPlayerSheet.WATCH_MS);
+            facebook.onFrameAnswer("null");
+        }
+        assertEquals((int) (LinkPlayerSheet.CHECK_MS / LinkPlayerSheet.WATCH_MS), facebook.watches);
+        assertSame(facebook, LinkPlayerSheet.showing);
     }
 
     private static void idle(long millis) {
