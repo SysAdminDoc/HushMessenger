@@ -887,6 +887,101 @@ public class MessageLogAttachmentTest {
         assertTrue(Settings.hookErrors.isEmpty());
     }
 
+    /** A message id the way a phone's encrypted chat has it, and the time it was sent. */
+    private static final String PHONE_ID = "7532830352038041529";
+    private static final long SENT = 1_764_400_000_000L;
+
+    /**
+     * A row the way a phone's lookup hands one over (#239): its ids are Messenger's own store's, never the message's, and
+     * its message's time sits among its sizes and lengths.
+     */
+    static final class StoreRow {
+        final String pk;
+        final String preview = PREVIEW_TOKEN;
+        final String file = FILE_TOKEN;
+        final String type = "image/jpeg";
+        final Long size = 52_000L;
+        final Long length = 4_000L;
+        final Long time;
+
+        StoreRow(String pk, long time) {
+            this.pk = pk;
+            this.time = time;
+        }
+    }
+
+    /**
+     * #239 on a phone: the row Messenger looks up after an encrypted photo's notification names its store's ids, never the
+     * message's, so the photo goes to the entry whose message was sent at the row's time. A row from a minute later is
+     * another photo and changes nothing.
+     */
+    @Test public void anEncryptedPhotoLookedUpAfterItsMessageIsPairedByItsTime() throws Exception {
+        MessageLogAttachment.fetchOn = Runnable::run;
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        Settings.incomingMessageId(PHONE_ID);
+        Settings.incomingMessageMedia(Message.at(SENT));
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        MessageLog.drain();
+        assertTrue(MessageLog.entries().get(0).media.isEmpty());
+        Settings.encryptedMediaLookedUp(new StoreRow("410775002", SENT + 60_000L), lookedUpAddress());
+        assertEquals(List.of(), TamServer.opened);
+        Settings.encryptedMediaLookedUp(new StoreRow("410775001", SENT + 300L), lookedUpAddress());
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals("Sent a photo", kept.text);
+        assertEquals(MessageLogAttachment.name(THREAD, PHONE_ID, MessageLogAttachment.PHOTO), kept.media);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertEquals(List.of(fileItselfAddress()), TamServer.opened);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** The lookup can come first, and then its address waits for the message sent at its time. A video plays as one. */
+    @Test public void anEncryptedVideoLookedUpBeforeItsMessageIsPairedByItsTime() throws Exception {
+        MessageLogAttachment.fetchOn = Runnable::run;
+        byte[] movie = mp4("soun", "vide");
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, movie);
+        Settings.encryptedMediaLookedUp(new StoreRow("410775001", SENT), Uri.parse(msysAddress()));
+        assertEquals(List.of(), TamServer.opened);
+        Settings.incomingMessageId(PHONE_ID);
+        Settings.incomingMessageMedia(Message.at(SENT + 1_500L));
+        Settings.recordReceivedMessage("Sent a video", THREAD);
+        MessageLog.drain();
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals(MessageLogAttachment.VIDEO, kept.mediaType);
+        assertArrayEquals(movie, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /**
+     * Messenger looks a row up again each time it draws the notification. Once its photo went with its message, the
+     * repeat doesn't wait around for the next photo a second later, which takes its own row. A message with no time to
+     * compare never takes a row by time.
+     */
+    @Test public void aRowLookedUpAgainAfterItsPhotoWasKeptIsNotHeldForTheNext() {
+        List<Runnable> fetches = new java.util.ArrayList<>();
+        MessageLogAttachment.fetchOn = fetches::add;
+        Settings.incomingMessageId(PHONE_ID);
+        Settings.incomingMessageMedia(Message.at(SENT));
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        Settings.encryptedMediaLookedUp(new StoreRow("410775001", SENT), lookedUpAddress());
+        assertEquals(1, fetches.size());
+        Settings.encryptedMediaLookedUp(new StoreRow("410775001", SENT), lookedUpAddress());
+        Settings.incomingMessageId("7532830352038041530");
+        Settings.incomingMessageMedia(Message.at(SENT + 1_000L));
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        assertEquals(1, fetches.size());
+        Settings.encryptedMediaLookedUp(new StoreRow("410775009", SENT + 1_000L), lookedUpAddress());
+        assertEquals(2, fetches.size());
+        Settings.incomingMessageId("7532830352038041531");
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        Settings.encryptedMediaLookedUp(new StoreRow("410775010", SENT + 1_000L), lookedUpAddress());
+        assertEquals(2, fetches.size());
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
     /**
      * Messenger's own server for an encrypted chat's media: it answers a typed open with the first of the address's
      * tokens it holds a file for, and refuses a plain open, the way Messenger's does.

@@ -430,13 +430,79 @@ final class MessageLogAttachment {
         return found;
     }
 
-    /** An address Messenger's attachment lookup built, with every text on the row it built it from, one being its message's id. */
+    /** The long and Long fields of each class looked at, its superclasses' included, for {@link #timesOf}. */
+    private static final Map<Class<?>, Field[]> TIME_FIELDS = Collections.synchronizedMap(new WeakHashMap<>());
+    /** The range a time in milliseconds since 1970 falls in, about 2001 to 2286, so sizes and lengths never count. */
+    private static final long EARLIEST_TIME = 1_000_000_000_000L;
+    private static final long LATEST_TIME = 10_000_000_000_000L;
+    /** How far apart a looked-up row's time and its message's time can be and still pair. */
+    static final long PAIR_WITHIN_MS = 2_000L;
+    /** What {@link #gap} answers when there's nothing to compare. */
+    static final long NO_GAP = Long.MAX_VALUE;
+
+    private static Field[] timeFields(Class<?> type) {
+        Field[] known = TIME_FIELDS.get(type);
+        if (known != null) return known;
+        List<Field> times = new ArrayList<>();
+        for (Class<?> each = type; each != null && each != Object.class; each = each.getSuperclass()) {
+            for (Field field : each.getDeclaredFields()) {
+                if ((field.getType() != long.class && field.getType() != Long.class)
+                        || java.lang.reflect.Modifier.isStatic(field.getModifiers())) continue;
+                try {
+                    field.setAccessible(true);
+                } catch (RuntimeException sealed) {
+                    continue;
+                }
+                times.add(field);
+            }
+        }
+        Field[] found = times.toArray(NONE);
+        TIME_FIELDS.put(type, found);
+        return found;
+    }
+
+    /**
+     * #239: every value on [holder] that reads as a time in milliseconds, lowest first. Messenger's lookup row names its
+     * message by an id of its own store, never the one on the message, so the time the two share is what pairs them.
+     */
+    static long[] timesOf(Object holder) {
+        if (holder == null) return new long[0];
+        java.util.TreeSet<Long> times = new java.util.TreeSet<>();
+        try {
+            for (Field field : timeFields(holder.getClass())) {
+                Object value = field.get(holder);
+                if (!(value instanceof Long)) continue;
+                long time = (Long) value;
+                if (time >= EARLIEST_TIME && time < LATEST_TIME) times.add(time);
+            }
+        } catch (IllegalAccessException sealed) {
+            return new long[0];
+        }
+        long[] found = new long[times.size()];
+        int i = 0;
+        for (long time : times) found[i++] = time;
+        return found;
+    }
+
+    /** The smallest distance between a time in [some] and one in [others], or {@link #NO_GAP} when either has none. */
+    static long gap(long[] some, long[] others) {
+        long best = NO_GAP;
+        if (some == null || others == null) return best;
+        for (long one : some) {
+            for (long other : others) best = Math.min(best, Math.abs(one - other));
+        }
+        return best;
+    }
+
+    /** An address Messenger's attachment lookup built, with every text and time on the row it built it from. */
     private static final class Looked {
         final java.util.Set<String> words;
+        final long[] times;
         final Found found;
 
-        Looked(java.util.Set<String> words, Found found) {
+        Looked(java.util.Set<String> words, long[] times, Found found) {
             this.words = words;
+            this.times = times;
             this.found = found;
         }
     }
@@ -449,12 +515,39 @@ final class MessageLogAttachment {
             return size() > MAX_HELD;
         }
     };
+    /** The times on messages logged with no media, by id, noted just before they wait. Guarded by LOOKED. */
+    private static final Map<String, long[]> TIMES = new LinkedHashMap<String, long[]>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, long[]> eldest) {
+            return size() > MAX_HELD;
+        }
+    };
+    /** The rows that already went with a message, so Messenger looking one up again doesn't hold it for the next. */
+    private static final java.util.Set<java.util.Set<String>> PAIRED = Collections.newSetFromMap(
+        new LinkedHashMap<java.util.Set<String>, Boolean>() {
+            @Override protected boolean removeEldestEntry(Map.Entry<java.util.Set<String>, Boolean> eldest) {
+                return size() > MAX_HELD;
+            }
+        });
+
+    /**
+     * The times on message [id], logged just now with nothing the log can keep. A lookup that comes before or after it
+     * pairs with it by those times (#239).
+     */
+    static void noteTimes(String id, long[] times) {
+        if (id == null || id.isEmpty() || times == null || times.length == 0) return;
+        synchronized (LOOKED) {
+            TIMES.remove(id);
+            TIMES.put(id, times);
+        }
+    }
 
     /**
      * #239 and #70: on most accounts an encrypted chat's notification comes through Messenger's open sync, which builds
      * its message from the words alone ("Sent a photo"), so nothing on it says where the media is. For the notification's
      * picture Messenger then looks the message's attachments up in its own store, and builds the in-app [address] from
-     * the looked-up [row]. The row names its message, so the address goes to that message's entry, now or once it's logged.
+     * the looked-up [row]. The row names its message by an id of Messenger's own store, never the message's, so the
+     * address goes to the entry whose message's time is closest to the row's, within {@link #PAIR_WITHIN_MS}, now or once
+     * it's logged. A row that does name its message's id goes with that one.
      */
     static void lookedUp(Object row, Object address) {
         if (row == null || address == null || !(kept(PHOTO) || kept(VIDEO))) return;
@@ -467,10 +560,15 @@ final class MessageLogAttachment {
         }
         java.util.Set<String> words = wordsOf(row);
         if (words.isEmpty()) return;
+        long[] times = timesOf(row);
         Found found = new Found(inAppAddresses(at), null, true);
         String thread = null;
         String id = null;
+        long apart = NO_GAP;
+        long nearest = NO_GAP;
         synchronized (LOOKED) {
+            // Messenger looks a row up again each time it draws its notification, and the first time already paired it.
+            if (PAIRED.contains(words)) return;
             for (String word : words) {
                 thread = WAITING.remove(word);
                 if (thread != null) {
@@ -479,10 +577,28 @@ final class MessageLogAttachment {
                 }
             }
             if (id == null) {
-                // Messenger looks one message up again each time it draws its notification, and once is enough to hold.
+                // On a phone the row's ids are never the message's, so the closest time within reach is its message.
+                for (Map.Entry<String, String> waiting : WAITING.entrySet()) {
+                    long distance = gap(TIMES.get(waiting.getKey()), times);
+                    if (distance < nearest) {
+                        nearest = distance;
+                        id = waiting.getKey();
+                    }
+                }
+                if (nearest <= PAIR_WITHIN_MS) {
+                    thread = WAITING.remove(id);
+                    apart = nearest;
+                } else {
+                    id = null;
+                }
+            }
+            if (id == null) {
                 LOOKED.removeIf(held -> held.words.equals(words));
                 if (LOOKED.size() >= MAX_HELD) LOOKED.removeFirst();
-                LOOKED.addLast(new Looked(words, found));
+                LOOKED.addLast(new Looked(words, times, found));
+            } else {
+                TIMES.remove(id);
+                PAIRED.add(words);
             }
         }
         if (id == null) {
@@ -491,30 +607,55 @@ final class MessageLogAttachment {
                 if (shapes.length() > 0) shapes.append(", ");
                 shapes.append(wordShape(word));
             }
+            // Only how far apart the times are, never a time itself.
             android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was looked up before its message, "
-                + "held (its row names " + shapes + ")");
+                + "held (its row names " + shapes + "; " + (nearest == NO_GAP ? "no waiting message has a time to compare"
+                : "the nearest waiting message is " + nearest + " ms off") + ")");
             return;
         }
-        android.util.Log.i("HushMessenger", "message_log: an encrypted chat's looked-up media goes with its message");
+        android.util.Log.i("HushMessenger", "message_log: an encrypted chat's looked-up media goes with its message"
+            + (apart == NO_GAP ? "" : " (paired by its time, " + apart + " ms apart)"));
         keep(thread, id, found);
     }
 
     /**
-     * Message [id] in [thread] was logged with no media found on it. A lookup that already named it is kept with it now;
-     * otherwise the message waits for one.
+     * Message [id] in [thread] was logged with no media found on it. A lookup that already named it, or whose time is
+     * within reach of the message's, is kept with it now; otherwise the message waits for one.
      */
     static void waitFor(String thread, String id) {
         if (thread == null || id == null || id.isEmpty() || !(kept(PHOTO) || kept(VIDEO))) return;
         Found found;
+        long apart = NO_GAP;
         synchronized (LOOKED) {
             found = takeLookedUp(id);
             if (found == null) {
+                Looked near = null;
+                long nearest = NO_GAP;
+                for (Looked held : LOOKED) {
+                    long distance = gap(TIMES.get(id), held.times);
+                    // Newest first among equals, the way takeLookedUp reads them.
+                    if (distance <= nearest) {
+                        nearest = distance;
+                        near = held;
+                    }
+                }
+                if (near != null && nearest <= PAIR_WITHIN_MS) {
+                    LOOKED.remove(near);
+                    PAIRED.add(near.words);
+                    found = near.found;
+                    apart = nearest;
+                }
+            }
+            if (found == null) {
                 WAITING.remove(id);
                 WAITING.put(id, thread);
+            } else {
+                TIMES.remove(id);
             }
         }
         if (found == null) return;
-        android.util.Log.i("HushMessenger", "message_log: an encrypted chat's message takes the media looked up for it");
+        android.util.Log.i("HushMessenger", "message_log: an encrypted chat's message takes the media looked up for it"
+            + (apart == NO_GAP ? "" : " (paired by its time, " + apart + " ms apart)"));
         keep(thread, id, found);
     }
 
@@ -525,6 +666,7 @@ final class MessageLogAttachment {
                 Looked held = newest.next();
                 if (!held.words.contains(id)) continue;
                 newest.remove();
+                PAIRED.add(held.words);
                 return held.found;
             }
             return null;
@@ -554,6 +696,8 @@ final class MessageLogAttachment {
         synchronized (LOOKED) {
             LOOKED.clear();
             WAITING.clear();
+            TIMES.clear();
+            PAIRED.clear();
         }
     }
 

@@ -25,6 +25,15 @@ public final class Message {
     public List<Object> A1M = new ArrayList<>();
     /** The card a newer share arrives as, typed by one of Messenger's interfaces. */
     public Xma A0F;
+    /** When it was sent, in milliseconds, one of the long fields 588 keeps its times in. */
+    public long A08;
+
+    /** A message with nothing on it but the time it was sent. */
+    public static Message at(long sent) {
+        Message message = new Message();
+        message.A08 = sent;
+        return message;
+    }
 
     /** A message carrying the older [shares]. */
     public static Message sharing(Object... shares) {
