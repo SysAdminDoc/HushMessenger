@@ -469,6 +469,47 @@ final class Extras {
         return found.size() == 1 && badgeCountHookable(found.get(0)) ? found : List.of();
     }
 
+    static final String GAMES_CALL_MODEL = "Lcom/facebook/rsys/call/gen/CallModel;";
+    static final Set<Long> GAMES_FLAGS = Set.of(0x8101ee000114c7L, 0x8101ee000c14c8L);
+
+    /**
+     * HideCallGames.kt's callGamesGate: an instance method with no parameters answering Z that reads CallModel's
+     * converter, asks the model for capability 0x71 with the literal loaded just before the call, and reads both flags.
+     */
+    static boolean isCallGamesGate(Method method) {
+        if (AccessFlags.STATIC.isSet(method.getAccessFlags()) || !"Z".equals(method.getReturnType()) || !method.getParameterTypes().isEmpty()) return false;
+        if (method.getImplementation() == null) return false;
+        var code = instructions(method);
+        boolean converter = false, capability = false;
+        var flags = new HashSet<Long>();
+        for (int at = 0; at < code.size(); at++) {
+            var instruction = code.get(at);
+            var opcode = instruction.getOpcode();
+            if (opcode == Opcode.SGET_OBJECT && ((ReferenceInstruction) instruction).getReference() instanceof FieldReference field &&
+                GAMES_CALL_MODEL.equals(field.getDefiningClass()) && "CONVERTER".equals(field.getName())) converter = true;
+            if (opcode == Opcode.INVOKE_STATIC && ((ReferenceInstruction) instruction).getReference() instanceof MethodReference call &&
+                "Z".equals(call.getReturnType()) && call.getParameterTypes().stream().map(CharSequence::toString).toList().equals(List.of(GAMES_CALL_MODEL, "I")) &&
+                instruction instanceof FiveRegisterInstruction args && args.getRegisterCount() == 2) {
+                Instruction loaded = null;
+                for (int back = at - 1; back >= Math.max(0, at - 3); back--) {
+                    if (code.get(back) instanceof OneRegisterInstruction one && one.getRegisterA() == args.getRegisterD()) { loaded = code.get(back); break; }
+                }
+                if (loaded != null && (loaded.getOpcode() == Opcode.CONST_4 || loaded.getOpcode() == Opcode.CONST_16 || loaded.getOpcode() == Opcode.CONST) &&
+                    ((NarrowLiteralInstruction) loaded).getWideLiteral() == 0x71L) capability = true;
+            }
+            if ((opcode == Opcode.CONST_WIDE || opcode == Opcode.CONST_WIDE_16 || opcode == Opcode.CONST_WIDE_32 || opcode == Opcode.CONST_WIDE_HIGH16) &&
+                instruction instanceof WideLiteralInstruction wide) flags.add(wide.getWideLiteral());
+        }
+        return converter && capability && flags.containsAll(GAMES_FLAGS);
+    }
+
+    /** hide_call_games: the call's games gate, with a free local for the switch. Mirrors findCallGames in HideCallGames.kt. */
+    static List<Method> callGames(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) if (isCallGamesGate(method) && hasLocal(method)) found.add(method);
+        return found;
+    }
+
     static final String OVERLAY_CONFIG_HOLDER = "Lcom/facebook/rsys/overlayconfigmanager/OverlayConfigManagerHolder;";
     static final String WEBRTC_AUDIO_TRACK = "Lorg/webrtc/voiceengine/WebRtcAudioTrack;";
     static final String WEBRTC_AUDIO_RECORD = "Lorg/webrtc/voiceengine/WebRtcAudioRecord;";

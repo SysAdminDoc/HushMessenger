@@ -978,6 +978,9 @@ val hideAddFriendPatch = controlPatch("hide_add_friend", "Hide Add friend",
 val callConfirmPatch = controlPatch("call_confirm", "Ask before a call",
     "Tapping an audio or video call button asks first, so a stray tap doesn't ring anyone. That covers a chat's top bar, the menu on someone's picture, business chats and the New message screen. Call starts it, Cancel doesn't. Calls coming in aren't affected.", "Calls", HIDE_CALL_BAR, CALL_BUTTON_BUILT, PROFILE_MENU_CALL)
 @Suppress("unused")
+val hideCallGamesPatch = controlPatch("hide_call_games", "Hide games in calls",
+    "Takes the games out of video calls, so nobody starts one by accident. They leave the call's menu and the list of things you can share in a call. Your next call picks up the change.", "Calls")
+@Suppress("unused")
 val systemCameraPatch = controlPatch("system_camera", "Use the phone's camera app",
     "The camera button in a chat opens your phone's own camera app. The photo then opens in Messenger's editor, ready to send. Its Ask photo or video option records videos too.", "Photos and videos",
     manifest = { addSystemCamera() })

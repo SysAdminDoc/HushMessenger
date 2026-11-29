@@ -1046,6 +1046,9 @@ hide_call_buttons.title	Nascondi i pulsanti di chiamata
 hide_call_buttons.description	Toglie i pulsanti di chiamata vocale e video dalla barra in alto di una chat, dalle chat con aziende e dalla schermata Nuovo messaggio, così non ne tocchi uno per sbaglio. Le chiamate suonano comunque, e puoi ancora unirti a una in corso.
 call_confirm.title	Chiedi prima di chiamare
 call_confirm.description	Toccare un pulsante di chiamata vocale o video chiede prima conferma, così un tocco per sbaglio non fa squillare nessuno. Vale per la barra in alto di una chat, il menu sull'immagine di qualcuno, le chat con aziende e la schermata Nuovo messaggio. Chiama la avvia, Annulla no. Le chiamate in arrivo non cambiano.
+# context: hide_call_games, the Calls switch that takes Messenger's in-call games out of video calls (the call menu and the things you can share in a call)
+hide_call_games.title	Nascondi i giochi nelle chiamate
+hide_call_games.description	Toglie i giochi dalle videochiamate, così nessuno ne avvia uno per sbaglio. Spariscono dal menu della chiamata e dall'elenco delle cose che puoi condividere in una chiamata. La modifica vale dalla prossima chiamata.
 original_photo.title	Invia le foto in qualità originale
 original_photo.description	Con HD attivo, invia le foto JPEG a grandezza piena, non una copia più piccola. La posizione viene comunque rimossa. Le foto oltre i 20 MB vengono comunque ridotte.
 original_video.title	Invia i video senza ricodificarli

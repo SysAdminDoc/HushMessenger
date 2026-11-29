@@ -207,6 +207,7 @@ internal val PROFILE_347617503 = ControlProfile(
             "LX/5jY;->A02(Landroid/content/Context;LX/0YG;Lcom/facebook/auth/usersession/FbUserSession;LX/0MK;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/5nH;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;LX/78N;Lcom/google/common/collect/ImmutableList\$Builder;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZZZZ)Ljava/lang/Object;",
             "LX/7oG;->Fou(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/7Vl;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V",
         ),
+        "hide_call_games" to setOf("LX/BQY;->A00()Z"),
         "hide_call_lists" to setOf(
             "LX/5nH;->A00(LX/0YG;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/5nH;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/PGc;->A00(LX/PGc;)V",
@@ -620,6 +621,7 @@ internal val PROFILE_347617497 = ControlProfile(
             "LX/5mp;->A02(Landroid/content/Context;LX/0YL;Lcom/facebook/auth/usersession/FbUserSession;LX/0MQ;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/5qY;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;LX/7BL;Lcom/google/common/collect/ImmutableList\$Builder;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZZZZ)Ljava/lang/Object;",
             "LX/7rG;->FpE(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/7Yl;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V",
         ),
+        "hide_call_games" to setOf("LX/BTH;->A00()Z"),
         "hide_call_lists" to setOf(
             "LX/5qY;->A00(LX/0YL;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/5qY;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/PHj;->A00(LX/PHj;)V",

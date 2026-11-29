@@ -1046,6 +1046,9 @@ hide_call_buttons.title	Arama düğmelerini gizle
 hide_call_buttons.description	Sesli ve görüntülü arama düğmelerini sohbetin üst çubuğundan, işletme sohbetlerinden ve Yeni mesaj ekranından kaldırır, böylece yanlışlıkla birine dokunamazsın. Aramalar yine çalar ve devam eden bir aramaya yine katılabilirsin.
 call_confirm.title	Aramadan önce sor
 call_confirm.description	Sesli veya görüntülü arama düğmesine dokunduğunda önce sorulur, böylece yanlış bir dokunuş kimseyi aramaz. Bu, sohbetin üst çubuğunu, birinin fotoğrafındaki menüyü, işletme sohbetlerini ve Yeni mesaj ekranını kapsar. Ara aramayı başlatır, İptal başlatmaz. Gelen aramalar etkilenmez.
+# context: hide_call_games, the Calls switch that takes Messenger's in-call games out of video calls (the call menu and the things you can share in a call)
+hide_call_games.title	Aramalarda oyunları gizle
+hide_call_games.description	Görüntülü aramalardaki oyunları kaldırır, böylece kimse yanlışlıkla oyun başlatmaz. Oyunlar aramanın menüsünden ve aramada paylaşabileceğin şeylerin listesinden kalkar. Değişiklik bir sonraki aramandan itibaren geçerli olur.
 original_photo.title	Fotoğrafları orijinal kalitede gönder
 original_photo.description	HD açıkken JPEG fotoğrafları küçültülmüş bir kopya yerine tam boyutlarında gönderir. Konum bilgisi yine kaldırılır. 20 MB'tan büyük fotoğraflar yine küçültülür.
 original_video.title	Videoları yeniden kodlamadan gönder

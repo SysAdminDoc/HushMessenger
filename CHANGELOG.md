@@ -30,6 +30,7 @@
 - `Hide Customize` is a new switch under Chat menu, and it starts off. Tap a chat's name and its details page has a Customize button near the top. With this on that button's gone, in group chats and in chats with one person. Refs #207.
 - `Select all chats` is a new switch under Chat menu, and it starts off. Hold a chat, tap Select chats, and the bar at the top gets a Select all button next to Delete, Archive and Hide. It picks every chat your list has loaded so far, so scroll down first if you want older ones in too. Once they're all picked it reads Unselect all and clears them. Refs #207.
 - `Unsend several messages` is a new switch under Chat menu, and it starts off. Hold a message you sent and tap Unsend, and the dialog that asks you to confirm gets a Pick more button. It lists your messages the chat has loaded, with the one you held already ticked and a Select all button. Tap Unsend there and they go one after another, the same way Unsend takes back one, and a note says how many went. Scroll up in the chat first to reach older ones. Refs #207.
+- `Hide games in calls` is a new switch under Calls, and it starts off. Messenger puts games in video calls, and a kid on the call can start one with a single tap. With this on, the games leave the call's menu and the list of things you can share in a call, and the rest of the call works as before. Your next call picks up the change. Refs #265.
 
 ### Changed and fixed
 
