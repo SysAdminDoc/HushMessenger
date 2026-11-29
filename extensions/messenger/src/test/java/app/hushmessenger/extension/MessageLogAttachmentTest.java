@@ -60,6 +60,7 @@ public class MessageLogAttachmentTest {
     private java.util.function.ToLongFunction<String> measure;
     private java.util.function.Function<String, byte[]> openInApp;
     private java.util.function.LongConsumer retryLater;
+    private java.util.concurrent.Executor fetchOn;
     private final List<String> asked = new java.util.ArrayList<>();
     private final List<String> measured = new java.util.ArrayList<>();
 
@@ -81,6 +82,7 @@ public class MessageLogAttachmentTest {
         download = MessageLogAttachment.download;
         measure = MessageLogAttachment.measure;
         openInApp = MessageLogAttachment.openInApp;
+        fetchOn = MessageLogAttachment.fetchOn;
         TamServer.files.clear();
         TamServer.opened.clear();
         Robolectric.setupContentProvider(TamServer.class, Settings.appContext.getPackageName() + ".tam-attachment");
@@ -103,6 +105,7 @@ public class MessageLogAttachmentTest {
         MessageLogAttachment.download = download;
         MessageLogAttachment.measure = measure;
         MessageLogAttachment.openInApp = openInApp;
+        MessageLogAttachment.fetchOn = fetchOn;
         TamServer.files.clear();
         TamServer.opened.clear();
         MessageLogAttachment.forgetHeld();
@@ -621,6 +624,125 @@ public class MessageLogAttachmentTest {
         assertEquals(MessageLogAttachment.AUDIO, MessageLogAttachment.kindOf(bytesOf('O', 'g', 'g', 'S', 0)));
         assertNull(MessageLogAttachment.kindOf("just some text".getBytes(StandardCharsets.UTF_8)));
         assertNull(MessageLogAttachment.kindOf(new byte[0]));
+    }
+
+    /** A row the way Messenger's attachment lookup hands one over: the message's id, the pk and both tokens, and a time. */
+    static final class LookupRow {
+        final String messageId;
+        final Long time = 1_700_000_000_000L;
+        final String pk = PK;
+        final String preview = PREVIEW_TOKEN;
+        final String file = FILE_TOKEN;
+
+        LookupRow(String messageId) {
+            this.messageId = messageId;
+        }
+    }
+
+    /** The address Messenger's lookup builds from a row: the same in-app address its translator builds for a picture. */
+    private static Uri lookedUpAddress() {
+        return Uri.parse(inAppAddress());
+    }
+
+    /**
+     * #239 and #70: most accounts get an encrypted chat's notification through Messenger's open sync, whose message holds
+     * its words alone ("Sent a photo") and nothing to fetch. Messenger looks the message's media up right after, and the
+     * address it builds from that row is kept for the entry the row names, which becomes the photo it was, at full size.
+     * A row naming another message changes nothing.
+     */
+    @Test public void anEncryptedPhotoLookedUpAfterItsMessageIsKeptWithIt() throws Exception {
+        MessageLogAttachment.fetchOn = Runnable::run;
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        Settings.incomingMessageId(ID);
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        MessageLog.drain();
+        assertTrue(MessageLog.entries().get(0).media.isEmpty());
+        Settings.encryptedMediaLookedUp(new LookupRow("mid.other"), lookedUpAddress());
+        assertEquals(List.of(), TamServer.opened);
+        Settings.encryptedMediaLookedUp(new LookupRow(ID), lookedUpAddress());
+        List<MessageLog.Entry> entries = MessageLog.entries();
+        assertEquals(1, entries.size());
+        MessageLog.Entry kept = entries.get(0);
+        assertTrue(kept.attachment);
+        assertEquals("Sent a photo", kept.text);
+        assertEquals("", kept.mediaType);
+        assertEquals(nameOf(MessageLogAttachment.PHOTO), kept.media);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertEquals(List.of(fileItselfAddress()), TamServer.opened);
+        assertEquals(List.of(), asked);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** The lookup can finish before the message is logged, and then its address waits for it. A video plays as one. */
+    @Test public void anEncryptedVideoLookedUpBeforeItsMessageWaitsForIt() throws Exception {
+        MessageLogAttachment.fetchOn = Runnable::run;
+        byte[] movie = mp4("soun", "vide");
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, movie);
+        Settings.encryptedMediaLookedUp(new LookupRow(ID), lookedUpAddress());
+        assertEquals(List.of(), TamServer.opened);
+        Settings.incomingMessageId(ID);
+        Settings.recordReceivedMessage("Sent a video", THREAD);
+        MessageLog.drain();
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals("Sent a video", kept.text);
+        assertEquals(MessageLogAttachment.VIDEO, kept.mediaType);
+        assertArrayEquals(movie, MessageLogMedia.open(Settings.appContext, kept.media));
+        // Taken once: the same message logged again finds nothing waiting.
+        assertNull(MessageLogAttachment.takeLookedUp(ID));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /**
+     * Only an address Messenger serves from inside the app is taken, and only on the photo or video switch. A fetch that
+     * didn't come from a lookup still leaves an entry with words of its own as it was.
+     */
+    @Test public void aLookupTakesOnlyInAppMediaOnItsSwitches() throws Exception {
+        List<Runnable> fetches = new java.util.ArrayList<>();
+        MessageLogAttachment.fetchOn = fetches::add;
+        Settings.incomingMessageId(ID);
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        MessageLog.drain();
+        Settings.encryptedMediaLookedUp(new LookupRow(ID), Uri.parse(BIG));
+        Settings.encryptedMediaLookedUp(new LookupRow(ID), null);
+        Settings.encryptedMediaLookedUp(null, lookedUpAddress());
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, false).putBoolean(MessageLog.KEEP_VIDEOS, false).commit();
+        Settings.encryptedMediaLookedUp(new LookupRow(ID), lookedUpAddress());
+        assertEquals(List.of(), fetches);
+        assertNull(MessageLogAttachment.takeLookedUp(ID));
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, true).commit();
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        MessageLogAttachment.keepNow(THREAD, ID, MessageLogAttachment.found(encryptedMessage()));
+        MessageLog.Entry entry = MessageLog.entries().get(0);
+        assertFalse(entry.attachment);
+        assertTrue(entry.media.isEmpty());
+        // With the switch back on, the message that was waiting all along takes the next lookup.
+        Settings.encryptedMediaLookedUp(new LookupRow(ID), lookedUpAddress());
+        assertEquals(1, fetches.size());
+        fetches.get(0).run();
+        assertEquals(nameOf(MessageLogAttachment.PHOTO), MessageLog.entries().get(0).media);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** Lookups whose message never logs are capped, the oldest let go first, and so are messages that never get one. */
+    @Test public void lookedUpAddressesAndWaitingMessagesAreCapped() {
+        List<Runnable> fetches = new java.util.ArrayList<>();
+        MessageLogAttachment.fetchOn = fetches::add;
+        for (int i = 0; i <= MessageLogAttachment.MAX_HELD; i++) {
+            Settings.encryptedMediaLookedUp(new LookupRow("mid." + i), lookedUpAddress());
+        }
+        assertNull(MessageLogAttachment.takeLookedUp("mid.0"));
+        assertNotNull(MessageLogAttachment.takeLookedUp("mid.1"));
+        assertNotNull(MessageLogAttachment.takeLookedUp("mid." + MessageLogAttachment.MAX_HELD));
+        MessageLogAttachment.forgetHeld();
+        for (int i = 0; i <= MessageLogAttachment.MAX_HELD; i++) MessageLogAttachment.waitFor(THREAD, "mid." + i);
+        Settings.encryptedMediaLookedUp(new LookupRow("mid.0"), lookedUpAddress());
+        assertEquals(0, fetches.size());
+        Settings.encryptedMediaLookedUp(new LookupRow("mid.1"), lookedUpAddress());
+        assertEquals(1, fetches.size());
+        assertTrue(Settings.hookErrors.isEmpty());
     }
 
     /**

@@ -242,6 +242,7 @@ hook message_actions_more LX/6tB;->Ep5(LX/1Pr;LX/5HB;LX/HAG;LX/BIK;)V
 hook message_log Lcom/facebook/messaging/notify/type/NewMessageNotification;-><init>(Lcom/facebook/messaging/accountswitch/model/MessengerAccountType;Lcom/facebook/messaging/model/messages/Message;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/9VS;LX/5a3;Lcom/facebook/messaging/push/flags/ServerMessageAlertFlags;Lcom/facebook/push/constants/PushProperty;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZZZZZZZ)V
 hook message_log_button LX/2Us;->DDn()Ljava/util/List;
 hook message_log_click LX/2Us;->ETl(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;I)V
+hook message_log_lookup LX/9Nv;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/9Nu;)Landroid/net/Uri;
 hook message_log_media LX/AZP;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/AZK;)Lcom/facebook/messaging/model/messages/Message;
 hook moments LX/Hvq;->A05()Z
 hook moments LX/K3s;->A05()Z

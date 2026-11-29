@@ -452,6 +452,54 @@ final class MessageLog {
         return written == register || i.getOpcode().setsWideRegister() && written + 1 == register;
     }
 
+    static final String LOOKUP_FETCHER_TAG = "TamThreadUnreadAttachmentFetcher";
+
+    /**
+     * message_log_lookup: the unread attachment fetcher's address method, in the one class with a method that loads the
+     * fetcher's log tag. Static, (FbUserSession, ThreadKey, row)Uri, with one in-app (session, kind, preview, file, pk)Uri
+     * call; the row's register fits four bits and is never written, and every return-object sits outside every try block
+     * with its register in four bits. Mirrors MessageLogLookup.kt.
+     */
+    static List<Method> messageLogLookup(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            boolean tagged = false;
+            for (var method : cls.getMethods()) if (method.getImplementation() != null && stringsOf(method).contains(LOOKUP_FETCHER_TAG)) tagged = true;
+            if (!tagged) continue;
+            for (var method : cls.getMethods()) if (messageLogLookupSite(method)) found.add(method);
+        }
+        return found.size() == 1 ? found : List.of();
+    }
+
+    static boolean messageLogLookupSite(Method method) {
+        var types = refParams(method);
+        if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) || !"Landroid/net/Uri;".equals(method.getReturnType()) || types.size() != 3 ||
+            !BUBBLE_SESSION.equals(types.get(0)) || !THREAD_KEY.equals(types.get(1)) || !types.get(2).startsWith("L")) return false;
+        var body = method.getImplementation();
+        if (body == null) return false;
+        var code = instructions(method);
+        var uriParams = Arrays.asList(BUBBLE_SESSION, null, "Ljava/lang/String;", "Ljava/lang/String;", "J");
+        int uris = 0;
+        for (var i : code) if (encryptedMediaCall(i, uriParams, "Landroid/net/Uri;")) uris++;
+        if (uris != 1) return false;
+        int row = body.getRegisterCount() - 1;
+        if (row > 15) return false;
+        for (var i : code) if (encryptedMediaWrites(i, row)) return false;
+        int[] addresses = new int[code.size() + 1];
+        for (int i = 0; i < code.size(); i++) addresses[i + 1] = addresses[i] + code.get(i).getCodeUnits();
+        int returns = 0;
+        for (int at = 0; at < code.size(); at++) {
+            if (code.get(at).getOpcode() != Opcode.RETURN_OBJECT) continue;
+            if (((OneRegisterInstruction) code.get(at)).getRegisterA() > 15) return false;
+            for (var block : body.getTryBlocks()) {
+                int start = block.getStartCodeAddress();
+                if (addresses[at] >= start && addresses[at] < start + block.getCodeUnitCount()) return false;
+            }
+            returns++;
+        }
+        return returns > 0;
+    }
+
     /**
      * quiet_log_drop: the notification manager's one (session, new-message notification)V method that logs itself as
      * notifyNewMessageInternal, with room for the drop's four locals, when the message log resolves and every field the

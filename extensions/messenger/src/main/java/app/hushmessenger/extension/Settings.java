@@ -1545,6 +1545,19 @@ public final class Settings {
         }
     }
 
+    /**
+     * The row Messenger's unread attachment fetcher just looked up for an encrypted chat's notification, and the in-app
+     * address it built from it (#239). Most accounts get those notifications through the open sync, whose message has no
+     * attachment on it, so this is where the log learns where that message's photo or video is.
+     */
+    public static void encryptedMediaLookedUp(Object row, Object address) {
+        try {
+            if (wouldUse(MessageLog.KEY)) MessageLogAttachment.lookedUp(row, address);
+        } catch (Throwable unreadable) {
+            hookFailedPrivately(MessageLog.KEY, "Can't read an encrypted chat's looked-up media", unreadable);
+        }
+    }
+
     static MessageLogAttachment.Found takeIncomingMessageMedia() {
         MessageLogAttachment.Found found = INCOMING_MEDIA.get();
         INCOMING_MEDIA.remove();

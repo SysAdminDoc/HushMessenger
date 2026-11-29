@@ -84,6 +84,8 @@ final class MessageLogAttachment {
             return thread;
         }, new ThreadPoolExecutor.DiscardOldestPolicy());
 
+    /** Where fetches run, so a test can run one on its own thread or hold it. */
+    static java.util.concurrent.Executor fetchOn = FETCHER;
     /** Takes the address over from the download, so a test can answer without a network. */
     static java.util.function.Function<String, byte[]> download = MessageLogAttachment::get;
     /** The same for asking how big a file is without fetching it. */
@@ -101,14 +103,24 @@ final class MessageLogAttachment {
         final String[] addresses;
         /** Null for media read from inside the app, whose kind only the file itself shows. */
         final String kind;
+        /**
+         * Whether Messenger's attachment lookup gave the address rather than the message itself. Its message came with
+         * words only ("Sent a photo"), so its entry isn't an attachment yet and becomes one when the file is kept.
+         */
+        final boolean lookedUp;
 
         Found(String address, String kind) {
             this(new String[] {address}, kind);
         }
 
         Found(String[] addresses, String kind) {
+            this(addresses, kind, false);
+        }
+
+        Found(String[] addresses, String kind, boolean lookedUp) {
             this.addresses = addresses;
             this.kind = kind;
+            this.lookedUp = lookedUp;
         }
 
         /** The one address, for a kind that only ever has one. */
@@ -336,10 +348,118 @@ final class MessageLogAttachment {
         return found;
     }
 
-    /** Forgets every held address and the clip in hand, for tests. */
+    /** An address Messenger's attachment lookup built, with every text on the row it built it from, one being its message's id. */
+    private static final class Looked {
+        final java.util.Set<String> words;
+        final Found found;
+
+        Looked(java.util.Set<String> words, Found found) {
+            this.words = words;
+            this.found = found;
+        }
+    }
+
+    /** Looked-up addresses whose message isn't logged yet, oldest first, at most {@link #MAX_HELD}. Also guards WAITING. */
+    private static final java.util.ArrayDeque<Looked> LOOKED = new java.util.ArrayDeque<>();
+    /** Logged messages with no media found on them, by id to their chat, at most {@link #MAX_HELD}, oldest let go first. */
+    private static final Map<String, String> WAITING = new LinkedHashMap<String, String>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, String> eldest) {
+            return size() > MAX_HELD;
+        }
+    };
+
+    /**
+     * #239 and #70: on most accounts an encrypted chat's notification comes through Messenger's open sync, which builds
+     * its message from the words alone ("Sent a photo"), so nothing on it says where the media is. For the notification's
+     * picture Messenger then looks the message's attachments up in its own store, and builds the in-app [address] from
+     * the looked-up [row]. The row names its message, so the address goes to that message's entry, now or once it's logged.
+     */
+    static void lookedUp(Object row, Object address) {
+        if (row == null || address == null || !(kept(PHOTO) || kept(VIDEO))) return;
+        String at = address.toString();
+        if (!inApp(at)) return;
+        java.util.Set<String> words = wordsOf(row);
+        if (words.isEmpty()) return;
+        Found found = new Found(inAppAddresses(at), null, true);
+        String thread = null;
+        String id = null;
+        synchronized (LOOKED) {
+            for (String word : words) {
+                thread = WAITING.remove(word);
+                if (thread != null) {
+                    id = word;
+                    break;
+                }
+            }
+            if (id == null) {
+                // Messenger looks one message up again each time it draws its notification, and once is enough to hold.
+                LOOKED.removeIf(held -> held.words.equals(words));
+                if (LOOKED.size() >= MAX_HELD) LOOKED.removeFirst();
+                LOOKED.addLast(new Looked(words, found));
+            }
+        }
+        if (id == null) {
+            android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was looked up before its message, held");
+            return;
+        }
+        android.util.Log.i("HushMessenger", "message_log: an encrypted chat's looked-up media goes with its message");
+        keep(thread, id, found);
+    }
+
+    /**
+     * Message [id] in [thread] was logged with no media found on it. A lookup that already named it is kept with it now;
+     * otherwise the message waits for one.
+     */
+    static void waitFor(String thread, String id) {
+        if (thread == null || id == null || id.isEmpty() || !(kept(PHOTO) || kept(VIDEO))) return;
+        Found found;
+        synchronized (LOOKED) {
+            found = takeLookedUp(id);
+            if (found == null) {
+                WAITING.remove(id);
+                WAITING.put(id, thread);
+            }
+        }
+        if (found == null) return;
+        android.util.Log.i("HushMessenger", "message_log: an encrypted chat's message takes the media looked up for it");
+        keep(thread, id, found);
+    }
+
+    /** Takes the newest held lookup whose row names [id], or null when none does. */
+    static Found takeLookedUp(String id) {
+        synchronized (LOOKED) {
+            for (java.util.Iterator<Looked> newest = LOOKED.descendingIterator(); newest.hasNext(); ) {
+                Looked held = newest.next();
+                if (!held.words.contains(id)) continue;
+                newest.remove();
+                return held.found;
+            }
+            return null;
+        }
+    }
+
+    /** Every text [row] holds. Only its fields' values are read, in the order its class declares them. */
+    private static java.util.Set<String> wordsOf(Object row) {
+        java.util.Set<String> words = new java.util.LinkedHashSet<>();
+        try {
+            for (Field field : textFields(row.getClass())) {
+                Object value = field.get(row);
+                if (value instanceof String && !((String) value).isEmpty()) words.add((String) value);
+            }
+        } catch (IllegalAccessException sealed) {
+            words.clear();
+        }
+        return words;
+    }
+
+    /** Forgets every held address, lookup and waiting message, and the clip in hand, for tests. */
     static void forgetHeld() {
         HELD.clear();
         CLIP.remove();
+        synchronized (LOOKED) {
+            LOOKED.clear();
+            WAITING.clear();
+        }
     }
 
     /** Every address [video] carries that's the message's own, or null when it carries none. */
@@ -435,7 +555,7 @@ final class MessageLogAttachment {
     static void keep(String thread, String id, Found found) {
         if (thread == null || id == null || id.isEmpty() || found == null) return;
         try {
-            FETCHER.execute(() -> keepNow(thread, id, found));
+            fetchOn.execute(() -> keepNow(thread, id, found));
         } catch (RuntimeException rejected) {
             Settings.hookFailedPrivately(MessageLog.KEY, "Can't set up a message's download", rejected);
         }
@@ -454,18 +574,33 @@ final class MessageLogAttachment {
                 File kept = MessageLogMedia.file(context, name);
                 if (kept != null && kept.isFile()) return name;
             }
+            // A looked-up message logged twice is handed its address twice, and a file kept the first time is its file.
+            if (found.lookedUp) {
+                for (String kind : new String[] {PHOTO, VIDEO}) {
+                    if (!kept(kind)) continue;
+                    String name = name(thread, id, kind);
+                    File kept = MessageLogMedia.file(context, name);
+                    if (kept == null || !kept.isFile()) continue;
+                    MessageLog.attachLookedUp(thread, id, name, kind);
+                    return name;
+                }
+            }
             byte[] media = fetch(found);
             if (media == null || media.length == 0) return "";
             String kind = found.kind != null ? found.kind : kindOf(media);
             if (kind == null || !kept(kind) || media.length > max(kind)) return "";
             String name = name(thread, id, kind);
             File kept = MessageLogMedia.file(context, name);
-            if (found.kind == null && kept != null && kept.isFile()) return name;
+            if (found.kind == null && kept != null && kept.isFile()) {
+                if (found.lookedUp) MessageLog.attachLookedUp(thread, id, name, kind);
+                return name;
+            }
             File dir = new File(context.getFilesDir(), MessageLogMedia.DIR);
             if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("can't make " + MessageLogMedia.DIR);
             MessageLog.sealInto(dir, name, media);
             // An entry that already has its media keeps it, and the file just sealed is dropped by the next tidy.
-            MessageLog.attachNow(thread, id, name, kind);
+            if (found.lookedUp) MessageLog.attachLookedUp(thread, id, name, kind);
+            else MessageLog.attachNow(thread, id, name, kind);
             return name;
         } catch (Throwable failure) {
             Settings.hookFailedPrivately(MessageLog.KEY, "Can't keep a message's media in the log", failure);
