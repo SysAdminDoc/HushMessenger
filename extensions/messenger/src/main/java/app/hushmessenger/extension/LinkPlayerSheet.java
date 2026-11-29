@@ -400,8 +400,16 @@ final class LinkPlayerSheet {
 
     /**
      * A black page of Hush's own holding [page] in a frame the full size of the player. The address carries the shared
-     * link, whose quote marks Uri.encode leaves alone, so it goes in escaped. The page shares the embed's site, so its one
-     * script can read the frame's video: its size, how far in it is, and how many of its frames were drawn or dropped.
+     * link, whose quote marks Uri.encode leaves alone, so it goes in escaped. The page shares the embed's site, so its
+     * script can reach into the frame.
+     *
+     * <p>hushFit (#246): Facebook's plugin sizes the box its video sits in from the video's shape (a padding-bottom of
+     * width times height over width) and pins it to the top of the frame, so a box shorter than the player left a grey
+     * strip under it and the picture sat high, and a taller one was cut off. The video fills that box and letterboxes
+     * itself, so making the box exactly as tall as the frame centers the picture in the whole player. It's checked on
+     * load and every half second, since the plugin builds its box late and may build it again.
+     *
+     * <p>hushVideo reads the frame's video: its size, how far in it is, and how many of its frames were drawn or dropped.
      */
     static String frameDocument(String page) {
         return "<!doctype html><html><head><meta charset='utf-8'>"
@@ -410,7 +418,15 @@ final class LinkPlayerSheet {
             + "iframe{border:0;width:100%;height:100%;display:block}</style></head><body>"
             + "<iframe id='f' allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen src='"
             + TextUtils.htmlEncode(page) + "'></iframe>"
-            + "<script>function hushVideo(){try{var d=document.getElementById('f').contentDocument,"
+            + "<script>function hushFit(){try{var d=document.getElementById('f').contentDocument,"
+            + "v=d&&d.querySelector('video');if(!v)return;var w=d.defaultView,h=d.documentElement.clientHeight;"
+            + "for(var e=v.parentElement;e&&e!==d.body;e=e.parentElement){var fit=e.hasAttribute('data-hush-fit');"
+            + "if(!fit&&!(parseFloat(w.getComputedStyle(e).paddingBottom)>0))continue;"
+            + "if((fit||Math.abs(e.getBoundingClientRect().height-h)>1)&&e.style.getPropertyValue('height')!=='100vh'){"
+            + "e.setAttribute('data-hush-fit','');e.style.setProperty('padding-bottom','0','important');"
+            + "e.style.setProperty('height','100vh','important');}return;}}catch(x){}}"
+            + "document.getElementById('f').addEventListener('load',hushFit);setInterval(hushFit,500);"
+            + "function hushVideo(){try{var d=document.getElementById('f').contentDocument,"
             + "v=d&&d.querySelector('video');if(!v)return 'no video';"
             + "var q=v.getVideoPlaybackQuality?v.getVideoPlaybackQuality():null;"
             + "return v.videoWidth+'x'+v.videoHeight+', '+Math.round(v.currentTime)+' s in, ready '+v.readyState"

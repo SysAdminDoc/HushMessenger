@@ -398,6 +398,10 @@ public class LinkPlayerTest {
         assertTrue(wrapped.data.contains("<iframe "));
         assertTrue(wrapped.data.contains("plugins/video.php?href="));
         assertFalse("The frame's page fetches no script", wrapped.data.contains("<script src"));
+        // #246: the picture sat high with a strip under it, so the page fits Facebook's video box to the player once the
+        // frame loads and again every half second.
+        assertTrue(wrapped.data.contains("addEventListener('load',hushFit);setInterval(hushFit,500);"));
+        assertTrue(wrapped.data.contains("e.style.setProperty('height','100vh','important')"));
 
         LinkPlayerSheet tiktok = open("https://www.tiktok.com/@someone/video/7312345678901234567");
         assertEquals("https://www.tiktok.com/embed/v2/7312345678901234567", shadowOf(tiktok.frame).getLastLoadedUrl());
