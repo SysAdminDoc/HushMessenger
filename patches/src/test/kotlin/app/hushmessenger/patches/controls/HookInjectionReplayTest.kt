@@ -42,8 +42,10 @@ class HookInjectionReplayTest {
                     }
                     // Chat bubbles also flips the extension's capability method, which isn't in a stock APK.
                     if (key == "bubbles") {
+                        val keyboard = methods.getValue(BUBBLE_KEYBOARD).single().also { it.validateBubbleKeyboard() }
                         injectNativeBubbles(methods.getValue("bubbles").single(), methods.getValue("bubble_mode").single(),
                             nativeBubbleRoutesMethod(), true)
+                        keyboard.injectBubbleKeyboard()
                     } else {
                         injectControl(key, methods)
                     }

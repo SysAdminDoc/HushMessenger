@@ -23,9 +23,10 @@ internal object ExpectedTotals {
      * or voice clip the in-app address a picture gets (#239), and three add Select all to the bar you get while picking
      * chats: the selection broadcast, the bar's button list and its tap handler (#207), and four add Pick more to the
      * Unsend dialog: its params, its middle button, and the unsend's success and failure (#207), and one answers the
-     * games gate a video call asks before it offers games (#265).
+     * games gate a video call asks before it offers games (#265), and one hands the keyboard check a bubble's own
+     * height (#249).
      */
-    const val HOOKS_588 = 374
+    const val HOOKS_588 = 375
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 342
+    const val DISCOVERY_FIXTURE_HOOKS = 343
 }

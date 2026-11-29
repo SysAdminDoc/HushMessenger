@@ -215,7 +215,7 @@ public class CompatReport {
         PATCHES.put("Hide event prompts", List.of("event_prompts"));
         PATCHES.put("Hide typing indicator", List.of("typing", "typing_mailbox"));
         PATCHES.put("Open web links externally", List.of("browser"));
-        PATCHES.put("Allow chat bubbles", List.of("bubbles", "bubble_mode"));
+        PATCHES.put("Allow chat bubbles", List.of("bubbles", "bubble_mode", "bubble_keyboard"));
         PATCHES.put("Use system emoji", List.of("emoji_typeface"));
         PATCHES.put("Send photos at original quality", List.of("original_photo"));
         PATCHES.put("Send videos without re-encoding", List.of("original_video"));

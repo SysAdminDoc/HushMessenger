@@ -510,6 +510,73 @@ final class Extras {
         return found;
     }
 
+    static final String BUBBLE_KEYBOARD_THREAD = "SoftInputDetectorNoDi";
+    static final String BUBBLE_KEYBOARD_FRAME = "Landroid/view/View;->getWindowVisibleDisplayFrame(Landroid/graphics/Rect;)V";
+
+    /**
+     * BubbleKeyboard.kt's bubbleKeyboardSite: a static (View, its own class, I, Z)V method with one two-register frame
+     * call, then one own static (Context)I call whose move-result is added to that rect's top straight away, with the
+     * view and rect unwritten in between, every register in four bits, no switch, and nothing branching onto the top read.
+     */
+    static boolean isBubbleKeyboardSite(Method method) {
+        if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) || !"V".equals(method.getReturnType()) || method.getImplementation() == null) return false;
+        String owner = method.getDefiningClass();
+        if (!method.getParameterTypes().stream().map(CharSequence::toString).toList().equals(List.of("Landroid/view/View;", owner, "I", "Z"))) return false;
+        var code = instructions(method);
+        int frame = -1;
+        for (int i = 0; i < code.size(); i++) {
+            var opcode = code.get(i).getOpcode();
+            if (opcode == Opcode.PACKED_SWITCH || opcode == Opcode.SPARSE_SWITCH) return false;
+            if (opcode == Opcode.INVOKE_VIRTUAL && BUBBLE_KEYBOARD_FRAME.equals(ref(code.get(i)))) {
+                if (frame >= 0) return false;
+                frame = i;
+            }
+        }
+        if (frame < 0 || !(code.get(frame) instanceof FiveRegisterInstruction frameCall) || frameCall.getRegisterCount() != 2) return false;
+        int view = frameCall.getRegisterC(), rect = frameCall.getRegisterD();
+        int height = -1;
+        for (int i = frame + 1; i < code.size() - 3; i++) {
+            if (code.get(i).getOpcode() == Opcode.INVOKE_STATIC && ((ReferenceInstruction) code.get(i)).getReference() instanceof MethodReference call &&
+                owner.equals(call.getDefiningClass()) && "I".equals(call.getReturnType()) &&
+                call.getParameterTypes().stream().map(CharSequence::toString).toList().equals(List.of("Landroid/content/Context;"))) {
+                if (height >= 0) return false;
+                height = i;
+            }
+        }
+        if (height < 0 || code.get(height + 1).getOpcode() != Opcode.MOVE_RESULT) return false;
+        int result = ((OneRegisterInstruction) code.get(height + 1)).getRegisterA();
+        var top = code.get(height + 2);
+        if (top.getOpcode() != Opcode.IGET || !"Landroid/graphics/Rect;->top:I".equals(ref(top)) || ((TwoRegisterInstruction) top).getRegisterB() != rect) return false;
+        var sum = code.get(height + 3);
+        if (sum.getOpcode() != Opcode.ADD_INT_2ADDR || ((TwoRegisterInstruction) sum).getRegisterB() != result ||
+            ((TwoRegisterInstruction) sum).getRegisterA() != ((TwoRegisterInstruction) top).getRegisterA()) return false;
+        for (int i = frame + 1; i < height + 2; i++) if (TopBar.writesRegister(code.get(i), view) || TopBar.writesRegister(code.get(i), rect)) return false;
+        if (Math.max(view, Math.max(rect, result)) > 15) return false;
+        int[] addresses = new int[code.size() + 1];
+        for (int i = 0; i < code.size(); i++) addresses[i + 1] = addresses[i] + code.get(i).getCodeUnits();
+        for (int i = 0; i < code.size(); i++) {
+            if (code.get(i) instanceof OffsetInstruction jump && addresses[i] + jump.getCodeOffset() == addresses[height + 2]) return false;
+        }
+        return true;
+    }
+
+    /** bubble_keyboard: the keyboard detector's measure step. Mirrors findBubbleKeyboard in BubbleKeyboard.kt. */
+    static List<Method> bubbleKeyboard(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            boolean thread = false;
+            for (var method : cls.getMethods()) {
+                if (method.getImplementation() == null) continue;
+                for (var instruction : method.getImplementation().getInstructions()) {
+                    if (instruction.getOpcode() == Opcode.CONST_STRING && ((ReferenceInstruction) instruction).getReference() instanceof StringReference text &&
+                        BUBBLE_KEYBOARD_THREAD.equals(text.getString())) thread = true;
+                }
+            }
+            if (thread) for (var method : cls.getMethods()) if (isBubbleKeyboardSite(method)) found.add(method);
+        }
+        return found;
+    }
+
     static final String OVERLAY_CONFIG_HOLDER = "Lcom/facebook/rsys/overlayconfigmanager/OverlayConfigManagerHolder;";
     static final String WEBRTC_AUDIO_TRACK = "Lorg/webrtc/voiceengine/WebRtcAudioTrack;";
     static final String WEBRTC_AUDIO_RECORD = "Lorg/webrtc/voiceengine/WebRtcAudioRecord;";

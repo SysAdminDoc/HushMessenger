@@ -341,6 +341,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(UNREAD_BADGE).addAll(findUnreadBadge(classes))
     found.getValue(CONFIRM_STRANGERS).addAll(findConfirmStrangers(classes))
     found.getValue(HIDE_CALL_GAMES).addAll(findCallGames(classes))
+    found.getValue(BUBBLE_KEYBOARD).addAll(findBubbleKeyboard(classes))
     val (selectState, selectBar, selectClick) = findSelectAllChats(classes)
     found.getValue(SELECT_ALL_STATE).addAll(selectState)
     found.getValue(SELECT_ALL_BAR).addAll(selectBar)

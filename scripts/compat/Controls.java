@@ -821,6 +821,7 @@ final class Controls {
         found.get("unread_badge").addAll(unreadBadge(classes));
         found.get("confirm_strangers").addAll(confirmStrangers(classes));
         found.get("hide_call_games").addAll(callGames(classes));
+        found.get("bubble_keyboard").addAll(bubbleKeyboard(classes));
         for (var selectAll : selectAllChats(classes).entrySet()) found.get(selectAll.getKey()).addAll(selectAll.getValue());
         return found;
     }
