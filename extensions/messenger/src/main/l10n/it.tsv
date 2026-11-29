@@ -245,6 +245,30 @@ special_contacts_offline_at	Offline: %1$s, ultima attività %2$s
 special_contacts_typing	Sta scrivendo: %s
 special_contacts_since	La segui da: %s
 special_contacts_renamed	%1$s: nome cambiato in %2$s
+scheduled_messages_row	Programma un messaggio
+scheduled_messages_to	A %1$s. HushMessenger lo invia da questo telefono all'ora che scegli, quindi tieni il telefono acceso.
+scheduled_messages_hint	Messaggio
+scheduled_messages_day	Giorno: %1$s
+scheduled_messages_time	Ora: %1$s
+scheduled_messages_close	Annulla
+scheduled_messages_schedule	Programma
+scheduled_messages_saved	Programmato per %1$s
+scheduled_messages_no_text	Prima scrivi un messaggio
+scheduled_messages_too_soon	Scegli un'ora almeno tra un minuto
+scheduled_messages_full	Possono aspettare fino a 50 messaggi
+scheduled_messages_failed	Impossibile programmarlo. Riprova.
+scheduled_messages_cancel_failed	Impossibile cambiarlo. Riprova.
+scheduled_messages_canceled	Messaggio programmato annullato
+scheduled_messages_removed	Tolto dall'elenco
+scheduled_messages_none	I messaggi che programmi compaiono qui. Tieni premuta una chat e tocca Programma un messaggio.
+scheduled_messages_at	Invio: %1$s
+scheduled_messages_missed	Non inviato. Era previsto per %1$s.
+scheduled_messages_cancel	Annulla
+scheduled_messages_remove	Rimuovi
+scheduled_messages_exact	Consenti orario esatto
+scheduled_messages_exact_help	Android può inviarli con qualche minuto di ritardo finché non consenti Sveglie e promemoria per Messenger.
+scheduled_messages_exact_missing	Consentilo nelle impostazioni app di Android
+scheduled_messages_unsupported	Questa versione di Messenger non può ancora inviarli. La tua scelta è salvata.
 message_actions_sent	Messaggi che hai inviato
 message_actions_got	Messaggi che hai ricevuto
 message_actions_empty_sent	Tieni premuto un messaggio che hai inviato e le sue azioni compaiono qui.
@@ -933,6 +957,8 @@ hidden_chats.title	Nascondi le chat scelte
 hidden_chats.description	Aggiunge Nascondi dall'elenco delle chat al menu che compare quando tieni premuta una chat. Una chat nascosta resta fuori dall'elenco quando arrivano nuovi messaggi, e la ricerca la trova ancora. Il nascondere resta su questo telefono, e puoi mostrare di nuovo le chat nelle impostazioni di HushMessenger. Non ferma le notifiche, quindi per quello silenzia la chat in Messenger.
 special_contacts.title	Contatti speciali
 special_contacts.description	Aggiunge Segui questa persona al menu che compare quando tieni premuta una chat con una persona. HushMessenger tiene poi una cronologia di quando si connette, si disconnette, ti scrive e cambia nome, da quello che Messenger ti mostra già. La cronologia resta su questo telefono, e puoi leggerla nelle impostazioni di HushMessenger.
+scheduled_messages.title	Messaggi programmati
+scheduled_messages.description	Aggiunge Programma un messaggio al menu che compare tenendo premuta una chat. Scrivi il messaggio e scegli giorno e ora, e HushMessenger lo invia da questo telefono in quel momento, con la risposta dalle notifiche di Messenger stesso, quindi funziona anche nelle chat crittografate. Il telefono deve essere acceso, e puoi vedere o annullare quelli in attesa nelle impostazioni di HushMessenger.
 chat_menu_items.title	Nascondi voci del menu della chat
 chat_menu_items.description	Nasconde le voci che scegli dal menu che compare quando tieni premuta una chat nell'elenco. Tieni premuta una chat qualsiasi una volta e le voci di quel menu compaiono sotto questo interruttore, pronte da scegliere.
 profile_menu_items.title	Nascondi voci del menu del profilo

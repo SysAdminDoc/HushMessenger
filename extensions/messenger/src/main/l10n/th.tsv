@@ -245,6 +245,30 @@ special_contacts_offline_at	ออฟไลน์เมื่อ %1$s ใช้�
 special_contacts_typing	กำลังพิมพ์เมื่อ %s
 special_contacts_since	ติดตามตั้งแต่ %s
 special_contacts_renamed	เปลี่ยนชื่อเป็น %2$s เมื่อ %1$s
+scheduled_messages_row	ตั้งเวลาส่งข้อความ
+scheduled_messages_to	ถึง %1$s HushMessenger จะส่งจากโทรศัพท์เครื่องนี้ตามเวลาที่คุณเลือก จึงต้องเปิดโทรศัพท์ไว้
+scheduled_messages_hint	ข้อความ
+scheduled_messages_day	วัน: %1$s
+scheduled_messages_time	เวลา: %1$s
+scheduled_messages_close	ยกเลิก
+scheduled_messages_schedule	ตั้งเวลา
+scheduled_messages_saved	ตั้งเวลาไว้ %1$s
+scheduled_messages_no_text	เขียนข้อความก่อน
+scheduled_messages_too_soon	เลือกเวลาที่ห่างจากตอนนี้อย่างน้อยหนึ่งนาที
+scheduled_messages_full	รอส่งได้สูงสุด 50 ข้อความ
+scheduled_messages_failed	ตั้งเวลาไม่ได้ ลองอีกครั้ง
+scheduled_messages_cancel_failed	เปลี่ยนไม่ได้ ลองอีกครั้ง
+scheduled_messages_canceled	ยกเลิกข้อความที่ตั้งเวลาไว้แล้ว
+scheduled_messages_removed	นำออกจากรายการแล้ว
+scheduled_messages_none	ข้อความที่คุณตั้งเวลาจะแสดงที่นี่ กดค้างที่แชทแล้วแตะ "ตั้งเวลาส่งข้อความ"
+scheduled_messages_at	ส่ง %1$s
+scheduled_messages_missed	ยังไม่ได้ส่ง กำหนดส่งคือ %1$s
+scheduled_messages_cancel	ยกเลิก
+scheduled_messages_remove	นำออก
+scheduled_messages_exact	อนุญาตเวลาที่แน่นอน
+scheduled_messages_exact_help	Android อาจส่งช้าไปสองสามนาที จนกว่าคุณจะอนุญาต "การปลุกและการช่วยเตือน" ให้ Messenger
+scheduled_messages_exact_missing	อนุญาตในการตั้งค่าแอปของ Android
+scheduled_messages_unsupported	Messenger เวอร์ชันนี้ยังส่งไม่ได้ ตัวเลือกของคุณได้รับการบันทึกแล้ว
 message_actions_sent	ข้อความที่คุณส่ง
 message_actions_got	ข้อความที่คุณได้รับ
 message_actions_empty_sent	กดค้างที่ข้อความที่คุณส่ง แล้วการดำเนินการของข้อความจะแสดงขึ้นที่นี่
@@ -933,6 +957,8 @@ hidden_chats.title	ซ่อนแชทที่เลือก
 hidden_chats.description	เพิ่มตัวเลือก "ซ่อนจากรายการแชท" ในเมนูกดค้างที่แชท แชทที่ซ่อนไว้จะไม่แสดงในรายการแม้จะมีข้อความใหม่เข้ามา แต่ยังคงค้นหาเจอและสามารถยกเลิกการซ่อนได้ในการตั้งค่า HushMessenger การซ่อนจะมีผลเฉพาะในเครื่องนี้และไม่ได้ปิดเสียงแจ้งเตือน (ทดลอง)
 special_contacts.title	รายชื่อพิเศษ
 special_contacts.description	เพิ่มตัวเลือก "ติดตามคนนี้" ในเมนูกดค้างที่แชทกับคนคนเดียว จากนั้น HushMessenger จะเก็บประวัติว่าเขาออนไลน์ ออฟไลน์ พิมพ์ถึงคุณ และเปลี่ยนชื่อเมื่อไร จากสิ่งที่ Messenger แสดงให้คุณเห็นอยู่แล้ว ประวัติจะเก็บไว้ในเครื่องนี้เท่านั้น และคุณอ่านได้ในการตั้งค่า HushMessenger
+scheduled_messages.title	ข้อความที่ตั้งเวลาไว้
+scheduled_messages.description	เพิ่ม "ตั้งเวลาส่งข้อความ" ในเมนูที่แสดงเมื่อคุณกดค้างที่แชท เขียนข้อความแล้วเลือกวันและเวลา HushMessenger จะส่งจากโทรศัพท์เครื่องนี้ตามเวลานั้นผ่านการตอบกลับจากการแจ้งเตือนของ Messenger เอง แชทที่เข้ารหัสจึงใช้ได้ด้วย โทรศัพท์ต้องเปิดอยู่ และคุณดูหรือยกเลิกข้อความที่รออยู่ได้ในการตั้งค่า HushMessenger
 chat_menu_items.title	ซ่อนรายการเมนูของแชท
 chat_menu_items.description	กดค้างที่แชทใดก็ได้หนึ่งครั้ง จากนั้นเลือกรายการเมนูที่ต้องการซ่อนที่นี่ โดย Messenger จะคงไว้อย่างน้อยหนึ่งรายการเสมอ (ทดลอง)
 profile_menu_items.title	ซ่อนรายการเมนูโปรไฟล์

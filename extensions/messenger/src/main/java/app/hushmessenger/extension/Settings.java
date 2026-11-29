@@ -1,6 +1,7 @@
 package app.hushmessenger.extension;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -78,6 +79,8 @@ public final class Settings {
             if (installed.contains(MessageLog.KEY)) MessageLog.scheduleExpiry();
             // Only when the installed list was read for sure, so a failed read can't cost a log the control still has.
             else if (listed && !preview) MessageLog.dropLeftovers(appContext);
+            // The alarm for a scheduled message, again after Messenger was force stopped, which takes it away.
+            if (installed.contains(ScheduledMessages.KEY)) ScheduledMessages.armLater(appContext);
         }
     }
 
@@ -1893,6 +1896,8 @@ public final class Settings {
             return context == null || LocalSearchActivity.present(context);
         }
         if ("hide_menu_row".equals(key)) return menuRowCanHide();
+        // A Messenger whose notification reply the patch couldn't find has nothing to send with.
+        if (ScheduledMessages.KEY.equals(key)) return ScheduledMessages.ready();
         if (HIDE_ICON_SHORTCUTS.equals(key) || HIDE_LOGO_PRESS.equals(key)) return anotherWayIn(key);
         // Android 9 lets no app add to the shared Recordings or Music folders without the storage permission.
         if (VoiceMessages.KEY.equals(key) || SaveVoiceMenu.KEY.equals(key) || CallRecording.KEY.equals(key)) return Build.VERSION.SDK_INT >= 29;
@@ -3198,6 +3203,19 @@ public final class Settings {
 
     /** Replaced to return true when the two methods above were filled in. */
     public static boolean autoReplyPictures() {
+        return false;
+    }
+
+    /**
+     * Replaced by the Scheduled messages patch (#275) with the notification reply service's own reply: sends [text] to the
+     * chat [reply] names in its thread key extra and returns Messenger's send future. Null means nothing was sent.
+     */
+    public static Object scheduledSendText(Context context, Intent reply, String text) {
+        return null;
+    }
+
+    /** Replaced to return true when the method above was filled in. */
+    public static boolean scheduledSends() {
         return false;
     }
 

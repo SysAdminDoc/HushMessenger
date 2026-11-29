@@ -245,6 +245,30 @@ special_contacts_offline_at	%1$s 離線，最後活動時間 %2$s
 special_contacts_typing	%s 正在輸入
 special_contacts_since	自 %s 開始追蹤
 special_contacts_renamed	%1$s 將名稱改為 %2$s
+scheduled_messages_row	排定訊息
+scheduled_messages_to	傳給 %1$s。HushMessenger 會在你選的時間從這支手機傳送，所以請讓手機保持開機。
+scheduled_messages_hint	訊息
+scheduled_messages_day	日期：%1$s
+scheduled_messages_time	時間：%1$s
+scheduled_messages_close	取消
+scheduled_messages_schedule	排定
+scheduled_messages_saved	已排定於 %1$s 傳送
+scheduled_messages_no_text	請先輸入訊息
+scheduled_messages_too_soon	請選擇至少一分鐘後的時間
+scheduled_messages_full	最多可有 50 則訊息等待傳送
+scheduled_messages_failed	無法排定，請再試一次。
+scheduled_messages_cancel_failed	無法變更，請再試一次。
+scheduled_messages_canceled	已取消排定的訊息
+scheduled_messages_removed	已從清單移除
+scheduled_messages_none	你排定的訊息會顯示在這裡。長按聊天室，然後點選「排定訊息」。
+scheduled_messages_at	傳送時間：%1$s
+scheduled_messages_missed	未傳送。原定時間是 %1$s。
+scheduled_messages_cancel	取消
+scheduled_messages_remove	移除
+scheduled_messages_exact	允許準時傳送
+scheduled_messages_exact_help	在你為 Messenger 允許「鬧鐘與提醒」之前，Android 可能會晚幾分鐘才傳送。
+scheduled_messages_exact_missing	請在 Android 的應用程式設定中允許
+scheduled_messages_unsupported	這個 Messenger 版本還無法傳送。你的選擇已儲存。
 message_actions_sent	你傳送的訊息
 message_actions_got	你收到的訊息
 message_actions_empty_sent	按住一則你傳送的訊息，它的動作就會顯示在這裡。
@@ -933,6 +957,8 @@ hidden_chats.title	隱藏選定的聊天室
 hidden_chats.description	在長按聊天室所顯示的選單中加入「從聊天清單隱藏」。隱藏的聊天室在收到新訊息時不會回到聊天清單，搜尋仍然找得到。隱藏只保存在這支手機上，你可以在 HushMessenger 設定中取消隱藏。這不會停止通知，如需停止請在 Messenger 中將聊天室設為靜音。
 special_contacts.title	特別聯絡人
 special_contacts.description	在長按與單一對象的聊天室所顯示的選單中加入「追蹤這個人」。HushMessenger 會根據 Messenger 原本就顯示給你的資訊，記錄對方何時上線、離線、正在對你輸入及更改名稱。紀錄只保存在這支手機上，你可以在 HushMessenger 設定中查看。
+scheduled_messages.title	排定的訊息
+scheduled_messages.description	在長按聊天室所顯示的選單中加入「排定訊息」。寫好訊息並選擇日期和時間，HushMessenger 就會在那時透過 Messenger 本身的通知回覆功能從這支手機傳送，因此加密聊天室也能使用。手機必須保持開機，你可以在 HushMessenger 設定中查看或取消等待中的訊息。
 chat_menu_items.title	隱藏聊天室選單項目
 chat_menu_items.description	從長按聊天清單中的聊天室所顯示的選單裡，隱藏你選擇的項目。先按住任一聊天室一次，該選單的項目就會顯示在這個開關下方供你選擇。
 profile_menu_items.title	隱藏個人檔案選單項目

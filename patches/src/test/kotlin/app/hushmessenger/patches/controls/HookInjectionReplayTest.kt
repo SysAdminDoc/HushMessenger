@@ -75,6 +75,11 @@ class HookInjectionReplayTest {
                         autoReplySendBuilder(autoReplySendStub(), recipe)
                         autoReplyPicturesFlag(autoReplyPicturesStub())
                     }
+                    // Scheduled messages also builds the extension's send from this build's notification reply.
+                    if (key == SCHEDULED_MESSAGES) {
+                        scheduledSendBuilder(scheduledSendStub(), scheduledSendRecipe ?: error("no scheduled send recipe"))
+                        scheduledSendsFlag(scheduledSendsStub())
+                    }
                     // Keep the search bar also fills the extension's flag check with this build's own.
                     if (key == INBOX_SEARCH_BAR) {
                         searchIconReader(searchIconStub(), searchIconCheck(discovered.getValue(INBOX_SEARCH_BAR)) { type -> classes.firstOrNull { it.type == type } })

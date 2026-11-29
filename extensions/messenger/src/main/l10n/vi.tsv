@@ -245,6 +245,30 @@ special_contacts_offline_at	Ngoại tuyến lúc %1$s, hoạt động lần cu�
 special_contacts_typing	Đang nhập lúc %s
 special_contacts_since	Theo dõi từ %s
 special_contacts_renamed	Đổi tên thành %2$s lúc %1$s
+scheduled_messages_row	Hẹn giờ gửi tin
+scheduled_messages_to	Gửi tới %1$s. HushMessenger gửi tin từ điện thoại này vào lúc bạn chọn, nên hãy để điện thoại bật.
+scheduled_messages_hint	Tin nhắn
+scheduled_messages_day	Ngày: %1$s
+scheduled_messages_time	Giờ: %1$s
+scheduled_messages_close	Hủy
+scheduled_messages_schedule	Hẹn giờ
+scheduled_messages_saved	Đã hẹn lúc %1$s
+scheduled_messages_no_text	Hãy viết tin nhắn trước
+scheduled_messages_too_soon	Hãy chọn giờ cách bây giờ ít nhất một phút
+scheduled_messages_full	Tối đa 50 tin có thể chờ gửi
+scheduled_messages_failed	Không hẹn được. Hãy thử lại.
+scheduled_messages_cancel_failed	Không đổi được. Hãy thử lại.
+scheduled_messages_canceled	Đã hủy tin hẹn giờ
+scheduled_messages_removed	Đã xóa khỏi danh sách
+scheduled_messages_none	Tin bạn hẹn giờ sẽ hiện ở đây. Nhấn giữ một phòng chat rồi chọn Hẹn giờ gửi tin.
+scheduled_messages_at	Gửi lúc %1$s
+scheduled_messages_missed	Chưa gửi. Lẽ ra gửi lúc %1$s.
+scheduled_messages_cancel	Hủy
+scheduled_messages_remove	Xóa
+scheduled_messages_exact	Cho phép đúng giờ
+scheduled_messages_exact_help	Android có thể gửi trễ vài phút cho đến khi bạn cho phép Chuông báo và lời nhắc cho Messenger.
+scheduled_messages_exact_missing	Hãy cho phép trong cài đặt ứng dụng Android
+scheduled_messages_unsupported	Phiên bản Messenger này chưa gửi được. Lựa chọn của bạn đã được lưu.
 message_actions_sent	Tin nhắn bạn gửi
 message_actions_got	Tin nhắn bạn nhận
 message_actions_empty_sent	Nhấn giữ một tin nhắn bạn gửi, các thao tác của nó sẽ hiện ở đây.
@@ -933,6 +957,8 @@ hidden_chats.title	Ẩn các phòng chat đã chọn
 hidden_chats.description	Thêm mục Ẩn khỏi danh sách trò chuyện vào menu hiển thị khi nhấn giữ phòng chat. Phòng chat đã ẩn sẽ không hiện lại trong danh sách trò chuyện khi có tin nhắn mới, và vẫn tìm thấy được bằng tìm kiếm. Việc ẩn chỉ lưu trên điện thoại này, và bạn có thể bỏ ẩn trong cài đặt HushMessenger. Tính năng này không tắt thông báo, nên hãy tắt thông báo phòng chat trong Messenger nếu cần.
 special_contacts.title	Liên hệ đặc biệt
 special_contacts.description	Thêm mục Theo dõi người này vào menu hiển thị khi nhấn giữ phòng chat với một người. Sau đó HushMessenger lưu lịch sử khi người đó trực tuyến, ngoại tuyến, nhập tin cho bạn và đổi tên, dựa trên những gì Messenger vốn đã hiển thị cho bạn. Lịch sử chỉ lưu trên điện thoại này, và bạn có thể xem trong cài đặt HushMessenger.
+scheduled_messages.title	Tin nhắn hẹn giờ
+scheduled_messages.description	Thêm Hẹn giờ gửi tin vào menu hiện ra khi bạn nhấn giữ một phòng chat. Viết tin, chọn ngày và giờ, rồi HushMessenger sẽ gửi tin từ điện thoại này vào lúc đó qua tính năng trả lời từ thông báo của chính Messenger, nên cả phòng chat mã hóa cũng dùng được. Điện thoại phải bật, và bạn có thể xem hoặc hủy các tin đang chờ trong cài đặt HushMessenger.
 chat_menu_items.title	Ẩn mục trong menu phòng chat
 chat_menu_items.description	Ẩn các mục bạn chọn khỏi menu hiện ra khi nhấn giữ một phòng chat trong danh sách trò chuyện. Nhấn giữ một phòng chat bất kỳ một lần, các mục của menu đó sẽ hiện bên dưới công tắc này để bạn chọn.
 profile_menu_items.title	Ẩn mục trong menu hồ sơ

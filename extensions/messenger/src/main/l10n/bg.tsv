@@ -245,6 +245,30 @@ special_contacts_offline_at	Офлайн в %1$s, последна активн�
 special_contacts_typing	Пише в %s
 special_contacts_since	Проследява се от %s
 special_contacts_renamed	Името е сменено на %2$s в %1$s
+scheduled_messages_row	Насрочи съобщение
+scheduled_messages_to	До %1$s. HushMessenger го изпраща от този телефон в избрания от вас час, затова оставете телефона включен.
+scheduled_messages_hint	Съобщение
+scheduled_messages_day	Ден: %1$s
+scheduled_messages_time	Час: %1$s
+scheduled_messages_close	Отказ
+scheduled_messages_schedule	Насрочи
+scheduled_messages_saved	Насрочено за %1$s
+scheduled_messages_no_text	Първо напишете съобщение
+scheduled_messages_too_soon	Изберете час поне минута по-късно
+scheduled_messages_full	Могат да чакат до 50 съобщения
+scheduled_messages_failed	Не можа да се насрочи. Опитайте пак.
+scheduled_messages_cancel_failed	Промяната не успя. Опитайте отново.
+scheduled_messages_canceled	Насроченото съобщение е отменено
+scheduled_messages_removed	Премахнато от списъка
+scheduled_messages_none	Насрочените от вас съобщения се показват тук. Докоснете и задръжте чат и докоснете Насрочи съобщение.
+scheduled_messages_at	Изпраща се: %1$s
+scheduled_messages_missed	Не е изпратено. Трябваше да тръгне: %1$s.
+scheduled_messages_cancel	Отмени
+scheduled_messages_remove	Премахни
+scheduled_messages_exact	Разреши точен час
+scheduled_messages_exact_help	Android може да ги изпраща с няколко минути закъснение, докато не разрешите Будилници и напомняния за Messenger.
+scheduled_messages_exact_missing	Разрешете го в настройките за приложения на Android
+scheduled_messages_unsupported	Тази версия на Messenger още не може да ги изпраща. Изборът ви е запазен.
 message_actions_sent	Изпратени от вас съобщения
 message_actions_got	Получени съобщения
 message_actions_empty_sent	Докоснете и задръжте съобщение, което сте изпратили, и действията му ще се появят тук.
@@ -933,6 +957,8 @@ hidden_chats.title	Скриване на избрани чатове
 hidden_chats.description	Добавя Скриване от списъка с чатове в менюто, което се отваря, когато докоснете и задържите чат. Скритият чат остава извън списъка с чатове, когато пристигат нови съобщения, а търсенето пак го намира. Скриването важи само за този телефон, а можете да покажете чатовете отново в настройките на HushMessenger. Това не спира известията, затова за тях заглушете чата в Messenger.
 special_contacts.title	Специални контакти
 special_contacts.description	Добавя Проследяване на човека в менюто, което се отваря, когато докоснете и задържите чат с един човек. След това HushMessenger пази история кога човекът влиза онлайн, излиза офлайн, пише ви и сменя името си, от това, което Messenger вече ви показва. Историята остава на този телефон и можете да я прочетете в настройките на HushMessenger.
+scheduled_messages.title	Насрочени съобщения
+scheduled_messages.description	Добавя Насрочи съобщение в менюто, което се отваря, когато докоснете и задържите чат. Напишете съобщението и изберете ден и час, и HushMessenger го изпраща от този телефон тогава чрез собствения отговор от известие на Messenger, така че работи и в шифровани чатове. Телефонът трябва да е включен, а можете да видите или отмените чакащите в настройките на HushMessenger.
 chat_menu_items.title	Скриване на елементи от менюто на чата
 chat_menu_items.description	Скрива избраните от вас елементи от менюто, което се отваря, когато докоснете и задържите чат в списъка с чатове. Докоснете и задръжте веднъж който и да е чат и елементите на това меню ще се появят под този превключвател, за да ги изберете.
 profile_menu_items.title	Скриване на редове от менюто на профила

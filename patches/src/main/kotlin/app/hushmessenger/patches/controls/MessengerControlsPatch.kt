@@ -127,6 +127,7 @@ internal val settingsExtension = patch(description = "Load HushMessenger runtime
         unsendMoreRecipe = null
         selectAllRecipe = null
         autoReplyPictureRecipe = null
+        scheduledSendRecipe = null
         galleryRoute = null
         galleryChatRoute = null
         pasteRoute = null
@@ -551,6 +552,16 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                     mutableClassDefBy(original.definingClass).methods.single { it.hookId() == original.hookId() }
                 }
             }
+            // #275: built before the first edit, so a changed stub stops the patch with Messenger untouched. Without a
+            // recipe the stubs stay as shipped and settings show the switch as unavailable.
+            val scheduledHost = if (key == SCHEDULED_MESSAGES) mutableClassDefBy(SETTINGS) else null
+            val scheduledSends = scheduledHost?.let { host ->
+                fun stub(id: String) = host.methods.singleOrNull { it.hookId() == id }
+                    ?: throw PatchException("Messenger controls: the scheduled send's extension stub is missing")
+                val recipe = scheduledSendRecipe
+                if (recipe == null) emptyList() else listOf(stub(SCHEDULED_SEND_TEXT).let { it to scheduledSendBuilder(it, recipe) },
+                    stub(SCHEDULED_SENDS).let { it to scheduledSendsFlag(it) })
+            }.orEmpty()
             if (key == COMMUNITY_INBOX) {
                 val contract = communityInboxContract ?: throw PatchException("Messenger controls: the native community inbox route is missing")
                 val host = mutableClassDefBy(HOST_SCREENS)
@@ -749,6 +760,15 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 if (emojiFontHolder != null && likeSnippet == null) java.util.logging.Logger.getLogger("").warning(
                     "Use system emoji: this Messenger builds its chat list snippet differently, so a Like there can still show as a box until Messenger's emoji font loads")
             }
+            // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
+            for ((old, new) in scheduledSends) {
+                scheduledHost!!.methods.remove(old)
+                scheduledHost.directMethods.remove(old)
+                scheduledHost.methods.add(new)
+                scheduledHost.directMethods.add(new)
+            }
+            if (scheduledHost != null && scheduledSends.isEmpty()) java.util.logging.Logger.getLogger("").warning(
+                "Scheduled messages: this Messenger's notification reply doesn't match the tested build, so the switch shows as unavailable in HushMessenger settings")
             recordControl(key)
             applied = true
         }
@@ -801,6 +821,9 @@ val previewTapsPatch = controlPatch("chat_preview_taps", "Keep taps in the chat 
 val pinMoreChatsPatch = controlPatch("pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "Chat menu", PINNED_CHATS, PIN_ROWS, PIN_ASK, PIN_DROP, PIN_FULL, PIN_LIST)
 @Suppress("unused")
 val hideChosenChatsPatch = controlPatch("hidden_chats", "Hide chosen chats", "Adds Hide from chat list to the menu you get when you press and hold a chat. A hidden chat stays off your chat list when new messages come in, and search still finds it. Hiding stays on this phone, and you can unhide chats in HushMessenger settings. It doesn't stop notifications, so mute the chat in Messenger for that.", "Chat menu", HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
+@Suppress("unused")
+val scheduledMessagesPatch = controlPatch("scheduled_messages", "Scheduled messages", "Adds Schedule a message to the menu you get when you press and hold a chat. Write the message and pick a day and time, and HushMessenger sends it from this phone then, through Messenger's own notification reply, so encrypted chats work too. The phone has to be on, and you can see or cancel what's waiting in HushMessenger settings.", "Chat menu", HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP,
+    manifest = { addScheduledSends() })
 @Suppress("unused")
 val specialContactsPatch = controlPatch("special_contacts", "Special contacts", "Adds Track this person to the menu you get when you press and hold a chat with one person. HushMessenger then keeps a history of when they come online, go offline, type to you and change their name, from what Messenger already shows you. The history stays on this phone, and you can read it in HushMessenger settings.", "Chat menu", SPECIAL_CONTACTS, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
 @Suppress("unused")

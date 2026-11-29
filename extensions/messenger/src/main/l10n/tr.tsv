@@ -245,6 +245,30 @@ special_contacts_offline_at	Çevrimdışı: %1$s, son etkin %2$s
 special_contacts_typing	Yazıyor: %s
 special_contacts_since	Takip başlangıcı: %s
 special_contacts_renamed	Adını %2$s olarak değiştirdi: %1$s
+scheduled_messages_row	Mesaj planla
+scheduled_messages_to	Alıcı: %1$s. HushMessenger mesajı seçtiğin saatte bu telefondan gönderir, bu yüzden telefonu açık tut.
+scheduled_messages_hint	Mesaj
+scheduled_messages_day	Gün: %1$s
+scheduled_messages_time	Saat: %1$s
+scheduled_messages_close	İptal
+scheduled_messages_schedule	Planla
+scheduled_messages_saved	%1$s için planlandı
+scheduled_messages_no_text	Önce bir mesaj yaz
+scheduled_messages_too_soon	En az bir dakika sonrası için bir saat seç
+scheduled_messages_full	En fazla 50 mesaj bekleyebilir
+scheduled_messages_failed	Planlanamadı. Tekrar dene.
+scheduled_messages_cancel_failed	Bu değiştirilemedi. Tekrar dene.
+scheduled_messages_canceled	Planlanan mesaj iptal edildi
+scheduled_messages_removed	Listeden kaldırıldı
+scheduled_messages_none	Planladığın mesajlar burada görünür. Bir sohbete basılı tut ve Mesaj planla'ya dokun.
+scheduled_messages_at	Gönderim: %1$s
+scheduled_messages_missed	Gönderilmedi. Zamanı %1$s idi.
+scheduled_messages_cancel	İptal et
+scheduled_messages_remove	Kaldır
+scheduled_messages_exact	Tam zamanlamaya izin ver
+scheduled_messages_exact_help	Messenger için Alarmlar ve hatırlatıcılar izni verilene kadar Android bunları birkaç dakika geç gönderebilir.
+scheduled_messages_exact_missing	Android uygulama ayarlarından izin ver
+scheduled_messages_unsupported	Bu Messenger sürümü bunları henüz gönderemiyor. Seçimin kaydedildi.
 message_actions_sent	Gönderdiğin mesajlar
 message_actions_got	Aldığın mesajlar
 message_actions_empty_sent	Gönderdiğin bir mesaja basılı tuttuğunda işlemleri burada görünür.
@@ -933,6 +957,8 @@ hidden_chats.title	Seçilen sohbetleri gizle
 hidden_chats.description	Bir sohbete basılı tuttuğunda açılan menüye Sohbet listesinden gizle seçeneğini ekler. Gizlenen bir sohbet yeni mesaj gelse de sohbet listende görünmez ve arama onu yine bulur. Gizleme bu telefonda kalır ve gizlemeyi HushMessenger ayarlarından kaldırabilirsin. Bildirimleri durdurmaz, bunun için sohbeti Messenger'da sessize al.
 special_contacts.title	Özel kişiler
 special_contacts.description	Tek kişiyle olan bir sohbete basılı tuttuğunda açılan menüye Bu kişiyi takip et seçeneğini ekler. HushMessenger, Messenger'ın sana zaten gösterdiklerinden bu kişinin ne zaman çevrimiçi olduğunu, çevrimdışı olduğunu, sana yazdığını ve adını değiştirdiğini kaydeder. Geçmiş bu telefonda kalır ve onu HushMessenger ayarlarından okuyabilirsin.
+scheduled_messages.title	Planlanmış mesajlar
+scheduled_messages.description	Bir sohbete basılı tuttuğunda açılan menüye Mesaj planla'yı ekler. Mesajı yaz, bir gün ve saat seç, HushMessenger da o zaman mesajı bu telefondan Messenger'ın kendi bildirimden yanıtla özelliğiyle gönderir, böylece şifreli sohbetlerde de çalışır. Telefonun açık olması gerekir, bekleyenleri HushMessenger ayarlarında görebilir veya iptal edebilirsin.
 chat_menu_items.title	Sohbet menüsü öğelerini gizle
 chat_menu_items.description	Sohbet listende bir sohbete basılı tuttuğunda açılan menüden seçtiğin öğeleri gizler. Herhangi bir sohbete bir kez basılı tut, o menünün öğeleri seçmen için bu anahtarın altında görünür.
 profile_menu_items.title	Profil menüsü öğelerini gizle

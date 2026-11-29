@@ -315,6 +315,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(CALL_BUTTON_BUILT).addAll(callButtonBuilders)
     found.getValue(HIDE_CALL_LISTS).addAll(findCallButtonLists(classes, callButtonBuilders))
     autoReplyPictureRecipe = resolveAutoReplyPictureRecipe(classes)
+    scheduledSendRecipe = resolveScheduledSendRecipe(classes)
     messageLogContract = resolveMessageLogContract(classes)
     quietChatContract = resolveQuietChatContract(classes, messageLogContract)
     found.getValue(UNSEND_MORE).addAll(findUnsendMore(classes, messageLogContract))
