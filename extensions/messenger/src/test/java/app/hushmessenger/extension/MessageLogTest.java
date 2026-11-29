@@ -28,6 +28,7 @@ import static org.junit.Assert.*;
 public class MessageLogTest {
     private SoftwareVault softwareVault;
     private java.util.function.LongConsumer retryLater;
+    private Runnable drainSoon;
     private final List<Long> retries = new ArrayList<>();
     private MessageLogExport.Shelf shelf;
 
@@ -42,6 +43,9 @@ public class MessageLogTest {
         retryLater = MessageLog.retryLater;
         retries.clear();
         MessageLog.retryLater = retries::add;
+        // The same for the write that follows a queued message: these tests write by calling drain themselves.
+        drainSoon = MessageLog.drainSoon;
+        MessageLog.drainSoon = () -> { };
         // With the switch still off, this drops anything an earlier test left queued, and a retry left waiting.
         MessageLog.retry();
         MessageLog.forgetCaptures();
@@ -57,6 +61,7 @@ public class MessageLogTest {
     @After public void tidy() {
         MessageLogExport.shelf = shelf;
         MessageLog.retryLater = retryLater;
+        MessageLog.drainSoon = drainSoon;
         logFile().delete();
         damagedFile().delete();
         deleteNamesAndPictures();
@@ -1017,6 +1022,8 @@ public class MessageLogTest {
     }
 
     @Test public void capturingNeverWaitsForAWriteInProgress() throws Exception {
+        // This one is about the log's own thread, so its writes go there as they do in Messenger.
+        MessageLog.drainSoon = drainSoon;
         java.util.concurrent.CountDownLatch writing = new java.util.concurrent.CountDownLatch(1);
         java.util.concurrent.CountDownLatch release = new java.util.concurrent.CountDownLatch(1);
         MessageLog.vault = new MessageLog.Vault() {

@@ -124,6 +124,11 @@ public final class MessageLog {
     static final long RETRY_MS = 30_000, RETRY_MAX_MS = 30L * 60 * 1000;
     /** Sets up the write that follows a failed one. Tests take the delay here instead. */
     static java.util.function.LongConsumer retryLater = delay -> WRITER.schedule(MessageLog::retry, delay, TimeUnit.MILLISECONDS);
+    /**
+     * Sets up the write {@link #NAME_DELAY_MS} after a message is queued. Tests that write by calling {@link #drain}
+     * themselves take it here, or one test's write lands on the log's own thread in the middle of a later one.
+     */
+    static Runnable drainSoon = () -> WRITER.schedule(MessageLog::drain, NAME_DELAY_MS, TimeUnit.MILLISECONDS);
 
     /** Runs [task] on the log's own thread after [delayMs], for media that has to be asked for again later. */
     static void runLater(Runnable task, long delayMs) {
@@ -271,7 +276,7 @@ public final class MessageLog {
      */
     static void record(String text, String thread, String id, MessageLogAttachment.Found found, String link) {
         // The write waits a moment so Messenger has posted the notification the sender's name is read from.
-        if (queueShared(text, thread, id, link)) WRITER.schedule(MessageLog::drain, NAME_DELAY_MS, TimeUnit.MILLISECONDS);
+        if (queueShared(text, thread, id, link)) drainSoon.run();
         if (found != null && id != null && !id.isEmpty()) {
             MessageLogAttachment.keep(clip(thread == null ? "" : thread, MAX_THREAD_CHARS), clip(id, MAX_ID_CHARS), found);
         } else if (id != null && !id.isEmpty()) {

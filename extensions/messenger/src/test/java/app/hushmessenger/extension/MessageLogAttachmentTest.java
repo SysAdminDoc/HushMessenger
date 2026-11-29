@@ -60,6 +60,7 @@ public class MessageLogAttachmentTest {
     private java.util.function.ToLongFunction<String> measure;
     private java.util.function.Function<String, byte[]> openInApp;
     private java.util.function.LongConsumer retryLater;
+    private Runnable drainSoon;
     private java.util.concurrent.Executor fetchOn;
     private java.util.concurrent.Executor lookUpOn;
     private java.util.function.ObjLongConsumer<Runnable> tryAgainAfter;
@@ -78,6 +79,8 @@ public class MessageLogAttachmentTest {
         CrashGuard.onProcessStart(RuntimeEnvironment.getApplication());
         retryLater = MessageLog.retryLater;
         MessageLog.retryLater = delay -> { };
+        drainSoon = MessageLog.drainSoon;
+        MessageLog.drainSoon = () -> { };
         MessageLog.retry();
         MessageLog.forgetCaptures();
         MessageLogAttachment.forgetHeld();
@@ -128,6 +131,7 @@ public class MessageLogAttachmentTest {
         TamServer.opened.clear();
         MessageLogAttachment.forgetHeld();
         MessageLog.retryLater = retryLater;
+        MessageLog.drainSoon = drainSoon;
         logFile().delete();
         MessageLogMedia.deleteAll(Settings.appContext);
         MessageLog.vault = null;

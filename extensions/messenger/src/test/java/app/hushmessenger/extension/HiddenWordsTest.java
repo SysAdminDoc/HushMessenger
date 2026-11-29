@@ -28,6 +28,7 @@ public class HiddenWordsTest {
 
     private MessageLogTest.SoftwareVault vault;
     private java.util.function.LongConsumer retryLater;
+    private Runnable drainSoon;
 
     @Before public void start() {
         Settings.initialize(RuntimeEnvironment.getApplication());
@@ -43,6 +44,8 @@ public class HiddenWordsTest {
         // With the log's switch still off, this drops anything an earlier test left queued.
         retryLater = MessageLog.retryLater;
         MessageLog.retryLater = delay -> { };
+        drainSoon = MessageLog.drainSoon;
+        MessageLog.drainSoon = () -> { };
         MessageLog.retry();
         MessageLog.forgetCaptures();
         vault = new MessageLogTest.SoftwareVault();
@@ -56,6 +59,7 @@ public class HiddenWordsTest {
 
     @After public void stop() {
         MessageLog.retryLater = retryLater;
+        MessageLog.drainSoon = drainSoon;
         MessageLog.vault = null;
         UnsentWords.reset();
         UnsentWords.vault = null;
