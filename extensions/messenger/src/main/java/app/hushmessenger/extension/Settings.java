@@ -1498,6 +1498,8 @@ public final class Settings {
      */
     private static final ThreadLocal<MessageLogAttachment.Found> INCOMING_MEDIA = new ThreadLocal<>();
     private static final ThreadLocal<String> INCOMING_LINK = new ThreadLocal<>();
+    /** What the incoming message's attachments carry, in words, when none of it can be kept. */
+    private static final ThreadLocal<String> INCOMING_SHAPE = new ThreadLocal<>();
 
     public static void incomingMessageMedia(Object message) {
         // Only the log keeps attachments and links. With the hook on for hidden words alone, nothing here is read.
@@ -1509,6 +1511,10 @@ public final class Settings {
         MessageLogAttachment.Found found = MessageLogAttachment.found(message);
         if (found == null) INCOMING_MEDIA.remove();
         else INCOMING_MEDIA.set(found);
+        // Said only if the message turns out to have no words, the way a photo or video comes (#239).
+        if (found == null && (MessageLogAttachment.kept(MessageLogAttachment.PHOTO)
+                || MessageLogAttachment.kept(MessageLogAttachment.VIDEO))) INCOMING_SHAPE.set(MessageLogAttachment.shapeOf(message));
+        else INCOMING_SHAPE.remove();
         String link = MessageLogLink.shared(message);
         if (link == null) INCOMING_LINK.remove();
         else INCOMING_LINK.set(link);
@@ -1578,6 +1584,13 @@ public final class Settings {
         String id = takeIncomingMessageId();
         MessageLogAttachment.Found media = takeIncomingMessageMedia();
         String link = takeIncomingMessageLink();
+        String shape = INCOMING_SHAPE.get();
+        INCOMING_SHAPE.remove();
+        if (media == null && shape != null && (text == null || !MessageLogAttachment.NO_ATTACHMENT.equals(shape))) {
+            android.util.Log.i("HushMessenger", "message_log: a message " + (text == null ? "with no words" : "with words")
+                + " came with nothing the log can keep (" + shape + "; its id is "
+                + MessageLogAttachment.wordShape(id) + ")");
+        }
         HiddenWords.received(text, id);
         if (wouldUse(MessageLog.KEY)) MessageLog.record(text, thread, id, media, link);
     }

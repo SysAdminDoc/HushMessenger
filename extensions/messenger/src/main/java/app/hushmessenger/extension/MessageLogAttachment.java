@@ -316,6 +316,60 @@ final class MessageLogAttachment {
         return null;
     }
 
+    /** [word]'s shape with nothing of it: how many digits, a mid. id, or how many characters. */
+    static String wordShape(String word) {
+        if (word == null) return "nothing";
+        if (word.startsWith("mid.")) return "a mid. id";
+        boolean digits = !word.isEmpty();
+        for (int i = 0; i < word.length() && digits; i++) digits = word.charAt(i) >= '0' && word.charAt(i) <= '9';
+        return word.length() + (digits ? " digits" : " characters");
+    }
+
+    /** What {@link #shapeOf} says of a message with no attachment on it. */
+    static final String NO_ATTACHMENT = "no attachment";
+
+    /**
+     * What [message]'s attachments carry, in words with no address, name or text of the message in them, for the log line
+     * a photo or video message gets when nothing on it can be kept.
+     */
+    static String shapeOf(Object message) {
+        if (message == null) return "no message";
+        try {
+            int attachments = 0;
+            String first = "";
+            for (Field field : fields(message.getClass())) {
+                Object list = field.get(message);
+                if (!(list instanceof List)) continue;
+                for (Object attachment : (List<?>) list) {
+                    if (attachment == null || !ATTACHMENT.equals(attachment.getClass().getName())) continue;
+                    if (attachments++ > 0) continue;
+                    Object image = only(attachment, IMAGE_DATA);
+                    first = "picture " + (image == null ? "none" : addressKind(largest(image)))
+                        + ", video " + (only(attachment, VIDEO_DATA) == null ? "no" : "yes")
+                        + ", voice " + (only(attachment, AUDIO_DATA) == null ? "no" : "yes")
+                        + ", clip held " + (heldFor(attachment) == null ? "no" : "yes");
+                }
+            }
+            return attachments == 0 ? NO_ATTACHMENT : attachments + " attachment(s), the first with " + first;
+        } catch (Throwable unreadable) {
+            return "unreadable (" + unreadable.getClass().getSimpleName() + ")";
+        }
+    }
+
+    /** The kind of [address] in a word or two: in-app, web, another scheme by its name, or none. */
+    static String addressKind(String address) {
+        if (address == null) return "with no address";
+        if (inApp(address)) return address.startsWith(MSYS) ? "at an msys in-app address" : "at an in-app address";
+        if (address.startsWith("https://") || address.startsWith("http://")) return "at a web address";
+        int colon = address.indexOf(':');
+        String scheme = colon > 0 && colon <= 12 ? address.substring(0, colon) : "";
+        for (int i = 0; i < scheme.length(); i++) {
+            char c = scheme.charAt(i);
+            if (!(c >= 'a' && c <= 'z') && !(i > 0 && c >= '0' && c <= '9')) return "at an address of no known kind";
+        }
+        return scheme.isEmpty() ? "at an address of no known kind" : "at a " + scheme + " address";
+    }
+
     /** The address held for [attachment]'s clip, with no kind, since the file read says what it is. Null for none. */
     private static Found heldFor(Object attachment) {
         if (!kept(VIDEO) && !kept(AUDIO)) return null;
@@ -432,7 +486,13 @@ final class MessageLogAttachment {
             }
         }
         if (id == null) {
-            android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was looked up before its message, held");
+            StringBuilder shapes = new StringBuilder();
+            for (String word : words) {
+                if (shapes.length() > 0) shapes.append(", ");
+                shapes.append(wordShape(word));
+            }
+            android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was looked up before its message, "
+                + "held (its row names " + shapes + ")");
             return;
         }
         android.util.Log.i("HushMessenger", "message_log: an encrypted chat's looked-up media goes with its message");

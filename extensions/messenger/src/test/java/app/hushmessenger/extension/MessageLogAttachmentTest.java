@@ -655,6 +655,32 @@ public class MessageLogAttachmentTest {
         assertEquals(1, tries.size());
     }
 
+    /**
+     * #239: a photo or video message nothing can be kept from gets a log line saying what its attachments carry, in
+     * words with no address or message text in them.
+     */
+    @Test public void aMessagesAttachmentsAreDescribedWithoutTheirAddresses() {
+        assertEquals("1 attachment(s), the first with picture at an in-app address, video no, voice no, clip held no",
+            MessageLogAttachment.shapeOf(encryptedMessage()));
+        ImageData msys = ImageData.of(AttachmentImageMap.of(new ImageUrl(0, 0, msysAddress())),
+            AttachmentImageMap.of(new ImageUrl(0, 0, msysAddress())));
+        assertEquals("1 attachment(s), the first with picture at an msys in-app address, video no, voice no, clip held no",
+            MessageLogAttachment.shapeOf(Message.with(Attachment.image(msys))));
+        ImageData web = ImageData.of(AttachmentImageMap.of(new ImageUrl(0, 0, "https://example.com/p.jpg?secret=1")),
+            AttachmentImageMap.of(new ImageUrl(0, 0, "https://example.com/p.jpg?secret=1")));
+        String said = MessageLogAttachment.shapeOf(Message.with(Attachment.image(web), Attachment.pushed("7", "image/jpeg")));
+        assertEquals("2 attachment(s), the first with picture at a web address, video no, voice no, clip held no", said);
+        assertFalse(said.contains("example") || said.contains("secret"));
+        assertEquals(MessageLogAttachment.NO_ATTACHMENT, MessageLogAttachment.shapeOf(Message.with()));
+        assertEquals("at a mxc address", MessageLogAttachment.addressKind("mxc://server/id"));
+        assertEquals("at an address of no known kind", MessageLogAttachment.addressKind("/sdcard/DCIM/a.jpg"));
+        assertEquals("with no address", MessageLogAttachment.addressKind(null));
+        assertEquals("19 digits", MessageLogAttachment.wordShape("7532816687293407348"));
+        assertEquals("a mid. id", MessageLogAttachment.wordShape("mid.$abc"));
+        assertEquals("10 characters", MessageLogAttachment.wordShape("image/jpeg"));
+        assertEquals("nothing", MessageLogAttachment.wordShape(null));
+    }
+
     /** The push and the sync copy of one message both miss the file, and one wait covers the two. */
     @Test public void bothCopiesOfAnEncryptedMessageWaitOnce() throws Exception {
         MessageLog.storeNow(null, THREAD, ID);
