@@ -206,6 +206,10 @@ remove_contact_row	Kişiyi kaldır
 remove_contact_done	Kişilerinden kaldırıldı
 # context: remove_contact_failed, the toast when that row couldn't take the person out of your contacts
 remove_contact_failed	Bu kişi kaldırılamadı
+# context: select_all_chats_all, the button that switch adds to that top bar. A tap picks every chat. Keep it as short as Messenger's own buttons there.
+select_all_chats_all	Tümünü seç
+# context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
+select_all_chats_none	Seçimi kaldır
 special_contacts_track	Bu kişiyi takip et
 special_contacts_untrack	Takibi bırak
 special_contacts_tracked	Bu kişi artık takipte
@@ -912,6 +916,9 @@ remove_contact.description	Arkadaşın olmayan kişiler için, Kişiler sekmesin
 # context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
 hide_customize.title	Özelleştir düğmesini gizle
 hide_customize.description	Bir sohbetin adına dokununca açılan ayrıntılar sayfasından Özelleştir düğmesini kaldırır. Grup sohbetlerinde ve tek kişilik sohbetlerde geçerlidir.
+# context: select_all_chats, the Chat menu switch that adds a Select all button to the top bar Messenger shows while you pick chats with Select chats, next to its Delete, Archive and Hide buttons. Use Messenger's own labels for those.
+select_all_chats.title	Tüm sohbetleri seç
+select_all_chats.description	Sohbetleri seç ile sohbet seçerken Sil, Arşivle ve Gizle düğmelerinin yanına bir Tümünü seç düğmesi ekler. Listenin yüklediği tüm sohbetleri seçer, hepsi seçiliyken Seçimi kaldır olur.
 facebook.title	Facebook kısayollarını gizle
 facebook.description	Facebook düğmelerini, profil ve paylaşım kısayollarını ve Menü sekmesindeki Meta'dan diğerleri ile Abonelikler bölümlerini gizler. Yalnızca Messenger kullanıyorsan işine yarar.
 meta_ai.title	Meta AI'ı gizle

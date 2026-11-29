@@ -315,6 +315,9 @@ hook screenshot_viewers Lcom/facebook/messaging/media/ephemeralmedia/viewer/Ephe
 hook search_items LX/PEs;-><init>(LX/NgB;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableMap;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Z)V
 hook search_sections LX/PJ6;-><init>(Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;I)V
 hook secure_chat LX/1oH;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
+hook select_all_bar LX/2UT;->DDe()Ljava/util/List;
+hook select_all_click LX/2UT;->ETa(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;I)V
+hook select_all_state LX/25F;->A00(Lcom/google/common/collect/ImmutableList;)V
 hook share_story LX/PU3;->A9m()V
 hook share_story Lcom/facebook/messaging/sharing/broadcastflow/mutation/loader/plugins/sections/morewaystoshare/hoisted/BroadcastFlowHoistedMoreWaysToShareSectionsLoader;->A01()V
 hook share_story_target LX/7dm;->onActivityCreated(Landroid/os/Bundle;)V

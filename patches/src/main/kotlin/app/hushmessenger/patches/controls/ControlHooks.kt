@@ -339,6 +339,10 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(MARK_READ_LOCALLY).addAll(findMarkReadLocally(classes))
     found.getValue(UNREAD_BADGE).addAll(findUnreadBadge(classes))
     found.getValue(CONFIRM_STRANGERS).addAll(findConfirmStrangers(classes))
+    val (selectState, selectBar, selectClick) = findSelectAllChats(classes)
+    found.getValue(SELECT_ALL_STATE).addAll(selectState)
+    found.getValue(SELECT_ALL_BAR).addAll(selectBar)
+    found.getValue(SELECT_ALL_CLICK).addAll(selectClick)
     return found
 }
 

@@ -206,6 +206,10 @@ remove_contact_row	移除聯絡人
 remove_contact_done	已從你的聯絡人中移除
 # context: remove_contact_failed, the toast when that row couldn't take the person out of your contacts
 remove_contact_failed	無法移除這位聯絡人
+# context: select_all_chats_all, the button that switch adds to that top bar. A tap picks every chat. Keep it as short as Messenger's own buttons there.
+select_all_chats_all	全選
+# context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
+select_all_chats_none	取消全選
 special_contacts_track	追蹤這個人
 special_contacts_untrack	停止追蹤
 special_contacts_tracked	已開始追蹤這個人
@@ -912,6 +916,9 @@ remove_contact.description	對不是你朋友的人，在「聯絡人」分頁�
 # context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
 hide_customize.title	隱藏「自訂」
 hide_customize.description	從點按聊天室名稱後開啟的詳細資料頁面移除「自訂」按鈕，群組聊天室和一對一聊天室都適用。
+# context: select_all_chats, the Chat menu switch that adds a Select all button to the top bar Messenger shows while you pick chats with Select chats, next to its Delete, Archive and Hide buttons. Use Messenger's own labels for those.
+select_all_chats.title	全選聊天室
+select_all_chats.description	用「選取聊天室」挑選聊天室時，在「刪除」、「封存」和「隱藏」旁加上「全選」按鈕。它會選取清單已載入的每個聊天室，全部選好後會變成「取消全選」。
 facebook.title	隱藏 Facebook 捷徑
 facebook.description	隱藏 Facebook 按鈕、個人檔案與分享捷徑，以及「選單」分頁中的「Meta 旗下其他產品」與「訂閱」區塊。適合只使用 Messenger 的使用者。
 meta_ai.title	隱藏 Meta AI

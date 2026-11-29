@@ -206,6 +206,10 @@ remove_contact_row	Премахване на контакта
 remove_contact_done	Премахнат от контактите ви
 # context: remove_contact_failed, the toast when that row couldn't take the person out of your contacts
 remove_contact_failed	Контактът не можа да се премахне
+# context: select_all_chats_all, the button that switch adds to that top bar. A tap picks every chat. Keep it as short as Messenger's own buttons there.
+select_all_chats_all	Избери всички
+# context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
+select_all_chats_none	Премахни избора
 special_contacts_track	Проследяване на човека
 special_contacts_untrack	Спиране на проследяването
 special_contacts_tracked	Човекът вече се проследява
@@ -912,6 +916,9 @@ remove_contact.description	Връща „Премахване на контак�
 # context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
 hide_customize.title	Скриване на „Персонализиране“
 hide_customize.description	Премахва бутона „Персонализиране“ от страницата с подробности, която отваряте с докосване на името на чата, в групови чатове и в чатове с един човек.
+# context: select_all_chats, the Chat menu switch that adds a Select all button to the top bar Messenger shows while you pick chats with Select chats, next to its Delete, Archive and Hide buttons. Use Messenger's own labels for those.
+select_all_chats.title	Избиране на всички чатове
+select_all_chats.description	Добавя бутон „Избери всички“ до „Изтриване“, „Архивиране“ и „Скриване“, когато избирате чатове с „Избиране на чатове“. Избира всеки чат, зареден в списъка ви, а щом всички са избрани, бутонът става „Премахни избора“.
 facebook.title	Скриване на преките пътища към Facebook
 facebook.description	Скрива бутоните на Facebook, преките пътища към профила и споделянето и секциите Още от Meta и Абонаменти в раздела Меню. Удобно, ако използвате само Messenger.
 meta_ai.title	Скриване на Meta AI

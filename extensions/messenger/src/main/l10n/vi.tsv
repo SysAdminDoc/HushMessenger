@@ -206,6 +206,10 @@ remove_contact_row	Xóa liên hệ
 remove_contact_done	Đã xóa khỏi danh bạ của bạn
 # context: remove_contact_failed, the toast when that row couldn't take the person out of your contacts
 remove_contact_failed	Không xóa được liên hệ này
+# context: select_all_chats_all, the button that switch adds to that top bar. A tap picks every chat. Keep it as short as Messenger's own buttons there.
+select_all_chats_all	Chọn tất cả
+# context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
+select_all_chats_none	Bỏ chọn tất cả
 special_contacts_track	Theo dõi người này
 special_contacts_untrack	Ngừng theo dõi
 special_contacts_tracked	Đang theo dõi người này
@@ -912,6 +916,9 @@ remove_contact.description	Thêm lại mục Xóa liên hệ vào menu hiện ra
 # context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
 hide_customize.title	Ẩn nút Tùy chỉnh
 hide_customize.description	Bỏ nút Tùy chỉnh khỏi trang chi tiết mở ra khi bạn chạm vào tên đoạn chat, ở cả nhóm chat lẫn đoạn chat với một người.
+# context: select_all_chats, the Chat menu switch that adds a Select all button to the top bar Messenger shows while you pick chats with Select chats, next to its Delete, Archive and Hide buttons. Use Messenger's own labels for those.
+select_all_chats.title	Chọn tất cả đoạn chat
+select_all_chats.description	Thêm nút Chọn tất cả cạnh Xóa, Lưu trữ và Ẩn khi bạn chọn đoạn chat bằng Chọn đoạn chat. Nút này chọn mọi đoạn chat mà danh sách đã tải, và khi tất cả đã được chọn thì nút chuyển thành Bỏ chọn tất cả.
 facebook.title	Ẩn phím tắt Facebook
 facebook.description	Ẩn nút Facebook, phím tắt trang cá nhân và chia sẻ, cũng như phần 'Các sản phẩm khác của Meta' và 'Đăng ký' trong tab 'Menu'. Phù hợp với người dùng chỉ sử dụng Messenger.
 meta_ai.title	Ẩn Meta AI

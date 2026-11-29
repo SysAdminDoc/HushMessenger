@@ -178,6 +178,7 @@ public class CompatReport {
         PATCHES.put("Keep taps in the chat preview", List.of("chat_preview_size", "hidden_chat_list", "hidden_chat_row", "hidden_chat_tap"));
         PATCHES.put("Hide Mark as read", List.of("mark_read_action"));
         PATCHES.put("Hide Customize", List.of("hide_customize"));
+        PATCHES.put("Select all chats", List.of("select_all_state", "select_all_bar", "select_all_click"));
         PATCHES.put("Pin more chats", List.of("pinned_chats", "pin_rows", "pin_ask", "pin_drop", "pin_full", "pin_list"));
         PATCHES.put("Hide chosen chats", List.of("hidden_chat_list", "hidden_chat_row", "hidden_chat_tap"));
         PATCHES.put("Hide chat menu items", List.of("chat_menu_items"));

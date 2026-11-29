@@ -819,6 +819,7 @@ final class Controls {
         found.get("mark_read_locally").addAll(markReadLocally(classes));
         found.get("unread_badge").addAll(unreadBadge(classes));
         found.get("confirm_strangers").addAll(confirmStrangers(classes));
+        for (var selectAll : selectAllChats(classes).entrySet()) found.get(selectAll.getKey()).addAll(selectAll.getValue());
         return found;
     }
 

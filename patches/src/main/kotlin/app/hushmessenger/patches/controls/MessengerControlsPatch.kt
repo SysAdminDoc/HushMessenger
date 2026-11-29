@@ -124,6 +124,7 @@ internal val settingsExtension = patch(description = "Load HushMessenger runtime
         pinnedBarRecipe = null
         saveVoiceMenuRecipe = null
         removeContactRecipe = null
+        selectAllRecipe = null
         autoReplyPictureRecipe = null
         galleryRoute = null
         galleryChatRoute = null
@@ -305,6 +306,9 @@ internal fun MutableMethod.validateHook(hook: String) {
         STORY_ROW_SIZE -> validateStoryRowSize()
         MARK_READ_LOCALLY -> validateMarkReadLocally()
         CONFIRM_STRANGERS -> validateConfirmStrangers()
+        SELECT_ALL_STATE -> validateSelectAllState()
+        SELECT_ALL_BAR -> validateSelectAllBar()
+        SELECT_ALL_CLICK -> validateSelectAllClick()
         else -> validateSwitch()
     }
 }
@@ -474,6 +478,9 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             MARK_READ_LOCALLY -> method.injectMarkReadLocally()
             UNREAD_BADGE -> method.injectUnreadBadge()
             CONFIRM_STRANGERS -> method.injectConfirmStrangers()
+            SELECT_ALL_STATE -> method.injectSelectAllState()
+            SELECT_ALL_BAR -> method.injectSelectAllBar()
+            SELECT_ALL_CLICK -> method.injectSelectAllClick()
             else -> if (hook in pluginGates) method.injectPluginGate(key) else method.injectFeatureSwitch(key)
         }
     }
@@ -787,6 +794,10 @@ val removeContactPatch = controlPatch("remove_contact", "Show Remove contact",
 @Suppress("unused")
 val hideCustomizePatch = controlPatch("hide_customize", "Hide Customize",
     "Takes the Customize button off the details page you get by tapping a chat's name, in group chats and in chats with one person.", "Chat menu")
+@Suppress("unused")
+val selectAllChatsPatch = controlPatch("select_all_chats", "Select all chats",
+    "Adds a Select all button next to Delete, Archive and Hide when you pick chats with Select chats. It picks every chat your list has loaded, and once they're all picked it reads Unselect all.", "Chat menu",
+    SELECT_ALL_STATE, SELECT_ALL_BAR, SELECT_ALL_CLICK)
 @Suppress("unused")
 val hideFacebookPatch = controlPatch("facebook", "Hide Facebook shortcuts", "Hides Facebook buttons, profile and sharing shortcuts, and the Also from Meta and Subscriptions sections in the Menu tab. Handy if you only use Messenger.", "Navigation", "facebook", FACEBOOK_PROFILE, FACEBOOK_PROFILE_HEADER)
 @Suppress("unused")

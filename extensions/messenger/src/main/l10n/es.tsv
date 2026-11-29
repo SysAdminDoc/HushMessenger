@@ -206,6 +206,10 @@ remove_contact_row	Eliminar contacto
 remove_contact_done	Se eliminó de tus contactos
 # context: remove_contact_failed, the toast when that row couldn't take the person out of your contacts
 remove_contact_failed	No se pudo eliminar este contacto
+# context: select_all_chats_all, the button that switch adds to that top bar. A tap picks every chat. Keep it as short as Messenger's own buttons there.
+select_all_chats_all	Seleccionar todos
+# context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
+select_all_chats_none	Deseleccionar todos
 special_contacts_track	Rastrear a esta persona
 special_contacts_untrack	Dejar de rastrear
 special_contacts_tracked	Ahora rastreas a esta persona
@@ -912,6 +916,9 @@ remove_contact.description	Vuelve a poner Eliminar contacto en el menú que apar
 # context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
 hide_customize.title	Ocultar Personalizar
 hide_customize.description	Quita el botón Personalizar de la página de detalles que abres al tocar el nombre de un chat, en chats de grupo y en chats con una persona.
+# context: select_all_chats, the Chat menu switch that adds a Select all button to the top bar Messenger shows while you pick chats with Select chats, next to its Delete, Archive and Hide buttons. Use Messenger's own labels for those.
+select_all_chats.title	Seleccionar todos los chats
+select_all_chats.description	Añade un botón Seleccionar todos junto a Eliminar, Archivar y Ocultar cuando eliges chats con Seleccionar chats. Elige todos los chats que tu lista ya cargó y, cuando ya están todos elegidos, pasa a decir Deseleccionar todos.
 facebook.title	Ocultar accesos directos de Facebook
 facebook.description	Oculta los botones de Facebook, los accesos directos de perfil y de compartir, y las secciones Más de Meta y Suscripciones de la pestaña Menú. Útil si solo usas Messenger.
 meta_ai.title	Ocultar Meta AI

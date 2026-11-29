@@ -364,6 +364,9 @@ internal val PROFILE_347617503 = ControlProfile(
         "search_items" to setOf("LX/PEs;-><init>(LX/NgB;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableMap;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Z)V"),
         "search_sections" to setOf("LX/PJ6;-><init>(Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;I)V"),
         "secure_chat" to setOf("LX/1oH;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
+        "select_all_bar" to setOf("LX/2UT;->DDe()Ljava/util/List;"),
+        "select_all_click" to setOf("LX/2UT;->ETa(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;I)V"),
+        "select_all_state" to setOf("LX/25F;->A00(Lcom/google/common/collect/ImmutableList;)V"),
         "share_story" to setOf(
             "LX/PU3;->A9m()V",
             "Lcom/facebook/messaging/sharing/broadcastflow/mutation/loader/plugins/sections/morewaystoshare/hoisted/BroadcastFlowHoistedMoreWaysToShareSectionsLoader;->A01()V",
@@ -769,6 +772,9 @@ internal val PROFILE_347617497 = ControlProfile(
         "search_items" to setOf("LX/PKt;-><init>(LX/NJY;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableMap;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Z)V"),
         "search_sections" to setOf("LX/PJP;-><init>(Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;I)V"),
         "secure_chat" to setOf("LX/1og;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
+        "select_all_bar" to setOf("LX/2Us;->DDn()Ljava/util/List;"),
+        "select_all_click" to setOf("LX/2Us;->ETl(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;I)V"),
+        "select_all_state" to setOf("LX/25e;->A00(Lcom/google/common/collect/ImmutableList;)V"),
         "share_story" to setOf(
             "LX/PWB;->A9n()V",
             "Lcom/facebook/messaging/sharing/broadcastflow/mutation/loader/plugins/sections/morewaystoshare/hoisted/BroadcastFlowHoistedMoreWaysToShareSectionsLoader;->A01()V",

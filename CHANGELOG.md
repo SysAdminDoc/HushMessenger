@@ -26,6 +26,7 @@
 - `Show Menu tab` is a new switch under Tab bar, and it starts off. Some accounts get Messenger's side menu and no Menu tab at the bottom. With this on, Messenger's own Menu tab shows up in the bar after a restart, ahead of the settings tab when there is one. Refs #207.
 - `Hide Add friend` is a new switch under Conversations, and it starts off. A chat with someone you aren't friends with has an Add friend button in its top bar. With this on that button's gone, and you can still add them from the chat's details page. Refs #207.
 - `Hide Customize` is a new switch under Chat menu, and it starts off. Tap a chat's name and its details page has a Customize button near the top. With this on that button's gone, in group chats and in chats with one person. Refs #207.
+- `Select all chats` is a new switch under Chat menu, and it starts off. Hold a chat, tap Select chats, and the bar at the top gets a Select all button next to Delete, Archive and Hide. It picks every chat your list has loaded so far, so scroll down first if you want older ones in too. Once they're all picked it reads Unselect all and clears them. Refs #207.
 
 ### Changed and fixed
 

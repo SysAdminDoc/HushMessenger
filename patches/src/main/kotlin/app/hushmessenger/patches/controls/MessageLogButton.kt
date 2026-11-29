@@ -245,13 +245,15 @@ private fun logButtonRequire(condition: Boolean, detail: String) {
 internal fun MutableMethod.validateMessageLogBar(): MessageLogButtonRecipe {
     val recipe = messageLogButtonRecipe
     logButtonRequire(recipe != null && recipe.bar.hookId() == hookId(), "no button recipe")
-    logButtonRequire(messageLogBarSite() == recipe!!.site, "button list return")
+    // Select all chats puts its button in ahead of the same return, so the return may sit further down than it did.
+    val stock = recipe!!.site
+    logButtonRequire(messageLogBarSite()?.copy(site = stock.site) == stock, "button list return")
     return recipe
 }
 
 internal fun MutableMethod.injectMessageLogBar() {
     val recipe = validateMessageLogBar()
-    val site = recipe.site
+    val site = messageLogBarSite()!!
     val (a, b) = site.scratch
     addInstructions(site.site, """
         move-object/from16 v$a, p0
