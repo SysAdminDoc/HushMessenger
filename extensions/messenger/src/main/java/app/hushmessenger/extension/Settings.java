@@ -1862,6 +1862,15 @@ public final class Settings {
         window.setFlags(allowScreenshot() ? flags & ~WindowManager.LayoutParams.FLAG_SECURE : flags, mask);
         ViewOnceSave.offer(window);
     }
+    /**
+     * Messenger's own helper that locks a protected viewer's window, the encrypted view-once viewer's included (#254).
+     * True skips the lock. The viewer never reaches the flag setters above, so the Save button is offered here.
+     */
+    public static boolean protectedViewerWindow(Window window) {
+        if (!allowScreenshot()) return false;
+        ViewOnceSave.offer(window);
+        return true;
+    }
     /** How long after you send something the open chat may mark itself read, which shows Seen as stock Messenger does. */
     static final long REPLY_READ_MS = 5_000;
     static volatile ReplyMarker lastReply;
