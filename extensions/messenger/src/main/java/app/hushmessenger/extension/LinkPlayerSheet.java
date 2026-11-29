@@ -641,12 +641,22 @@ final class LinkPlayerSheet {
         handOff(link);
     }
 
-    /** Closes the player and opens [target] the way the chat would have without the switch. */
+    /** Closes the player and opens [target] in its site's app when the phone has it, or the way the chat would have. */
     void handOff(Uri target) {
         close();
+        Intent open = new Intent(Intent.ACTION_VIEW, target == null ? link : target);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent inApp = LinkPlayer.inApp(context.getPackageManager(), open);
+        if (inApp != null) {
+            try {
+                context.startActivity(inApp);
+                return;
+            } catch (android.content.ActivityNotFoundException | SecurityException refused) {
+                android.util.Log.w("HushMessenger", LinkPlayer.KEY + ": " + inApp.getPackage()
+                    + " didn't take the link, so it goes to whatever the phone picks");
+            }
+        }
         try {
-            Intent open = new Intent(Intent.ACTION_VIEW, target == null ? link : target);
-            open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(open);
         } catch (RuntimeException noApp) {
             Settings.hookFailedPrivately(LinkPlayer.KEY, "Nothing on the phone opens that link", noApp);
