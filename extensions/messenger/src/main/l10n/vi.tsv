@@ -909,6 +909,9 @@ profile_menu_items.description	Ẩn các mục bạn chọn khỏi menu hiện r
 # context: remove_contact, the Chat menu switch that adds Remove contact to the menu you get by holding a person who isn't a friend
 remove_contact.title	Hiện mục Xóa liên hệ
 remove_contact.description	Thêm lại mục Xóa liên hệ vào menu hiện ra khi bạn nhấn giữ một người trong tab 'Liên hệ', danh bạ hoặc tìm kiếm, với những người không phải bạn bè của bạn. Mục này xóa họ khỏi danh bạ Messenger của bạn mà không chặn họ.
+# context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
+hide_customize.title	Ẩn nút Tùy chỉnh
+hide_customize.description	Bỏ nút Tùy chỉnh khỏi trang chi tiết mở ra khi bạn chạm vào tên đoạn chat, ở cả nhóm chat lẫn đoạn chat với một người.
 facebook.title	Ẩn phím tắt Facebook
 facebook.description	Ẩn nút Facebook, phím tắt trang cá nhân và chia sẻ, cũng như phần 'Các sản phẩm khác của Meta' và 'Đăng ký' trong tab 'Menu'. Phù hợp với người dùng chỉ sử dụng Messenger.
 meta_ai.title	Ẩn Meta AI

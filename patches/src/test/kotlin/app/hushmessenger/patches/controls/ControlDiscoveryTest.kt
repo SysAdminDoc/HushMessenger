@@ -44,6 +44,9 @@ class ControlDiscoveryTest {
                 if (key == "bubbles") return@map bubbleEligibilityMethod()
                 if (key == "bubble_mode") return@map nativeBubbleModeMethod()
                 if (id == STORY_PREVIEW_INIT) return@map fixtureMethod(id, STORY_PREVIEW_INIT_BODY, registers = 23)
+                if (key == "hide_customize") {
+                    return@map fixtureMethod(id, widePluginBody(pluginGates.getValue(key).anchors.single()), registers = WIDE_GATE_REGISTERS)
+                }
                 val body = when (key) {
                     in pluginGates -> pluginBody(pluginGates.getValue(key).anchors.first())
                     "stories" -> """
@@ -427,6 +430,16 @@ class ControlDiscoveryTest {
         validateControls(found, setOf("mark_read_action"))
         assertFailsWith<PatchException> {
             validateControls(mirroredControls(classes.filter { it.type != "LX/KHu;" }), setOf("mark_read_action"))
+        }
+    }
+
+    // #207: every kind of chat details page has its own composite, and each gates Customize in a 22-register method.
+    @Test fun customizeIsTheWideGateOfEveryDetailsPage() {
+        val found = mirroredControls(completeFixture())
+        assertEquals(setOf("LX/KE0;->A02()Z", "LX/KE1;->A01()Z"), found.getValue("hide_customize").map { it.hookId() }.toSet())
+        validateControls(found, setOf("hide_customize"))
+        assertFailsWith<PatchException> {
+            validateControls(mirroredControls(completeFixture().filter { it.type != "LX/KE1;" }), setOf("hide_customize"))
         }
     }
 }

@@ -909,6 +909,9 @@ profile_menu_items.description	Oculta los elementos que elijas del menú que apa
 # context: remove_contact, the Chat menu switch that adds Remove contact to the menu you get by holding a person who isn't a friend
 remove_contact.title	Mostrar Eliminar contacto
 remove_contact.description	Vuelve a poner Eliminar contacto en el menú que aparece al mantener presionado a alguien en Personas, tus contactos o la búsqueda, para quienes no son tus amigos. Lo quita de tus contactos de Messenger sin bloquearlo.
+# context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
+hide_customize.title	Ocultar Personalizar
+hide_customize.description	Quita el botón Personalizar de la página de detalles que abres al tocar el nombre de un chat, en chats de grupo y en chats con una persona.
 facebook.title	Ocultar accesos directos de Facebook
 facebook.description	Oculta los botones de Facebook, los accesos directos de perfil y de compartir, y las secciones Más de Meta y Suscripciones de la pestaña Menú. Útil si solo usas Messenger.
 meta_ai.title	Ocultar Meta AI

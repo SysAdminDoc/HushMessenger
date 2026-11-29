@@ -909,6 +909,9 @@ profile_menu_items.description	Sohbette birinin mesajının yanındaki fotoğraf
 # context: remove_contact, the Chat menu switch that adds Remove contact to the menu you get by holding a person who isn't a friend
 remove_contact.title	Kişiyi kaldır seçeneğini göster
 remove_contact.description	Arkadaşın olmayan kişiler için, Kişiler sekmesinde, kişilerinde veya aramada birine basılı tutunca açılan menüye Kişiyi kaldır seçeneğini geri ekler. Kişiyi engellemeden Messenger kişilerinden çıkarır.
+# context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
+hide_customize.title	Özelleştir düğmesini gizle
+hide_customize.description	Bir sohbetin adına dokununca açılan ayrıntılar sayfasından Özelleştir düğmesini kaldırır. Grup sohbetlerinde ve tek kişilik sohbetlerde geçerlidir.
 facebook.title	Facebook kısayollarını gizle
 facebook.description	Facebook düğmelerini, profil ve paylaşım kısayollarını ve Menü sekmesindeki Meta'dan diğerleri ile Abonelikler bölümlerini gizler. Yalnızca Messenger kullanıyorsan işine yarar.
 meta_ai.title	Meta AI'ı gizle

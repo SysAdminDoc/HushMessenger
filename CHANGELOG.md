@@ -25,6 +25,7 @@
 - `Use system emoji` can draw your emoji from a font of your own now. Tap `Choose an emoji font` under the switch and pick a .ttf file of up to 64 MB. HushMessenger checks that Android can load it and that it really has emoji, keeps its own copy and uses it after a restart, with Messenger's own Like still drawn behind it. `Remove the emoji font` puts the phone's emoji back. `Save choices to a file` leaves the font out, so pick it again after a restore. Refs #255.
 - `Show Menu tab` is a new switch under Tab bar, and it starts off. Some accounts get Messenger's side menu and no Menu tab at the bottom. With this on, Messenger's own Menu tab shows up in the bar after a restart, ahead of the settings tab when there is one. Refs #207.
 - `Hide Add friend` is a new switch under Conversations, and it starts off. A chat with someone you aren't friends with has an Add friend button in its top bar. With this on that button's gone, and you can still add them from the chat's details page. Refs #207.
+- `Hide Customize` is a new switch under Chat menu, and it starts off. Tap a chat's name and its details page has a Customize button near the top. With this on that button's gone, in group chats and in chats with one person. Refs #207.
 
 ### Changed and fixed
 

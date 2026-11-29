@@ -211,6 +211,10 @@ internal val PROFILE_347617503 = ControlProfile(
             "LX/5nH;->A00(LX/0YG;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/5nH;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/PGc;->A00(LX/PGc;)V",
         ),
+        "hide_customize" to setOf(
+            "LX/KE0;->A02()Z", "LX/KE1;->A01()Z", "LX/KE2;->A01()Z", "LX/KE3;->A01()Z", "LX/KE4;->A01()Z",
+            "LX/KE5;->A01()Z",
+        ),
         "hide_read_receipts" to setOf("LX/4z4;->A00(Lcom/facebook/auth/usersession/FbUserSession;LX/4z4;Ljava/lang/String;)V"),
         "home_header" to setOf("LX/2W1;->render(LX/2Gk;)LX/1Jx;"),
         "inbox_promotions" to setOf("LX/2Aa;->A0I()Z", "LX/2Aa;->A0J()Z"),
@@ -610,6 +614,10 @@ internal val PROFILE_347617497 = ControlProfile(
         "hide_call_lists" to setOf(
             "LX/5qY;->A00(LX/0YL;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/5qY;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/PHj;->A00(LX/PHj;)V",
+        ),
+        "hide_customize" to setOf(
+            "LX/K4j;->A02()Z", "LX/K4k;->A01()Z", "LX/K4l;->A01()Z", "LX/K4m;->A01()Z", "LX/K4n;->A01()Z",
+            "LX/K4o;->A01()Z",
         ),
         "hide_read_receipts" to setOf("LX/52L;->A00(Lcom/facebook/auth/usersession/FbUserSession;LX/52L;Ljava/lang/String;)V"),
         "home_header" to setOf("LX/2WQ;->render(LX/2H9;)LX/1KM;"),

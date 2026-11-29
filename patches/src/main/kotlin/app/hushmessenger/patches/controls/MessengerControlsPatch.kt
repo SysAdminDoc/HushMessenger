@@ -783,6 +783,9 @@ val profileMenuItemsPatch = controlPatch("profile_menu_items", "Hide profile men
 val removeContactPatch = controlPatch("remove_contact", "Show Remove contact",
     "Adds Remove contact back to the menu for people you aren't friends with. It takes them out of your Messenger contacts without blocking them.", "Chat menu", REMOVE_CONTACT)
 @Suppress("unused")
+val hideCustomizePatch = controlPatch("hide_customize", "Hide Customize",
+    "Takes the Customize button off the details page you get by tapping a chat's name, in group chats and in chats with one person.", "Chat menu")
+@Suppress("unused")
 val hideFacebookPatch = controlPatch("facebook", "Hide Facebook shortcuts", "Hides Facebook buttons, profile and sharing shortcuts, and the Also from Meta and Subscriptions sections in the Menu tab. Handy if you only use Messenger.", "Navigation", "facebook", FACEBOOK_PROFILE, FACEBOOK_PROFILE_HEADER)
 @Suppress("unused")
 val hideMetaAiPatch = controlPatch("meta_ai", "Hide Meta AI", "Hides the Meta AI floating button, toolbar button, tab and menu entries, AI in search and in @ suggestions, and the offer to summarize a chat's unread messages. Restart Messenger to see the tab go.", "Navigation", "ai_menu", "ai_fab", "ai_toolbar", "ai_tab", AI_MUSE_TAB, "ai_search", "ai_search_chip", AI_MENTIONS, AI_COMMANDS, AI_SEARCH_HINT, AI_SEARCH_SCREEN_HINT, AI_MENTION_ROWS, AI_SUMMARY, TAB_CONFIG, SEARCH_SECTIONS, SEARCH_ITEMS)

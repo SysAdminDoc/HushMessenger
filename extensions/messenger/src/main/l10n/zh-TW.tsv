@@ -909,6 +909,9 @@ profile_menu_items.description	從點按聊天室中訊息旁的大頭貼所顯�
 # context: remove_contact, the Chat menu switch that adds Remove contact to the menu you get by holding a person who isn't a friend
 remove_contact.title	顯示「移除聯絡人」
 remove_contact.description	對不是你朋友的人，在「聯絡人」分頁、你的聯絡人清單或搜尋中長按某人時出現的選單裡，重新加入「移除聯絡人」。這會把對方從你的 Messenger 聯絡人中移除，但不會封鎖對方。
+# context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
+hide_customize.title	隱藏「自訂」
+hide_customize.description	從點按聊天室名稱後開啟的詳細資料頁面移除「自訂」按鈕，群組聊天室和一對一聊天室都適用。
 facebook.title	隱藏 Facebook 捷徑
 facebook.description	隱藏 Facebook 按鈕、個人檔案與分享捷徑，以及「選單」分頁中的「Meta 旗下其他產品」與「訂閱」區塊。適合只使用 Messenger 的使用者。
 meta_ai.title	隱藏 Meta AI

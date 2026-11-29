@@ -909,6 +909,9 @@ profile_menu_items.description	ซ่อนรายการที่คุณ�
 # context: remove_contact, the Chat menu switch that adds Remove contact to the menu you get by holding a person who isn't a friend
 remove_contact.title	แสดงตัวเลือกลบผู้ติดต่อ
 remove_contact.description	เพิ่มตัวเลือกลบผู้ติดต่อกลับมาในเมนูที่ขึ้นเมื่อกดค้างที่ใครสักคนในแท็บผู้คน รายชื่อติดต่อ หรือการค้นหา สำหรับคนที่ไม่ได้เป็นเพื่อนกับคุณ ตัวเลือกนี้จะนำเขาออกจากผู้ติดต่อใน Messenger โดยไม่บล็อกเขา
+# context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
+hide_customize.title	ซ่อนปุ่มปรับแต่ง
+hide_customize.description	นำปุ่มปรับแต่งออกจากหน้ารายละเอียดที่เปิดขึ้นเมื่อแตะชื่อแชท ทั้งในแชทกลุ่มและแชทกับคนคนเดียว
 facebook.title	ซ่อนปุ่มลัด Facebook
 facebook.description	ลบแถบเครื่องมือ โปรไฟล์ และปุ่มลัดการแชร์ไปยัง Facebook รวมถึงส่วน "อื่นๆ จาก Meta" และ "การสมัครรับข้อมูล" ในแท็บเมนู
 meta_ai.title	ซ่อน Meta AI
