@@ -331,6 +331,15 @@ home_header_font_help	Solo el texto del encabezado usa esta fuente. El resto de 
 home_header_font_saved	Fuente guardada.
 home_header_font_removed	Fuente quitada.
 home_header_font_remove_failed	No se pudo quitar la fuente.
+home_header_center	Centrar
+home_header_center_help	Pone el encabezado en el centro de la parte superior de la lista de chats en lugar de al principio.
+home_header_color	Color
+home_header_color_own	Sus propios colores
+home_header_color_white	Blanco
+home_header_color_code	Código de color
+home_header_color_use	Usar este color
+home_header_color_help	Colorea el logotipo de Messenger o tu texto en lugar de sus propios colores. Una imagen mantiene los suyos. Escribe un código de seis dígitos como #E1306C para cualquier otro color.
+home_header_color_saved	Color del encabezado guardado.
 emoji_font	Tu propia fuente de emojis
 emoji_font_none	Los emojis usan el conjunto del teléfono. Elige una fuente de emojis .ttf de hasta %1$d MB para usar la tuya.
 emoji_font_using	Los emojis usan %1$s.
@@ -1111,7 +1120,9 @@ thin_story_rings.description	Dibuja el anillo de color alrededor de una foto de 
 story_row_size.title	Fila de historias más pequeña
 story_row_size.description	Dibuja más pequeña la fila de historias y notas encima de tus chats, al tamaño que elijas abajo, para que quepa más en la pantalla. Un toque sigue abriendo la historia o nota bajo tu dedo.
 home_header.title	Tu propio encabezado de inicio
-home_header.description	Pone un texto o una imagen tuya en la parte superior de la lista de chats en lugar del logotipo de Messenger. Escribe el texto o elige la imagen abajo. Sin ninguno de los dos, se queda el logotipo. Reinicia Messenger para ver un cambio.
+home_header.description	Pone un texto o una imagen tuya en la parte superior de la lista de chats en lugar del logotipo de Messenger. Escribe el texto o elige la imagen abajo. Sin ninguno de los dos, se queda el logotipo. Centrar y Color, abajo, también funcionan con el logotipo. Reinicia Messenger para ver un cambio.
+hide_new_message.title	Ocultar el botón de mensaje nuevo
+hide_new_message.description	Quita el botón de mensaje nuevo de la parte superior de tu lista de chats. Puedes seguir empezando un chat buscando a alguien.
 custom_font.title	Usar tu propia fuente
 custom_font.description	Muestra el texto de Messenger con la fuente de tu teléfono en lugar de la de Meta, o con un archivo de fuente .ttf u .otf que elijas abajo, que además puedes hacer más grande o más pequeña y mover hacia arriba o hacia abajo. Los emojis no cambian. Reinicia Messenger para ver un cambio.
 menu_blur.title	Desenfocar detrás de los menús

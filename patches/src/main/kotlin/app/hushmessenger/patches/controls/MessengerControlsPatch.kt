@@ -582,14 +582,16 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                     host.methods.add(new)
                     host.directMethods.add(new)
                 }
-            } else if (key == MESSAGE_LOG) {
+            } else if (key == MESSAGE_LOG || key == HIDE_NEW_MESSAGE) {
                 val recipe = messageLogButtonRecipe ?: throw PatchException("Messenger controls: the Chats tab's button recipe is missing")
                 val host = mutableClassDefBy(MESSAGE_LOG_BUTTON_CLASS)
                 fun stub(id: String) = host.methods.singleOrNull { it.hookId() == id }
                     ?: throw PatchException("Messenger controls: the message log button's extension stub is missing")
-                // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
-                val built = listOf(stub(MESSAGE_LOG_BUTTON_BUILD).let { it to messageLogButtonBuilder(it, recipe) },
-                    stub(MESSAGE_LOG_BUTTON_ID_OF).let { it to messageLogButtonIdReader(it, recipe) })
+                // Built before the first edit, so a changed stub stops the patch with Messenger untouched. Both controls read
+                // button ids, and whichever runs second finds that reader written already. Only the log makes a button.
+                val idReader = stub(MESSAGE_LOG_BUTTON_ID_OF)
+                val built = listOfNotNull(if (key == MESSAGE_LOG) stub(MESSAGE_LOG_BUTTON_BUILD).let { it to messageLogButtonBuilder(it, recipe) } else null,
+                    if (idReader.isMessageLogIdReader(recipe)) null else idReader to messageLogButtonIdReader(idReader, recipe))
                 injectControl(key, methods)
                 // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
                 for ((old, new) in built) {
@@ -1081,8 +1083,12 @@ val showPinnedBarPatch = controlPatch("pinned_bar", "Show pinned messages",
     "Shows a bar under the chat's name with its newest pinned message, in end-to-end encrypted chats. Tap it to jump to the message.", "Conversations", PINNED_BAR)
 @Suppress("unused")
 val homeHeaderPatch = controlPatch("home_header", "Your own home header",
-    "Puts words or a picture of your own at the top of the chat list in place of Messenger's wordmark. Type the words or pick the picture in HushMessenger settings. With neither, the wordmark stays.",
+    "Puts words or a picture of your own at the top of the chat list in place of Messenger's wordmark. Type the words or pick the picture in HushMessenger settings. With neither, the wordmark stays. It can also center the header and color the wordmark or the words.",
     "Theme", HOME_HEADER)
+@Suppress("unused")
+val hideNewMessagePatch = controlPatch("hide_new_message", "Hide the new message button",
+    "Takes the new message button off the top of your chat list. You can still start a chat by searching for someone.",
+    "Theme", MESSAGE_LOG_BUTTON)
 @Suppress("unused")
 val customFontPatch = controlPatch("custom_font", "Use your own font",
     "Shows Messenger's text in your phone's font instead of Meta's, or in a .ttf or .otf file you pick in HushMessenger settings. Emoji don't change. Restart Messenger after changing it.",

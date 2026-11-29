@@ -283,7 +283,8 @@ public final class SettingsActivity extends Activity {
         {"avatar_shape", "Square profile pictures", "Shows people's profile pictures as squares instead of circles. Turn on Round the corners below for rounded squares. Restart Messenger to see the change.", "theme"},
         {"thin_story_rings", "Thin story rings", "Draws the colored ring around a profile picture with a story at half its usual width, so it takes less room.", "theme"},
         {"story_row_size", "Smaller stories row", "Draws the row of stories and notes above your chats smaller, by the size you pick below, so more of it fits across the screen. A tap still opens the story or note under your finger.", "theme"},
-        {"home_header", "Your own home header", "Puts words or a picture of your own at the top of the chat list in place of Messenger's wordmark. Type the words or choose the picture below. With neither, the wordmark stays. Restart Messenger to see a change.", "theme"},
+        {"home_header", "Your own home header", "Puts words or a picture of your own at the top of the chat list in place of Messenger's wordmark. Type the words or choose the picture below. With neither, the wordmark stays. Center it and Color below work on the wordmark too. Restart Messenger to see a change.", "theme"},
+        {"hide_new_message", "Hide the new message button", "Takes the new message button off the top of your chat list. You can still start a chat by searching for someone.", "theme"},
         {"custom_font", "Use your own font", "Shows Messenger's text in your phone's font instead of Meta's, or in a .ttf or .otf font file you choose below, which you can also make larger or smaller and move up or down. Emoji don't change. Restart Messenger to see a change.", "theme"},
         {"use_system_emoji", "Use system emoji", "Shows emoji in your phone's own style instead of Messenger's built-in set.", "theme"},
         {"menu_blur", "Blur behind menus", "Blurs the screen behind the menu you get when you press and hold a chat or a message, and behind Messenger's other pop-up menus and sheets, like on an iPhone. It needs Android 12 or newer.", "theme"},
@@ -1238,7 +1239,11 @@ public final class SettingsActivity extends Activity {
                 else if (ChatHiding.KEY.equals(spec[0])) addHiddenChats(wrapper);
                 else if (SpecialContacts.KEY.equals(spec[0])) specialContacts.addTo(wrapper);
                 else if (OwnFont.KEY.equals(spec[0])) fontFile.addTo(wrapper);
-                else if (HomeHeader.KEY.equals(spec[0])) homeHeader.addTo(wrapper);
+                else if (HomeHeader.KEY.equals(spec[0])) {
+                    homeHeader.addTo(wrapper);
+                    ui.add(wrapper, controlRow(HomeHeader.CENTER, text.format(HomeHeader.CENTER), text.format("home_header_center_help"), false), 8);
+                    homeHeader.addColors(wrapper);
+                }
                 else if (HiddenWords.KEY.equals(spec[0])) hiddenWords.addTo(wrapper);
                 else if (TabIcons.KEY.equals(spec[0])) tabIcons.addTo(wrapper);
                 else if (OwnChatSounds.KEY.equals(spec[0])) ownChatSounds.addTo(wrapper);
@@ -1704,7 +1709,8 @@ public final class SettingsActivity extends Activity {
                 || MessageLog.SAVE_EXPIRING.equals(key)
                 || QuietChats.KEY.equals(key) ? MessageLog.KEY
             : QuietCalls.CHOSEN_ONLY.equals(key) || key.startsWith(QuietCalls.CHAT_PREFIX) ? QuietCalls.KEY
-            : QuietMode.DAILY.equals(key) ? QuietMode.KEY : key;
+            : QuietMode.DAILY.equals(key) ? QuietMode.KEY
+            : HomeHeader.CENTER.equals(key) ? HomeHeader.KEY : key;
         String section = "";
         for (String[] spec : CONTROLS) if (spec[0].equals(parent)) { section = spec[3]; break; }
         return SettingsIcons.forKey(key, sectionIcon(section));
@@ -2479,7 +2485,8 @@ public final class SettingsActivity extends Activity {
                 + text.get(CallCaptions.SPEAK) + " " + text.get("call_captions_speak_help") + " " + text.get(CallCaptions.DUCK) + " "
                 + text.get("call_captions_duck_help");
             if (HomeHeader.KEY.equals(spec[0])) inside = text.get("home_header_words") + " " + text.get("home_header_choose") + " "
-                + text.get("home_header_help", HomeHeaderPicture.MAX_MEGABYTES);
+                + text.get("home_header_help", HomeHeaderPicture.MAX_MEGABYTES) + " " + text.get(HomeHeader.CENTER) + " "
+                + text.get("home_header_center_help") + " " + text.get("home_header_color") + " " + text.get("home_header_color_help");
             if (HiddenWords.KEY.equals(spec[0])) inside = text.get("hidden_words_words") + " " + text.get("hidden_words_help");
             if (TabIcons.KEY.equals(spec[0])) {
                 inside = text.get("tab_icons_choose") + " " + text.get("tab_icons_help", HomeHeaderPicture.MAX_MEGABYTES);

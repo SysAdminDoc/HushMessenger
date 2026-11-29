@@ -430,6 +430,15 @@ final class SettingsText {
         ENGLISH.put("home_header_font_saved", "Font saved.");
         ENGLISH.put("home_header_font_removed", "Font removed.");
         ENGLISH.put("home_header_font_remove_failed", "Couldn't remove the font.");
+        ENGLISH.put("home_header_center", "Center it");
+        ENGLISH.put("home_header_center_help", "Puts the header in the middle of the top of your chat list instead of at the start.");
+        ENGLISH.put("home_header_color", "Color");
+        ENGLISH.put("home_header_color_own", "Its own colors");
+        ENGLISH.put("home_header_color_white", "White");
+        ENGLISH.put("home_header_color_code", "Color code");
+        ENGLISH.put("home_header_color_use", "Use this color");
+        ENGLISH.put("home_header_color_help", "Colors Messenger's wordmark or your words in place of their own colors. A picture keeps its own. Type a six-digit code like #E1306C for any other color.");
+        ENGLISH.put("home_header_color_saved", "Header color saved.");
         ENGLISH.put("emoji_font", "Your own emoji font");
         ENGLISH.put("emoji_font_none", "Emoji use the phone's own set. Choose a .ttf emoji font of up to %1$d MB to use yours instead.");
         ENGLISH.put("emoji_font_using", "Emoji use %1$s.");

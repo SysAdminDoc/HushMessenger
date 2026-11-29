@@ -79,6 +79,7 @@ final class ChoiceCodec {
         text(TabIcons.SIZE, TabIcons.KEY),
         text(HiddenWords.WORDS, HiddenWords.KEY),
         text(HomeHeader.TEXT, HomeHeader.KEY),
+        number(HomeHeader.COLOR, HomeHeader.KEY),
         number(MessageLog.KEEP_DAYS, MessageLog.KEY),
         number(QuietMode.FROM, QuietMode.KEY),
         number(QuietMode.TO, QuietMode.KEY),

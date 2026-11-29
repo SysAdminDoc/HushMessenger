@@ -283,6 +283,7 @@ public class CompatReport {
         PATCHES.put("Square profile pictures", List.of("avatar_shape", "story_ring"));
         PATCHES.put("Thin story rings", List.of("story_ring"));
         PATCHES.put("Your own home header", List.of("home_header"));
+        PATCHES.put("Hide the new message button", List.of("message_log_button"));
         PATCHES.put("Use your own font", List.of("font_layout", "font_repository", "font_roboto", "font_by_name", "font_input"));
         PATCHES.put("Blur behind menus", List.of("menu_blur"));
         PATCHES.put("View stories anonymously", List.of("anonymous_stories"));

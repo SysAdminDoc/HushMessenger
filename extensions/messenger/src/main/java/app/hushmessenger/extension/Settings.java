@@ -577,6 +577,7 @@ public final class Settings {
         owners.put(MessageLogButton.KEY, MessageLog.KEY);
         owners.put(MessageLogButton.MENU_KEY, MessageLog.KEY);
         owners.put(MessageLogButton.CHAT_KEY, MessageLog.KEY);
+        owners.put(HomeHeader.CENTER, HomeHeader.KEY);
         owners.put(StoryEye.KEY, StoryEye.OWNER);
         owners.put(CallCaptions.SPEAK, CallCaptions.KEY);
         owners.put(CallCaptions.DUCK, CallCaptions.KEY);

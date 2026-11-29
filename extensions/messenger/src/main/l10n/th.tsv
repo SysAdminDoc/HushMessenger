@@ -331,6 +331,15 @@ home_header_font_help	ฟอนต์นี้ใช้กับข้อคว�
 home_header_font_saved	บันทึกฟอนต์แล้ว
 home_header_font_removed	ลบฟอนต์แล้ว
 home_header_font_remove_failed	ไม่สามารถลบฟอนต์ได้
+home_header_center	จัดกึ่งกลาง
+home_header_center_help	วางหัวข้อไว้ตรงกลางด้านบนของรายการแชทแทนที่จะอยู่ชิดด้านหน้า
+home_header_color	สี
+home_header_color_own	สีเดิม
+home_header_color_white	สีขาว
+home_header_color_code	รหัสสี
+home_header_color_use	ใช้สีนี้
+home_header_color_help	เปลี่ยนสีข้อความ "messenger" หรือข้อความของคุณแทนสีเดิม รูปภาพจะใช้สีของตัวเอง พิมพ์รหัสหกหลัก เช่น #E1306C เพื่อใช้สีอื่น
+home_header_color_saved	บันทึกสีหัวข้อแล้ว
 emoji_font	ฟอนต์อิโมจิของคุณเอง
 emoji_font_none	อิโมจิใช้ชุดของโทรศัพท์ เลือกฟอนต์อิโมจิ .ttf ขนาดไม่เกิน %1$d MB เพื่อใช้ของคุณเอง
 emoji_font_using	อิโมจิใช้ %1$s
@@ -1111,7 +1120,9 @@ thin_story_rings.description	วาดวงแหวนสีรอบรูป
 story_row_size.title	แถวสตอรี่ขนาดเล็กลง
 story_row_size.description	วาดแถวสตอรี่และโน้ตเหนือรายการแชทให้เล็กลงตามขนาดที่คุณเลือกด้านล่าง เพื่อให้เห็นได้มากขึ้นบนหน้าจอ การแตะยังคงเปิดสตอรี่หรือโน้ตที่อยู่ใต้นิ้วของคุณ
 home_header.title	ปรับแต่งหัวข้อหน้าแรก
-home_header.description	ใส่ข้อความหรือรูปภาพของคุณเองที่ด้านบนของรายการแชทตรงตำแหน่งข้อความ "messenger" เริ่มต้น Messenger ใหม่หลังจากเปลี่ยน
+home_header.description	ใส่ข้อความหรือรูปภาพของคุณเองที่ด้านบนของรายการแชทตรงตำแหน่งข้อความ "messenger" จัดกึ่งกลางและสีด้านล่างใช้กับข้อความ "messenger" ได้ด้วย เริ่มต้น Messenger ใหม่หลังจากเปลี่ยน
+hide_new_message.title	ซ่อนปุ่มเขียนข้อความใหม่
+hide_new_message.description	เอาปุ่มเขียนข้อความใหม่ออกจากด้านบนของรายการแชท คุณยังเริ่มแชทได้โดยค้นหาคนที่ต้องการ
 custom_font.title	ใช้ฟอนต์ของคุณเอง
 custom_font.description	แทนที่ฟอนต์ของ Meta ด้วยฟอนต์ของโทรศัพท์คุณ หรือไฟล์ฟอนต์ .ttf หรือ .otf ที่คุณเลือก พร้อมการปรับขนาดและตำแหน่ง เริ่มต้น Messenger ใหม่หลังจากเปลี่ยน
 menu_blur.title	เบลอด้านหลังเมนู

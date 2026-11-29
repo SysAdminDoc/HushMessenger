@@ -331,6 +331,15 @@ home_header_font_help	Bu yazı tipini yalnızca başlıktaki yazı kullanır. Me
 home_header_font_saved	Yazı tipi kaydedildi.
 home_header_font_removed	Yazı tipi kaldırıldı.
 home_header_font_remove_failed	Yazı tipi kaldırılamadı.
+home_header_center	Ortala
+home_header_center_help	Başlığı sohbet listesinin üstünde baş tarafa değil ortaya koyar.
+home_header_color	Renk
+home_header_color_own	Kendi renkleri
+home_header_color_white	Beyaz
+home_header_color_code	Renk kodu
+home_header_color_use	Bu rengi kullan
+home_header_color_help	Messenger'ın yazı logosunu veya kendi yazını kendi renkleri yerine bu renge boyar. Resim kendi renklerini korur. Başka bir renk için #E1306C gibi altı haneli bir kod yaz.
+home_header_color_saved	Başlık rengi kaydedildi.
 emoji_font	Kendi emoji yazı tipin
 emoji_font_none	Emojiler telefonun kendi setini kullanır. Kendi emojilerini kullanmak için en fazla %1$d MB boyutunda bir .ttf emoji yazı tipi seç.
 emoji_font_using	Emojiler %1$s ile görünür.
@@ -1111,7 +1120,9 @@ thin_story_rings.description	Hikayesi olan bir profil resminin etrafındaki renk
 story_row_size.title	Daha küçük hikaye satırı
 story_row_size.description	Sohbetlerinin üstündeki hikaye ve not satırını aşağıda seçtiğin boyutta daha küçük çizer, böylece ekrana daha fazlası sığar. Dokunmak yine parmağının altındaki hikayeyi veya notu açar.
 home_header.title	Kendi ana sayfa başlığın
-home_header.description	Sohbet listesinin üstüne, Messenger'ın yazı logosu yerine kendi yazını veya resmini koyar. Yazıyı yaz veya resmi aşağıdan seç. İkisi de yoksa yazı logosu kalır. Değişikliği görmek için Messenger'ı yeniden başlat.
+home_header.description	Sohbet listesinin üstüne, Messenger'ın yazı logosu yerine kendi yazını veya resmini koyar. Yazıyı yaz veya resmi aşağıdan seç. İkisi de yoksa yazı logosu kalır. Aşağıdaki Ortala ve Renk yazı logosunda da çalışır. Değişikliği görmek için Messenger'ı yeniden başlat.
+hide_new_message.title	Yeni mesaj düğmesini gizle
+hide_new_message.description	Yeni mesaj düğmesini sohbet listesinin üstünden kaldırır. Birini arayarak yine sohbet başlatabilirsin.
 custom_font.title	Kendi yazı tipini kullan
 custom_font.description	Messenger'ın metnini Meta'nın yazı tipi yerine telefonunun yazı tipiyle ya da aşağıdan seçtiğin bir .ttf veya .otf yazı tipi dosyasıyla gösterir. Bu yazı tipini büyütüp küçültebilir, yukarı veya aşağı taşıyabilirsin. Emojiler değişmez. Değişikliği görmek için Messenger'ı yeniden başlat.
 menu_blur.title	Menülerin arkasını bulanıklaştır

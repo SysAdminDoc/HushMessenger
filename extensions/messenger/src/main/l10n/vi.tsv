@@ -331,6 +331,15 @@ home_header_font_help	Chỉ chữ trên tiêu đề dùng phông này. Phần c�
 home_header_font_saved	Đã lưu phông chữ.
 home_header_font_removed	Đã xóa phông chữ.
 home_header_font_remove_failed	Không thể xóa phông chữ.
+home_header_center	Căn giữa
+home_header_center_help	Đặt tiêu đề ở giữa phía trên danh sách đoạn chat thay vì ở đầu.
+home_header_color	Màu
+home_header_color_own	Màu gốc
+home_header_color_white	Trắng
+home_header_color_code	Mã màu
+home_header_color_use	Dùng màu này
+home_header_color_help	Tô màu logo chữ của Messenger hoặc chữ của bạn thay cho màu gốc. Ảnh vẫn giữ màu của nó. Nhập mã sáu chữ số như #E1306C để dùng màu khác.
+home_header_color_saved	Đã lưu màu tiêu đề.
 emoji_font	Phông biểu tượng cảm xúc của riêng bạn
 emoji_font_none	Biểu tượng cảm xúc đang dùng bộ của điện thoại. Chọn phông biểu tượng cảm xúc .ttf tối đa %1$d MB để dùng phông của bạn.
 emoji_font_using	Biểu tượng cảm xúc đang dùng %1$s.
@@ -1111,7 +1120,9 @@ thin_story_rings.description	Vẽ vòng màu quanh ảnh đại diện có tin v
 story_row_size.title	Thanh tin nhỏ hơn
 story_row_size.description	Vẽ thanh tin và ghi chú phía trên danh sách trò chuyện nhỏ hơn, theo cỡ bạn chọn bên dưới, để vừa nhiều hơn trên màn hình. Chạm vẫn mở tin hoặc ghi chú dưới ngón tay bạn.
 home_header.title	Tiêu đề trang chủ của riêng bạn
-home_header.description	Đặt chữ hoặc ảnh của riêng bạn ở đầu danh sách đoạn chat, thay cho logo chữ của Messenger. Nhập chữ hoặc chọn ảnh bên dưới. Nếu không có cả hai, logo chữ vẫn được giữ. Khởi động lại Messenger để thấy thay đổi.
+home_header.description	Đặt chữ hoặc ảnh của riêng bạn ở đầu danh sách đoạn chat, thay cho logo chữ của Messenger. Nhập chữ hoặc chọn ảnh bên dưới. Nếu không có cả hai, logo chữ vẫn được giữ. Căn giữa và Màu bên dưới cũng áp dụng cho logo chữ. Khởi động lại Messenger để thấy thay đổi.
+hide_new_message.title	Ẩn nút tin nhắn mới
+hide_new_message.description	Bỏ nút tin nhắn mới khỏi phía trên danh sách đoạn chat. Bạn vẫn có thể bắt đầu đoạn chat bằng cách tìm ai đó.
 custom_font.title	Sử dụng phông chữ tùy chỉnh
 custom_font.description	Thay thế phông chữ Meta bằng phông chữ điện thoại để hiển thị văn bản Messenger, hoặc bạn có thể sử dụng tệp phông chữ .ttf hoặc .otf được chọn bên dưới, đồng thời điều chỉnh kích thước hoặc vị trí lên xuống. Biểu tượng cảm xúc không bị ảnh hưởng. Có thể thấy thay đổi sau khi khởi động lại Messenger.
 menu_blur.title	Làm mờ phía sau menu

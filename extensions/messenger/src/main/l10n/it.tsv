@@ -331,6 +331,15 @@ home_header_font_help	Solo le parole dell'intestazione usano questo font. Il res
 home_header_font_saved	Font salvato.
 home_header_font_removed	Font rimosso.
 home_header_font_remove_failed	Impossibile rimuovere il font.
+home_header_center	Centra
+home_header_center_help	Mette l'intestazione al centro in cima all'elenco delle chat invece che all'inizio.
+home_header_color	Colore
+home_header_color_own	I suoi colori
+home_header_color_white	Bianco
+home_header_color_code	Codice colore
+home_header_color_use	Usa questo colore
+home_header_color_help	Colora il logo di Messenger o le tue parole al posto dei loro colori. Un'immagine tiene i suoi. Scrivi un codice di sei cifre come #E1306C per qualsiasi altro colore.
+home_header_color_saved	Colore dell'intestazione salvato.
 emoji_font	Il tuo font per le emoji
 emoji_font_none	Le emoji usano il set del telefono. Scegli un font di emoji .ttf fino a %1$d MB per usarne uno tuo.
 emoji_font_using	Le emoji usano %1$s.
@@ -1111,7 +1120,9 @@ thin_story_rings.description	Disegna l'anello colorato intorno a un'immagine del
 story_row_size.title	Fila delle storie più piccola
 story_row_size.description	Disegna più piccola la fila di storie e note sopra le chat, della dimensione che scegli qui sotto, così ne entra di più sullo schermo. Un tocco apre ancora la storia o la nota sotto il dito.
 home_header.title	La tua intestazione della home
-home_header.description	Mette parole o un'immagine tue in cima all'elenco delle chat al posto del logo di Messenger. Scrivi le parole o scegli l'immagine qui sotto. Senza nessuna delle due, resta il logo. Riavvia Messenger per vedere una modifica.
+home_header.description	Mette parole o un'immagine tue in cima all'elenco delle chat al posto del logo di Messenger. Scrivi le parole o scegli l'immagine qui sotto. Senza nessuna delle due, resta il logo. Centra e Colore, qui sotto, funzionano anche sul logo. Riavvia Messenger per vedere una modifica.
+hide_new_message.title	Nascondi il pulsante del nuovo messaggio
+hide_new_message.description	Toglie il pulsante del nuovo messaggio dalla parte alta dell'elenco delle chat. Puoi comunque iniziare una chat cercando qualcuno.
 custom_font.title	Usa il tuo font
 custom_font.description	Mostra il testo di Messenger nel font del telefono invece di quello di Meta, o in un file di font .ttf o .otf che scegli qui sotto, che puoi anche ingrandire o rimpicciolire e spostare in su o in giù. Le emoji non cambiano. Riavvia Messenger per vedere una modifica.
 menu_blur.title	Sfoca dietro i menu

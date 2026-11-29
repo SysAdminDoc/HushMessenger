@@ -331,6 +331,15 @@ home_header_font_help	只有標題的文字會使用這個字型，Messenger 的
 home_header_font_saved	字型已儲存。
 home_header_font_removed	字型已移除。
 home_header_font_remove_failed	無法移除字型。
+home_header_center	置中
+home_header_center_help	把標題放在聊天清單頂端的正中間，而不是靠在開頭。
+home_header_color	顏色
+home_header_color_own	原本的顏色
+home_header_color_white	白色
+home_header_color_code	色碼
+home_header_color_use	使用這個顏色
+home_header_color_help	以這個顏色取代 Messenger 字標或你的文字原本的顏色。圖片會保留自己的顏色。輸入像 #E1306C 這樣的六位數色碼，即可使用其他顏色。
+home_header_color_saved	已儲存標題顏色。
 emoji_font	你自己的表情符號字型
 emoji_font_none	表情符號目前使用手機內建的樣式。選擇不超過 %1$d MB 的 .ttf 表情符號字型，即可使用你自己的。
 emoji_font_using	表情符號使用 %1$s。
@@ -1111,7 +1120,9 @@ thin_story_rings.description	將有限時動態的大頭貼周圍的彩色外框
 story_row_size.title	縮小限時動態列
 story_row_size.description	依你在下方選擇的大小，將聊天清單上方的限時動態與便利貼列縮小繪製，讓畫面上能顯示更多。輕觸仍會開啟手指下方的限時動態或便利貼。
 home_header.title	自訂首頁標題
-home_header.description	以你自己的文字或圖片取代聊天清單頂端的 Messenger 字標。在下方輸入文字或選擇圖片。兩者都沒有時，會保留原本的字標。重新啟動 Messenger 後即可看到變更。
+home_header.description	以你自己的文字或圖片取代聊天清單頂端的 Messenger 字標。在下方輸入文字或選擇圖片。兩者都沒有時，會保留原本的字標。下方的置中和顏色也適用於字標。重新啟動 Messenger 後即可看到變更。
+hide_new_message.title	隱藏新訊息按鈕
+hide_new_message.description	從聊天清單頂端移除新訊息按鈕。你仍可以搜尋對方來開始聊天。
 custom_font.title	使用自訂字型
 custom_font.description	以手機字型取代 Meta 字型來顯示 Messenger 文字，也可使用下方選取的 .ttf 或 .otf 字型檔案，並調整大小或上下位置。表情符號不受影響。重新啟動 Messenger 後即可看到變更。
 menu_blur.title	選單背景模糊
