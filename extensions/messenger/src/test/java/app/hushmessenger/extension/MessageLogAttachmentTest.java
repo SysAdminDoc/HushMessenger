@@ -61,6 +61,10 @@ public class MessageLogAttachmentTest {
     private java.util.function.Function<String, byte[]> openInApp;
     private java.util.function.LongConsumer retryLater;
     private java.util.concurrent.Executor fetchOn;
+    private java.util.function.ObjLongConsumer<Runnable> tryAgainAfter;
+    /** The tries set up for later, in order, with how long each waits. */
+    private final List<Runnable> tries = new java.util.ArrayList<>();
+    private final List<Long> waits = new java.util.ArrayList<>();
     private final List<String> asked = new java.util.ArrayList<>();
     private final List<String> measured = new java.util.ArrayList<>();
 
@@ -83,6 +87,13 @@ public class MessageLogAttachmentTest {
         measure = MessageLogAttachment.measure;
         openInApp = MessageLogAttachment.openInApp;
         fetchOn = MessageLogAttachment.fetchOn;
+        tryAgainAfter = MessageLogAttachment.tryAgainAfter;
+        tries.clear();
+        waits.clear();
+        MessageLogAttachment.tryAgainAfter = (task, delayMs) -> {
+            tries.add(task);
+            waits.add(delayMs);
+        };
         TamServer.files.clear();
         TamServer.opened.clear();
         Robolectric.setupContentProvider(TamServer.class, Settings.appContext.getPackageName() + ".tam-attachment");
@@ -106,6 +117,7 @@ public class MessageLogAttachmentTest {
         MessageLogAttachment.measure = measure;
         MessageLogAttachment.openInApp = openInApp;
         MessageLogAttachment.fetchOn = fetchOn;
+        MessageLogAttachment.tryAgainAfter = tryAgainAfter;
         TamServer.files.clear();
         TamServer.opened.clear();
         MessageLogAttachment.forgetHeld();
@@ -595,6 +607,66 @@ public class MessageLogAttachmentTest {
         assertEquals(List.of(fileItselfAddress()), TamServer.opened);
         assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
         assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /**
+     * #239: an encrypted chat's notification comes before Messenger has the file on the phone, so its server can't find
+     * it yet. The read is asked again a few seconds later, and the file that's there by then is kept in the entry.
+     */
+    @Test public void anEncryptedChatsPhotoThatIsntDownloadedYetIsKeptOnALaterTry() throws Exception {
+        MessageLog.storeNow(null, THREAD, ID);
+        MessageLogAttachment.Found found = MessageLogAttachment.found(encryptedMessage());
+        assertEquals("", MessageLogAttachment.keepNow(THREAD, ID, found));
+        assertEquals("", MessageLog.entries().get(0).media);
+        assertEquals(1, tries.size());
+        assertEquals(Long.valueOf(MessageLogAttachment.TRY_AGAIN_MS[0]), waits.get(0));
+
+        // Still not there on the second try, so a third is set up a little later.
+        tries.remove(0).run();
+        assertEquals(1, tries.size());
+        assertEquals(Long.valueOf(MessageLogAttachment.TRY_AGAIN_MS[1]), waits.get(1));
+        assertEquals("", MessageLog.entries().get(0).media);
+
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        tries.remove(0).run();
+        assertEquals(List.of(), tries);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** Media that never turns up stops being asked for once the tries run out, and its entry keeps the words. */
+    @Test public void anEncryptedChatsMediaThatNeverTurnsUpStopsBeingAskedFor() throws Exception {
+        MessageLog.storeNow(null, THREAD, ID);
+        MessageLogAttachment.Found found = MessageLogAttachment.found(encryptedMessage());
+        assertEquals("", MessageLogAttachment.keepNow(THREAD, ID, found));
+        int ran = 0;
+        while (!tries.isEmpty() && ran < 50) {
+            tries.remove(0).run();
+            ran++;
+        }
+        assertEquals(MessageLogAttachment.TRY_AGAIN_MS.length, ran);
+        assertEquals(List.of(), tries);
+        assertEquals("", MessageLog.entries().get(0).media);
+        assertTrue(Settings.hookErrors.isEmpty());
+
+        // A later copy of the same message can start asking again, since nothing is waiting for it now.
+        assertEquals("", MessageLogAttachment.keepNow(THREAD, ID, found));
+        assertEquals(1, tries.size());
+    }
+
+    /** The push and the sync copy of one message both miss the file, and one wait covers the two. */
+    @Test public void bothCopiesOfAnEncryptedMessageWaitOnce() throws Exception {
+        MessageLog.storeNow(null, THREAD, ID);
+        MessageLogAttachment.Found found = MessageLogAttachment.found(encryptedMessage());
+        assertEquals("", MessageLogAttachment.keepNow(THREAD, ID, found));
+        assertEquals("", MessageLogAttachment.keepNow(THREAD, ID, MessageLogAttachment.found(encryptedMessage())));
+        assertEquals(1, tries.size());
+
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        tries.remove(0).run();
+        assertEquals(List.of(), tries);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
     }
 
     /** A video arrives behind its preview picture's address, and the file read says it's a video, so it plays as one. */

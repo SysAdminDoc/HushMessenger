@@ -124,6 +124,11 @@ public final class MessageLog {
     static final long RETRY_MS = 30_000, RETRY_MAX_MS = 30L * 60 * 1000;
     /** Sets up the write that follows a failed one. Tests take the delay here instead. */
     static java.util.function.LongConsumer retryLater = delay -> WRITER.schedule(MessageLog::retry, delay, TimeUnit.MILLISECONDS);
+
+    /** Runs [task] on the log's own thread after [delayMs], for media that has to be asked for again later. */
+    static void runLater(Runnable task, long delayMs) {
+        WRITER.schedule(task, delayMs, TimeUnit.MILLISECONDS);
+    }
     /** Whether that write is set up, and how many writes failed in a row. Guarded by PENDING. */
     private static boolean retryScheduled;
     private static int failedWrites;

@@ -94,6 +94,25 @@ final class MessageLogAttachment {
     static java.util.function.Function<String, byte[]> openInApp = MessageLogAttachment::readInApp;
 
     /**
+     * #239: an encrypted chat's message is handed over before Messenger has its file on the phone. Its server resolves
+     * the address to where the file will be, and opening that fails until the download lands, so in-app media that
+     * can't be read yet is asked for again this long after each try, about three minutes in all.
+     */
+    static final long[] TRY_AGAIN_MS = {3_000, 6_000, 12_000, 24_000, 48_000, 96_000};
+    /** Messages whose in-app media is waiting for another try, by chat and id, at most {@link #MAX_WAITING}. */
+    private static final java.util.Set<String> TRYING_AGAIN = Collections.synchronizedSet(new java.util.HashSet<>());
+    /** Sets up the next try, so a test can run it at once or hold it. The try itself runs where fetches run. */
+    static java.util.function.ObjLongConsumer<Runnable> tryAgainAfter = (task, delayMs) -> MessageLog.runLater(() -> {
+        try {
+            fetchOn.execute(task);
+        } catch (RuntimeException rejected) {
+            Settings.hookFailedPrivately(MessageLog.KEY, "Can't set up a message's download", rejected);
+        }
+    }, delayMs);
+    /** Why the last read from inside the app found nothing, on the thread that read it, for the log's line. */
+    private static final ThreadLocal<String> IN_APP_MISS = new ThreadLocal<>();
+
+    /**
      * What to fetch for one message and what the file will be. A video arrives with its own address and its thumbnail's,
      * and nothing on the message says which is which, so both are carried here and told apart off Messenger's thread.
      * Media an encrypted chat keeps inside the app has no kind here: its addresses are tried in turn, and the file read
@@ -470,6 +489,8 @@ final class MessageLogAttachment {
     static void forgetHeld() {
         HELD.clear();
         CLIP.remove();
+        TRYING_AGAIN.clear();
+        IN_APP_MISS.remove();
         synchronized (LOOKED) {
             LOOKED.clear();
             WAITING.clear();
@@ -577,6 +598,32 @@ final class MessageLogAttachment {
 
     /** {@link #keep} on the calling thread. Returns the name it sealed the file under, or "". */
     static String keepNow(String thread, String id, Found found) {
+        return keepOnTry(thread, id, found, 0);
+    }
+
+    /** {@link #keepNow} on its [attempt]th try, counting from 0. A try that sets up another doesn't end the wait. */
+    private static String keepOnTry(String thread, String id, Found found, int attempt) {
+        boolean again = false;
+        try {
+            String[] next = new String[1];
+            String name = keepTried(thread, id, found, attempt, next);
+            again = next[0] != null;
+            return name;
+        } finally {
+            if (attempt > 0 && !again) TRYING_AGAIN.remove(tryKey(thread, id));
+        }
+    }
+
+    /** What a message waiting for another try is known by. */
+    private static String tryKey(String thread, String id) {
+        return thread + (char) 0 + id;
+    }
+
+    /**
+     * The body of {@link #keepOnTry}. In-app media that can't be read yet is set up for another try, which [again]
+     * reports by holding a non-null value.
+     */
+    private static String keepTried(String thread, String id, Found found, int attempt, String[] again) {
         Context context = Settings.appContext;
         if (context == null || found == null || (found.kind != null && !kept(found.kind))) return "";
         try {
@@ -599,10 +646,23 @@ final class MessageLogAttachment {
                     return name;
                 }
             }
+            IN_APP_MISS.remove();
             byte[] media = fetch(found);
-            if (media == null || media.length == 0) return "";
+            if (media == null || media.length == 0) {
+                if (found.kind == null) again[0] = tryAgain(thread, id, found, attempt);
+                return "";
+            }
+            if (attempt > 0) {
+                android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was there on try " + (attempt + 1));
+            }
             String kind = found.kind != null ? found.kind : kindOf(media);
-            if (kind == null || !kept(kind) || media.length > max(kind)) return "";
+            if (kind == null) {
+                // Only its opening bytes, which name the file's format and nothing in it.
+                android.util.Log.i("HushMessenger", "message_log: media read from inside the app isn't a photo, video or "
+                    + "voice clip (it opens with " + opening(media) + ")");
+                return "";
+            }
+            if (!kept(kind) || media.length > max(kind)) return "";
             String name = name(thread, id, kind);
             File kept = MessageLogMedia.file(context, name);
             if (found.kind == null && kept != null && kept.isFile()) {
@@ -620,6 +680,40 @@ final class MessageLogAttachment {
             Settings.hookFailedPrivately(MessageLog.KEY, "Can't keep a message's media in the log", failure);
             return "";
         }
+    }
+
+    /**
+     * Sets up another try at in-app media nothing could be read from on try [attempt], unless its message already has
+     * one coming, too many are waiting, or the tries are used up. Returns a non-null value when one is set up.
+     */
+    private static String tryAgain(String thread, String id, Found found, int attempt) {
+        String why = IN_APP_MISS.get();
+        String reason = why == null ? "nothing came back" : why;
+        String key = tryKey(thread, id);
+        if (attempt >= TRY_AGAIN_MS.length) {
+            android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media still couldn't be read after "
+                + (attempt + 1) + " tries (" + reason + "), so its entry keeps the words alone");
+            return null;
+        }
+        if (attempt == 0) {
+            synchronized (TRYING_AGAIN) {
+                // The push and the sync copy of one message both get here, and one wait is enough for the two.
+                if (TRYING_AGAIN.contains(key) || TRYING_AGAIN.size() >= MAX_WAITING) return null;
+                TRYING_AGAIN.add(key);
+            }
+            android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media can't be read yet (" + reason
+                + "), asking again shortly");
+        }
+        int next = attempt + 1;
+        tryAgainAfter.accept(() -> keepOnTry(thread, id, found, next), TRY_AGAIN_MS[attempt]);
+        return key;
+    }
+
+    /** The first bytes of [media] as hex, at most twelve. */
+    private static String opening(byte[] media) {
+        StringBuilder hex = new StringBuilder();
+        for (int i = 0; i < Math.min(12, media.length); i++) hex.append(String.format(java.util.Locale.ROOT, "%02x", media[i] & 0xFF));
+        return hex.toString();
     }
 
     /**
@@ -726,11 +820,18 @@ final class MessageLogAttachment {
         if (context == null) return null;
         try (AssetFileDescriptor file = context.getContentResolver()
                 .openTypedAssetFileDescriptor(Uri.parse(address), "*/*", null)) {
-            if (file == null || file.getLength() > MAX_VIDEO_BYTES) return null;
+            if (file == null || file.getLength() > MAX_VIDEO_BYTES) {
+                IN_APP_MISS.set(file == null ? "no file" : "too big");
+                return null;
+            }
             try (InputStream in = file.createInputStream()) {
-                return readCapped(in);
+                byte[] media = readCapped(in);
+                if (media == null || media.length == 0) IN_APP_MISS.set(media == null ? "too big" : "empty");
+                return media;
             }
         } catch (Exception unreadable) {
+            // Only the kind of failure: its text names where Messenger keeps the file.
+            IN_APP_MISS.set(unreadable.getClass().getSimpleName());
             return null;
         }
     }
