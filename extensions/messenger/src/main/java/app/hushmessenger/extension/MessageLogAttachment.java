@@ -86,6 +86,20 @@ final class MessageLogAttachment {
 
     /** Where fetches run, so a test can run one on its own thread or hold it. */
     static java.util.concurrent.Executor fetchOn = FETCHER;
+
+    /** Lookups waiting to run. Past it the oldest waiting is dropped, and Messenger's own copy still runs later. */
+    private static final int MAX_LOOKUPS = 16;
+
+    /** Runs Messenger's queued attachment lookups on a thread of their own, so a long download never holds one up. */
+    private static final ThreadPoolExecutor LOOKER = new ThreadPoolExecutor(0, 1, 30, TimeUnit.SECONDS,
+        new ArrayBlockingQueue<>(MAX_LOOKUPS), runnable -> {
+            Thread thread = new Thread(runnable, "HushMessageLogLookup");
+            thread.setDaemon(true);
+            return thread;
+        }, new ThreadPoolExecutor.DiscardOldestPolicy());
+
+    /** Where those lookups run, so a test can run one on its own thread. */
+    static java.util.concurrent.Executor lookUpOn = LOOKER;
     /** Takes the address over from the download, so a test can answer without a network. */
     static java.util.function.Function<String, byte[]> download = MessageLogAttachment::get;
     /** The same for asking how big a file is without fetching it. */
@@ -168,6 +182,14 @@ final class MessageLogAttachment {
             Settings.hookFailedPrivately(MessageLog.KEY, "Can't read a message's media address", unreadable);
         }
         return null;
+    }
+
+    /**
+     * Whether any media is being kept. A looked-up encrypted file's kind is only known once it's read, so a voice clip
+     * goes the same way as a photo or video until then.
+     */
+    static boolean keptAny() {
+        return kept(PHOTO) || kept(VIDEO) || kept(AUDIO);
     }
 
     /** Whether media of [kind] is being kept: the log itself on and usable, and the switch under it on. */
@@ -542,6 +564,30 @@ final class MessageLogAttachment {
     }
 
     /**
+     * #70: when an encrypted chat's attachment comes in, Messenger queues the lookup that {@link #lookedUp} hears from,
+     * and its queue holds it until Messenger is next in use. A photo unsent before then is gone by the time it's looked
+     * up, so with media kept the [task] runs now as well. Messenger's own copy still runs later, and its repeat is
+     * dropped.
+     */
+    static void prefetchQueued(Object task) {
+        if (!(task instanceof Runnable) || !keptAny()) return;
+        Runnable lookup = (Runnable) task;
+        try {
+            lookUpOn.execute(() -> {
+                try {
+                    lookup.run();
+                    android.util.Log.i("HushMessenger", "message_log: an encrypted chat's new media is looked up now, "
+                        + "not when Messenger is next opened");
+                } catch (Throwable failed) {
+                    Settings.hookFailedPrivately(MessageLog.KEY, "Can't look an encrypted chat's new media up", failed);
+                }
+            });
+        } catch (RuntimeException rejected) {
+            Settings.hookFailedPrivately(MessageLog.KEY, "Can't set up an encrypted chat's media lookup", rejected);
+        }
+    }
+
+    /**
      * #239 and #70: on most accounts an encrypted chat's notification comes through Messenger's open sync, which builds
      * its message from the words alone ("Sent a photo"), so nothing on it says where the media is. For the notification's
      * picture Messenger then looks the message's attachments up in its own store, and builds the in-app [address] from
@@ -550,7 +596,7 @@ final class MessageLogAttachment {
      * it's logged. A row that does name its message's id goes with that one.
      */
     static void lookedUp(Object row, Object address) {
-        if (row == null || address == null || !(kept(PHOTO) || kept(VIDEO))) return;
+        if (row == null || address == null || !keptAny()) return;
         String at = address.toString();
         if (!inApp(at)) {
             // Only its kind, since the address itself holds the keys to the file.
@@ -623,7 +669,7 @@ final class MessageLogAttachment {
      * within reach of the message's, is kept with it now; otherwise the message waits for one.
      */
     static void waitFor(String thread, String id) {
-        if (thread == null || id == null || id.isEmpty() || !(kept(PHOTO) || kept(VIDEO))) return;
+        if (thread == null || id == null || id.isEmpty() || !keptAny()) return;
         Found found;
         long apart = NO_GAP;
         synchronized (LOOKED) {

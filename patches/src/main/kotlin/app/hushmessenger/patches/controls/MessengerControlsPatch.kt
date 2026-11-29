@@ -284,6 +284,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         UNSENT_CLEAR -> validateUnsentClear()
         MESSAGE_LOG_MEDIA -> validateMessageLogMedia()
         MESSAGE_LOG_LOOKUP -> validateMessageLogLookup()
+        MESSAGE_LOG_PREFETCH -> validateMessageLogPrefetch()
         QUIET_LOG_CHECK -> validateQuietLogCheck()
         QUIET_LOG_DROP -> validateQuietLogDrop()
         "original_photo" -> validateOriginalPhoto()
@@ -462,6 +463,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             UNSENT_CLEAR -> method.injectUnsentClear()
             MESSAGE_LOG_MEDIA -> method.injectMessageLogMedia()
             MESSAGE_LOG_LOOKUP -> method.injectMessageLogLookup()
+            MESSAGE_LOG_PREFETCH -> method.injectMessageLogPrefetch()
             QUIET_LOG_CHECK -> method.injectQuietLogCheck()
             QUIET_LOG_DROP -> method.injectQuietLogDrop()
             AUTO_REPLY -> method.injectAutoReply()
@@ -937,7 +939,7 @@ val hideShareStoryPatch = controlPatch("share_story", "Hide Your story when shar
 val keepMessageLogPatch = controlPatch("message_log", "Keep a message log",
     "Saves each message when its notification arrives, so you can still read it if it's unsent, and marks the ones that were. Works in end-to-end encrypted chats too. Stays on your phone. A clock next to the new message button in Chats can open the log too, and so can a row in the menu you get when you press and hold a chat, which opens just that chat's messages. Log chats that don't notify, under it, adds muted and restricted chats without notifying you.", "Privacy",
     MESSAGE_LOG, UNSENT_RECALL, UNSENT_CLEAR, MESSAGE_LOG_BUTTON, MESSAGE_LOG_CLICK, QUIET_LOG_CHECK, QUIET_LOG_DROP,
-    MESSAGE_LOG_MEDIA, MESSAGE_LOG_LOOKUP, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
+    MESSAGE_LOG_MEDIA, MESSAGE_LOG_LOOKUP, MESSAGE_LOG_PREFETCH, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
 @Suppress("unused")
 val autoReplyPatch = controlPatch("auto_reply", "Auto reply",
     "Answers messages with replies you write in HushMessenger settings, when they have words you pick or any message at all. Replies go out through Messenger's own notification reply, encrypted chats too, once every five minutes per chat or as often as you pick, every message included.", "Conversations")

@@ -61,6 +61,7 @@ public class MessageLogAttachmentTest {
     private java.util.function.Function<String, byte[]> openInApp;
     private java.util.function.LongConsumer retryLater;
     private java.util.concurrent.Executor fetchOn;
+    private java.util.concurrent.Executor lookUpOn;
     private java.util.function.ObjLongConsumer<Runnable> tryAgainAfter;
     /** The tries set up for later, in order, with how long each waits. */
     private final List<Runnable> tries = new java.util.ArrayList<>();
@@ -87,6 +88,7 @@ public class MessageLogAttachmentTest {
         measure = MessageLogAttachment.measure;
         openInApp = MessageLogAttachment.openInApp;
         fetchOn = MessageLogAttachment.fetchOn;
+        lookUpOn = MessageLogAttachment.lookUpOn;
         tryAgainAfter = MessageLogAttachment.tryAgainAfter;
         tries.clear();
         waits.clear();
@@ -117,6 +119,7 @@ public class MessageLogAttachmentTest {
         MessageLogAttachment.measure = measure;
         MessageLogAttachment.openInApp = openInApp;
         MessageLogAttachment.fetchOn = fetchOn;
+        MessageLogAttachment.lookUpOn = lookUpOn;
         MessageLogAttachment.tryAgainAfter = tryAgainAfter;
         TamServer.files.clear();
         TamServer.opened.clear();
@@ -838,8 +841,69 @@ public class MessageLogAttachmentTest {
     }
 
     /**
-     * Only an address Messenger serves from inside the app is taken, and only on the photo or video switch. A fetch that
-     * didn't come from a lookup still leaves an entry with words of its own as it was.
+     * A looked-up file's kind is only known once it's read, so with Keep voice messages the only switch on, an encrypted
+     * chat's voice clip is still read from its looked-up address and kept as voice.
+     */
+    @Test public void anEncryptedVoiceClipLookedUpIsKeptWithOnlyVoiceOn() throws Exception {
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, false).putBoolean(MessageLog.KEEP_VIDEOS, false).commit();
+        MessageLogAttachment.fetchOn = Runnable::run;
+        byte[] voice = mp4("soun");
+        TamServer.files.put(FILE_TOKEN, voice);
+        Settings.incomingMessageId(ID);
+        Settings.recordReceivedMessage("Sent an audio message", THREAD);
+        MessageLog.drain();
+        Settings.encryptedMediaLookedUp(new LookupRow(ID), lookedUpAddress());
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals(MessageLogAttachment.AUDIO, kept.mediaType);
+        assertArrayEquals(voice, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /**
+     * #70: Messenger queues an encrypted chat's attachment lookup and holds it until it's next in use. With media kept the
+     * log runs the task as it's queued, once; with nothing kept, or the log off, it's left to Messenger's queue.
+     */
+    @Test public void aQueuedLookupRunsAsItsQueuedWhileMediaIsKept() {
+        List<Runnable> waiting = new java.util.ArrayList<>();
+        MessageLogAttachment.lookUpOn = waiting::add;
+        int[] runs = new int[1];
+        Runnable lookup = () -> runs[0]++;
+        Settings.encryptedMediaPrefetchQueued(lookup);
+        assertEquals(1, waiting.size());
+        assertEquals(0, runs[0]);
+        waiting.remove(0).run();
+        assertEquals(1, runs[0]);
+        // Voice alone is enough, since a looked-up file's kind is only known once it's read.
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, false).putBoolean(MessageLog.KEEP_VIDEOS, false).commit();
+        Settings.encryptedMediaPrefetchQueued(lookup);
+        assertEquals(1, waiting.size());
+        waiting.clear();
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_VOICE, false).commit();
+        Settings.encryptedMediaPrefetchQueued(lookup);
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, true).putBoolean(MessageLog.KEY, false).commit();
+        Settings.encryptedMediaPrefetchQueued(lookup);
+        Settings.preferences.edit().putBoolean(MessageLog.KEY, true).commit();
+        Settings.encryptedMediaPrefetchQueued("not a task");
+        Settings.encryptedMediaPrefetchQueued(null);
+        assertEquals(List.of(), waiting);
+        assertEquals(1, runs[0]);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** A lookup that throws is reported privately and goes no further, and the next one still runs. */
+    @Test public void aQueuedLookupThatFailsIsReportedPrivately() {
+        MessageLogAttachment.lookUpOn = Runnable::run;
+        Settings.encryptedMediaPrefetchQueued((Runnable) () -> { throw new IllegalStateException("closed"); });
+        assertEquals(1, Settings.hookErrors.size());
+        int[] runs = new int[1];
+        Settings.encryptedMediaPrefetchQueued((Runnable) () -> runs[0]++);
+        assertEquals(1, runs[0]);
+    }
+
+    /**
+     * Only an address Messenger serves from inside the app is taken, and only while a photo, video or voice switch is on.
+     * A fetch that didn't come from a lookup still leaves an entry with words of its own as it was.
      */
     @Test public void aLookupTakesOnlyInAppMediaOnItsSwitches() throws Exception {
         List<Runnable> fetches = new java.util.ArrayList<>();
@@ -850,7 +914,8 @@ public class MessageLogAttachmentTest {
         Settings.encryptedMediaLookedUp(new LookupRow(ID), Uri.parse(BIG));
         Settings.encryptedMediaLookedUp(new LookupRow(ID), null);
         Settings.encryptedMediaLookedUp(null, lookedUpAddress());
-        Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, false).putBoolean(MessageLog.KEEP_VIDEOS, false).commit();
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, false).putBoolean(MessageLog.KEEP_VIDEOS, false)
+            .putBoolean(MessageLog.KEEP_VOICE, false).commit();
         Settings.encryptedMediaLookedUp(new LookupRow(ID), lookedUpAddress());
         assertEquals(List.of(), fetches);
         assertNull(MessageLogAttachment.takeLookedUp(ID));

@@ -244,6 +244,7 @@ hook message_log_button LX/2UT;->DDe()Ljava/util/List;
 hook message_log_click LX/2UT;->ETa(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;I)V
 hook message_log_lookup LX/9Kw;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/9Kv;)Landroid/net/Uri;
 hook message_log_media LX/AWg;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/AWb;)Lcom/facebook/messaging/model/messages/Message;
+hook message_log_prefetch LX/2km;->A05(Ljava/lang/String;Ljava/lang/String;)V
 hook moments LX/Htb;->A05()Z
 hook moments LX/KDD;->A05()Z
 hook mqtt_telemetry LX/13J;->A0N(Ljava/lang/String;)V

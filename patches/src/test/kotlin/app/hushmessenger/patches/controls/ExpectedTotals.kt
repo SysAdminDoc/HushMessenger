@@ -24,9 +24,10 @@ internal object ExpectedTotals {
      * chats: the selection broadcast, the bar's button list and its tap handler (#207), and four add Pick more to the
      * Unsend dialog: its params, its middle button, and the unsend's success and failure (#207), and one answers the
      * games gate a video call asks before it offers games (#265), and one hands the keyboard check a bubble's own
-     * height (#249), and one hands the log an encrypted chat's looked-up media address (#239).
+     * height (#249), and one hands the log an encrypted chat's looked-up media address (#239), and one hands the log
+     * Messenger's queued lookup of an encrypted chat's new media (#70).
      */
-    const val HOOKS_588 = 376
+    const val HOOKS_588 = 377
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 344
+    const val DISCOVERY_FIXTURE_HOOKS = 345
 }

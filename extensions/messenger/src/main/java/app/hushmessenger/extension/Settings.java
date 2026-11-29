@@ -1573,6 +1573,18 @@ public final class Settings {
         }
     }
 
+    /**
+     * The lookup task Messenger's media prefetcher just queued for an encrypted chat's new attachment (#70). Its queue
+     * holds the task until Messenger is next in use, so the log runs it now too, while the attachment is still there.
+     */
+    public static void encryptedMediaPrefetchQueued(Object task) {
+        try {
+            if (wouldUse(MessageLog.KEY)) MessageLogAttachment.prefetchQueued(task);
+        } catch (Throwable unreadable) {
+            hookFailedPrivately(MessageLog.KEY, "Can't look an encrypted chat's new media up", unreadable);
+        }
+    }
+
     static MessageLogAttachment.Found takeIncomingMessageMedia() {
         MessageLogAttachment.Found found = INCOMING_MEDIA.get();
         INCOMING_MEDIA.remove();

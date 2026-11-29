@@ -500,6 +500,53 @@ final class MessageLog {
         return returns > 0;
     }
 
+    static final String MEDIA_PREFETCH_TASK = "ForegroundPrefetchMediaMessages";
+
+    /**
+     * message_log_prefetch: the media prefetcher's one instance (String, String)V method that queues under
+     * ForegroundPrefetchMediaMessages and makes one task of a new class whose constructor takes the prefetcher and both
+     * strings, the task's register fitting four bits, then puts that task in a Runnable field. Mirrors MessageLogPrefetch.kt.
+     */
+    static List<Method> messageLogPrefetch(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) if (messageLogPrefetchSite(method)) found.add(method);
+        return found.size() == 1 ? found : List.of();
+    }
+
+    static boolean messageLogPrefetchSite(Method method) {
+        if (AccessFlags.STATIC.isSet(method.getAccessFlags()) || !"V".equals(method.getReturnType())) return false;
+        if (!refParams(method).equals(List.of("Ljava/lang/String;", "Ljava/lang/String;"))) return false;
+        if (method.getImplementation() == null || !stringsOf(method).contains(MEDIA_PREFETCH_TASK)) return false;
+        var code = instructions(method);
+        var wanted = List.of(method.getDefiningClass(), "Ljava/lang/String;", "Ljava/lang/String;");
+        int built = -1;
+        for (int at = 0; at < code.size(); at++) {
+            var call = code.get(at);
+            if (call.getOpcode() != Opcode.INVOKE_DIRECT) continue;
+            var ref = (MethodReference) ((ReferenceInstruction) call).getReference();
+            if (!"<init>".equals(ref.getName()) || !refParams(ref).equals(wanted)) continue;
+            if (built >= 0) return false;
+            built = at;
+        }
+        if (built < 0) return false;
+        var constructor = (MethodReference) ((ReferenceInstruction) code.get(built)).getReference();
+        int task = ((FiveRegisterInstruction) code.get(built)).getRegisterC();
+        if (task > 15) return false;
+        int made = -1;
+        for (int at = built - 1; at >= 0 && made < 0; at--) {
+            var i = code.get(at);
+            if (i.getOpcode().setsRegister() && ((OneRegisterInstruction) i).getRegisterA() == task) made = at;
+        }
+        if (made < 0 || code.get(made).getOpcode() != Opcode.NEW_INSTANCE ||
+            !((TypeReference) ((ReferenceInstruction) code.get(made)).getReference()).getType().equals(constructor.getDefiningClass())) return false;
+        for (int at = built + 1; at < code.size(); at++) {
+            var i = code.get(at);
+            if (i.getOpcode() == Opcode.IPUT_OBJECT && ((TwoRegisterInstruction) i).getRegisterA() == task &&
+                "Ljava/lang/Runnable;".equals(((FieldReference) ((ReferenceInstruction) i).getReference()).getType())) return true;
+        }
+        return false;
+    }
+
     /**
      * quiet_log_drop: the notification manager's one (session, new-message notification)V method that logs itself as
      * notifyNewMessageInternal, with room for the drop's four locals, when the message log resolves and every field the

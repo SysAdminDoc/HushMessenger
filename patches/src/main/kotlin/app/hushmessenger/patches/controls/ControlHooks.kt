@@ -304,6 +304,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(UNSENT_CLEAR).addAll(findUnsentClear(classes))
     found.getValue(MESSAGE_LOG_MEDIA).addAll(findMessageLogMedia(classes))
     found.getValue(MESSAGE_LOG_LOOKUP).addAll(findMessageLogLookup(classes))
+    found.getValue(MESSAGE_LOG_PREFETCH).addAll(findMessageLogPrefetch(classes))
     found.getValue(QUIET_LOG_CHECK).addAll(findQuietLogCheck(classes))
     found.getValue(QUIET_LOG_DROP).addAll(findQuietLogDrop(classes))
     found.getValue(CHAT_CHANNEL_KEEP).addAll(findChatChannelKeep(classes))
