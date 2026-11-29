@@ -2035,8 +2035,9 @@ public final class SettingsActivity extends Activity {
             // The report says "unknown" instead.
         }
         Map<String, String> failures = Settings.lastHookErrors();
-        List<String> on = ProblemReport.titlesOn(installedControls, key -> Settings.preferences.getBoolean(key, false),
-            Settings::lastActive, failures);
+        java.util.function.Predicate<String> switchOn = key -> Settings.preferences.getBoolean(key, false);
+        List<String> on = ProblemReport.titlesOn(installedControls, switchOn, Settings::lastActive, failures,
+            ProblemReport.subSwitchesOn(Settings.SUB_SWITCHES, switchOn, key -> SettingsText.ENGLISH.getOrDefault(key, key)));
         return new ProblemReport.Facts(BuildConfig.VERSION_NAME, messenger, code,
             ProblemReport.patchedFrom(HostScreens.originalBuild(), Settings.preview), Build.MANUFACTURER, Build.MODEL,
             Build.VERSION.RELEASE, Build.VERSION.SDK_INT, Settings.preferences.getBoolean("paused", false), CrashGuard.isSafeMode(), on,
