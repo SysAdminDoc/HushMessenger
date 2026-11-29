@@ -100,6 +100,20 @@ final class MessageLogAttachment {
 
     /** Where those lookups run, so a test can run one on its own thread. */
     static java.util.concurrent.Executor lookUpOn = LOOKER;
+    /**
+     * #70: Messenger queues an encrypted chat's attachment lookup before the message is in its store (on a phone the task
+     * came 0.4 s ahead of the message's notification, and a lookup run right then found nothing), so the log runs it this
+     * long after it's queued, a few times, while the message is still there to look up.
+     */
+    static final long[] LOOK_UP_AFTER_MS = {2_000, 8_000, 30_000};
+    /** Sets up one of those runs, so a test can run it at once or hold it. The run itself goes where lookups run. */
+    static java.util.function.ObjLongConsumer<Runnable> lookUpAfter = (task, delayMs) -> MessageLog.runLater(() -> {
+        try {
+            lookUpOn.execute(task);
+        } catch (RuntimeException rejected) {
+            Settings.hookFailedPrivately(MessageLog.KEY, "Can't set up an encrypted chat's media lookup", rejected);
+        }
+    }, delayMs);
     /** Takes the address over from the download, so a test can answer without a network. */
     static java.util.function.Function<String, byte[]> download = MessageLogAttachment::get;
     /** The same for asking how big a file is without fetching it. */
@@ -331,7 +345,11 @@ final class MessageLogAttachment {
         try {
             String address = image == null ? null : largest(image);
             String key = textOf(clip.attachment);
-            if (inApp(address) && key != null) HELD.put(key, inAppAddresses(address));
+            if (inApp(address) && key != null) {
+                HELD.put(key, inAppAddresses(address));
+                android.util.Log.i("HushMessenger", "message_log: an encrypted chat's " + clipKind(clip.attachment)
+                    + " clip has its in-app address held for its message");
+            }
         } catch (Throwable unreadable) {
             Settings.hookFailedPrivately(MessageLog.KEY, "Can't read an encrypted clip's address", unreadable);
         }
@@ -566,24 +584,23 @@ final class MessageLogAttachment {
     /**
      * #70: when an encrypted chat's attachment comes in, Messenger queues the lookup that {@link #lookedUp} hears from,
      * and its queue holds it until Messenger is next in use. A photo unsent before then is gone by the time it's looked
-     * up, so with media kept the [task] runs now as well. Messenger's own copy still runs later, and its repeat is
-     * dropped.
+     * up, so with media kept the [task] also runs {@link #LOOK_UP_AFTER_MS} after it's queued. Messenger's own copy
+     * still runs later, and a row any run already paired is dropped.
      */
     static void prefetchQueued(Object task) {
         if (!(task instanceof Runnable) || !keptAny()) return;
         Runnable lookup = (Runnable) task;
-        try {
-            lookUpOn.execute(() -> {
+        for (int i = 0; i < LOOK_UP_AFTER_MS.length; i++) {
+            String run = (i + 1) + " of " + LOOK_UP_AFTER_MS.length;
+            lookUpAfter.accept(() -> {
                 try {
                     lookup.run();
-                    android.util.Log.i("HushMessenger", "message_log: an encrypted chat's new media is looked up now, "
-                        + "not when Messenger is next opened");
+                    android.util.Log.i("HushMessenger", "message_log: an encrypted chat's new media is looked up now ("
+                        + run + "), not when Messenger is next opened");
                 } catch (Throwable failed) {
                     Settings.hookFailedPrivately(MessageLog.KEY, "Can't look an encrypted chat's new media up", failed);
                 }
-            });
-        } catch (RuntimeException rejected) {
-            Settings.hookFailedPrivately(MessageLog.KEY, "Can't set up an encrypted chat's media lookup", rejected);
+            }, LOOK_UP_AFTER_MS[i]);
         }
     }
 
@@ -596,7 +613,12 @@ final class MessageLogAttachment {
      * it's logged. A row that does name its message's id goes with that one.
      */
     static void lookedUp(Object row, Object address) {
-        if (row == null || address == null || !keptAny()) return;
+        if (row == null || !keptAny()) return;
+        if (address == null) {
+            android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was looked up before Messenger "
+                + "had an address for it");
+            return;
+        }
         String at = address.toString();
         if (!inApp(at)) {
             // Only its kind, since the address itself holds the keys to the file.

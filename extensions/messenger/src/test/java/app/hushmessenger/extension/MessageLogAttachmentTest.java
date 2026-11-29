@@ -63,6 +63,7 @@ public class MessageLogAttachmentTest {
     private java.util.concurrent.Executor fetchOn;
     private java.util.concurrent.Executor lookUpOn;
     private java.util.function.ObjLongConsumer<Runnable> tryAgainAfter;
+    private java.util.function.ObjLongConsumer<Runnable> lookUpAfter;
     /** The tries set up for later, in order, with how long each waits. */
     private final List<Runnable> tries = new java.util.ArrayList<>();
     private final List<Long> waits = new java.util.ArrayList<>();
@@ -90,6 +91,7 @@ public class MessageLogAttachmentTest {
         fetchOn = MessageLogAttachment.fetchOn;
         lookUpOn = MessageLogAttachment.lookUpOn;
         tryAgainAfter = MessageLogAttachment.tryAgainAfter;
+        lookUpAfter = MessageLogAttachment.lookUpAfter;
         tries.clear();
         waits.clear();
         MessageLogAttachment.tryAgainAfter = (task, delayMs) -> {
@@ -121,6 +123,7 @@ public class MessageLogAttachmentTest {
         MessageLogAttachment.fetchOn = fetchOn;
         MessageLogAttachment.lookUpOn = lookUpOn;
         MessageLogAttachment.tryAgainAfter = tryAgainAfter;
+        MessageLogAttachment.lookUpAfter = lookUpAfter;
         TamServer.files.clear();
         TamServer.opened.clear();
         MessageLogAttachment.forgetHeld();
@@ -861,23 +864,30 @@ public class MessageLogAttachmentTest {
     }
 
     /**
-     * #70: Messenger queues an encrypted chat's attachment lookup and holds it until it's next in use. With media kept the
-     * log runs the task as it's queued, once; with nothing kept, or the log off, it's left to Messenger's queue.
+     * #70: Messenger queues an encrypted chat's attachment lookup before the message is in its store, and holds it until
+     * it's next in use. With media kept the log runs the task a few times over the next half minute, never right as it's
+     * queued; with nothing kept, or the log off, it's left to Messenger's queue.
      */
-    @Test public void aQueuedLookupRunsAsItsQueuedWhileMediaIsKept() {
+    @Test public void aQueuedLookupRunsAFewTimesSoonAfterWhileMediaIsKept() {
         List<Runnable> waiting = new java.util.ArrayList<>();
-        MessageLogAttachment.lookUpOn = waiting::add;
+        List<Long> after = new java.util.ArrayList<>();
+        MessageLogAttachment.lookUpAfter = (task, delayMs) -> {
+            waiting.add(task);
+            after.add(delayMs);
+        };
         int[] runs = new int[1];
         Runnable lookup = () -> runs[0]++;
         Settings.encryptedMediaPrefetchQueued(lookup);
-        assertEquals(1, waiting.size());
+        assertEquals(List.of(2_000L, 8_000L, 30_000L), after);
         assertEquals(0, runs[0]);
-        waiting.remove(0).run();
-        assertEquals(1, runs[0]);
+        for (Runnable run : waiting) run.run();
+        assertEquals(3, runs[0]);
+        waiting.clear();
+        after.clear();
         // Voice alone is enough, since a looked-up file's kind is only known once it's read.
         Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, false).putBoolean(MessageLog.KEEP_VIDEOS, false).commit();
         Settings.encryptedMediaPrefetchQueued(lookup);
-        assertEquals(1, waiting.size());
+        assertEquals(3, waiting.size());
         waiting.clear();
         Settings.preferences.edit().putBoolean(MessageLog.KEEP_VOICE, false).commit();
         Settings.encryptedMediaPrefetchQueued(lookup);
@@ -887,18 +897,58 @@ public class MessageLogAttachmentTest {
         Settings.encryptedMediaPrefetchQueued("not a task");
         Settings.encryptedMediaPrefetchQueued(null);
         assertEquals(List.of(), waiting);
-        assertEquals(1, runs[0]);
+        assertEquals(3, runs[0]);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /**
+     * #70 on a phone: the lookup that finds nothing because it ran too early leaves the entry waiting, and a later run that
+     * finds the row pairs it by its time. A run after that one finds the same row and keeps nothing twice.
+     */
+    @Test public void aLaterRunOfAQueuedLookupStillKeepsTheMedia() throws Exception {
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        List<Runnable> fetches = new java.util.ArrayList<>();
+        MessageLogAttachment.fetchOn = fetches::add;
+        List<Runnable> waiting = new java.util.ArrayList<>();
+        MessageLogAttachment.lookUpAfter = (task, delayMs) -> waiting.add(task);
+        int[] runs = new int[1];
+        // Messenger's lookup: nothing in its store on the first run, then the message's row on each run after.
+        Settings.encryptedMediaPrefetchQueued((Runnable) () -> {
+            if (runs[0]++ > 0) Settings.encryptedMediaLookedUp(new StoreRow("410775001", SENT + 300L), lookedUpAddress());
+        });
+        waiting.get(0).run();
+        Settings.incomingMessageId(PHONE_ID);
+        Settings.incomingMessageMedia(Message.at(SENT));
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        MessageLog.drain();
+        assertTrue(MessageLog.entries().get(0).media.isEmpty());
+        assertTrue(fetches.isEmpty());
+        waiting.get(1).run();
+        waiting.get(2).run();
+        assertEquals(3, runs[0]);
+        assertEquals(1, fetches.size());
+        fetches.remove(0).run();
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals(MessageLogAttachment.name(THREAD, PHONE_ID, MessageLogAttachment.PHOTO), kept.media);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, kept.media));
         assertTrue(Settings.hookErrors.isEmpty());
     }
 
     /** A lookup that throws is reported privately and goes no further, and the next one still runs. */
     @Test public void aQueuedLookupThatFailsIsReportedPrivately() {
-        MessageLogAttachment.lookUpOn = Runnable::run;
-        Settings.encryptedMediaPrefetchQueued((Runnable) () -> { throw new IllegalStateException("closed"); });
-        assertEquals(1, Settings.hookErrors.size());
+        MessageLogAttachment.lookUpAfter = (task, delayMs) -> task.run();
+        int[] tries = new int[1];
+        Settings.encryptedMediaPrefetchQueued((Runnable) () -> {
+            tries[0]++;
+            throw new IllegalStateException("closed");
+        });
+        assertEquals(3, tries[0]);
+        assertTrue(Settings.hookErrors.containsKey(MessageLog.KEY));
         int[] runs = new int[1];
         Settings.encryptedMediaPrefetchQueued((Runnable) () -> runs[0]++);
-        assertEquals(1, runs[0]);
+        assertEquals(3, runs[0]);
     }
 
     /**
