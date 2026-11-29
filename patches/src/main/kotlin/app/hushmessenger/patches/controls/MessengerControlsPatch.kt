@@ -1085,7 +1085,7 @@ val avatarShapePatch = controlPatch("avatar_shape", "Square profile pictures",
     AVATAR_SHAPE, STORY_RING)
 @Suppress("unused")
 val thinStoryRingsPatch = controlPatch("thin_story_rings", "Thin story rings",
-    "Draws the colored ring around a profile picture with a story at half its usual width, so it takes less room.", "Theme", STORY_RING)
+    "Draws the colored ring around a profile picture with a story thinner, at a width you pick in HushMessenger settings, so it takes less room.", "Theme", STORY_RING)
 @Suppress("unused")
 val hideSearchSuggestedPatch = controlPatch("search_suggested", "Hide Suggested in search",
     "Hides the suggested people at the top of search before you type anything. People still come up when you search for them.", "Inbox", SEARCH_SECTIONS)

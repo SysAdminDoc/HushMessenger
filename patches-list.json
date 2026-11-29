@@ -7465,7 +7465,7 @@
         },
         {
             "name": "Thin story rings",
-            "description": "Draws the colored ring around a profile picture with a story at half its usual width, so it takes less room. Starts off. Turn it on in HushMessenger settings > Controls.",
+            "description": "Draws the colored ring around a profile picture with a story thinner, at a width you pick in HushMessenger settings, so it takes less room. Starts off. Turn it on in HushMessenger settings > Controls.",
             "default": true,
             "category": "Theme",
             "dependencies": [

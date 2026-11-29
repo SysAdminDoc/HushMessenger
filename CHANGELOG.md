@@ -34,6 +34,7 @@
 
 ### Changed and fixed
 
+- `Thin story rings` has a width choice under the switch now: 75, 60 or 50 percent of Messenger's own ring. 50 is the half width it had before, and it stays that way until you pick another. Saved choice files carry it along. Refs #215.
 - Messenger can hide its own `App lock` row under Privacy and safety while a lock you turned on earlier keeps asking for your fingerprint or face, and then there's no way to turn it off. The App tab has an `App lock` row now, just above `Log out`, and it opens Messenger's own App lock page with the lock's switch on it. HushMessenger never turns the lock on or off by itself. Refs #256.
 - With `Allow screenshots` on, a screen recording still came out black in the chat bubble of a chat that blocks screenshots and under the filter details sheet in the Instants viewer, since both lock their window on their own. Neither locks it now. Messenger also told the chat when you recorded the screen, and it doesn't do that anymore either. Refs #262.
 - `Allow landscape` sits under Theme now, next to `Screen refresh rate`, which leaves room in Conversations for `Hide Add friend`. It works the same and keeps how you had it set.

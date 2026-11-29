@@ -1410,7 +1410,7 @@ public final class Settings {
         // ring's own, so its width goes back once the ring is drawn.
         float width = paint.getStrokeWidth();
         boolean thin = ring && width > 0 && paint.getStyle() == Paint.Style.STROKE && enabled(THIN_STORY_RINGS);
-        if (thin) paint.setStrokeWidth(width * THIN_RING);
+        if (thin) paint.setStrokeWidth(width * thinRing());
         try {
             if (shape == AVATAR_CIRCLE) {
                 canvas.drawArc(oval, start, sweep, center, paint);
@@ -1423,9 +1423,23 @@ public final class Settings {
         }
     }
 
-    /** Thin story rings (#215): the colored ring around a picture with a story, drawn at this share of Messenger's width. */
+    /** Thin story rings (#215): the colored ring around a picture with a story, drawn at a share of Messenger's width. */
     static final String THIN_STORY_RINGS = "thin_story_rings";
-    static final float THIN_RING = 0.5f;
+    /** The share picked under the switch, in percent, one of [THIN_RING_LEVELS], the widest first. */
+    static final String THIN_RING_LEVEL = "thin_story_rings_level";
+    static final String[] THIN_RING_LEVELS = {"75", "60", "50"};
+    /** Half, what the switch drew before there was a choice, so nothing saved keeps the ring it had. */
+    static final String THIN_RING_STANDARD = "50";
+
+    static String thinRingPicked() {
+        String saved = preferences == null ? null : preferences.getString(THIN_RING_LEVEL, null);
+        for (String level : THIN_RING_LEVELS) if (level.equals(saved)) return level;
+        return THIN_RING_STANDARD;
+    }
+
+    static float thinRing() {
+        return Integer.parseInt(thinRingPicked()) / 100f;
+    }
 
     /**
      * The square (or rounded square) outline of an arc's box, clockwise from its top middle the way angles run from 270,
