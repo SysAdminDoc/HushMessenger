@@ -104,6 +104,8 @@ public class MessageLogButtonTest {
         assertNotNull(started);
         assertEquals(HostScreens.intentFor(inbox, HostScreens.SETTINGS).getComponent(), started.getComponent());
         assertTrue(started.getBooleanExtra(MessageLogSheet.OPEN_EXTRA, false));
+        assertTrue("settings left open behind Messenger would come forward without the log",
+            (started.getFlags() & Intent.FLAG_ACTIVITY_CLEAR_TASK) != 0);
     }
 
     private static ArrayList<Object> menu(SettingsTest.FolderRow settings) {

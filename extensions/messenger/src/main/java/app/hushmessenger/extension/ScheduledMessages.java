@@ -154,7 +154,7 @@ public final class ScheduledMessages {
             Object chat = target.menuSummary.get(menu);
             if (!target.summary.isInstance(chat)) return;
             String name = target.name(chat, currentUser(context));
-            context.startActivity(HostScreens.intentFor(context, HostScreens.SETTINGS)
+            context.startActivity(HostScreens.sheetIntentFor(context)
                 .putExtra(OPEN_EXTRA, target.key(chat)).putExtra(NAME_EXTRA, name));
         } catch (Throwable error) {
             Settings.hookFailed(KEY, "Can't open Schedule a message", error);

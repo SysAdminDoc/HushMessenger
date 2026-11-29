@@ -158,6 +158,8 @@ public class ScheduledMessagesTest {
         assertEquals(HostScreens.intentFor(context, HostScreens.SETTINGS).getComponent(), opened.getComponent());
         assertEquals("ONE_TO_ONE:200:100", opened.getStringExtra(ScheduledMessages.OPEN_EXTRA));
         assertEquals("Ana", opened.getStringExtra(ScheduledMessages.NAME_EXTRA));
+        assertTrue("settings left open behind Messenger would come forward without the sheet",
+            (opened.getFlags() & Intent.FLAG_ACTIVITY_CLEAR_TASK) != 0);
         assertFalse("Messenger's own rows stay its own", ChatHiding.menuTapped(new ChatHidingTest.Menu(ana), 0x4b));
         assertTrue(Settings.hookErrors.isEmpty());
     }

@@ -146,7 +146,7 @@ public final class MessageLogButton {
     /** The same, narrowed to one chat's messages when [thread] names one. */
     static void open(Context context, String thread) {
         try {
-            Intent intent = HostScreens.intentFor(context, HostScreens.SETTINGS).putExtra(MessageLogSheet.OPEN_EXTRA, true);
+            Intent intent = HostScreens.sheetIntentFor(context).putExtra(MessageLogSheet.OPEN_EXTRA, true);
             if (thread != null && !thread.isEmpty()) intent.putExtra(MessageLogSheet.THREAD_EXTRA, thread);
             context.startActivity(intent);
         } catch (Throwable error) {
