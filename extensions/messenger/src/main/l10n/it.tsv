@@ -210,6 +210,22 @@ remove_contact_failed	Impossibile rimuovere questo contatto
 select_all_chats_all	Seleziona tutte
 # context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
 select_all_chats_none	Deseleziona tutte
+# context: unsend_more_button, the third button this switch adds to Messenger's Unsend confirm dialog, the one you get by holding a message you sent and tapping Unsend. A tap opens a list of your other messages to unsend too. Keep it as short as Messenger's own buttons there.
+unsend_more_button	Scegline altri
+# context: unsend_more_title, the heading of that list of your messages
+unsend_more_title	Annulla l'invio
+# context: unsend_more_all, the list's button that ticks every message
+unsend_more_all	Seleziona tutti
+# context: unsend_more_none, the same button once every message is ticked. A tap clears the ticks.
+unsend_more_none	Deseleziona tutti
+# context: unsend_more_go, the list's button that unsends the ticked messages. Use Messenger's own Unsend label.
+unsend_more_go	Annulla invio
+# context: unsend_more_no_text, the list's line for a message with no words, like a photo, sticker, voice clip or file
+unsend_more_no_text	Foto, sticker o file
+# context: unsend_more_done, the toast once the ticked messages are unsent. The first number is how many went, the second how many were ticked. Keep it under 28 characters.
+unsend_more_done	Annullati %1$d su %2$d
+# context: unsend_more_stopped, the toast when an unsend failed or got no answer and the rest were left alone. Same numbers, same length.
+unsend_more_stopped	Interrotto. Annullati %1$d su %2$d
 special_contacts_track	Segui questa persona
 special_contacts_untrack	Smetti di seguire
 special_contacts_tracked	Ora segui questa persona
@@ -999,6 +1015,9 @@ disappearing_swipe.title	Ignora lo scorrimento sugli effimeri
 disappearing_swipe.description	Scorrere in su in fondo a una chat non attiva più i messaggi effimeri. Lo scorrimento funziona come al solito, e puoi ancora attivarli nelle impostazioni della chat.
 message_actions.title	Personalizza le azioni dei messaggi
 message_actions.description	Scegli l'ordine delle azioni che ottieni tenendo premuto un messaggio, e nascondi quelle che non usi, separatamente per i messaggi che hai inviato e quelli che hai ricevuto. Le prime compaiono nella riga sotto il messaggio e le altre sotto Altro. Tieni premuto un messaggio una volta e le sue azioni compaiono qui sotto.
+# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend and Select all labels.
+unsend_more.title	Annulla l'invio di più messaggi
+unsend_more.description	Aggiunge un pulsante Scegline altri alla finestra Annulla invio che ottieni tenendo premuto un messaggio che hai inviato. Elenca i tuoi messaggi che la chat ha caricato, con Seleziona tutti, e annulla l'invio di quelli che scegli uno dopo l'altro, come fa Annulla invio per uno. Prima scorri verso l'alto nella chat per arrivare a quelli più vecchi.
 auto_reply.title	Risposta automatica
 auto_reply.description	Risponde a un messaggio con una risposta che scrivi qui sotto quando contiene parole che scegli, o a qualsiasi messaggio se lasci vuote le parole. Le risposte partono tramite la risposta dalla notifica di Messenger, anche nelle chat crittografate, una volta ogni cinque minuti per chat, a meno che tu scelga un'altra attesa qui sotto. Solo chat individuali, a meno che tu consenta i gruppi. Una chat con i messaggi effimeri attivi non riceve da Messenger la risposta dalla notifica, quindi non riceve risposta.
 text_style.title	Testo in grassetto e corsivo

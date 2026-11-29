@@ -210,6 +210,22 @@ remove_contact_failed	Không xóa được liên hệ này
 select_all_chats_all	Chọn tất cả
 # context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
 select_all_chats_none	Bỏ chọn tất cả
+# context: unsend_more_button, the third button this switch adds to Messenger's Unsend confirm dialog, the one you get by holding a message you sent and tapping Unsend. A tap opens a list of your other messages to unsend too. Keep it as short as Messenger's own buttons there.
+unsend_more_button	Chọn thêm
+# context: unsend_more_title, the heading of that list of your messages
+unsend_more_title	Thu hồi tin nhắn
+# context: unsend_more_all, the list's button that ticks every message
+unsend_more_all	Chọn tất cả
+# context: unsend_more_none, the same button once every message is ticked. A tap clears the ticks.
+unsend_more_none	Bỏ chọn tất cả
+# context: unsend_more_go, the list's button that unsends the ticked messages. Use Messenger's own Unsend label.
+unsend_more_go	Thu hồi
+# context: unsend_more_no_text, the list's line for a message with no words, like a photo, sticker, voice clip or file
+unsend_more_no_text	Ảnh, nhãn dán hoặc tệp
+# context: unsend_more_done, the toast once the ticked messages are unsent. The first number is how many went, the second how many were ticked. Keep it under 28 characters.
+unsend_more_done	Đã thu hồi %1$d/%2$d
+# context: unsend_more_stopped, the toast when an unsend failed or got no answer and the rest were left alone. Same numbers, same length.
+unsend_more_stopped	Đã dừng. Đã thu hồi %1$d/%2$d
 special_contacts_track	Theo dõi người này
 special_contacts_untrack	Ngừng theo dõi
 special_contacts_tracked	Đang theo dõi người này
@@ -999,6 +1015,9 @@ disappearing_swipe.title	Vô hiệu hóa vuốt lên để mở tin nhắn tạm
 disappearing_swipe.description	Khi vuốt lên ở cuối phòng chat, tính năng tin nhắn tạm thời sẽ không còn được bật nữa. Tính năng cuộn không bị ảnh hưởng, bạn vẫn có thể cài đặt tin nhắn tạm thời trong cài đặt phòng chat.
 message_actions.title	Tùy chỉnh thao tác tin nhắn
 message_actions.description	Chọn thứ tự các thao tác hiện ra khi bạn nhấn giữ một tin nhắn và ẩn những thao tác bạn không dùng, riêng cho tin nhắn bạn gửi và tin nhắn bạn nhận. Các thao tác đầu tiên hiện ở hàng dưới tin nhắn, phần còn lại nằm trong Xem thêm. Nhấn giữ một tin nhắn một lần để các thao tác của nó hiện bên dưới.
+# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend and Select all labels.
+unsend_more.title	Thu hồi nhiều tin nhắn
+unsend_more.description	Thêm nút Chọn thêm vào hộp thoại Thu hồi hiện ra khi bạn nhấn giữ một tin nhắn bạn đã gửi. Nút này liệt kê các tin nhắn của bạn mà đoạn chat đã tải, có nút Chọn tất cả, và thu hồi lần lượt những tin bạn chọn, giống như Thu hồi làm với một tin. Hãy cuộn lên trong đoạn chat trước để tới các tin cũ hơn.
 auto_reply.title	Phản hồi tự động
 auto_reply.description	Khi tin nhắn chứa từ khóa do bạn chỉ định, hãy gửi phản hồi được thiết lập bên dưới; nếu để trống từ khóa, hãy phản hồi tất cả tin nhắn. Phản hồi được gửi qua tính năng trả lời thông báo của chính Messenger, áp dụng cả cho phòng chat mã hóa, phản hồi năm phút một lần cho mỗi phòng chat, trừ khi bạn chọn khoảng chờ khác bên dưới. Mặc định chỉ phản hồi phòng chat 1-1 trừ khi bạn cho phép nhóm. Các phòng chat bật tin nhắn tạm thời không thể sử dụng tính năng trả lời thông báo của Messenger, vì vậy sẽ không tự động phản hồi.
 text_style.title	Văn bản in đậm và in nghiêng

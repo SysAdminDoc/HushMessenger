@@ -210,6 +210,22 @@ remove_contact_failed	ไม่สามารถลบผู้ติดต่�
 select_all_chats_all	เลือกทั้งหมด
 # context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
 select_all_chats_none	ยกเลิกการเลือกทั้งหมด
+# context: unsend_more_button, the third button this switch adds to Messenger's Unsend confirm dialog, the one you get by holding a message you sent and tapping Unsend. A tap opens a list of your other messages to unsend too. Keep it as short as Messenger's own buttons there.
+unsend_more_button	เลือกเพิ่ม
+# context: unsend_more_title, the heading of that list of your messages
+unsend_more_title	ยกเลิกการส่งข้อความ
+# context: unsend_more_all, the list's button that ticks every message
+unsend_more_all	เลือกทั้งหมด
+# context: unsend_more_none, the same button once every message is ticked. A tap clears the ticks.
+unsend_more_none	ยกเลิกการเลือกทั้งหมด
+# context: unsend_more_go, the list's button that unsends the ticked messages. Use Messenger's own Unsend label.
+unsend_more_go	ยกเลิกการส่ง
+# context: unsend_more_no_text, the list's line for a message with no words, like a photo, sticker, voice clip or file
+unsend_more_no_text	รูปภาพ สติกเกอร์ หรือไฟล์
+# context: unsend_more_done, the toast once the ticked messages are unsent. The first number is how many went, the second how many were ticked. Keep it under 28 characters.
+unsend_more_done	ยกเลิกการส่งแล้ว %1$d จาก %2$d
+# context: unsend_more_stopped, the toast when an unsend failed or got no answer and the rest were left alone. Same numbers, same length.
+unsend_more_stopped	หยุดแล้ว ยกเลิกการส่ง %1$d จาก %2$d
 special_contacts_track	ติดตามคนนี้
 special_contacts_untrack	หยุดติดตาม
 special_contacts_tracked	กำลังติดตามคนนี้แล้ว
@@ -999,6 +1015,9 @@ disappearing_swipe.title	ปิดการปัดขึ้นเพื่อ�
 disappearing_swipe.description	การปัดขึ้นที่ด้านล่างของแชทจะไม่เปิดใช้งานโหมดข้อความชั่วคราวอีกต่อไป
 message_actions.title	ปรับแต่งการดำเนินการกับข้อความ
 message_actions.description	จัดลำดับการดำเนินการเมื่อกดค้างที่ข้อความและซ่อนรายการที่คุณไม่เคยใช้ ข้อความที่คุณส่งและข้อความที่คุณได้รับจะมีรายการแยกกัน
+# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend and Select all labels.
+unsend_more.title	ยกเลิกการส่งหลายข้อความ
+unsend_more.description	เพิ่มปุ่มเลือกเพิ่มในหน้าต่างยกเลิกการส่งที่ขึ้นมาเมื่อคุณกดค้างที่ข้อความที่คุณส่ง ปุ่มนี้แสดงข้อความของคุณที่แชทโหลดไว้แล้ว พร้อมปุ่มเลือกทั้งหมด และยกเลิกการส่งข้อความที่คุณเลือกทีละข้อความ แบบเดียวกับที่ยกเลิกการส่งทำกับข้อความเดียว เลื่อนขึ้นในแชทก่อนเพื่อไปถึงข้อความที่เก่ากว่า
 auto_reply.title	ตอบกลับอัตโนมัติ
 auto_reply.description	ตอบกลับข้อความโดยอัตโนมัติตามข้อความที่คุณกำหนด สำหรับคำที่ระบุหรือสำหรับทุกข้อความ ตอบหนึ่งครั้งต่อแชททุกๆ 5 นาที เว้นแต่คุณเลือกระยะเวลาอื่นด้านล่าง และสำหรับแชทกลุ่มต้องเปิดอนุญาตก่อน
 text_style.title	ข้อความตัวหนาและตัวเอียง

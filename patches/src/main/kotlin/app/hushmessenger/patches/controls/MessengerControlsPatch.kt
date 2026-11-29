@@ -124,6 +124,7 @@ internal val settingsExtension = patch(description = "Load HushMessenger runtime
         pinnedBarRecipe = null
         saveVoiceMenuRecipe = null
         removeContactRecipe = null
+        unsendMoreRecipe = null
         selectAllRecipe = null
         autoReplyPictureRecipe = null
         galleryRoute = null
@@ -251,6 +252,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         CHAT_MENU_ITEMS -> validateChatMenuItems()
         PROFILE_MENU_ITEMS -> validateProfileMenuItems()
         REMOVE_CONTACT -> validateRemoveContact()
+        UNSEND_MORE -> validateUnsendMore()
         PROFILE_MENU_CALL -> validateProfileMenuCall()
         LANDSCAPE_LOCK -> validatePortraitLock()
         LANDSCAPE_MEDIA -> validateMediaOrientation()
@@ -395,6 +397,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             CHAT_MENU_ITEMS -> method.injectChatMenuItems()
             PROFILE_MENU_ITEMS -> method.injectProfileMenuItems()
             REMOVE_CONTACT -> method.injectRemoveContact()
+            UNSEND_MORE -> method.injectUnsendMore()
             PROFILE_MENU_CALL -> method.injectProfileMenuCall()
             NEARBY_SCANS -> method.injectNearbyScans()
             WIFI_IDENTITY -> method.injectWifiIdentity()
@@ -627,6 +630,13 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 val built = removeContactBuilder(stub, recipe)
                 injectControl(key, methods)
                 host.methods.remove(stub); host.directMethods.remove(stub); host.methods.add(built); host.directMethods.add(built)
+            } else if (key == UNSEND_MORE) {
+                val recipe = unsendMoreRecipe ?: throw PatchException("Messenger controls: the Unsend several messages recipe is missing")
+                val host = mutableClassDefBy(UNSEND_MORE_HOST)
+                // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
+                val built = unsendMoreBuilders(recipe) { id -> host.methods.singleOrNull { it.hookId() == id } }
+                injectControl(key, methods)
+                for ((old, new) in built) { host.methods.remove(old); host.directMethods.remove(old); host.methods.add(new); host.directMethods.add(new) }
             } else if (key == "keep_unsent" || key == HIDDEN_WORDS) {
                 // Built before the first edit, so a row class without the helper's getters stops the patch with Messenger
                 // untouched. Only encrypted chats' CQL rows take the helper, and both controls that read a row's text
@@ -895,6 +905,10 @@ val disappearingSwipePatch = controlPatch("disappearing_swipe", "Ignore the swip
 val messageActionsPatch = controlPatch("message_actions", "Customize message actions",
     "Lets you choose the order of the actions you get by holding a message, and hide the ones you don't use, separately for messages you sent and messages you got. The first ones show in the row under the message and the rest under More.", "Conversations",
     MESSAGE_ACTIONS, MESSAGE_ACTIONS_MORE)
+@Suppress("unused")
+val unsendMorePatch = controlPatch("unsend_more", "Unsend several messages",
+    "Adds a Pick more button to the Unsend dialog you get by holding a message you sent. It lists your messages the chat has loaded, with Select all, and unsends the ones you pick one after another, the same way Unsend does for one. Scroll up in the chat first to reach older ones.", "Chat menu",
+    UNSEND_MORE)
 @Suppress("unused")
 val mediaCaptionPatch = controlPatch("media_caption", "Put your words above the photo",
     "Type something, attach a photo or video, and your words go out first, as their own message above it, instead of underneath. Mentions still work. With nothing typed, nothing changes.", "Photos and videos", MEDIA_CAPTION, MEDIA_CAPTION_EDITOR, MEDIA_CAPTION_CHAT, MEDIA_CAPTION_DIRECT, MEDIA_CAPTION_RESULT,

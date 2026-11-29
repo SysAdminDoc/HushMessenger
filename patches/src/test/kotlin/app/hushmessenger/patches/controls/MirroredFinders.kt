@@ -76,6 +76,7 @@ private fun mirrored(classes: Iterable<ClassDef>, skip: Set<String>, find: (List
             val savedVoiceMenu = saveVoiceMenuRecipe
             val savedRemoveContact = removeContactRecipe
             val savedSelectAll = selectAllRecipe
+            val savedUnsendMore = unsendMoreRecipe
             val savedPinnedBar = pinnedBarRecipe
             val savedPicture = autoReplyPictureRecipe
             val savedGallery = galleryRoute
@@ -109,6 +110,7 @@ private fun mirrored(classes: Iterable<ClassDef>, skip: Set<String>, find: (List
                 saveVoiceMenuRecipe = savedVoiceMenu
                 removeContactRecipe = savedRemoveContact
                 selectAllRecipe = savedSelectAll
+                unsendMoreRecipe = savedUnsendMore
                 pinnedBarRecipe = savedPinnedBar
                 autoReplyPictureRecipe = savedPicture
                 galleryRoute = savedGallery

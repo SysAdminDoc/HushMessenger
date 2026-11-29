@@ -6,11 +6,11 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 130
+    const val CONTROLS = 131
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 129
+    const val DIRECTED_CONTROLS = 130
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 125
+    const val REPLAYED_CONTROLS = 126
     /**
      * Hook methods per 588 build, armv7 included (587: 324, with five AI mention rows to 588's six). Three of them read
      * the emoji drawer flag (586: seven), three hold back the active status (#243), one picks how a sent video
@@ -21,9 +21,10 @@ internal object ExpectedTotals {
      * locks and the recording notices (#262), one answers the flag that picks the Menu tab over the side menu (#207),
      * six gate the Customize button on the six kinds of chat details page (#207), one gives an encrypted chat's video
      * or voice clip the in-app address a picture gets (#239), and three add Select all to the bar you get while picking
-     * chats: the selection broadcast, the bar's button list and its tap handler (#207).
+     * chats: the selection broadcast, the bar's button list and its tap handler (#207), and four add Pick more to the
+     * Unsend dialog: its params, its middle button, and the unsend's success and failure (#207).
      */
-    const val HOOKS_588 = 369
+    const val HOOKS_588 = 373
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 337
+    const val DISCOVERY_FIXTURE_HOOKS = 341
 }

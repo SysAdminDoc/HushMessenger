@@ -1,6 +1,7 @@
 package com.facebook.messaging.model.messages;
 
 import X.Xma;
+import com.facebook.messaging.model.threadkey.ThreadKey;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -18,6 +19,8 @@ public final class Message {
     /** Who it was sent for, which most messages leave empty, and who sent it, as 588 names them. */
     public ParticipantInfo A0T;
     public ParticipantInfo A0U;
+    /** The chat it's in, which only the Unsend tests set. */
+    public ThreadKey A0e;
     /** The older shares, a list of their own. */
     public List<Object> A1M = new ArrayList<>();
     /** The card a newer share arrives as, typed by one of Messenger's interfaces. */

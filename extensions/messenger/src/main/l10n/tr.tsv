@@ -210,6 +210,22 @@ remove_contact_failed	Bu kişi kaldırılamadı
 select_all_chats_all	Tümünü seç
 # context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
 select_all_chats_none	Seçimi kaldır
+# context: unsend_more_button, the third button this switch adds to Messenger's Unsend confirm dialog, the one you get by holding a message you sent and tapping Unsend. A tap opens a list of your other messages to unsend too. Keep it as short as Messenger's own buttons there.
+unsend_more_button	Daha fazla seç
+# context: unsend_more_title, the heading of that list of your messages
+unsend_more_title	Gönderimi geri al
+# context: unsend_more_all, the list's button that ticks every message
+unsend_more_all	Tümünü seç
+# context: unsend_more_none, the same button once every message is ticked. A tap clears the ticks.
+unsend_more_none	Seçimi kaldır
+# context: unsend_more_go, the list's button that unsends the ticked messages. Use Messenger's own Unsend label.
+unsend_more_go	Gönderimi geri al
+# context: unsend_more_no_text, the list's line for a message with no words, like a photo, sticker, voice clip or file
+unsend_more_no_text	Fotoğraf, çıkartma veya dosya
+# context: unsend_more_done, the toast once the ticked messages are unsent. The first number is how many went, the second how many were ticked. Keep it under 28 characters.
+unsend_more_done	%1$d/%2$d geri alındı
+# context: unsend_more_stopped, the toast when an unsend failed or got no answer and the rest were left alone. Same numbers, same length.
+unsend_more_stopped	Durduruldu. %1$d/%2$d geri alındı
 special_contacts_track	Bu kişiyi takip et
 special_contacts_untrack	Takibi bırak
 special_contacts_tracked	Bu kişi artık takipte
@@ -999,6 +1015,9 @@ disappearing_swipe.title	Kaybolan mesajlarda kaydırmayı yok say
 disappearing_swipe.description	Bir sohbetin altında yukarı kaydırmak artık kaybolan mesajları açmaz. Kaydırma her zamanki gibi çalışır ve onları yine sohbetin ayarlarından açabilirsin.
 message_actions.title	Mesaj işlemlerini özelleştir
 message_actions.description	Bir mesaja basılı tuttuğunda çıkan işlemlerin sırasını seç ve kullanmadıklarını gizle, gönderdiğin ve aldığın mesajlar için ayrı ayrı. İlk birkaçı mesajın altındaki satırda, kalanı Diğer altında görünür. Bir mesaja bir kez basılı tut, işlemleri aşağıda görünür.
+# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend and Select all labels.
+unsend_more.title	Birkaç mesajın gönderimini geri al
+unsend_more.description	Gönderdiğin bir mesaja basılı tutunca açılan Gönderimi geri al penceresine Daha fazla seç düğmesi ekler. Sohbetin yüklediği mesajlarını Tümünü seç ile listeler ve seçtiklerinin gönderimini, Gönderimi geri al'ın tek mesaj için yaptığı gibi birbiri ardına geri alır. Daha eski mesajlara ulaşmak için önce sohbette yukarı kaydır.
 auto_reply.title	Otomatik yanıt
 auto_reply.description	Seçtiğin kelimeleri içeren bir mesajı, kelimeleri boş bırakırsan da her mesajı aşağıda yazdığın bir yanıtla cevaplar. Yanıtlar Messenger'ın kendi bildirim yanıtıyla gider, şifreli sohbetlerde de çalışır ve başka bir bekleme süresi seçmedikçe her sohbete beş dakikada bir gönderilir. Gruplara izin vermezsen yalnızca birebir sohbetlerde çalışır. Kaybolan mesajları açık olan bir sohbete Messenger bildirim yanıtı sunmaz, bu yüzden o sohbet yanıtlanmaz.
 text_style.title	Kalın ve italik metin

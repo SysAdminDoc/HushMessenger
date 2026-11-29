@@ -412,6 +412,11 @@ internal val PROFILE_347617503 = ControlProfile(
         "typing" to setOf("LX/Bhb;->run()V"),
         "typing_mailbox" to setOf("LX/95s;->A0L(Ljava/lang/String;Z)LX/37V;"),
         "unread_badge" to setOf("LX/7QS;->A0D(Ljava/lang/String;Ljava/lang/String;IIIII)V"),
+        "unsend_more" to setOf(
+            "LX/KKn;->Ede(Ljava/lang/String;Z)V", "LX/KKn;->onSuccess()V",
+            "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
+            "Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A1o()V",
+        ),
         "unsent_clear" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0D(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "unsent_indicator" to setOf(
             "LX/5n0;->DFQ(I)Ljava/lang/String;", "LX/cvc;->DFQ(I)Ljava/lang/String;",
@@ -820,6 +825,11 @@ internal val PROFILE_347617497 = ControlProfile(
         "typing" to setOf("LX/BkK;->run()V"),
         "typing_mailbox" to setOf("LX/98r;->A0L(Ljava/lang/String;Z)LX/37u;"),
         "unread_badge" to setOf("LX/7TS;->A0D(Ljava/lang/String;Ljava/lang/String;IIIII)V"),
+        "unsend_more" to setOf(
+            "LX/KAT;->Edq(Ljava/lang/String;Z)V", "LX/KAT;->onSuccess()V",
+            "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
+            "Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A1m()V",
+        ),
         "unsent_clear" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0D(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "unsent_indicator" to setOf(
             "LX/5qH;->DFa(I)Ljava/lang/String;", "LX/ZEq;->DFa(I)Ljava/lang/String;",

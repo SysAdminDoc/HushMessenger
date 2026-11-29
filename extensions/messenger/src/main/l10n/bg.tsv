@@ -210,6 +210,22 @@ remove_contact_failed	Контактът не можа да се премахн�
 select_all_chats_all	Избери всички
 # context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
 select_all_chats_none	Премахни избора
+# context: unsend_more_button, the third button this switch adds to Messenger's Unsend confirm dialog, the one you get by holding a message you sent and tapping Unsend. A tap opens a list of your other messages to unsend too. Keep it as short as Messenger's own buttons there.
+unsend_more_button	Избери още
+# context: unsend_more_title, the heading of that list of your messages
+unsend_more_title	Отмяна на изпращането
+# context: unsend_more_all, the list's button that ticks every message
+unsend_more_all	Избери всички
+# context: unsend_more_none, the same button once every message is ticked. A tap clears the ticks.
+unsend_more_none	Премахни избора
+# context: unsend_more_go, the list's button that unsends the ticked messages. Use Messenger's own Unsend label.
+unsend_more_go	Отмени изпращането
+# context: unsend_more_no_text, the list's line for a message with no words, like a photo, sticker, voice clip or file
+unsend_more_no_text	Снимка, стикер или файл
+# context: unsend_more_done, the toast once the ticked messages are unsent. The first number is how many went, the second how many were ticked. Keep it under 28 characters.
+unsend_more_done	Отменени %1$d от %2$d
+# context: unsend_more_stopped, the toast when an unsend failed or got no answer and the rest were left alone. Same numbers, same length.
+unsend_more_stopped	Спряно. Отменени %1$d от %2$d
 special_contacts_track	Проследяване на човека
 special_contacts_untrack	Спиране на проследяването
 special_contacts_tracked	Човекът вече се проследява
@@ -999,6 +1015,9 @@ disappearing_swipe.title	Без плъзгане за изчезващи съо�
 disappearing_swipe.description	Плъзгането нагоре в долната част на чата вече не включва изчезващите съобщения. Превъртането работи както обикновено, а можете пак да ги включите от настройките на чата.
 message_actions.title	Персонализиране на действията със съобщения
 message_actions.description	Изберете подредбата на действията, които получавате при докосване и задържане на съобщение, и скрийте тези, които не използвате, отделно за изпратени и получени съобщения. Първите се показват в реда под съобщението, а останалите под Още. Докоснете и задръжте веднъж съобщение и действията му ще се появят по-долу.
+# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend and Select all labels.
+unsend_more.title	Отмяна на няколко съобщения
+unsend_more.description	Добавя бутон „Избери още“ в прозореца за отмяна на изпращането, който се отваря, когато задържите изпратено от вас съобщение. Показва съобщенията ви, които чатът е заредил, с „Избери всички“, и отменя изпращането на избраните едно след друго, както „Отмени изпращането“ прави за едно. Първо превъртете нагоре в чата, за да стигнете до по-старите.
 auto_reply.title	Автоматичен отговор
 auto_reply.description	Отговаря на съобщение с отговор, който напишете по-долу, когато в него има избрани от вас думи, или на всяко съобщение, ако оставите думите празни. Отговорите се изпращат чрез отговора от известието на самия Messenger, и в шифровани чатове, веднъж на всеки пет минути за чат, освен ако не изберете друго изчакване по-долу. Само в чатове един на един, освен ако не разрешите групи. Чат с включени изчезващи съобщения не получава отговор от известие от Messenger, затова на него не се отговаря.
 text_style.title	Удебелен и курсивен текст

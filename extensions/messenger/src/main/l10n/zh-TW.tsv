@@ -210,6 +210,22 @@ remove_contact_failed	無法移除這位聯絡人
 select_all_chats_all	全選
 # context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.
 select_all_chats_none	取消全選
+# context: unsend_more_button, the third button this switch adds to Messenger's Unsend confirm dialog, the one you get by holding a message you sent and tapping Unsend. A tap opens a list of your other messages to unsend too. Keep it as short as Messenger's own buttons there.
+unsend_more_button	選擇更多
+# context: unsend_more_title, the heading of that list of your messages
+unsend_more_title	收回訊息
+# context: unsend_more_all, the list's button that ticks every message
+unsend_more_all	全選
+# context: unsend_more_none, the same button once every message is ticked. A tap clears the ticks.
+unsend_more_none	取消全選
+# context: unsend_more_go, the list's button that unsends the ticked messages. Use Messenger's own Unsend label.
+unsend_more_go	收回
+# context: unsend_more_no_text, the list's line for a message with no words, like a photo, sticker, voice clip or file
+unsend_more_no_text	相片、貼圖或檔案
+# context: unsend_more_done, the toast once the ticked messages are unsent. The first number is how many went, the second how many were ticked. Keep it under 28 characters.
+unsend_more_done	已收回 %1$d/%2$d 則
+# context: unsend_more_stopped, the toast when an unsend failed or got no answer and the rest were left alone. Same numbers, same length.
+unsend_more_stopped	已停止。已收回 %1$d/%2$d 則
 special_contacts_track	追蹤這個人
 special_contacts_untrack	停止追蹤
 special_contacts_tracked	已開始追蹤這個人
@@ -999,6 +1015,9 @@ disappearing_swipe.title	停用向上滑動開啟限時訊息
 disappearing_swipe.description	在聊天室底部向上滑動時，不再啟用限時訊息。捲動功能不受影響，你仍可在聊天室設定中設定限時訊息。
 message_actions.title	自訂訊息動作
 message_actions.description	選擇按住訊息時出現的動作順序，並隱藏你用不到的動作，傳送與收到的訊息分開設定。前幾個會顯示在訊息下方那一列，其餘的在「更多」裡。按住一則訊息一次，它的動作就會顯示在下方。
+# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend and Select all labels.
+unsend_more.title	收回多則訊息
+unsend_more.description	在你按住自己傳送的訊息時出現的「收回」對話框中加上「選擇更多」按鈕。它會列出聊天室已載入的你的訊息，並提供「全選」，然後依序收回你選的訊息，就像「收回」對單則訊息的做法。要找較舊的訊息，請先在聊天室中往上捲動。
 auto_reply.title	自動回覆
 auto_reply.description	訊息包含你指定的關鍵字時，傳送下方設定的回覆；若關鍵字留空，則回覆所有訊息。回覆透過 Messenger 本身的通知回覆功能傳送，加密聊天室也適用，每個聊天室每五分鐘回覆一次，除非你在下方選擇其他間隔。預設僅回覆一對一聊天室，除非你允許群組。啟用限時訊息的聊天室無法使用 Messenger 的通知回覆，因此不會自動回覆。
 text_style.title	粗體與斜體文字

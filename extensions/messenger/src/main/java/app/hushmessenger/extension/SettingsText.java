@@ -309,6 +309,14 @@ final class SettingsText {
         ENGLISH.put("remove_contact_failed", "Couldn't remove this contact");
         ENGLISH.put("select_all_chats_all", "Select all");
         ENGLISH.put("select_all_chats_none", "Unselect all");
+        ENGLISH.put("unsend_more_button", "Pick more");
+        ENGLISH.put("unsend_more_title", "Unsend messages");
+        ENGLISH.put("unsend_more_all", "Select all");
+        ENGLISH.put("unsend_more_none", "Unselect all");
+        ENGLISH.put("unsend_more_go", "Unsend");
+        ENGLISH.put("unsend_more_no_text", "Photo, sticker or file");
+        ENGLISH.put("unsend_more_done", "Unsent %1$d of %2$d");
+        ENGLISH.put("unsend_more_stopped", "Stopped. Unsent %1$d of %2$d");
         ENGLISH.put("special_contacts_track", "Track this person");
         ENGLISH.put("special_contacts_untrack", "Stop tracking");
         ENGLISH.put("special_contacts_tracked", "Tracking this person now");
