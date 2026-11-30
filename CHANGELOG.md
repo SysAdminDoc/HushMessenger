@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Checks
+
+- For developers, the release script now waits up to 8 minutes for GitHub to serve the new source index. Right after the push, GitHub's raw copy can stay on the old one for about 5 minutes.
+
 ## 0.32.0 (2026-11-29)
 
 ### New
