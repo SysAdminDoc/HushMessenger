@@ -1037,7 +1037,12 @@ public class MessageLogTest {
         };
         try {
             MessageLog.record("slow write", "t", null);
-            assertTrue(writing.await(10, java.util.concurrent.TimeUnit.SECONDS));
+            if (!writing.await(10, java.util.concurrent.TimeUnit.SECONDS)) {
+                fail("the write never started: drainSoon " + drainSoon.getClass().getName() + ", would use "
+                    + Settings.wouldUse(MessageLog.KEY) + ", started " + HostScreens.started + ", failed " + HostScreens.failed
+                    + ", retries " + retries + ", hook errors " + Settings.hookErrors + ", entries " + MessageLog.entries().size()
+                    + ", " + writerState() + ", log thread " + writerStack());
+            }
             // The writer holds the file now; a new notification must still return at once.
             Thread capture = new Thread(() -> MessageLog.record("during the write", "t", null));
             capture.start();
@@ -1049,6 +1054,34 @@ public class MessageLogTest {
         long deadline = System.currentTimeMillis() + 10_000;
         while (MessageLog.entries().size() < 2 && System.currentTimeMillis() < deadline) Thread.sleep(20);
         assertEquals("during the write", MessageLog.entries().get(0).text);
+    }
+
+    /** Whether a write was already marked as set up, and what waits in the queue. */
+    private static String writerState() {
+        try {
+            java.lang.reflect.Field scheduled = MessageLog.class.getDeclaredField("drainScheduled");
+            scheduled.setAccessible(true);
+            java.lang.reflect.Field pending = MessageLog.class.getDeclaredField("PENDING");
+            pending.setAccessible(true);
+            Object queue = pending.get(null);
+            synchronized (queue) {
+                return "drain scheduled " + scheduled.get(null) + ", queued " + ((java.util.Collection<?>) queue).size()
+                    + ", safe mode " + CrashGuard.isSafeMode() + ", installed " + Settings.installed.contains(MessageLog.KEY);
+            }
+        } catch (ReflectiveOperationException unreadable) {
+            return "state unreadable: " + unreadable;
+        }
+    }
+
+    /** Where the log's own thread is now, for a failure that says what kept it from a write. */
+    private static String writerStack() {
+        StringBuilder out = new StringBuilder();
+        for (java.util.Map.Entry<Thread, StackTraceElement[]> each : Thread.getAllStackTraces().entrySet()) {
+            if (!each.getKey().getName().equals("HushMessageLog")) continue;
+            out.append(each.getKey().getState());
+            for (StackTraceElement frame : each.getValue()) out.append("\n  at ").append(frame);
+        }
+        return out.length() == 0 ? "no log thread" : out.toString();
     }
 
     @Test public void aPhotoIsLoggedWithWhatItsNotificationLineSaysAndItsPictureSealed() throws Exception {

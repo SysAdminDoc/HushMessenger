@@ -41,10 +41,11 @@ public class HiddenWordsTest {
         CrashGuard.onProcessStart(RuntimeEnvironment.getApplication());
         HiddenWords.resetForTests();
         QuietChats.forget();
-        // With the log's switch still off, this drops anything an earlier test left queued.
-        retryLater = MessageLog.retryLater;
+        // With the log's switch still off, this drops anything an earlier test left queued. A test that starts over calls
+        // this again, so only the first call keeps the log's own hooks for stop() to put back.
+        if (retryLater == null) retryLater = MessageLog.retryLater;
         MessageLog.retryLater = delay -> { };
-        drainSoon = MessageLog.drainSoon;
+        if (drainSoon == null) drainSoon = MessageLog.drainSoon;
         MessageLog.drainSoon = () -> { };
         MessageLog.retry();
         MessageLog.forgetCaptures();
