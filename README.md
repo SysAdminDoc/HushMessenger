@@ -1,7 +1,7 @@
 ![HushMessenger. Keep the conversation. Cut the friction.](assets/readme-hero.png)
 
 <p align="center">
-  <a href="https://github.com/SysAdminDoc/HushMessenger/releases/tag/v0.31.0"><img src="https://img.shields.io/badge/version-0.31.0-0084FF" alt="Version 0.31.0"></a>
+  <a href="https://github.com/SysAdminDoc/HushMessenger/releases/tag/v0.32.0"><img src="https://img.shields.io/badge/version-0.32.0-0084FF" alt="Version 0.32.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android%209%2B%20arm64%20%7C%20armv7-3DDC84" alt="Platform Android 9 or newer, arm64 and armv7">
   <img src="https://img.shields.io/badge/Messenger-588.1.0.66.98-0084FF" alt="Messenger 588.1.0.66.98">
@@ -35,7 +35,7 @@ Every switch starts off, so a freshly patched Messenger behaves like stock until
 3. **Patch Messenger.** The default selection includes every switch. Six patches start unselected because they change the app itself with no switch to undo them (see [Patches without a switch](#patches-without-a-switch)). To add one, turn on **Settings > Advanced > Expert mode** in Manager and use **Choose patches**.
 4. **Keep one source.** Don't add the remote source and a local copy together, and don't mix in Messenger patches from other sources.
 
-Prefer a local source? Download [`patches-0.31.0.mpp`](https://github.com/SysAdminDoc/HushMessenger/releases/tag/v0.31.0) and add it through **Sources > + > Local**. It won't update itself. The `.mpp` file is a patch bundle, not a Messenger APK. Morphe Desktop 2.4.0 or newer can load the same source too.
+Prefer a local source? Download [`patches-0.32.0.mpp`](https://github.com/SysAdminDoc/HushMessenger/releases/tag/v0.32.0) and add it through **Sources > + > Local**. It won't update itself. The `.mpp` file is a patch bundle, not a Messenger APK. Morphe Desktop 2.4.0 or newer can load the same source too.
 
 There are Hush patch sources for other apps too: [Hushfacebook](https://github.com/SysAdminDoc/HushFacebook) for Facebook, [HushGram](https://github.com/SysAdminDoc/HushGram) for Instagram, [HushPine](https://github.com/SysAdminDoc/HushPine) for PineDrama, [HushPinterest](https://github.com/SysAdminDoc/HushPinterest) for Pinterest, [HushTelegram](https://github.com/SysAdminDoc/HushTelegram) for Telegram, [HushThreads](https://github.com/SysAdminDoc/HushThreads) for Threads, [Hushfeed](https://github.com/SysAdminDoc/HushFeed) for TikTok and [HushTumblr](https://github.com/SysAdminDoc/HushTumblr) for Tumblr. Each one is a separate source in Manager, so add only the ones for apps you patch.
 
@@ -142,10 +142,10 @@ On Windows, compare your file with `Get-FileHash -Algorithm SHA256 .\messenger.a
 
 ## Verify a download
 
-The [v0.31.0 release](https://github.com/SysAdminDoc/HushMessenger/releases/tag/v0.31.0) ships `SHA256SUMS.txt` beside the bundle. Compare its `.mpp` hash with your download.
+The [v0.32.0 release](https://github.com/SysAdminDoc/HushMessenger/releases/tag/v0.32.0) ships `SHA256SUMS.txt` beside the bundle. Compare its `.mpp` hash with your download.
 
 ```text
-5775c565323bd6e4464132f71c05ea34e6eae7fdef2ea4a986957ee5400999bd  patches-0.31.0.mpp
+da44bf7c3781d7d839795b2c2f1cb235651f36bec37fe3c7b10936aa86410dcf  patches-0.32.0.mpp
 ```
 
 `SHA256SUMS.txt.sig` is an SSH signature made with the project's release key. Its fingerprint is `SHA256:Z+UfHy7IUbtgNRO/wHkIr68+u4I+SIKPY9avfx/VAPU` and its public half is in [`scripts/release_signers`](scripts/release_signers). Morphe doesn't check this one, so that's up to you. Download the three files from the same tag and run this (OpenSSH 8.1 or newer, which Windows 10 and later include). In PowerShell, wrap it in `cmd /c "..."`.
