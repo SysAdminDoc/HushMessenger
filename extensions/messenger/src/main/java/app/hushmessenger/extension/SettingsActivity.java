@@ -80,6 +80,7 @@ public final class SettingsActivity extends Activity {
     private final MenuRowsRow menuRows = new MenuRowsRow(this);
     private final CallCaptionsRow callCaptions = new CallCaptionsRow(this);
     private final RefreshRateRow refreshRates = new RefreshRateRow(this);
+    private final SettingsLanguageRow settingsLanguage = new SettingsLanguageRow(this);
     private final SeeThroughTabBarRow seeThroughLevels = new SeeThroughTabBarRow(this);
     private final StoryRowSizeRow storyRowSizes = new StoryRowSizeRow(this);
     private final ThinStoryRingsRow thinRingWidths = new ThinStoryRingsRow(this);
@@ -1885,7 +1886,9 @@ public final class SettingsActivity extends Activity {
         }
         LinearLayout appearance = ui.panel();
         appearance.setPadding(ui.dp(12), ui.dp(14), ui.dp(12), ui.dp(14));
-        ui.add(appearance, lightControl(), 0);
+        settingsLanguage.addTo(appearance);
+        ui.rule(appearance, 10);
+        ui.add(appearance, lightControl(), 10);
         // Under Light theme the way a switch sits under its control, since it decides for Light theme while it's on.
         ui.add(appearance, controlRow(SettingsTheme.FOLLOW_PHONE, text.format(SettingsTheme.FOLLOW_PHONE),
             text.format("follow_phone_theme_help"), false), 8);

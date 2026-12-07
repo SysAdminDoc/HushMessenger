@@ -489,6 +489,9 @@ follow_phone_theme	Telefonun karanlık modunu izle
 follow_phone_theme_help	Telefon karanlık moddayken bu ayarları koyu, değilken açık renkli yapar. Messenger'ın kendisi değişmez.
 light_follows_phone	Telefonun karanlık modunu izle açık, bu yüzden görünümü telefon seçer. Seçimin kaydedildi.
 theme_help	Varsayılan olarak koyu. Seçimin kayıtlı kalır.
+settings_language	Ayarların dili
+settings_language_follow	Messenger ile aynı
+settings_language_help	Bu ayarların ve HushMessenger'ın kendi mesajlarının dili. Messenger kendi dilinde kalır.
 theme_status_wallpaper	Material You renklerini duvar kağıdından alır. Kendi renklerini kullanmak için bir vurgu rengi seç veya bir tema yapıştır.
 theme_status_saved	%s teman kaydedildi. Material You açıkken onu kullanır.
 theme_status_unnamed	Teman kaydedildi. Material You açıkken onu kullanır.

@@ -489,6 +489,9 @@ follow_phone_theme	Theo chế độ tối của điện thoại
 follow_phone_theme_help	Chuyển màn hình cài đặt này sang màu tối khi điện thoại ở chế độ tối và sang màu sáng khi không. Bản thân Messenger không bị ảnh hưởng.
 light_follows_phone	Theo chế độ tối của điện thoại đang bật, nên điện thoại sẽ chọn giao diện. Cài đặt của bạn đã được lưu.
 theme_help	Mặc định sử dụng chủ đề tối. Cài đặt của bạn sẽ được giữ lại.
+settings_language	Ngôn ngữ cài đặt
+settings_language_follow	Giống Messenger
+settings_language_help	Ngôn ngữ của phần cài đặt này và các thông báo của HushMessenger. Messenger vẫn giữ ngôn ngữ của nó.
 theme_status_wallpaper	Material You lấy màu từ hình nền của bạn. Chọn một màu nhấn hoặc dán một chủ đề để dùng màu của riêng bạn.
 theme_status_saved	Đã lưu chủ đề %s. Material You dùng chủ đề này khi đang bật.
 theme_status_unnamed	Đã lưu chủ đề của bạn. Material You dùng chủ đề này khi đang bật.

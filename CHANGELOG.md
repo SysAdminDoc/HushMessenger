@@ -4,6 +4,7 @@
 
 ### New
 
+- `Settings language` is a new row under Appearance on the App tab. Pick one of the nine languages the settings come in, and HushMessenger's screens and its own messages switch to it while Messenger keeps its own. It starts on `Same as Messenger`. Saved choice files leave it out, so a phone you restore them on keeps its own pick. Refs #281.
 - Photos, voice messages and videos kept in the message log have Save and Delete buttons now. Save writes the file wherever you pick, and Delete takes it out of the log with an Undo right there in case you tapped it by mistake. A playing voice message or video also gets a bar you can drag to jump around in it. Refs #289.
 
 ### Changed and fixed

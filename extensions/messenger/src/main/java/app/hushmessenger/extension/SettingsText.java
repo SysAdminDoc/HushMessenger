@@ -2,6 +2,7 @@ package app.hushmessenger.extension;
 
 import android.app.LocaleManager;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.LocaleList;
 import android.text.TextUtils;
@@ -20,7 +21,26 @@ final class SettingsText {
 
     SettingsText(Context context) { this(requestedLocale(context)); }
 
+    /** #281: the language picked for these settings as a tag, or nothing to follow Messenger. Not a control. */
+    static final String PICKED_LANGUAGE = "settings_language";
+
+    /** The languages the settings can be picked into, each tag with its name in its own language. */
+    static final String[][] LANGUAGES = {
+        {"en", "English"}, {"bg", "Български"}, {"es", "Español"}, {"it", "Italiano"}, {"ru", "Русский"},
+        {"th", "ไทย"}, {"tr", "Türkçe"}, {"vi", "Tiếng Việt"}, {"zh-TW", "繁體中文"}};
+
+    /** The picked language, or null to follow Messenger's. A tag no longer offered counts as no pick. */
+    static Locale pickedLanguage() {
+        SharedPreferences preferences = Settings.preferences;
+        String tag = preferences == null ? null : preferences.getString(PICKED_LANGUAGE, null);
+        if (tag == null || tag.isEmpty()) return null;
+        for (String[] language : LANGUAGES) if (language[0].equals(tag)) return Locale.forLanguageTag(tag);
+        return null;
+    }
+
     private static Locale requestedLocale(Context context) {
+        Locale picked = pickedLanguage();
+        if (picked != null) return picked;
         // Resource resolution can move English ahead of a requested Java-only locale.
         if (Build.VERSION.SDK_INT >= 33) {
             LocaleManager manager = context.getSystemService(LocaleManager.class);
@@ -580,6 +600,9 @@ final class SettingsText {
         ENGLISH.put("follow_phone_theme_help", "Makes these settings dark when your phone is in dark mode and light when it isn't. Messenger itself stays unchanged.");
         ENGLISH.put("light_follows_phone", "Follow your phone's dark mode is on, so your phone picks the look. Your choice is saved.");
         ENGLISH.put("theme_help", "Dark by default. Your choice stays saved.");
+        ENGLISH.put("settings_language", "Settings language");
+        ENGLISH.put("settings_language_follow", "Same as Messenger");
+        ENGLISH.put("settings_language_help", "The language these settings and HushMessenger's own messages use. Messenger keeps its own.");
         ENGLISH.put("theme_status_wallpaper", "Material You takes its colors from your wallpaper. Pick an accent or paste a theme to use your own.");
         ENGLISH.put("theme_status_saved", "Your %s theme is saved. Material You uses it while it's on.");
         ENGLISH.put("theme_status_unnamed", "Your theme is saved. Material You uses it while it's on.");

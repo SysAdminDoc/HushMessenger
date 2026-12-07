@@ -489,6 +489,9 @@ follow_phone_theme	Следвай тъмния режим на телефона
 follow_phone_theme_help	Прави тези настройки тъмни, когато телефонът е в тъмен режим, и светли, когато не е. Самият Messenger остава без промяна.
 light_follows_phone	Следвай тъмния режим на телефона е включено, затова телефонът избира вида. Изборът ви е запазен.
 theme_help	Тъмна по подразбиране. Изборът ви остава запазен.
+settings_language	Език на настройките
+settings_language_follow	Като в Messenger
+settings_language_help	Езикът на тези настройки и на собствените съобщения на HushMessenger. Messenger запазва своя.
 theme_status_wallpaper	Material You взима цветовете от тапета ви. Изберете акцент или поставете тема, за да използвате свои.
 theme_status_saved	Темата ви %s е запазена. Material You я използва, докато е включен.
 theme_status_unnamed	Темата ви е запазена. Material You я използва, докато е включен.
