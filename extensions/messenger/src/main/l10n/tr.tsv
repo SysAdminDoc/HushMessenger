@@ -337,7 +337,7 @@ see_through_tab_bar_standard	Standart
 see_through_tab_bar_light	Daha saydam
 see_through_tab_bar_clear	En saydam
 see_through_tab_bar_picked	%1$s, Messenger yeniden başlayınca görünür
-see_through_tab_bar_help	Buzlu sohbetlerinden en azını, En saydam en çoğunu gösterir.
+see_through_tab_bar_help	Buzlu, Android 12 ve sonrasında çubuğun arkasındaki sohbetleri bulanıklaştırır, En saydam ise en çoğunu gösterir.
 story_row_size_picked	Hikaye satırı artık %1$s
 story_row_size_help	%1$s Messenger'ın kendi boyutuna en yakın olanı, %2$s en küçüğü.
 thin_story_rings_picked	Hikaye halkaları %1$s kalınlıkta

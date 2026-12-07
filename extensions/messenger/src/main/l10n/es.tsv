@@ -337,7 +337,7 @@ see_through_tab_bar_standard	Estándar
 see_through_tab_bar_light	Más transparente
 see_through_tab_bar_clear	La más transparente
 see_through_tab_bar_picked	%1$s se verá cuando Messenger se reinicie
-see_through_tab_bar_help	Esmerilada deja ver lo menos de tus chats y La más transparente, lo más.
+see_through_tab_bar_help	Esmerilada difumina tus chats detrás de la barra en Android 12 o posterior, y La más transparente deja ver la mayor parte.
 story_row_size_picked	La fila de historias se ve al %1$s
 story_row_size_help	%1$s es lo más parecido al tamaño de Messenger y %2$s, lo más pequeño.
 thin_story_rings_picked	Los anillos de historias se ven al %1$s

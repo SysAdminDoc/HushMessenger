@@ -337,7 +337,7 @@ see_through_tab_bar_standard	มาตรฐาน
 see_through_tab_bar_light	โปร่งใสขึ้น
 see_through_tab_bar_clear	โปร่งใสที่สุด
 see_through_tab_bar_picked	%1$s จะแสดงหลังจาก Messenger รีสตาร์ท
-see_through_tab_bar_help	ฝ้าให้เห็นแชทน้อยที่สุด และโปร่งใสที่สุดให้เห็นมากที่สุด
+see_through_tab_bar_help	ฝ้าจะเบลอแชทที่อยู่หลังแถบบน Android 12 ขึ้นไป และโปร่งใสที่สุดให้เห็นแชทมากที่สุด
 story_row_size_picked	แถวสตอรี่แสดงที่ %1$s
 story_row_size_help	%1$s ใกล้เคียงขนาดเดิมของ Messenger ที่สุด และ %2$s เล็กที่สุด
 thin_story_rings_picked	วงแหวนสตอรี่แสดงที่ %1$s

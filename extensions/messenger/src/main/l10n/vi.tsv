@@ -337,7 +337,7 @@ see_through_tab_bar_standard	Tiêu chuẩn
 see_through_tab_bar_light	Trong hơn
 see_through_tab_bar_clear	Trong nhất
 see_through_tab_bar_picked	%1$s sẽ hiện sau khi Messenger khởi động lại
-see_through_tab_bar_help	Mờ cho thấy ít đoạn chat nhất, Trong nhất cho thấy nhiều nhất.
+see_through_tab_bar_help	Mờ làm nhòe các đoạn chat phía sau thanh trên Android 12 trở lên, Trong nhất cho thấy nhiều nhất.
 story_row_size_picked	Thanh tin giờ hiện ở %1$s
 story_row_size_help	%1$s gần nhất với cỡ gốc của Messenger, %2$s là nhỏ nhất.
 thin_story_rings_picked	Vòng tin hiện ở %1$s

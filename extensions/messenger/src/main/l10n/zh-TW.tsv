@@ -337,7 +337,7 @@ see_through_tab_bar_standard	標準
 see_through_tab_bar_light	較透明
 see_through_tab_bar_clear	最透明
 see_through_tab_bar_picked	Messenger 重新啟動後會顯示%1$s
-see_through_tab_bar_help	霧面透出的聊天內容最少，最透明則最多。
+see_through_tab_bar_help	霧面會在 Android 12 以上把列後方的聊天模糊化，最透明則透出最多。
 story_row_size_picked	限時動態列現在以 %1$s 顯示
 story_row_size_help	%1$s 最接近 Messenger 原本的大小，%2$s 最小。
 thin_story_rings_picked	限時動態外框現在以 %1$s 顯示

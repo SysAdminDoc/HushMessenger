@@ -337,7 +337,7 @@ see_through_tab_bar_standard	Standard
 see_through_tab_bar_light	Più trasparente
 see_through_tab_bar_clear	La più trasparente
 see_through_tab_bar_picked	%1$s si vedrà dopo il riavvio di Messenger
-see_through_tab_bar_help	Smerigliata lascia intravedere meno chat e La più trasparente di più.
+see_through_tab_bar_help	Smerigliata sfoca le chat dietro la barra su Android 12 e versioni successive, e La più trasparente ne lascia vedere di più.
 story_row_size_picked	La fila delle storie è ora al %1$s
 story_row_size_help	%1$s è il più vicino alla dimensione di Messenger e %2$s il più piccolo.
 thin_story_rings_picked	Anelli delle storie al %1$s

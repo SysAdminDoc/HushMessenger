@@ -337,7 +337,7 @@ see_through_tab_bar_standard	Стандартна
 see_through_tab_bar_light	По-прозрачна
 see_through_tab_bar_clear	Най-прозрачна
 see_through_tab_bar_picked	%1$s ще се види след рестарт на Messenger
-see_through_tab_bar_help	Матирана пропуска най-малко от чатовете ти, а Най-прозрачна най-много.
+see_through_tab_bar_help	Матирана размива чатовете ти зад лентата на Android 12 и по-нов, а Най-прозрачна пропуска най-много от тях.
 story_row_size_picked	Редът с истории е на %1$s
 story_row_size_help	%1$s е най-близо до размера на Messenger, а %2$s е най-малкият.
 thin_story_rings_picked	Пръстените на историите са на %1$s

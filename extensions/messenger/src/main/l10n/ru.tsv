@@ -337,7 +337,7 @@ see_through_tab_bar_standard	Стандартная
 see_through_tab_bar_light	Прозрачнее
 see_through_tab_bar_clear	Самая прозрачная
 see_through_tab_bar_picked	«%1$s» появится после перезапуска Messenger
-see_through_tab_bar_help	Сквозь «Матовую» ваши чаты видны меньше всего, а сквозь «Самую прозрачную» больше всего.
+see_through_tab_bar_help	«Матовая» размывает чаты под панелью на Android 12 и новее, а сквозь «Самую прозрачную» их видно больше всего.
 story_row_size_picked	Размер ряда историй: %1$s
 story_row_size_help	%1$s ближе всего к размеру в Messenger, а %2$s самый маленький.
 thin_story_rings_picked	Кольца историй: %1$s
