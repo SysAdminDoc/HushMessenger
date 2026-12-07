@@ -269,6 +269,30 @@ public class SettingsDialogTest {
         }
     }
 
+    /** #272: a log nobody has unsent from yet still shows the filter, and it says there's nothing taken back so far. */
+    @Test public void theUnsentFilterShowsBeforeAnythingIsUnsent() throws Exception {
+        long now = System.currentTimeMillis();
+        MessageLog.write(Settings.appContext, List.of(
+            new MessageLog.Entry(now - 2000, "t", "kept one"),
+            new MessageLog.Entry(now - 1000, "t", "still here")));
+        try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
+            SettingsText text = new SettingsText(screen.get());
+            screen.get().getWindow().getDecorView().findViewWithTag("message_log_view").performClick();
+            View root = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+            awaitText(root, "still here");
+            TextView filter = root.findViewWithTag("message_log_unsent_only");
+            assertNotNull(filter);
+            assertEquals(text.get("message_log_unsent_only"), filter.getText().toString());
+            filter.performClick();
+            awaitText(root, text.get("message_log_no_unsent"));
+            assertNull(findText(root, "kept one"));
+            assertNull(root.findViewWithTag("message_log_no_match"));
+            assertFalse(root.findViewWithTag("message_log_save_text").isEnabled());
+            filter.performClick();
+            awaitText(root, "kept one");
+        }
+    }
+
     private static void awaitToast(String expected) throws InterruptedException {
         long deadline = System.currentTimeMillis() + 5000;
         do {

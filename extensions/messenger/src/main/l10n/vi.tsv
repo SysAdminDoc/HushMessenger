@@ -742,6 +742,7 @@ message_log_by_date	Mới nhất trước
 message_log_all_chats	Tất cả cuộc trò chuyện
 message_log_chat_count	Tin nhắn: %s
 message_log_no_match	Không có tin nhắn đã lưu nào khớp.
+message_log_no_unsent	Chưa có tin nhắn nào bị thu hồi kể từ khi bắt đầu nhật ký.
 message_log_save_text	Lưu dạng văn bản
 message_log_save_csv	Lưu dạng CSV
 message_log_save_help	Lưu những gì đang hiển thị. Tệp không được mã hóa.

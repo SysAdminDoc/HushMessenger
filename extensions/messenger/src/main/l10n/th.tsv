@@ -742,6 +742,7 @@ message_log_by_date	ใหม่สุดขึ้นก่อน
 message_log_all_chats	ทุกแชท
 message_log_chat_count	ข้อความ: %s
 message_log_no_match	ไม่พบข้อความที่ตรงกัน
+message_log_no_unsent	ยังไม่มีข้อความที่ถูกยกเลิกการส่งตั้งแต่เริ่มบันทึก
 message_log_save_text	บันทึกเป็นไฟล์ข้อความ (.txt)
 message_log_save_csv	บันทึกเป็นไฟล์ CSV
 message_log_save_help	บันทึกข้อความที่กำลังแสดงอยู่ ไฟล์นี้ไม่มีการเข้ารหัส

@@ -834,6 +834,7 @@ final class SettingsText {
         ENGLISH.put("message_log_all_chats", "All chats");
         ENGLISH.put("message_log_chat_count", "Messages: %s");
         ENGLISH.put("message_log_no_match", "No saved messages match.");
+        ENGLISH.put("message_log_no_unsent", "Nothing's been unsent since the log started.");
         ENGLISH.put("message_log_save_text", "Save as text");
         ENGLISH.put("message_log_save_csv", "Save as CSV");
         ENGLISH.put("message_log_save_help", "Saves what's showing. The file isn't encrypted.");

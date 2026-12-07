@@ -742,6 +742,7 @@ message_log_by_date	En yeniler önce
 message_log_all_chats	Tüm sohbetler
 message_log_chat_count	Mesajlar: %s
 message_log_no_match	Eşleşen kayıtlı mesaj yok.
+message_log_no_unsent	Kayıt başladığından beri geri alınan mesaj yok.
 message_log_save_text	Metin olarak kaydet
 message_log_save_csv	CSV olarak kaydet
 message_log_save_help	Görüneni kaydeder. Dosya şifreli değildir.

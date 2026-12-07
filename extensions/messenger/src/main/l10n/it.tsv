@@ -742,6 +742,7 @@ message_log_by_date	Dal più recente
 message_log_all_chats	Tutte le chat
 message_log_chat_count	Messaggi: %s
 message_log_no_match	Nessun messaggio salvato corrisponde.
+message_log_no_unsent	Nessun messaggio annullato da quando è iniziato il registro.
 message_log_save_text	Salva come testo
 message_log_save_csv	Salva come CSV
 message_log_save_help	Salva quello che vedi. Il file non è crittografato.

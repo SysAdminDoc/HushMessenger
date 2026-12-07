@@ -456,17 +456,15 @@ final class MessageLogSheet {
             showMessageLogResults();
         });
         chips.addView(byChat, chipParams(ui, true));
-        // Only a log with unsent messages in it gets the filter.
-        if (index.hasUnsent) {
-            Button filter = messageLogChip(text.get(messageLogUnsentOnly ? "message_log_show_all" : "message_log_unsent_only"), false);
-            filter.setTag("message_log_unsent_only");
-            filter.setOnClickListener(view -> {
-                messageLogUnsentOnly = !messageLogUnsentOnly;
-                filter.setText(text.get(messageLogUnsentOnly ? "message_log_show_all" : "message_log_unsent_only"));
-                showMessageLogResults();
-            });
-            chips.addView(filter, chipParams(ui, true));
-        }
+        // Shown even before anything's been unsent, so people can find it (#272); the results then say there's none yet.
+        Button filter = messageLogChip(text.get(messageLogUnsentOnly ? "message_log_show_all" : "message_log_unsent_only"), false);
+        filter.setTag("message_log_unsent_only");
+        filter.setOnClickListener(view -> {
+            messageLogUnsentOnly = !messageLogUnsentOnly;
+            filter.setText(text.get(messageLogUnsentOnly ? "message_log_show_all" : "message_log_unsent_only"));
+            showMessageLogResults();
+        });
+        chips.addView(filter, chipParams(ui, true));
         HorizontalScrollView chipScroll = new HorizontalScrollView(page);
         chipScroll.setHorizontalScrollBarEnabled(false);
         chipScroll.setFillViewport(true);
@@ -555,7 +553,7 @@ final class MessageLogSheet {
         View hint = results.getRootView().findViewWithTag("dialog_hint");
         if (hint instanceof TextView) ((TextView) hint).setText(text.get(messageLogHint()));
         results.removeAllViews();
-        List<MessageLog.Entry> found = index.find(messageLogQuery, messageLogThread, messageLogUnsentOnly && index.hasUnsent, messageLogKind);
+        List<MessageLog.Entry> found = index.find(messageLogQuery, messageLogThread, messageLogUnsentOnly, messageLogKind);
         messageLogSaveText.setEnabled(!found.isEmpty());
         messageLogSaveCsv.setEnabled(!found.isEmpty());
         if (messageLogThread != null) {
@@ -576,8 +574,9 @@ final class MessageLogSheet {
             }
         }
         if (found.isEmpty()) {
-            TextView none = ui.text(text.get("message_log_no_match"), 14, ui.muted, false);
-            none.setTag("message_log_no_match");
+            boolean noneUnsent = messageLogUnsentOnly && !index.hasUnsent;
+            TextView none = ui.text(text.get(noneUnsent ? "message_log_no_unsent" : "message_log_no_match"), 14, ui.muted, false);
+            none.setTag(noneUnsent ? "message_log_no_unsent" : "message_log_no_match");
             none.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
             ui.add(results, none, 12);
         } else if (messageLogByChat && messageLogThread == null) {

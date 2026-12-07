@@ -742,6 +742,7 @@ message_log_by_date	Най-новите първи
 message_log_all_chats	Всички чатове
 message_log_chat_count	Съобщения: %s
 message_log_no_match	Няма съвпадащи запазени съобщения.
+message_log_no_unsent	Още нищо не е отменено, откакто дневникът започна.
 message_log_save_text	Запазване като текст
 message_log_save_csv	Запазване като CSV
 message_log_save_help	Запазва това, което се показва. Файлът не е шифрован.

@@ -742,6 +742,7 @@ message_log_by_date	Сначала новые
 message_log_all_chats	Все чаты
 message_log_chat_count	Сообщений: %s
 message_log_no_match	Нет подходящих сохранённых сообщений.
+message_log_no_unsent	С начала журнала ничего не было отменено.
 message_log_save_text	Сохранить как текст
 message_log_save_csv	Сохранить как CSV
 message_log_save_help	Сохраняет то, что сейчас показано. Файл не зашифрован.

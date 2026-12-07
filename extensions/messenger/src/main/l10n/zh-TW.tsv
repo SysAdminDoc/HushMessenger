@@ -742,6 +742,7 @@ message_log_by_date	最新的在前
 message_log_all_chats	所有聊天室
 message_log_chat_count	訊息：%s
 message_log_no_match	沒有符合的已存訊息。
+message_log_no_unsent	記錄開始後還沒有人收回訊息。
 message_log_save_text	存成文字檔
 message_log_save_csv	存成 CSV
 message_log_save_help	儲存目前顯示的內容。檔案沒有加密。
