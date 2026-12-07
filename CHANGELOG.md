@@ -2,8 +2,13 @@
 
 ## Unreleased
 
+### Changed and fixed
+
+- The patches are built with Morphe patcher 2.8.2 now, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.10.2 or newer (or Desktop to 2.6.3) before you add this release.
+
 ### Checks
 
+- For developers, the build runs on Gradle 9.9.3, outside the four Gradle security advisories published on November 19, and on the Morphe settings plugin 2.2.0, which brings the Android Gradle plugin 9.5.3. Bouncy Castle is 1.87 everywhere the build pulls it in. Plugin 2.2.0 stamps the list of patch classes it adds to the bundle with the clock, so `buildAndroid` puts every entry back on the manifest's fixed time and two builds of one commit still come out the same.
 - For developers, the release script now waits up to 8 minutes for GitHub to serve the new source index. Right after the push, GitHub's raw copy can stay on the old one for about 5 minutes.
 
 ## 0.32.0 (2026-11-29)
