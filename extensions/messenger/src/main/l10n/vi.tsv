@@ -780,6 +780,14 @@ message_log_keep_voice_help	Tải tin nhắn thoại về ngay khi nó được 
 message_log_clip_play	Phát tin nhắn thoại
 message_log_clip_stop	Dừng
 message_log_clip_missing	Không thể phát tin nhắn thoại này.
+message_log_seek	Vị trí trong đoạn
+message_log_media_save	Lưu
+message_log_media_saved	Đã lưu.
+message_log_media_save_failed	Không lưu được. Hãy thử lại.
+message_log_media_delete	Xóa
+message_log_media_deleted	Đã xóa khỏi nhật ký.
+message_log_media_delete_failed	Không xóa được. Hãy thử lại.
+message_log_media_restore_failed	Không khôi phục được.
 message_log_button	Nút ở đầu Đoạn chat
 message_log_button_help	Thêm một đồng hồ cạnh nút tin nhắn mới. Chạm vào để mở nhật ký.
 message_log_menu_row	Mục trong tab 'Menu'

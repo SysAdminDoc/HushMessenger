@@ -780,6 +780,14 @@ message_log_keep_voice_help	Изтегля гласовото съобщение
 message_log_clip_play	Пускане на гласовото съобщение
 message_log_clip_stop	Стоп
 message_log_clip_missing	Това гласово съобщение не може да се пусне.
+message_log_seek	Позиция в клипа
+message_log_media_save	Запази
+message_log_media_saved	Запазено.
+message_log_media_save_failed	Не можа да се запази. Опитай отново.
+message_log_media_delete	Изтрий
+message_log_media_deleted	Изтрито от дневника.
+message_log_media_delete_failed	Не можа да се изтрие. Опитай отново.
+message_log_media_restore_failed	Не можа да се върне.
 message_log_button	Бутон горе в Чатове
 message_log_button_help	Слага часовник до бутона за ново съобщение. Докоснете го, за да отворите дневника.
 message_log_menu_row	Ред в раздела Меню

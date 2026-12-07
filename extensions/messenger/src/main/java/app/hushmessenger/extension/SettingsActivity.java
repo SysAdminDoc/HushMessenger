@@ -141,7 +141,7 @@ public final class SettingsActivity extends Activity {
     static final int UNDO_MILLIS = 10_000;
     static final int SAVE_CHOICES = 7101, READ_CHOICES = 7102, PICK_FONT = 7103, PICK_AUTO_REPLY_PICTURE = 7104, SAVE_MESSAGE_LOG = 7105,
         PICK_HOME_HEADER = 7106, PICK_TAB_ICON = 7107, PICK_RECORDING_FOLDER = 7108, SAVE_THEME = 7109, READ_THEME = 7110,
-        PICK_HOME_HEADER_FONT = 7111, PICK_CHAT_SOUND = 7112, PICK_EMOJI_FONT = 7113;
+        PICK_HOME_HEADER_FONT = 7111, PICK_CHAT_SOUND = 7112, PICK_EMOJI_FONT = 7113, SAVE_MESSAGE_LOG_MEDIA = 7114;
     /**
      * The switch for each way back in (#22, HushFacebook#146), and the help and reason each was built with. Turning one
      * way off can change what the others say or whether they can turn off, so they're rebuilt when that changes.
@@ -2182,6 +2182,10 @@ public final class SettingsActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (request == SAVE_MESSAGE_LOG) {
             messageLog.saveResult(result, data);
+            return;
+        }
+        if (request == SAVE_MESSAGE_LOG_MEDIA) {
+            messageLog.saveMediaResult(result, data);
             return;
         }
         if (request == PICK_AUTO_REPLY_PICTURE) {

@@ -780,6 +780,14 @@ message_log_keep_voice_help	Scarica un messaggio vocale quando viene registrato,
 message_log_clip_play	Riproduci il messaggio vocale
 message_log_clip_stop	Ferma
 message_log_clip_missing	Non è stato possibile riprodurre questo messaggio vocale.
+message_log_seek	Posizione nella clip
+message_log_media_save	Salva
+message_log_media_saved	Salvato.
+message_log_media_save_failed	Impossibile salvarlo. Riprova.
+message_log_media_delete	Elimina
+message_log_media_deleted	Eliminato dal registro.
+message_log_media_delete_failed	Impossibile eliminarlo. Riprova.
+message_log_media_restore_failed	Impossibile ripristinarlo.
 message_log_button	Pulsante in cima a Chat
 message_log_button_help	Mette un orologio accanto al pulsante del nuovo messaggio. Toccalo per aprire il registro.
 message_log_menu_row	Riga nella scheda Menu

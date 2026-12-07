@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New
+
+- Photos, voice messages and videos kept in the message log have Save and Delete buttons now. Save writes the file wherever you pick, and Delete takes it out of the log with an Undo right there in case you tapped it by mistake. A playing voice message or video also gets a bar you can drag to jump around in it. Refs #289.
+
 ### Changed and fixed
 
 - The message log's `Unsent` filter shows from the start now. It used to turn up only after something had been unsent, so it looked like it was missing. Refs #272.

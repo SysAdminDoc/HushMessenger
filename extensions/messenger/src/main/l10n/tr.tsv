@@ -780,6 +780,14 @@ message_log_keep_voice_help	Sesli mesaj kayda eklenirken indirilir, böylece gö
 message_log_clip_play	Sesli mesajı çal
 message_log_clip_stop	Durdur
 message_log_clip_missing	Bu sesli mesaj çalınamadı.
+message_log_seek	Klipteki konum
+message_log_media_save	Kaydet
+message_log_media_saved	Kaydedildi.
+message_log_media_save_failed	Kaydedilemedi. Tekrar dene.
+message_log_media_delete	Sil
+message_log_media_deleted	Kayıttan silindi.
+message_log_media_delete_failed	Silinemedi. Tekrar dene.
+message_log_media_restore_failed	Geri getirilemedi.
 message_log_button	Sohbetler'in üstünde düğme
 message_log_button_help	Yeni mesaj düğmesinin yanına bir saat koyar. Kaydı açmak için ona dokun.
 message_log_menu_row	Menü sekmesinde satır

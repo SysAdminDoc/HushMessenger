@@ -780,6 +780,14 @@ message_log_keep_voice_help	Скачивает голосовое сообщен
 message_log_clip_play	Воспроизвести голосовое сообщение
 message_log_clip_stop	Остановить
 message_log_clip_missing	Не удалось воспроизвести это голосовое сообщение.
+message_log_seek	Позиция в записи
+message_log_media_save	Сохранить
+message_log_media_saved	Сохранено.
+message_log_media_save_failed	Не удалось сохранить. Попробуйте ещё раз.
+message_log_media_delete	Удалить
+message_log_media_deleted	Удалено из журнала.
+message_log_media_delete_failed	Не удалось удалить. Попробуйте ещё раз.
+message_log_media_restore_failed	Не удалось вернуть.
 message_log_button	Кнопка вверху экрана «Чаты»
 message_log_button_help	Добавляет часы рядом с кнопкой нового сообщения. Нажмите на них, чтобы открыть журнал.
 message_log_menu_row	Строка во вкладке «Меню»

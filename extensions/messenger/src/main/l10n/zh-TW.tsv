@@ -780,6 +780,14 @@ message_log_keep_voice_help	語音訊息寫進記錄時就先下載，對方收�
 message_log_clip_play	播放語音訊息
 message_log_clip_stop	停止
 message_log_clip_missing	無法播放這則語音訊息。
+message_log_seek	播放位置
+message_log_media_save	儲存
+message_log_media_saved	已儲存。
+message_log_media_save_failed	無法儲存，請再試一次。
+message_log_media_delete	刪除
+message_log_media_deleted	已從記錄中刪除。
+message_log_media_delete_failed	無法刪除，請再試一次。
+message_log_media_restore_failed	無法復原。
 message_log_button	聊天室頂端的按鈕
 message_log_button_help	在新訊息按鈕旁放一個時鐘，點一下就能開啟紀錄。
 message_log_menu_row	「選單」分頁中的項目

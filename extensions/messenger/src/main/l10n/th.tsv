@@ -780,6 +780,14 @@ message_log_keep_voice_help	ดาวน์โหลดข้อความเ�
 message_log_clip_play	เล่นข้อความเสียง
 message_log_clip_stop	หยุด
 message_log_clip_missing	ไม่สามารถเล่นข้อความเสียงนี้ได้
+message_log_seek	ตำแหน่งในคลิป
+message_log_media_save	บันทึก
+message_log_media_saved	บันทึกแล้ว
+message_log_media_save_failed	บันทึกไม่ได้ ลองอีกครั้ง
+message_log_media_delete	ลบ
+message_log_media_deleted	ลบออกจากบันทึกแล้ว
+message_log_media_delete_failed	ลบไม่ได้ ลองอีกครั้ง
+message_log_media_restore_failed	นำกลับมาไม่ได้
 message_log_button	ปุ่มที่ด้านบนของหน้าแชท
 message_log_button_help	วางไอคอนนาฬิกาไว้ข้างปุ่มเขียนข้อความใหม่ แตะเพื่อเปิดประวัติข้อความ
 message_log_menu_row	แถวในแท็บเมนู

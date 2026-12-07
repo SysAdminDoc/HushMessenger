@@ -515,6 +515,61 @@ public class SettingsDialogTest {
         }
     }
 
+    /** #289: a kept voice message saves out decrypted, and Delete takes it off the log with an Undo that brings it back. */
+    @Test public void aKeptClipSavesOutAndDeletesWithUndo() throws Exception {
+        String name = "cd".repeat(32);
+        byte[] clip = "ftypM4A clip bytes".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        MessageLogMedia.restore(Settings.appContext, java.util.Map.of(name, clip));
+        MessageLog.write(Settings.appContext, List.of(new MessageLog.Entry(System.currentTimeMillis() - 1000, "t1",
+            "Sent a voice message", "Ana", "", "mid.1", false, true, name, MessageLogAttachment.AUDIO)));
+        try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
+            SettingsActivity activity = screen.get();
+            SettingsText text = new SettingsText(activity);
+            activity.getWindow().getDecorView().findViewWithTag("message_log_view").performClick();
+            View root = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+            awaitText(root, "Sent a voice message");
+            // The seek bar waits for the clip to play.
+            assertEquals(View.GONE, root.findViewWithTag("message_log_seek").getVisibility());
+
+            root.findViewWithTag("message_log_media_save").performClick();
+            var request = Shadows.shadowOf(activity).getNextStartedActivityForResult();
+            assertEquals(android.content.Intent.ACTION_CREATE_DOCUMENT, request.intent.getAction());
+            assertEquals("audio/mp4", request.intent.getType());
+            assertTrue(request.intent.getStringExtra(android.content.Intent.EXTRA_TITLE).endsWith(".m4a"));
+            android.net.Uri file = android.net.Uri.parse("content://test/clip.m4a");
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            Shadows.shadowOf(activity.getContentResolver()).registerOutputStream(file, out);
+            activity.onActivityResult(request.requestCode, android.app.Activity.RESULT_OK, new android.content.Intent().setData(file));
+            awaitToast(text.get("message_log_media_saved"));
+            assertArrayEquals(clip, out.toByteArray());
+
+            root.findViewWithTag("message_log_media_delete").performClick();
+            awaitTag(root, "message_log_media_undo");
+            assertNull(root.findViewWithTag("message_log_clip"));
+            assertFalse(MessageLogMedia.file(Settings.appContext, name).exists());
+            assertEquals("", MessageLog.entries().get(0).media);
+            assertEquals("Sent a voice message", MessageLog.entries().get(0).text);
+
+            root.findViewWithTag("message_log_media_undo").performClick();
+            awaitTag(root, "message_log_clip");
+            assertNull(root.findViewWithTag("message_log_media_undo"));
+            MessageLog.Entry back = MessageLog.entries().get(0);
+            assertEquals(name, back.media);
+            assertEquals(MessageLogAttachment.AUDIO, back.mediaType);
+            assertArrayEquals(clip, MessageLogMedia.open(Settings.appContext, name));
+        }
+    }
+
+    private static void awaitTag(View root, String tag) throws InterruptedException {
+        long deadline = System.currentTimeMillis() + 5000;
+        do {
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            if (root.findViewWithTag(tag) != null) return;
+            Thread.sleep(10);
+        } while (System.currentTimeMillis() < deadline);
+        fail("Missing view: " + tag);
+    }
+
     @Test public void eachSaveButtonWritesWhatTheLogIsShowingToThePickedFile() throws Exception {
         long now = System.currentTimeMillis();
         MessageLog.write(Settings.appContext, List.of(

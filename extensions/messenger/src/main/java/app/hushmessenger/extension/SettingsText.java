@@ -872,6 +872,14 @@ final class SettingsText {
         ENGLISH.put("message_log_clip_play", "Play voice message");
         ENGLISH.put("message_log_clip_stop", "Stop");
         ENGLISH.put("message_log_clip_missing", "This voice message couldn't be played.");
+        ENGLISH.put("message_log_seek", "Position in the clip");
+        ENGLISH.put("message_log_media_save", "Save");
+        ENGLISH.put("message_log_media_saved", "Saved.");
+        ENGLISH.put("message_log_media_save_failed", "Couldn't save it. Try again.");
+        ENGLISH.put("message_log_media_delete", "Delete");
+        ENGLISH.put("message_log_media_deleted", "Deleted from the log.");
+        ENGLISH.put("message_log_media_delete_failed", "Couldn't delete it. Try again.");
+        ENGLISH.put("message_log_media_restore_failed", "Couldn't put it back.");
         ENGLISH.put("message_log_button", "Button at the top of Chats");
         ENGLISH.put("message_log_button_help", "Puts a clock next to the new message button. Tap it to open the log.");
         ENGLISH.put("message_log_menu_row", "Row in the Menu tab");
