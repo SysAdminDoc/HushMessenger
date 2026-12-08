@@ -2092,10 +2092,24 @@ public final class Settings {
         if (chat == null) return;
         try {
             if (!enabled(LOCAL_READ_KEY)) return;
-            rememberChatRead(chat);
+            String key = String.valueOf(chat);
+            // #286: as with Mark as read here, Messenger's own data didn't change, so its chat list kept a row it drew
+            // unread until the list was left and opened again. Only a row the list last drew unread needs that, which
+            // keeps the read in an open chat, which runs again with each new message, from reloading the list each time.
+            boolean drawnUnread = askedUnread(key);
+            if (drawnUnread) markChanging(key);
+            if (rememberChatRead(chat) && drawnUnread) ChatHiding.refreshLists();
         } catch (RuntimeException error) {
             hookFailed(LOCAL_READ_KEY, "Can't keep a chat read on this phone", error);
         }
+    }
+
+    /** Whether a row the chat list asked about lately for [key] got unread for an answer. */
+    private static boolean askedUnread(String key) {
+        Asked[] seen = askedLately.get(key);
+        if (seen == null) return false;
+        for (Asked asked : seen) if (!asked.read) return true;
+        return false;
     }
 
     /** Keeps the chat as read here from this moment on. False for a chat with no key to keep it under. */

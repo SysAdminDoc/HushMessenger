@@ -22,6 +22,7 @@
 - With `Blur behind menus` and `Floating message menu` on, the message you press and hold stays sharp over the blur on every account now. On some accounts Messenger puts its emoji row where your finger is instead of on top of the message, and the message blurred away while the sender's photo or the message under it stayed sharp. A photo in an album brings the whole album up with it too. Refs #278, #297, #313, #162.
 - `Floating message menu` finds Messenger's emoji row by the name Messenger gives it now, so nothing else low in the menu gets taken for the row and covered by the card. Refs #293.
 - With `Translucent chat bars` on, the newest message no longer hides behind the message box after a chat opens. When Messenger set the list's spacing again on its own, or the message box grew a moment after the chat opened, the messages kept the old room and even scrolling down couldn't bring the last one up until you left the chat and came back. The room under both bars is put back right away now. Refs #292, #298, #315, #251.
+- With `Mark chats read on this phone` on, a chat you open stops looking unread in the chat list right away. Before, its row could stay bold until you left the list and came back once or twice. Refs #286.
 - The patches are built with Morphe patcher 2.8.2 now, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.10.2 or newer (or Desktop to 2.6.3) before you add this release.
 
 ### Checks

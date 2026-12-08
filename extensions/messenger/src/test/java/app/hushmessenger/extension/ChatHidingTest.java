@@ -313,6 +313,36 @@ public class ChatHidingTest {
         Settings.localReadChats = null;
     }
 
+    // #286: a chat opened with its Seen held back changed nothing the chat list listens to either, so its row stayed
+    // bold until the list was left and opened again once or twice.
+    @Test public void aChatOpenedWithItsSeenHeldBackMakesTheChatListReadItselfAgain() {
+        Settings.localReadChats = null;
+        Settings.resetLocalMarksForTests();
+        String chat = "ONE_TO_ONE:1:2";
+        long newest = System.currentTimeMillis() - 1000L;
+        Supplier supplier = new Supplier();
+        ChatHiding.inboxRows(supplier, Rows.of(new Summary("chat")));
+        Settings.preferences.edit().putBoolean("hide_read_receipts", true).commit();
+        assertTrue(Settings.hideChatSeen(new Object(), chat, null, "mid"));
+        idle();
+        assertEquals("nothing is kept here with the switch off", 0, supplier.subscribed);
+
+        Settings.preferences.edit().putBoolean(Settings.LOCAL_READ_KEY, true).commit();
+        // The list drew the chat's row before it was opened, so the row on screen is still unread.
+        assertFalse(Settings.chatReadLocally(chat, new Object(), newest));
+        assertTrue(Settings.hideChatSeen(new Object(), chat, null, "mid"));
+        idle();
+        assertEquals("The list reads itself again", 1, supplier.subscribed);
+
+        // Read back, the row answers read, so the next read in the open chat leaves the list alone.
+        assertTrue(Settings.chatReadLocally(chat, new Object(), newest));
+        assertTrue(Settings.hideChatSeen(new Object(), chat, null, "mid"));
+        idle();
+        assertEquals("a row that already reads as read isn't read again", 1, supplier.subscribed);
+        Settings.localReadChats = null;
+        Settings.resetLocalMarksForTests();
+    }
+
     @Test public void a587RouteFillsTheDescriptionThroughTheBuildersSetter() throws Exception {
         String field = BUILDER + "->description:Ljava/lang/String;";
         ChatHiding.route = ChatHiding.Route.of(ROUTE.replace(field, BUILDER + "->describe(Ljava/lang/String;)V"), ChatHidingTest.class.getClassLoader());
