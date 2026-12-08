@@ -791,6 +791,11 @@ message_log_media_delete	Eliminar
 message_log_media_deleted	Eliminado del registro.
 message_log_media_delete_failed	No se pudo eliminar. Inténtalo de nuevo.
 message_log_media_restore_failed	No se pudo recuperar.
+message_log_space	Las fotos, videos y mensajes de voz del registro ocupan %s MB.
+message_log_space_none	El registro no guarda fotos, videos ni mensajes de voz.
+message_log_space_delete	Eliminar archivos guardados
+message_log_space_freed	Se liberaron %s MB. Los mensajes se quedan.
+message_log_space_restored	Archivos guardados restaurados
 message_log_button	Botón en la parte superior de Chats
 message_log_button_help	Pone un reloj junto al botón de mensaje nuevo. Tócalo para abrir el registro.
 message_log_menu_row	Fila en la pestaña Menú

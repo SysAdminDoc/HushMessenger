@@ -513,6 +513,7 @@ public final class SettingsActivity extends Activity {
         if (hiddenChats != null) fillHiddenChats();
         if (quietCallers != null) fillQuietCallers();
         fillRecordCallers();
+        messageLog.showKeptMedia();
         messageActions.fill(null);
         chatMenuItems.fill(null);
         profileMenuItems.fill(null);
@@ -2562,7 +2563,7 @@ public final class SettingsActivity extends Activity {
                 for (int minutes : QuietMode.BREAKS) inside += " " + QuietMode.breakChoice(text, minutes);
             }
             if (MessageLog.KEY.equals(spec[0])) {
-                inside = text.get("message_log_keep");
+                inside = text.get("message_log_keep") + " " + text.get("message_log_space_delete");
                 for (int days : MessageLog.KEEP_CHOICES) inside += " " + text.get("message_log_keep_" + days);
                 inside += " " + text.get(MessageLogButton.KEY) + " " + text.get("message_log_button_help");
                 if (Settings.installed.contains("menu_row"))

@@ -328,6 +328,7 @@ public class MessageLogAttachmentTest {
 
     /** Messenger builds one message's notification twice, and the second fetch is the one that isn't needed. */
     @Test public void theSameClipIsFetchedOnce() {
+        MessageLog.storeNow(null, THREAD, ID);
         assertEquals(nameOf(MessageLogAttachment.AUDIO), MessageLogAttachment.keepNow(THREAD, ID, audio()));
         assertEquals(nameOf(MessageLogAttachment.AUDIO), MessageLogAttachment.keepNow(THREAD, ID, audio()));
         assertEquals(List.of(ADDRESS), asked);
@@ -370,9 +371,35 @@ public class MessageLogAttachmentTest {
         assertEquals("", entries.get(0).mediaType);
     }
 
-    /** A clip whose message isn't in the log has nothing to belong to, and the next write drops the file. */
+    /** A clip whose message isn't in the log has nothing to belong to. */
     @Test public void aClipWithNoMessageIsntKept() {
         assertFalse(MessageLog.attachNow(THREAD, ID, nameOf(MessageLogAttachment.AUDIO), MessageLogAttachment.AUDIO));
+    }
+
+    /**
+     * #338: a clip that finishes downloading after its message left the log (a Clear, or the switch turned off before the
+     * write) is deleted at once. No write may ever come to drop it, so it used to stay in Messenger's files for good.
+     */
+    @Test public void aClipWhoseMessageLeftTheLogIsntLeftBehind() {
+        String clip = nameOf(MessageLogAttachment.AUDIO);
+        assertEquals(clip, MessageLogAttachment.keepNow(THREAD, ID, audio()));
+        assertEquals(List.of(ADDRESS), asked);
+        assertFalse(MessageLogMedia.file(Settings.appContext, clip).exists());
+        assertFalse(new File(Settings.appContext.getFilesDir(), MessageLogMedia.DIR).isDirectory());
+        assertFalse(logFile().exists());
+    }
+
+    /** A message that's still in the log but already has its picture keeps that picture when a clip for it is refused. */
+    @Test public void aRefusedClipLeavesTheMessagesOwnPicture() throws Exception {
+        MessageLog.storeNow(null, THREAD, ID);
+        String picture = MessageLog.digest(THREAD + (char) 0 + ID);
+        File dir = new File(Settings.appContext.getFilesDir(), MessageLogMedia.DIR);
+        dir.mkdirs();
+        MessageLog.sealInto(dir, picture, "a picture".getBytes(StandardCharsets.UTF_8));
+        assertTrue(MessageLog.attachNow(THREAD, ID, picture, ""));
+        assertEquals(nameOf(MessageLogAttachment.AUDIO), MessageLogAttachment.keepNow(THREAD, ID, audio()));
+        assertTrue(MessageLogMedia.file(Settings.appContext, picture).isFile());
+        assertEquals(picture, MessageLog.entries().get(0).media);
     }
 
     /** The kind is a column of its own, and a log written before it still reads the way it did. */

@@ -791,6 +791,11 @@ message_log_media_delete	Изтрий
 message_log_media_deleted	Изтрито от дневника.
 message_log_media_delete_failed	Не можа да се изтрие. Опитай отново.
 message_log_media_restore_failed	Не можа да се върне.
+message_log_space	Снимките, видеоклиповете и гласовите съобщения в дневника заемат %s МБ.
+message_log_space_none	Дневникът не пази снимки, видеоклипове или гласови съобщения.
+message_log_space_delete	Изтрий запазените файлове
+message_log_space_freed	Освободени %s МБ. Съобщенията остават.
+message_log_space_restored	Файловете са върнати
 message_log_button	Бутон горе в Чатове
 message_log_button_help	Слага часовник до бутона за ново съобщение. Докоснете го, за да отворите дневника.
 message_log_menu_row	Ред в раздела Меню

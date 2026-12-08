@@ -94,6 +94,15 @@ final class SettingsText {
 
     String number(int count) { return String.format(locale, "%d", count); }
 
+    /**
+     * [bytes] in megabytes with one decimal the way this language writes it ("12.5", "12,5"), counted like the phone's
+     * Storage screen counts them (a million bytes each). Anything kept at all shows at least 0.1.
+     */
+    String megabytes(long bytes) {
+        double megabytes = bytes / 1_000_000.0;
+        return String.format(locale, "%.1f", bytes > 0 ? Math.max(megabytes, 0.1) : 0);
+    }
+
     /** [percent] the way this language writes a percentage ("25%", "25 %", "%25"), for placing inside other text. */
     String percent(int percent) { return NumberFormat.getPercentInstance(locale).format(percent / 100.0); }
 
@@ -903,6 +912,11 @@ final class SettingsText {
         ENGLISH.put("message_log_media_deleted", "Deleted from the log.");
         ENGLISH.put("message_log_media_delete_failed", "Couldn't delete it. Try again.");
         ENGLISH.put("message_log_media_restore_failed", "Couldn't put it back.");
+        ENGLISH.put("message_log_space", "Photos, videos and voice messages in the log use %s MB.");
+        ENGLISH.put("message_log_space_none", "The log isn't keeping any photos, videos or voice messages.");
+        ENGLISH.put("message_log_space_delete", "Delete kept media");
+        ENGLISH.put("message_log_space_freed", "Freed %s MB. The messages stay.");
+        ENGLISH.put("message_log_space_restored", "Kept media put back");
         ENGLISH.put("message_log_button", "Button at the top of Chats");
         ENGLISH.put("message_log_button_help", "Puts a clock next to the new message button. Tap it to open the log.");
         ENGLISH.put("message_log_menu_row", "Row in the Menu tab");

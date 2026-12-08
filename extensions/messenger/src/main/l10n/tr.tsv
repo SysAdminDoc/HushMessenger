@@ -791,6 +791,11 @@ message_log_media_delete	Sil
 message_log_media_deleted	Kayıttan silindi.
 message_log_media_delete_failed	Silinemedi. Tekrar dene.
 message_log_media_restore_failed	Geri getirilemedi.
+message_log_space	Kayıttaki fotoğraflar, videolar ve sesli mesajlar %s MB yer kaplıyor.
+message_log_space_none	Kayıt hiç fotoğraf, video veya sesli mesaj saklamıyor.
+message_log_space_delete	Saklanan medyayı sil
+message_log_space_freed	%s MB boşaltıldı. Mesajlar duruyor.
+message_log_space_restored	Saklanan medya geri getirildi
 message_log_button	Sohbetler'in üstünde düğme
 message_log_button_help	Yeni mesaj düğmesinin yanına bir saat koyar. Kaydı açmak için ona dokun.
 message_log_menu_row	Menü sekmesinde satır

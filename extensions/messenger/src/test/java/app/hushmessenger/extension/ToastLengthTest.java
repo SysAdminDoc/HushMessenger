@@ -47,6 +47,7 @@ public class ToastLengthTest {
         "emoji_font_saved", "emoji_font_removed", "emoji_font_remove_failed", "emoji_font_no_emoji",
         "scheduled_messages_no_text", "scheduled_messages_too_soon", "scheduled_messages_full", "scheduled_messages_failed",
         "scheduled_messages_cancel_failed", "scheduled_messages_canceled", "scheduled_messages_removed", "scheduled_messages_exact_missing",
+        "message_log_space_restored", "message_log_media_delete_failed", "message_log_media_restore_failed",
     };
 
     @Test public void everyToastFitsOnTwoLinesInEveryLanguage() {
@@ -69,6 +70,8 @@ public class ToastLengthTest {
         check(cut, "own_chat_sounds_too_large", words.get("own_chat_sounds_too_large", OwnChatSounds.MAX_MEGABYTES));
         check(cut, "emoji_font_too_large", words.get("emoji_font_too_large", OwnEmojiFont.MAX_MEGABYTES));
         check(cut, "auto_reply_saved", words.get("auto_reply_saved", 12));
+        // The log's kept media is held to a few dozen megabytes, so three figures is more than it gets to.
+        check(cut, "message_log_space_freed", words.get("message_log_space_freed", words.megabytes(999_900_000L)));
         check(cut, "call_recording_saved", words.get("call_recording_saved", "Recordings/" + CallRecording.FOLDER));
         check(cut, "save_voice_menu_saved", words.get("save_voice_menu_saved", "Recordings/" + VoiceMessages.FOLDER));
         check(cut, "call_captions_picked", words.get("call_captions_picked", CallCaptions.name("zh-TW")));

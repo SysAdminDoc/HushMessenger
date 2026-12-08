@@ -6,6 +6,7 @@
 
 - `Settings language` is a new row under Appearance on the App tab. Pick one of the nine languages the settings come in, and HushMessenger's screens and its own messages switch to it while Messenger keeps its own. It starts on `Same as Messenger`. Saved choice files leave it out, so a phone you restore them on keeps its own pick. Refs #281.
 - Photos, voice messages and videos kept in the message log have Save and Delete buttons now. Save writes the file wherever you pick, and Delete takes it out of the log with an Undo right there in case you tapped it by mistake. A playing voice message or video also gets a bar you can drag to jump around in it. Refs #289.
+- The message log's settings say how much room its kept photos, videos and voice messages take, with a `Delete kept media` button under that line. One tap frees the room and the messages keep their words. Undo puts the files back if you change your mind. Refs #338.
 
 ### Changed and fixed
 
@@ -14,6 +15,7 @@
 - The `Facebook package to open` option of `Clone install under another package name` gives HushFacebook's clone (com.facebook.katana.hush) as its example now. The old example didn't match it. Refs #283.
 - With `Translucent chat bars` on, going back from a themed chat to the chat list no longer leaves the chat's color behind the status bar until you scroll. Refs #279.
 - HushMessenger's settings no longer crash when you come back to them after Android closed Messenger in the background. The page could hand a text box's saved state to a switch, and it stopped with an error. Refs #314.
+- A voice message or video that finished downloading after its message left the log (after a Clear, or with the switch turned off) is deleted right away now. Before, it could stay in Messenger's files for good. Refs #338.
 - The patches are built with Morphe patcher 2.8.2 now, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.10.2 or newer (or Desktop to 2.6.3) before you add this release.
 
 ### Checks

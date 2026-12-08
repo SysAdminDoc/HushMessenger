@@ -791,6 +791,11 @@ message_log_media_delete	刪除
 message_log_media_deleted	已從記錄中刪除。
 message_log_media_delete_failed	無法刪除，請再試一次。
 message_log_media_restore_failed	無法復原。
+message_log_space	紀錄中的相片、影片和語音訊息佔用 %s MB。
+message_log_space_none	紀錄沒有保留任何相片、影片或語音訊息。
+message_log_space_delete	刪除保留的媒體
+message_log_space_freed	已釋出 %s MB，訊息仍會保留。
+message_log_space_restored	已還原保留的媒體
 message_log_button	聊天室頂端的按鈕
 message_log_button_help	在新訊息按鈕旁放一個時鐘，點一下就能開啟紀錄。
 message_log_menu_row	「選單」分頁中的項目

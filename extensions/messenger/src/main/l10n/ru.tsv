@@ -791,6 +791,11 @@ message_log_media_delete	Удалить
 message_log_media_deleted	Удалено из журнала.
 message_log_media_delete_failed	Не удалось удалить. Попробуйте ещё раз.
 message_log_media_restore_failed	Не удалось вернуть.
+message_log_space	Фото, видео и голосовые сообщения в журнале занимают %s МБ.
+message_log_space_none	Журнал не хранит фото, видео и голосовые сообщения.
+message_log_space_delete	Удалить сохранённые файлы
+message_log_space_freed	Освобождено %s МБ. Сообщения остаются.
+message_log_space_restored	Файлы возвращены
 message_log_button	Кнопка вверху экрана «Чаты»
 message_log_button_help	Добавляет часы рядом с кнопкой нового сообщения. Нажмите на них, чтобы открыть журнал.
 message_log_menu_row	Строка во вкладке «Меню»

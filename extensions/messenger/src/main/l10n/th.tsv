@@ -791,6 +791,11 @@ message_log_media_delete	ลบ
 message_log_media_deleted	ลบออกจากบันทึกแล้ว
 message_log_media_delete_failed	ลบไม่ได้ ลองอีกครั้ง
 message_log_media_restore_failed	นำกลับมาไม่ได้
+message_log_space	รูปภาพ วิดีโอ และข้อความเสียงในบันทึกใช้พื้นที่ %s MB
+message_log_space_none	บันทึกไม่ได้เก็บรูปภาพ วิดีโอ หรือข้อความเสียงไว้
+message_log_space_delete	ลบสื่อที่เก็บไว้
+message_log_space_freed	เพิ่มพื้นที่ %s MB แล้ว ข้อความยังอยู่
+message_log_space_restored	นำสื่อที่เก็บไว้กลับมาแล้ว
 message_log_button	ปุ่มที่ด้านบนของหน้าแชท
 message_log_button_help	วางไอคอนนาฬิกาไว้ข้างปุ่มเขียนข้อความใหม่ แตะเพื่อเปิดประวัติข้อความ
 message_log_menu_row	แถวในแท็บเมนู

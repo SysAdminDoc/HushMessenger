@@ -791,6 +791,11 @@ message_log_media_delete	Xóa
 message_log_media_deleted	Đã xóa khỏi nhật ký.
 message_log_media_delete_failed	Không xóa được. Hãy thử lại.
 message_log_media_restore_failed	Không khôi phục được.
+message_log_space	Ảnh, video và tin nhắn thoại trong nhật ký chiếm %s MB.
+message_log_space_none	Nhật ký không giữ ảnh, video hay tin nhắn thoại nào.
+message_log_space_delete	Xóa tệp đã giữ
+message_log_space_freed	Đã giải phóng %s MB. Tin nhắn vẫn còn.
+message_log_space_restored	Đã khôi phục tệp đã giữ
 message_log_button	Nút ở đầu Đoạn chat
 message_log_button_help	Thêm một đồng hồ cạnh nút tin nhắn mới. Chạm vào để mở nhật ký.
 message_log_menu_row	Mục trong tab 'Menu'
