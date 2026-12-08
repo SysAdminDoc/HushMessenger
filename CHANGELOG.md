@@ -13,6 +13,7 @@
 - `See-through tab bar` on Frosted really blurs the chats behind the floating tab bar now, on Android 12 and newer. Before, Frosted was only the most solid of the four levels. Refs #277.
 - The `Facebook package to open` option of `Clone install under another package name` gives HushFacebook's clone (com.facebook.katana.hush) as its example now. The old example didn't match it. Refs #283.
 - With `Translucent chat bars` on, going back from a themed chat to the chat list no longer leaves the chat's color behind the status bar until you scroll. Refs #279.
+- HushMessenger's settings no longer crash when you come back to them after Android closed Messenger in the background. The page could hand a text box's saved state to a switch, and it stopped with an error. Refs #314.
 - The patches are built with Morphe patcher 2.8.2 now, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.10.2 or newer (or Desktop to 2.6.3) before you add this release.
 
 ### Checks

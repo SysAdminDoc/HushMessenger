@@ -394,6 +394,11 @@ public final class SettingsActivity extends Activity {
             }
         };
         root.setOrientation(LinearLayout.VERTICAL);
+        // Every view here gets its id from View.generateViewId, whose count starts over in a new process. Android hands
+        // a page brought back after the process was stopped its views' saved state by id, so a text field's state could
+        // land on a switch that took its old id and crash the page (#314). The page keeps what it needs in
+        // onSaveInstanceState and the prefs, so the views save nothing of their own.
+        root.setSaveFromParentEnabled(false);
         root.setLayoutDirection(text.layoutDirection());
         // Mirrored text starts with an override mark, so first-strong detection would align it left.
         if (text.layoutDirection() == View.LAYOUT_DIRECTION_RTL) root.setTextDirection(View.TEXT_DIRECTION_RTL);
