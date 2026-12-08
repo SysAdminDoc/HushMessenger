@@ -300,10 +300,21 @@ public final class ChatJump {
         Arrow arrow = arrows.get(chat);
         if (arrow != null && arrow.holds(x, y)) return 0;
         View list = listIn(chat);
-        if (list == null || !contains(list, x, y)) return 0;
+        if (list == null || !contains(list, x, y) || !amongMessages(list, y)) return 0;
         View row = rowAt(list, x, y);
         if (row == null || listens(row)) return 0;
         return times(Collections.singletonList(row), System.currentTimeMillis(), new HashMap<>())[0];
+    }
+
+    /**
+     * Whether a touch at screen height [y] lands where [list] shows its messages, inside its padding. With `Translucent
+     * chat bars` on, the list runs on under the chat's top bar and the message box and pads itself by their height, so
+     * a date row can sit right under the place you type: a tap meant for the message box opened the day picker (#315).
+     */
+    static boolean amongMessages(View list, int y) {
+        int[] at = new int[2];
+        list.getLocationOnScreen(at);
+        return y >= at[1] + list.getPaddingTop() && y < at[1] + list.getHeight() - list.getPaddingBottom();
     }
 
     /** The row of [list] under (x, y), topmost first, or null. */

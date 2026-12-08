@@ -445,6 +445,38 @@ public class ChatJumpTest {
         assertTrue(Settings.hookErrors.isEmpty());
     }
 
+    /**
+     * #315: with Translucent chat bars on, the list runs on under the chat's top bar and the message box and pads
+     * itself by their height, so a date can sit right under the place you type. A tap there is the bar's.
+     */
+    @Test public void aTapOnTheMessageBoxOverADateOpensNoPicker() {
+        on(true);
+        openChat();
+        list.setPadding(0, 60, 0, 100);
+        list.setClipToPadding(false);
+        idle(0);
+        View underBox = dateRow(ChatJump.midnight(2025, 2, 14), 0, 40);
+        View underBar = dateRow(ChatJump.midnight(2025, 2, 13), 0, 40);
+        // The stand-in list stacks its rows again on every layout pass, so both go in place after the last one.
+        Runnable place = () -> {
+            underBox.layout(0, list.getHeight() - 70, list.getWidth(), list.getHeight() - 30);
+            underBar.layout(0, 10, list.getWidth(), 50);
+        };
+        place.run();
+        assertEquals(0, ChatJump.dateAt(chat, screenX(underBox), screenY(underBox)));
+        assertEquals(0, ChatJump.dateAt(chat, screenX(underBar), screenY(underBar)));
+        tap(underBox);
+        place.run();
+        tap(underBar);
+        assertTrue(opened.isEmpty());
+        assertTrue(asked.isEmpty());
+
+        long when = ChatJump.midnight(2025, 2, 12) + 9 * 3_600_000L;
+        View among = dateRow(when, (list.getPaddingTop() + list.getHeight() - list.getPaddingBottom()) / 2 - 20, 40);
+        assertEquals("A date among the messages still opens the picker", when,
+            ChatJump.dateAt(chat, screenX(among), screenY(among)));
+    }
+
     private static int screenX(View view) {
         int[] at = new int[2];
         view.getLocationOnScreen(at);
