@@ -411,7 +411,9 @@ tab_icons_busy	Önceki resim hâlâ kopyalanıyor.
 tab_icons_timeout	Resim çok uzun sürdü. Tekrar dene.
 tab_icons_tab_inbox	Sohbetler
 tab_icons_tab_montage	Hikayeler
-tab_icons_tab_people	Kişiler
+tab_icons_tab_people	Kişiler veya Hikayeler
+# context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
+tab_icons_tab_closefriends	Arkadaşlar (Instants)
 tab_icons_tab_calls	Aramalar
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Facebook

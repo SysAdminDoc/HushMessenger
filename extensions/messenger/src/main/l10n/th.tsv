@@ -411,7 +411,9 @@ tab_icons_busy	กำลังคัดลอกรูปภาพก่อน�
 tab_icons_timeout	การประมวลผลรูปภาพใช้เวลานานเกินไป โปรดลองอีกครั้ง
 tab_icons_tab_inbox	แชท
 tab_icons_tab_montage	สตอรี่
-tab_icons_tab_people	ผู้คน
+tab_icons_tab_people	ผู้คนหรือสตอรี่
+# context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
+tab_icons_tab_closefriends	เพื่อน (Instants)
 tab_icons_tab_calls	สายโทร
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Facebook

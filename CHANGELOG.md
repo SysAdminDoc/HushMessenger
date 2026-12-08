@@ -26,6 +26,7 @@
 - With `Translucent chat bars` and `Jump to the first message or a date` both on, tapping the message box could open a see-through calendar. The messages run on under the box with that switch, and a tap on a date between them opens the day picker, so a date sitting under the box took the tap. A tap on the box or the top bar stays theirs now. Refs #315.
 - With `Slide along the tab bar` on, each tab now opens as the glass highlight reaches it, so Messenger's own blue highlight moves along with your finger instead of waiting until you let go. Letting go leaves that tab open, and a slide that gets interrupted goes back to the tab you started on. Refs #285, #194.
 - `Smaller stories row` keeps the row at your size when Messenger builds it again or when you scroll back up to it. It used to show at full size for a moment, or until the next time the screen moved if the scroll stopped first. Refs #240.
+- `Your own tab icons` lists the tabs your bar actually has now, in the bar's order, once Messenger has drawn it. Messenger's People tab can go by Stories with the stories icon, and a picture set on the Stories row never reached it, so that row reads `People or Stories` now. The Friends tab (Instants) has a row of its own too. Refs #186.
 - The patches are built with Morphe patcher 2.8.2 now, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.10.2 or newer (or Desktop to 2.6.3) before you add this release.
 
 ### Checks

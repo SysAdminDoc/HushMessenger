@@ -411,7 +411,9 @@ tab_icons_busy	Sto ancora copiando l'ultima.
 tab_icons_timeout	L'immagine ci ha messo troppo. Riprova.
 tab_icons_tab_inbox	Chat
 tab_icons_tab_montage	Storie
-tab_icons_tab_people	Persone
+tab_icons_tab_people	Persone o Storie
+# context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
+tab_icons_tab_closefriends	Amici (Instants)
 tab_icons_tab_calls	Chiamate
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Facebook

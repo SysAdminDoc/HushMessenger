@@ -531,7 +531,8 @@ final class SettingsText {
         ENGLISH.put("tab_icons_timeout", "The picture took too long. Try again.");
         ENGLISH.put("tab_icons_tab_inbox", "Chats");
         ENGLISH.put("tab_icons_tab_montage", "Stories");
-        ENGLISH.put("tab_icons_tab_people", "People");
+        ENGLISH.put("tab_icons_tab_people", "People or Stories");
+        ENGLISH.put("tab_icons_tab_closefriends", "Friends (Instants)");
         ENGLISH.put("tab_icons_tab_calls", "Calls");
         ENGLISH.put("tab_icons_tab_metaai", "Meta AI");
         ENGLISH.put("tab_icons_tab_jewel", "Facebook");

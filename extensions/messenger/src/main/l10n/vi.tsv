@@ -411,7 +411,9 @@ tab_icons_busy	Vẫn đang sao chép ảnh trước.
 tab_icons_timeout	Ảnh mất quá lâu. Vui lòng thử lại.
 tab_icons_tab_inbox	Đoạn chat
 tab_icons_tab_montage	Tin
-tab_icons_tab_people	Mọi người
+tab_icons_tab_people	Mọi người hoặc Tin
+# context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
+tab_icons_tab_closefriends	Bạn bè (Instants)
 tab_icons_tab_calls	Cuộc gọi
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Facebook

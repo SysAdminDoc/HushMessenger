@@ -411,7 +411,9 @@ tab_icons_busy	仍在複製上一張圖片。
 tab_icons_timeout	圖片處理太久，請再試一次。
 tab_icons_tab_inbox	聊天
 tab_icons_tab_montage	限時動態
-tab_icons_tab_people	聯絡人
+tab_icons_tab_people	聯絡人或限時動態
+# context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
+tab_icons_tab_closefriends	朋友 (Instants)
 tab_icons_tab_calls	通話
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Facebook
