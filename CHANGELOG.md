@@ -19,6 +19,8 @@
 - With `Translucent chat bars` on, going back from a themed chat to the chat list no longer leaves the chat's color behind the status bar until you scroll. Refs #279.
 - HushMessenger's settings no longer crash when you come back to them after Android closed Messenger in the background. The page could hand a text box's saved state to a switch, and it stopped with an error. Refs #314.
 - A voice message or video that finished downloading after its message left the log (after a Clear, or with the switch turned off) is deleted right away now. Before, it could stay in Messenger's files for good. Refs #338.
+- With `Blur behind menus` and `Floating message menu` on, the message you press and hold stays sharp over the blur on every account now. On some accounts Messenger puts its emoji row where your finger is instead of on top of the message, and the message blurred away while the sender's photo or the message under it stayed sharp. A photo in an album brings the whole album up with it too. Refs #278, #297, #313, #162.
+- `Floating message menu` finds Messenger's emoji row by the name Messenger gives it now, so nothing else low in the menu gets taken for the row and covered by the card. Refs #293.
 - The patches are built with Morphe patcher 2.8.2 now, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.10.2 or newer (or Desktop to 2.6.3) before you add this release.
 
 ### Checks
