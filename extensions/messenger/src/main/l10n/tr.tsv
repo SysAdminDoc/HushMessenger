@@ -829,6 +829,14 @@ auto_reply_wait_60	Saatte bir
 auto_reply_wait_picked	Otomatik yanıt: %1$s
 auto_reply_wait_help	Her yanıt görünmez bir işaretle biter, bu yüzden bu işareti taşıyan bir mesaj başka bir otomatik yanıttan gelmiştir ve hiç yanıtlanmaz. Bir yanıttan sonraki 2 saniye içinde gelen ya da o sohbette son yanıtlanan mesajı tekrarlayan bir mesaj da yanıtlanmaz. Bir sohbet dakikada en fazla 5 yanıt alır, böylece iki telefon birbirine durmadan yanıt veremez.
 auto_reply_full	Saklanabilecek en fazla yanıt bu kadar (%s)
+auto_reply_pick_title	Birden fazla yanıt eşleştiğinde
+auto_reply_pick_first	İlk eşleşen
+auto_reply_pick_turns	Sırayla
+auto_reply_pick_help	İlk eşleşen her seferinde listedeki en üstteki yanıtı gönderir. Sırayla, her sohbete en son aldığı yanıttan sonraki eşleşen yanıtı verir, böylece aynı kişi hep aynı sözleri almaz.
+auto_reply_hint_turns	Yanıtlar yukarıdan aşağıya denenir ve her sohbet sırayla bir sonraki eşleşen yanıtı alır.
+auto_reply_chats_title	Yanıtladığı sohbetler
+auto_reply_chats_help	Hiçbiri açık değilse otomatik yanıt her sohbete yanıt verir. Yalnızca bazı sohbetlere yanıt vermek için onları açın. Grup sohbeti için Yanıtları düzenle içindeki Grup sohbetlerinde de yanıtla da açık olmalı.
+auto_reply_chats_empty	Bir sohbet, yanıtlarınızdan birinin karşılık vereceği bir mesaj gönderdikten sonra burada görünür.
 auto_reply_saved	Kaydedilen yanıtlar: %s
 auto_reply_saved_none	Kayıtlı yanıt yok, hiçbir şey yanıtlanmaz
 auto_reply_picture	Resim (isteğe bağlı)

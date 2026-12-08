@@ -85,6 +85,7 @@ public final class SettingsActivity extends Activity {
     private final StoryRowSizeRow storyRowSizes = new StoryRowSizeRow(this);
     private final ThinStoryRingsRow thinRingWidths = new ThinStoryRingsRow(this);
     private final AutoReplyWaitRow autoReplyWaits = new AutoReplyWaitRow(this);
+    private final AutoReplyPickRow autoReplyPicks = new AutoReplyPickRow(this);
     private final EmojiFontRow emojiFont = new EmojiFontRow(this);
     private final CallRecordingRow callRecording = new CallRecordingRow(this);
     private final SpecialContactsRow specialContacts = new SpecialContactsRow(this);
@@ -105,6 +106,9 @@ public final class SettingsActivity extends Activity {
     private final List<Switch> quietCallerSwitches = new ArrayList<>();
     private LinearLayout recordCallers;
     private final List<Switch> recordCallerSwitches = new ArrayList<>();
+    /** The switch for each chat that wrote lately under Auto reply, or null while the page isn't built (#332). */
+    private LinearLayout autoReplyChats;
+    private final List<Switch> autoReplyChatSwitches = new ArrayList<>();
     private final List<String[]> installedControls = new ArrayList<>();
     private final List<LinearLayout> groups = new ArrayList<>();
     private final List<Button> tabs = new ArrayList<>();
@@ -513,6 +517,7 @@ public final class SettingsActivity extends Activity {
         if (hiddenChats != null) fillHiddenChats();
         if (quietCallers != null) fillQuietCallers();
         fillRecordCallers();
+        if (autoReplyChats != null) fillAutoReplyChats();
         messageLog.showKeptMedia();
         messageActions.fill(null);
         chatMenuItems.fill(null);
@@ -1311,7 +1316,9 @@ public final class SettingsActivity extends Activity {
                 }
                 else if (AutoReply.KEY.equals(spec[0])) {
                     autoReplies.addAutoReplyActions(wrapper);
+                    autoReplyPicks.addTo(wrapper);
                     autoReplyWaits.addTo(wrapper);
+                    addAutoReplyChats(wrapper);
                 }
                 else {
                     messageLog.addMessageLogActions(wrapper);
@@ -1392,6 +1399,34 @@ public final class SettingsActivity extends Activity {
             int before = switches.size();
             ui.add(quietCallers, controlRow(QuietCalls.CHAT_PREFIX + chat[0], chat[1], "", false), 8);
             quietCallerSwitches.addAll(switches.subList(before, switches.size()));
+        }
+    }
+
+    /** The chats Auto reply may answer: a switch for each chat that wrote lately, under its name (#332). */
+    private void addAutoReplyChats(LinearLayout content) {
+        ui.add(content, ui.text(text.get("auto_reply_chats_title"), 14, ui.text, true), 4);
+        ui.add(content, ui.text(text.get("auto_reply_chats_help"), 13, ui.muted, false), 4);
+        autoReplyChats = ui.column();
+        autoReplyChats.setTag("auto_reply_chats_list");
+        ui.add(content, autoReplyChats, 0);
+        fillAutoReplyChats();
+    }
+
+    /** Filled again on every return, so a chat that wrote while settings sat behind Messenger shows up here too. */
+    private void fillAutoReplyChats() {
+        switches.removeAll(autoReplyChatSwitches);
+        autoReplyChatSwitches.clear();
+        autoReplyChats.removeAllViews();
+        List<String[]> chats = AutoReply.recent(Settings.preferences);
+        if (chats.isEmpty()) {
+            TextView none = ui.text(text.get("auto_reply_chats_empty"), 13, ui.muted, false);
+            none.setTag("auto_reply_chats_empty");
+            ui.add(autoReplyChats, none, 8);
+        }
+        for (String[] chat : chats) {
+            int before = switches.size();
+            ui.add(autoReplyChats, controlRow(AutoReply.CHAT_PREFIX + chat[0], chat[1], "", false), 8);
+            autoReplyChatSwitches.addAll(switches.subList(before, switches.size()));
         }
     }
 
@@ -1741,6 +1776,7 @@ public final class SettingsActivity extends Activity {
                 || MessageLog.SAVE_EXPIRING.equals(key)
                 || QuietChats.KEY.equals(key) ? MessageLog.KEY
             : QuietCalls.CHOSEN_ONLY.equals(key) || key.startsWith(QuietCalls.CHAT_PREFIX) ? QuietCalls.KEY
+            : key.startsWith(AutoReply.CHAT_PREFIX) ? AutoReply.KEY
             : QuietMode.DAILY.equals(key) ? QuietMode.KEY
             : HomeHeader.CENTER.equals(key) ? HomeHeader.KEY : key;
         String section = "";
@@ -2536,6 +2572,12 @@ public final class SettingsActivity extends Activity {
             if (OwnChatSounds.KEY.equals(spec[0])) {
                 inside = text.get("own_chat_sounds_choose") + " " + text.get("own_chat_sounds_help", OwnChatSounds.MAX_MEGABYTES);
                 for (String sound : OwnChatSounds.SOUNDS) inside += " " + text.get("own_chat_sounds_sound_" + sound);
+            }
+            if (AutoReply.KEY.equals(spec[0])) {
+                inside = text.get("auto_reply_pick_title") + " " + text.get("auto_reply_pick_help");
+                for (String pick : AutoReply.PICKS) inside += " " + text.get(AutoReply.PICK + "_" + pick);
+                inside += " " + text.get("auto_reply_chats_title") + " " + text.get("auto_reply_chats_help");
+                for (String[] chat : AutoReply.recent(Settings.preferences)) inside += " " + chat[1];
             }
             if (QuietCalls.KEY.equals(spec[0])) {
                 inside = text.get(QuietCalls.CHOSEN_ONLY) + " " + text.get("quiet_calls_chosen_help");

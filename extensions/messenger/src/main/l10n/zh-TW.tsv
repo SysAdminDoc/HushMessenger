@@ -829,6 +829,14 @@ auto_reply_wait_60	每小時一次
 auto_reply_wait_picked	自動回覆：%1$s
 auto_reply_wait_help	每則回覆結尾都有一個看不見的標記，所以帶有這個標記的訊息來自其他自動回覆，永遠不會被回覆。在回覆後 2 秒內傳來的訊息，或重複該聊天室上一則已回覆訊息的訊息，也不會被回覆。每個聊天室每分鐘最多收到 5 則回覆，所以兩支手機不會一直互相回覆。
 auto_reply_full	已達可儲存的回覆上限（%s 則）
+auto_reply_pick_title	有多則回覆符合時
+auto_reply_pick_first	第一則符合的
+auto_reply_pick_turns	輪流
+auto_reply_pick_help	「第一則符合的」每次都傳送清單中最上面的那則。「輪流」會讓每個聊天室收到上次那則之後的下一則符合回覆，同一個人就不會一直收到同樣的話。
+auto_reply_hint_turns	依序由上至下比對回覆規則，每個聊天室會輪流收到下一則符合的回覆。
+auto_reply_chats_title	要回覆的聊天室
+auto_reply_chats_help	沒有開啟任何聊天室時，自動回覆會回覆所有聊天室。開啟聊天室後只會回覆那些聊天室。群組聊天室還需要在「編輯回覆」中開啟「也回覆群組聊天室」。
+auto_reply_chats_empty	聊天室傳來任何一則回覆會回應的訊息後，就會顯示在這裡。
 auto_reply_saved	已儲存回覆：%s
 auto_reply_saved_none	尚未儲存任何回覆，因此不會自動回覆
 auto_reply_picture	圖片（選填）

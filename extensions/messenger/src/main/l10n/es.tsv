@@ -829,6 +829,14 @@ auto_reply_wait_60	Una vez por hora
 auto_reply_wait_picked	Respuesta automática: %1$s
 auto_reply_wait_help	Cada respuesta termina con una marca invisible, así que un mensaje que la lleva viene de otra respuesta automática y nunca se responde. Tampoco se responde un mensaje que llega en los 2 segundos siguientes a una respuesta, ni uno que repite el último mensaje respondido en ese chat. Un chat recibe como máximo 5 respuestas por minuto, así que dos teléfonos no pueden quedarse respondiéndose.
 auto_reply_full	Ese es el máximo de respuestas que guarda (%s)
+auto_reply_pick_title	Cuando coinciden varias respuestas
+auto_reply_pick_first	Primera coincidencia
+auto_reply_pick_turns	Por turnos
+auto_reply_pick_help	Primera coincidencia envía cada vez la que está más arriba en la lista. Por turnos le da a cada chat la siguiente respuesta que coincide después de la última que recibió, así la misma persona no recibe siempre las mismas palabras.
+auto_reply_hint_turns	Las respuestas se prueban de arriba abajo y cada chat recibe por turnos la siguiente que coincide.
+auto_reply_chats_title	Chats que responde
+auto_reply_chats_help	Si no hay ninguno activado, la respuesta automática contesta en todos los chats. Activa chats para responder solo en esos. Un chat de grupo también necesita Responder también en chats de grupo, en Editar respuestas.
+auto_reply_chats_empty	Un chat aparece aquí cuando envía un mensaje que alguna de tus respuestas contestaría.
 auto_reply_saved	Respuestas guardadas: %s
 auto_reply_saved_none	Sin respuestas guardadas, no se responde a nada
 auto_reply_picture	Imagen (opcional)

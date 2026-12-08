@@ -7,6 +7,8 @@
 - `Settings language` is a new row under Appearance on the App tab. Pick one of the nine languages the settings come in, and HushMessenger's screens and its own messages switch to it while Messenger keeps its own. It starts on `Same as Messenger`. Saved choice files leave it out, so a phone you restore them on keeps its own pick. Refs #281.
 - Photos, voice messages and videos kept in the message log have Save and Delete buttons now. Save writes the file wherever you pick, and Delete takes it out of the log with an Undo right there in case you tapped it by mistake. A playing voice message or video also gets a bar you can drag to jump around in it. Refs #289.
 - The message log's settings say how much room its kept photos, videos and voice messages take, with a `Delete kept media` button under that line. One tap frees the room and the messages keep their words. Undo puts the files back if you change your mind. Refs #338.
+- Auto reply can take turns when more than one reply matches. Pick `Take turns` under Edit replies and each chat gets the next matching reply after the one it got last, so the same person doesn't keep seeing the same words. `First match` is still the default. Refs #295.
+- Auto reply has a list of chats it answers. A chat shows up there once it sends a message one of your replies would answer, and turning any of them on means only those chats get answered. With none on, it answers everyone like before. Group chats still need `Answer in group chats too`. Refs #332.
 
 ### Changed and fixed
 

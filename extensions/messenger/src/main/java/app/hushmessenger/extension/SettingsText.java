@@ -949,6 +949,14 @@ final class SettingsText {
         ENGLISH.put("auto_reply_wait_60", "Once an hour");
         ENGLISH.put("auto_reply_wait_picked", "Auto reply: %1$s");
         ENGLISH.put("auto_reply_wait_help", "Every answer ends in an invisible mark, so a message carrying one came from another auto reply and is never answered. Neither is a message that comes within 2 seconds of an answer, or one that repeats the last message answered there. A chat gets at most 5 answers a minute, so two phones can't keep answering each other.");
+        ENGLISH.put("auto_reply_pick_title", "When more than one reply matches");
+        ENGLISH.put("auto_reply_pick_first", "First match");
+        ENGLISH.put("auto_reply_pick_turns", "Take turns");
+        ENGLISH.put("auto_reply_pick_help", "First match sends the highest one on the list every time. Take turns gives each chat the next matching reply after the one it got last, so the same person doesn't keep getting the same words.");
+        ENGLISH.put("auto_reply_hint_turns", "Replies are tried from top to bottom, and each chat gets the next matching one in turn.");
+        ENGLISH.put("auto_reply_chats_title", "Chats it answers");
+        ENGLISH.put("auto_reply_chats_help", "With none turned on, Auto reply answers every chat. Turn chats on to answer only those. A group chat also needs Answer in group chats too, in Edit replies.");
+        ENGLISH.put("auto_reply_chats_empty", "A chat shows up here after it sends a message one of your replies would answer.");
         ENGLISH.put("auto_reply_full", "That's the most replies it keeps (%s)");
         ENGLISH.put("auto_reply_saved", "Replies saved: %s");
         ENGLISH.put("auto_reply_saved_none", "No replies saved, so nothing gets answered");

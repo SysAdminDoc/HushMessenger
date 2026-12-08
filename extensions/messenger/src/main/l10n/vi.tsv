@@ -829,6 +829,14 @@ auto_reply_wait_60	Mỗi giờ một lần
 auto_reply_wait_picked	Phản hồi tự động: %1$s
 auto_reply_wait_help	Mỗi phản hồi kết thúc bằng một dấu vô hình, nên tin nhắn mang dấu đó đến từ một phản hồi tự động khác và không bao giờ được trả lời. Tin nhắn đến trong vòng 2 giây sau một phản hồi, hoặc lặp lại tin nhắn vừa được trả lời trong phòng chat đó, cũng không được trả lời. Mỗi phòng chat nhận tối đa 5 phản hồi mỗi phút, nên hai điện thoại không thể trả lời nhau mãi.
 auto_reply_full	Đã đạt giới hạn phản hồi có thể lưu (%s phản hồi)
+auto_reply_pick_title	Khi có nhiều phản hồi khớp
+auto_reply_pick_first	Phản hồi khớp đầu tiên
+auto_reply_pick_turns	Lần lượt
+auto_reply_pick_help	Phản hồi khớp đầu tiên luôn gửi phản hồi cao nhất trong danh sách. Lần lượt gửi cho mỗi phòng chat phản hồi khớp tiếp theo sau phản hồi mà phòng đó nhận lần trước, để cùng một người không nhận mãi những lời giống nhau.
+auto_reply_hint_turns	So khớp các quy tắc phản hồi theo thứ tự từ trên xuống dưới, mỗi phòng chat lần lượt nhận phản hồi khớp tiếp theo.
+auto_reply_chats_title	Phòng chat được phản hồi
+auto_reply_chats_help	Khi không bật phòng chat nào, phản hồi tự động trả lời mọi phòng chat. Bật các phòng chat để chỉ trả lời những phòng đó. Phòng chat nhóm còn cần bật Cũng phản hồi phòng chat nhóm trong Chỉnh sửa phản hồi.
+auto_reply_chats_empty	Một phòng chat xuất hiện ở đây sau khi gửi tin nhắn mà một trong các phản hồi của bạn sẽ trả lời.
 auto_reply_saved	Đã lưu phản hồi: %s
 auto_reply_saved_none	Chưa lưu phản hồi nào nên sẽ không trả lời
 auto_reply_picture	Hình ảnh (tùy chọn)
