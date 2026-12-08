@@ -420,12 +420,15 @@ tab_icons_tab_mesetting	你的個人檔案
 tab_icons_size	圖示大小
 tab_icons_size_help	你的圖片和線條圖示都會以這個大小繪製。%1$s 會填滿 Messenger 留給圖示的整個空間，%2$s 大約和 Messenger 原本的圖示一樣大。重新啟動 Messenger 後生效。
 tab_icons_size_picked	Messenger 重新啟動後圖示為 %1$s
-own_chat_sounds_help	「傳送中」在你的訊息送出時播放，「已傳送」在訊息送達時播放，「應用程式內訊息」則在 Messenger 開著時收到訊息時播放。可為任何一個選擇最大 %1$d MB 的 .ogg、.mp3、.m4a 或 .wav 檔案。
+own_chat_sounds_help	「傳送中」在你的訊息送出時播放，「已傳送」在訊息送達時播放，「應用程式內訊息」則在 Messenger 開著時收到訊息時播放。「已讀」在對方看到你的訊息時播放，「輸入中」在對方開始輸入時播放，兩者都只在你開著的聊天室裡、而且只在 Messenger 本來會播放自己的音效時播放。可為任何一個選擇最大 %1$d MB 的 .ogg、.mp3、.m4a 或 .wav 檔案，或選「無音效」讓它保持安靜。所有音效都和 Messenger 的一樣，以手機的系統音量播放。
 own_chat_sounds_sound_send	傳送中
 own_chat_sounds_sound_sent	已傳送
 own_chat_sounds_sound_in_app	應用程式內訊息
+own_chat_sounds_sound_seen	已讀
+own_chat_sounds_sound_typing	輸入中
 own_chat_sounds_choose	選擇
 own_chat_sounds_remove	移除
+own_chat_sounds_silent	無音效
 own_chat_sounds_stock	Messenger 的音效
 own_chat_sounds_yours	你的音效
 own_chat_sounds_copying	複製中...
@@ -438,6 +441,8 @@ own_chat_sounds_unreadable	無法開啟該檔案。
 own_chat_sounds_not_saved	無法儲存音效。
 own_chat_sounds_busy	仍在複製上一個檔案。
 own_chat_sounds_timeout	檔案處理太久，請再試一次。
+own_chat_sounds_silenced	已關閉該音效。
+own_chat_sounds_silence_failed	無法關閉該音效。
 quiet_calls_chosen	只限選定的聊天室
 quiet_calls_chosen_help	你在下方開啟的聊天室來電會安靜地進來，其他來電照常響鈴。
 quiet_calls_recent_empty	打電話給你的聊天室會顯示在這裡，最新的在最上面。
@@ -1181,7 +1186,7 @@ restricted_notify.description	與你限制的人的聊天會像其他聊天一�
 open_chat_sound.title	開啟中的聊天室也有音效
 open_chat_sound.description	在你開啟的聊天室收到訊息時，播放 Messenger 的應用程式內訊息音效。Messenger 原本只會對讚和貼圖這麼做。手機設為靜音，或關閉 Messenger 自己的應用程式內音效時，仍然不會有聲音。
 own_chat_sounds.title	你自己的聊天音效
-own_chat_sounds.description	在你傳送訊息時、訊息送達時，以及 Messenger 開著時收到新訊息時，改為播放你挑選的音效檔，取代 Messenger 的音效。請在下方選擇。沒有更換的仍是 Messenger 的音效，而每個音效何時播放仍由 Messenger 決定。
+own_chat_sounds.description	在你傳送訊息時、訊息送達時、Messenger 開著時收到新訊息時，以及對方在你開著的聊天室裡看到你的訊息或開始輸入時，改為播放你挑選的音效檔，取代 Messenger 的音效。請在下方選擇，也可以關閉任何一個。沒有更換的仍是 Messenger 的音效，而每個音效何時播放仍由 Messenger 決定。
 passkey_login.title	跳過密碼金鑰登入
 passkey_login.description	登入時不再提供這支手機上的密碼金鑰，Facebook 會改成請你用另一台已登入的裝置核准這次登入，就像帳號沒有密碼金鑰時那樣。修補過的 Messenger 無法通過 Facebook 的密碼金鑰檢查，這就是有些登入一直卡在瀏覽器檢查的原因。開啟時，Messenger 也無法用密碼金鑰做加密備份，所以除非登入卡住，請保持關閉。長按主畫面上的 Messenger 圖示，不必登入也能開啟這些設定。
 recovery_code_row.title	顯示 40 字元代碼選項

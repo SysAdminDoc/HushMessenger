@@ -43,6 +43,7 @@ public class ToastLengthTest {
         "theme_accent_saved", "theme_accent_saved_on", "theme_pasted", "theme_pasted_on",
         "own_chat_sounds_saved", "own_chat_sounds_removed", "own_chat_sounds_remove_failed", "own_chat_sounds_not_sound",
         "own_chat_sounds_unreadable", "own_chat_sounds_not_saved", "own_chat_sounds_busy", "own_chat_sounds_timeout",
+        "own_chat_sounds_silenced", "own_chat_sounds_silence_failed",
         "app_lock_failed",
         "emoji_font_saved", "emoji_font_removed", "emoji_font_remove_failed", "emoji_font_no_emoji",
         "scheduled_messages_no_text", "scheduled_messages_too_soon", "scheduled_messages_full", "scheduled_messages_failed",

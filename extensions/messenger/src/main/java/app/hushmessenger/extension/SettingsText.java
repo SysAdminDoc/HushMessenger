@@ -540,12 +540,15 @@ final class SettingsText {
         ENGLISH.put("tab_icons_size", "Icon size");
         ENGLISH.put("tab_icons_size_help", "Your pictures and the outlined icons both draw at this size. %1$s fills all the room Messenger gives an icon, and %2$s is about as big as Messenger's own. Restart Messenger to see the change.");
         ENGLISH.put("tab_icons_size_picked", "Tab icons at %1$s once Messenger restarts");
-        ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them.");
+        ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. Every one plays at your phone's system sound volume, as Messenger's do.");
         ENGLISH.put("own_chat_sounds_sound_send", "Sending");
         ENGLISH.put("own_chat_sounds_sound_sent", "Sent");
         ENGLISH.put("own_chat_sounds_sound_in_app", "In-app message");
+        ENGLISH.put("own_chat_sounds_sound_seen", "Seen");
+        ENGLISH.put("own_chat_sounds_sound_typing", "Typing");
         ENGLISH.put("own_chat_sounds_choose", "Choose");
         ENGLISH.put("own_chat_sounds_remove", "Remove");
+        ENGLISH.put("own_chat_sounds_silent", "No sound");
         ENGLISH.put("own_chat_sounds_stock", "Messenger's sound");
         ENGLISH.put("own_chat_sounds_yours", "Your sound");
         ENGLISH.put("own_chat_sounds_copying", "Copying...");
@@ -558,6 +561,8 @@ final class SettingsText {
         ENGLISH.put("own_chat_sounds_not_saved", "Couldn't save the sound.");
         ENGLISH.put("own_chat_sounds_busy", "Still copying the last one.");
         ENGLISH.put("own_chat_sounds_timeout", "The file took too long. Try again.");
+        ENGLISH.put("own_chat_sounds_silenced", "That sound is off now.");
+        ENGLISH.put("own_chat_sounds_silence_failed", "Couldn't turn that sound off.");
         ENGLISH.put("quiet_calls_chosen", "Only chosen chats");
         ENGLISH.put("quiet_calls_chosen_help", "Calls from the chats you turn on below come in quietly. Every other call rings as usual.");
         ENGLISH.put("quiet_calls_recent_empty", "Chats that call you show up here, newest first.");
