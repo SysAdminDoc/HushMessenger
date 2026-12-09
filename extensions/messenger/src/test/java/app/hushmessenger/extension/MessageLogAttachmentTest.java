@@ -755,6 +755,126 @@ public class MessageLogAttachmentTest {
         assertArrayEquals(PREVIEW_JPEG, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
     }
 
+    /**
+     * #307: an encrypted chat's photo usually isn't on the phone yet when its message is logged, only its preview is. The
+     * preview stands in, and the file itself alone is asked for again, so the entry ends up with the photo at full size.
+     */
+    @Test public void anEncryptedChatsPreviewGivesWayToTheFileItselfOnALaterTry() throws Exception {
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        MessageLog.storeNow(null, THREAD, ID);
+        assertEquals(nameOf(MessageLogAttachment.PHOTO),
+            MessageLogAttachment.keepNow(THREAD, ID, MessageLogAttachment.found(encryptedMessage())));
+        assertArrayEquals(PREVIEW_JPEG, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
+        assertEquals(1, tries.size());
+
+        // Still only the preview: the preview isn't read again, only the file itself is asked for.
+        TamServer.opened.clear();
+        tries.remove(0).run();
+        assertEquals(List.of(fileItselfAddress()), TamServer.opened);
+        assertEquals(1, tries.size());
+
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        tries.remove(0).run();
+        assertEquals(List.of(), tries);
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertEquals(nameOf(MessageLogAttachment.PHOTO), kept.media);
+        assertEquals("", kept.mediaType);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** A file itself that never turns up leaves the preview in the entry once the tries run out. */
+    @Test public void aPreviewWhoseFileNeverTurnsUpStaysInTheEntry() throws Exception {
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        MessageLog.storeNow(null, THREAD, ID);
+        MessageLogAttachment.keepNow(THREAD, ID, MessageLogAttachment.found(encryptedMessage()));
+        int ran = 0;
+        while (!tries.isEmpty() && ran < 50) {
+            tries.remove(0).run();
+            ran++;
+        }
+        assertEquals(MessageLogAttachment.TRY_AGAIN_MS.length, ran);
+        assertArrayEquals(PREVIEW_JPEG, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** A video behind the preview takes the entry over from it when it lands, and the preview's file goes. */
+    @Test public void anEncryptedChatsVideoTakesThePlaceOfItsPreview() throws Exception {
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        MessageLog.storeNow(null, THREAD, ID);
+        MessageLogAttachment.keepNow(THREAD, ID, MessageLogAttachment.found(encryptedMessage()));
+        byte[] movie = mp4("soun", "vide");
+        TamServer.files.put(FILE_TOKEN, movie);
+        tries.remove(0).run();
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertEquals(MessageLogAttachment.VIDEO, kept.mediaType);
+        assertEquals(nameOf(MessageLogAttachment.VIDEO), kept.media);
+        assertArrayEquals(movie, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertFalse(MessageLogMedia.file(Settings.appContext, nameOf(MessageLogAttachment.PHOTO)).exists());
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** With only Keep video on, a video's preview isn't kept, and the video itself is still asked for. */
+    @Test public void aVideosPreviewWithPhotosOffStillWaitsForTheVideo() throws Exception {
+        Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, false).commit();
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        MessageLog.storeNow(null, THREAD, ID);
+        assertEquals("", MessageLogAttachment.keepNow(THREAD, ID, MessageLogAttachment.found(encryptedMessage())));
+        assertEquals("", MessageLog.entries().get(0).media);
+        assertEquals(1, tries.size());
+        byte[] movie = mp4("soun", "vide");
+        TamServer.files.put(FILE_TOKEN, movie);
+        tries.remove(0).run();
+        assertArrayEquals(movie, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
+    }
+
+    /** Seals [bytes] under the photo's name and points the entry at it, the way the notification's preview is kept. */
+    private String notificationPreview(String bytes) throws Exception {
+        String picture = nameOf(MessageLogAttachment.PHOTO);
+        File dir = new File(Settings.appContext.getFilesDir(), MessageLogMedia.DIR);
+        dir.mkdirs();
+        MessageLog.sealInto(dir, picture, bytes.getBytes(StandardCharsets.UTF_8));
+        assertTrue(MessageLog.attachNow(THREAD, ID, picture, ""));
+        return picture;
+    }
+
+    /**
+     * #307: the log's write keeps the notification's preview under the photo's name, often before the download is done.
+     * The photo at full size replaces it, and a second copy of the message still isn't fetched twice.
+     */
+    @Test public void aNotificationsPreviewGivesWayToThePhotoAtFullSize() throws Exception {
+        MessageLog.storeNow(null, THREAD, ID);
+        String picture = notificationPreview("a preview");
+        assertEquals(picture, MessageLogAttachment.keepNow(THREAD, ID, photo()));
+        assertEquals(List.of(BIG), asked);
+        assertEquals(picture, MessageLog.entries().get(0).media);
+        assertArrayEquals(CLIP, MessageLogMedia.open(Settings.appContext, picture));
+        assertEquals(picture, MessageLogAttachment.keepNow(THREAD, ID, photo()));
+        assertEquals(List.of(BIG), asked);
+    }
+
+    /** #307 in an encrypted chat: the file itself read from inside the app replaces the notification's preview too. */
+    @Test public void anEncryptedChatsFileItselfReplacesTheNotificationsPreview() throws Exception {
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        MessageLog.storeNow(null, THREAD, ID);
+        String picture = notificationPreview("a preview");
+        assertEquals(picture, MessageLogAttachment.keepNow(THREAD, ID, MessageLogAttachment.found(encryptedMessage())));
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, MessageLog.entries().get(0).media));
+        assertEquals(List.of(), tries);
+    }
+
+    /** With Keep video on, a video takes its entry over from the notification's preview picture. */
+    @Test public void aVideoTakesThePlaceOfItsNotificationsPreview() throws Exception {
+        MessageLog.storeNow(null, THREAD, ID);
+        String picture = notificationPreview("a preview");
+        assertEquals(nameOf(MessageLogAttachment.VIDEO), MessageLogAttachment.keepNow(THREAD, ID, video()));
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertEquals(MessageLogAttachment.VIDEO, kept.mediaType);
+        assertEquals(nameOf(MessageLogAttachment.VIDEO), kept.media);
+        assertFalse(MessageLogMedia.file(Settings.appContext, picture).exists());
+    }
+
     /** A video in an encrypted chat is kept on the video switch alone, and a photo there waits on the photo switch. */
     @Test public void anEncryptedChatsMediaWaitsOnItsOwnSwitch() throws Exception {
         Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, false).commit();

@@ -515,7 +515,7 @@ public final class MessageLog {
      * to be written or already stored. Returns whether it found a message with nothing kept for it yet.
      */
     static boolean attachNow(String thread, String id, String name, String kind) {
-        return attach(thread, id, name, kind, false);
+        return attach(thread, id, name, kind, false, null);
     }
 
     /**
@@ -523,18 +523,31 @@ public final class MessageLog {
      * its entry isn't an attachment yet, and it becomes one pointed at the file, with those words kept.
      */
     static boolean attachLookedUp(String thread, String id, String name, String kind) {
-        return attach(thread, id, name, kind, true);
+        return attach(thread, id, name, kind, true, null);
     }
 
-    private static boolean attach(String thread, String id, String name, String kind, boolean lookedUp) {
+    /**
+     * #307: {@link #attachNow}, or {@link #attachLookedUp} when [lookedUp], for a file that takes the place of the picture
+     * kept under [standIn] so far: the notification's preview, or an encrypted chat's preview read before the file itself
+     * was on the phone. An entry pointing at [standIn] takes [name] instead, and that picture is deleted. With no
+     * [standIn] it's the plain call.
+     */
+    static boolean attachInstead(String thread, String id, String standIn, String name, String kind, boolean lookedUp) {
+        return attach(thread, id, name, kind, lookedUp, standIn);
+    }
+
+    private static boolean attach(String thread, String id, String name, String kind, boolean lookedUp, String standIn) {
         if (thread == null || id == null || id.isEmpty() || name == null || name.isEmpty()) return false;
+        // Sealed over in place when the names match, so there's nothing to swap or delete.
+        String replaced = name.equals(standIn) ? null : standIn;
         synchronized (LOCK) {
             boolean waiting;
             synchronized (PENDING) {
                 List<Entry> queued = new ArrayList<>(PENDING);
-                if (attachIn(queued, thread, id, name, kind, lookedUp)) {
+                if (attachIn(queued, thread, id, name, kind, lookedUp, replaced)) {
                     PENDING.clear();
                     PENDING.addAll(queued);
+                    if (replaced != null && Settings.appContext != null) MessageLogMedia.drop(Settings.appContext, replaced);
                     return true;
                 }
                 waiting = holds(queued, thread, id);
@@ -543,7 +556,7 @@ public final class MessageLog {
             if (context == null) return false;
             try {
                 List<Entry> entries = load(context);
-                if (!attachIn(entries, thread, id, name, kind, lookedUp)) {
+                if (!attachIn(entries, thread, id, name, kind, lookedUp, replaced)) {
                     // #338: a file that finished after its message left the log (a Clear, the switch turned off before
                     // the write) has nothing to belong to, and no later write may come to tidy it. A message that's
                     // still here but already has its picture keeps the file for the next write to drop.
@@ -551,6 +564,7 @@ public final class MessageLog {
                     return false;
                 }
                 save(context, entries);
+                if (replaced != null) MessageLogMedia.drop(context, replaced);
                 Settings.activeAt.put(KEY, System.currentTimeMillis());
                 return true;
             } catch (Throwable failure) {
@@ -759,14 +773,17 @@ public final class MessageLog {
 
     /**
      * Points the newest entry for [id] in [thread] at the file, if it's an attachment with nothing kept for it yet. One
-     * that already has a picture from its notification keeps it, and the file just sealed goes with the next write. A
-     * [lookedUp] file also takes an entry with words only, which becomes an attachment.
+     * that already has a picture from its notification keeps it, and the file just sealed goes with the next write, unless
+     * that picture is the [standIn] the file replaces. A [lookedUp] file also takes an entry with words only, which becomes
+     * an attachment.
      */
-    private static boolean attachIn(List<Entry> entries, String thread, String id, String name, String kind, boolean lookedUp) {
+    private static boolean attachIn(List<Entry> entries, String thread, String id, String name, String kind, boolean lookedUp,
+                                    String standIn) {
         for (int i = entries.size() - 1; i >= 0; i--) {
             Entry entry = entries.get(i);
             if (!id.equals(entry.id) || !thread.equals(entry.thread)) continue;
-            if ((!entry.attachment && !lookedUp) || !entry.media.isEmpty()) return false;
+            if (!entry.attachment && !lookedUp) return false;
+            if (!entry.media.isEmpty() && !entry.media.equals(standIn)) return false;
             entries.set(i, entry.attachment ? entry.withMedia(name, kind) : entry.asAttachment(name, kind));
             return true;
         }

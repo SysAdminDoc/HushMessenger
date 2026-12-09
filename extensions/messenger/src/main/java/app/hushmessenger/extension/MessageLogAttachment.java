@@ -139,6 +139,24 @@ final class MessageLogAttachment {
     }, delayMs);
     /** Why the last read from inside the app found nothing, on the thread that read it, for the log's line. */
     private static final ThreadLocal<String> IN_APP_MISS = new ThreadLocal<>();
+    /**
+     * Whether the last read from inside the app got only the preview: the file itself didn't answer and the address as it
+     * came did, which Messenger's server answers with the preview first (#307).
+     */
+    private static final ThreadLocal<Boolean> IN_APP_PREVIEW = new ThreadLocal<>();
+    /** How many names {@link #FULL} remembers. One message's two copies arrive seconds apart, so a few are plenty. */
+    static final int MAX_FULL = 64;
+    /**
+     * #307: the names a file was sealed under at the size it was sent, read or downloaded here. A copy of the same message
+     * finds its file already kept by this. A picture under that name that came from anywhere else is the notification's
+     * preview or an encrypted chat's, and the file itself still replaces it.
+     */
+    private static final java.util.Set<String> FULL = Collections.synchronizedSet(Collections.newSetFromMap(
+        new LinkedHashMap<String, Boolean>() {
+            @Override protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                return size() > MAX_FULL;
+            }
+        }));
 
     /**
      * What to fetch for one message and what the file will be. A video arrives with its own address and its thumbnail's,
@@ -165,9 +183,25 @@ final class MessageLogAttachment {
         }
 
         Found(String[] addresses, String kind, boolean lookedUp) {
+            this(addresses, kind, lookedUp, null);
+        }
+
+        private Found(String[] addresses, String kind, boolean lookedUp, String standIn) {
             this.addresses = addresses;
             this.kind = kind;
             this.lookedUp = lookedUp;
+            this.standIn = standIn;
+        }
+
+        /**
+         * #307: the name of the preview kept for this message while the file itself wasn't on the phone yet, which the
+         * file replaces once it's read. Null when nothing stands in for it.
+         */
+        final String standIn;
+
+        /** The same media asked for at the file itself alone, with [standIn] kept for it in the meantime. */
+        Found itselfOnly(String standIn) {
+            return new Found(new String[] {addresses[0]}, null, lookedUp, standIn);
         }
 
         /** The one address, for a kind that only ever has one. */
@@ -761,6 +795,8 @@ final class MessageLogAttachment {
         CLIP.remove();
         TRYING_AGAIN.clear();
         IN_APP_MISS.remove();
+        IN_APP_PREVIEW.remove();
+        FULL.clear();
         synchronized (LOOKED) {
             LOOKED.clear();
             WAITING.clear();
@@ -900,32 +936,34 @@ final class MessageLogAttachment {
         if (context == null || found == null || (found.kind != null && !kept(found.kind))) return "";
         try {
             // Messenger builds one message's notification twice, from the push and again from the sync, and the second
-            // reaches here with the same name. One fetch is enough. Media read from inside the app can only be named
-            // once it's read, so that check waits until then.
+            // reaches here with the same name. One fetch is enough, so a file this already kept at full size is the
+            // file. The notification's own preview under that name isn't, and is replaced (#307). Media read from inside
+            // the app can only be named once it's read, so that check waits until then.
             if (found.kind != null) {
                 String name = name(thread, id, found.kind);
-                File kept = MessageLogMedia.file(context, name);
-                if (kept != null && kept.isFile()) return name;
+                if (keptFull(context, name)) return name;
             }
             // A looked-up message logged twice is handed its address twice, and a file kept the first time is its file.
-            if (found.lookedUp) {
+            if (found.lookedUp && found.standIn == null) {
                 for (String kind : new String[] {PHOTO, VIDEO}) {
                     if (!kept(kind)) continue;
                     String name = name(thread, id, kind);
-                    File kept = MessageLogMedia.file(context, name);
-                    if (kept == null || !kept.isFile()) continue;
+                    if (!keptFull(context, name)) continue;
                     MessageLog.attachLookedUp(thread, id, name, kind);
                     return name;
                 }
             }
             IN_APP_MISS.remove();
+            IN_APP_PREVIEW.remove();
             byte[] media = fetch(found);
             if (media == null || media.length == 0) {
                 if (found.kind == null) again[0] = tryAgain(thread, id, found, attempt);
                 return "";
             }
+            boolean preview = found.kind == null && Boolean.TRUE.equals(IN_APP_PREVIEW.get());
             if (attempt > 0) {
-                android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was there on try " + (attempt + 1));
+                android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media was there on try " + (attempt + 1)
+                    + (found.standIn == null ? "" : ", at full size in place of its preview"));
             }
             String kind = found.kind != null ? found.kind : kindOf(media);
             if (kind == null) {
@@ -934,19 +972,33 @@ final class MessageLogAttachment {
                     + "voice clip (it opens with " + opening(media) + ")");
                 return "";
             }
-            if (!kept(kind) || media.length > max(kind)) return "";
+            if (!kept(kind) || media.length > max(kind)) {
+                // A video's preview with photos off: the video itself may still come, and that's kept on its own switch.
+                if (preview) again[0] = tryAgain(thread, id, found.itselfOnly(null), attempt);
+                return "";
+            }
             String name = name(thread, id, kind);
-            File kept = MessageLogMedia.file(context, name);
-            if (found.kind == null && kept != null && kept.isFile()) {
+            if (found.kind == null && keptFull(context, name)) {
                 if (found.lookedUp) MessageLog.attachLookedUp(thread, id, name, kind);
                 return name;
             }
-            File dir = new File(context.getFilesDir(), MessageLogMedia.DIR);
-            if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("can't make " + MessageLogMedia.DIR);
-            MessageLog.sealInto(dir, name, media);
-            // An entry that already has its media keeps it, and the file just sealed is dropped by the next tidy.
-            if (found.lookedUp) MessageLog.attachLookedUp(thread, id, name, kind);
-            else MessageLog.attachNow(thread, id, name, kind);
+            File kept = MessageLogMedia.file(context, name);
+            // A preview read again is no better than the picture already there, so only the file itself is sealed over one.
+            if (!preview || kept == null || !kept.isFile()) {
+                File dir = new File(context.getFilesDir(), MessageLogMedia.DIR);
+                if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("can't make " + MessageLogMedia.DIR);
+                MessageLog.sealInto(dir, name, media);
+                if (!preview) FULL.add(name);
+            }
+            // The picture kept so far gives way to a video or a file read at full size; any other media an entry already
+            // has stays, and the file just sealed is dropped by the next tidy.
+            String standIn = found.standIn != null ? found.standIn : VIDEO.equals(kind) ? name(thread, id, PHOTO) : null;
+            MessageLog.attachInstead(thread, id, standIn, name, kind, found.lookedUp);
+            if (preview) {
+                android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media is kept as its preview for now, "
+                    + "the file itself isn't on the phone yet");
+                again[0] = tryAgain(thread, id, found.itselfOnly(name), attempt);
+            }
             return name;
         } catch (Throwable failure) {
             Settings.hookFailedPrivately(MessageLog.KEY, "Can't keep a message's media in the log", failure);
@@ -964,7 +1016,8 @@ final class MessageLogAttachment {
         String key = tryKey(thread, id);
         if (attempt >= TRY_AGAIN_MS.length) {
             android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media still couldn't be read after "
-                + (attempt + 1) + " tries (" + reason + "), so its entry keeps the words alone");
+                + (attempt + 1) + " tries (" + reason + "), so its entry keeps "
+                + (found.standIn == null ? "the words alone" : "its preview"));
             return null;
         }
         if (attempt == 0) {
@@ -973,8 +1026,10 @@ final class MessageLogAttachment {
                 if (TRYING_AGAIN.contains(key) || TRYING_AGAIN.size() >= MAX_WAITING) return null;
                 TRYING_AGAIN.add(key);
             }
-            android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media can't be read yet (" + reason
-                + "), asking again shortly");
+            if (found.standIn == null) {
+                android.util.Log.i("HushMessenger", "message_log: an encrypted chat's media can't be read yet (" + reason
+                    + "), asking again shortly");
+            }
         }
         int next = attempt + 1;
         tryAgainAfter.accept(() -> keepOnTry(thread, id, found, next), TRY_AGAIN_MS[attempt]);
@@ -997,6 +1052,13 @@ final class MessageLogAttachment {
         return MessageLog.digest(kind.isEmpty() ? of : of + '\u0000' + kind);
     }
 
+    /** Whether the file under [name] is one this kept at the size it was sent and is still there. */
+    private static boolean keptFull(Context context, String name) {
+        if (!FULL.contains(name)) return false;
+        File kept = MessageLogMedia.file(context, name);
+        return kept != null && kept.isFile();
+    }
+
     /** The largest a [kind] of media can be and still be kept. */
     static int max(String kind) {
         return AUDIO.equals(kind) ? MAX_AUDIO_BYTES : VIDEO.equals(kind) ? MAX_VIDEO_BYTES : MAX_PHOTO_BYTES;
@@ -1005,13 +1067,16 @@ final class MessageLogAttachment {
     /**
      * The media for [found]. Where the server wouldn't say how big either of a video's addresses is, both are fetched and
      * the bigger one wins, since that's the only thing left that tells a video from its own thumbnail. Media from inside
-     * the app is read from the first of its addresses that answers, since they're in order, best first.
+     * the app is read from the first of its addresses that answers, since they're in order, best first, and one past the
+     * first is the preview.
      */
     static byte[] fetch(Found found) {
         if (found.kind == null) {
-            for (String each : found.addresses) {
-                byte[] media = openInApp.apply(each);
-                if (media != null && media.length > 0) return media;
+            for (int i = 0; i < found.addresses.length; i++) {
+                byte[] media = openInApp.apply(found.addresses[i]);
+                if (media == null || media.length == 0) continue;
+                if (i > 0) IN_APP_PREVIEW.set(true);
+                return media;
             }
             return null;
         }
