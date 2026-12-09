@@ -23,6 +23,8 @@ gmscore_without_microg	Il supporto GmsCore è stato aggiunto con la patch, ma mi
 open	Apri
 open_messenger	Apri Messenger
 back	Indietro
+page_up	Pagina su
+page_down	Pagina giù
 search_settings	Cerca nelle impostazioni
 show_as_list	Mostra tutte le impostazioni in un elenco
 show_by_category	Mostra le impostazioni per categoria

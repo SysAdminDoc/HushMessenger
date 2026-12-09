@@ -23,6 +23,8 @@ gmscore_without_microg	Bản này đã vá GmsCore support, nhưng microG-RE ch�
 open	Mở
 open_messenger	Mở Messenger
 back	Quay lại
+page_up	Lên một trang
+page_down	Xuống một trang
 search_settings	Tìm kiếm cài đặt
 show_as_list	Hiện mọi cài đặt dạng danh sách
 show_by_category	Hiện cài đặt theo danh mục

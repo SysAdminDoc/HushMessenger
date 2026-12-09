@@ -23,6 +23,8 @@ gmscore_without_microg	GmsCore support yamalı ama microG-RE yüklü değil ya d
 open	Aç
 open_messenger	Messenger'ı aç
 back	Geri
+page_up	Sayfa yukarı
+page_down	Sayfa aşağı
 search_settings	Ayarlarda ara
 show_as_list	Tüm ayarları liste olarak göster
 show_by_category	Ayarları kategoriye göre göster

@@ -149,6 +149,8 @@ final class SettingsText {
         ENGLISH.put("open", "Open");
         ENGLISH.put("open_messenger", "Open Messenger");
         ENGLISH.put("back", "Back");
+        ENGLISH.put("page_up", "Page up");
+        ENGLISH.put("page_down", "Page down");
         ENGLISH.put("search_settings", "Search settings");
         // The list switch says what a tap shows.
         ENGLISH.put("show_as_list", "Show all settings as a list");

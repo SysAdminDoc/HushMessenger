@@ -23,6 +23,8 @@ gmscore_without_microg	GmsCore support está parcheado, pero microG-RE no está 
 open	Abrir
 open_messenger	Abrir Messenger
 back	Atrás
+page_up	Subir una página
+page_down	Bajar una página
 search_settings	Buscar en los ajustes
 show_as_list	Mostrar todos los ajustes en una lista
 show_by_category	Mostrar los ajustes por categoría

@@ -23,6 +23,8 @@ gmscore_without_microg	Поддръжката на GmsCore е добавена, 
 open	Отваряне
 open_messenger	Отваряне на Messenger
 back	Назад
+page_up	Страница нагоре
+page_down	Страница надолу
 search_settings	Търсене в настройките
 show_as_list	Всички настройки в списък
 show_by_category	Настройки по категории

@@ -23,6 +23,8 @@ gmscore_without_microg	แพตช์ GmsCore support ไว้แล้ว แ
 open	เปิด
 open_messenger	เปิด Messenger
 back	ย้อนกลับ
+page_up	เลื่อนขึ้นหนึ่งหน้า
+page_down	เลื่อนลงหนึ่งหน้า
 search_settings	ค้นหาการตั้งค่า
 show_as_list	แสดงการตั้งค่าทั้งหมดเป็นรายการ
 show_by_category	แสดงการตั้งค่าตามหมวดหมู่

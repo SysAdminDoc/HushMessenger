@@ -938,12 +938,36 @@ public final class SettingsActivity extends Activity {
             tabs.add(button);
             navigation.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
         }
+        // #207: Page up and Page down for the long list, and Restart whether or not a change waits on one. They end the
+        // tabs' strip, or under large text and on screens under 360 dp (ui.largeText), where the tabs need the whole width,
+        // get a strip of their own under it.
+        LinearLayout pageTools = ui.row();
+        pageTools.setTag("page_tools");
+        pageTools.addView(headerIcon("page_up", text.get("page_up"), SettingsIcons.turned(this, SettingsIcons.BACK, ui.heading, 90),
+            view -> pageBy(-1)));
+        pageTools.addView(headerIcon("page_down", text.get("page_down"), SettingsIcons.turned(this, SettingsIcons.BACK, ui.heading, -90),
+            view -> pageBy(1)));
+        pageTools.addView(headerIcon("restart_icon", text.get("restart"), SettingsIcons.icon(this, SettingsIcons.TOOLS, ui.heading),
+            view -> HostScreens.restartInto(this, page)));
         // The bar keeps 16 dp for Back's arrow, and the tabs step in to the cards' 18 dp line under it.
         LinearLayout.LayoutParams navigationSpace = new LinearLayout.LayoutParams(-1, -2);
         navigationSpace.topMargin = ui.dp(8);
         navigationSpace.setMarginStart(ui.dp(2));
         navigationSpace.setMarginEnd(ui.dp(2));
         header.addView(navigation, navigationSpace);
+        if (ui.largeText) {
+            pageTools.setPadding(ui.dp(3), ui.dp(3), ui.dp(3), ui.dp(3));
+            pageTools.setBackground(ui.shape(ui.surface, ui.line, 12));
+            LinearLayout.LayoutParams toolsSpace = new LinearLayout.LayoutParams(-2, -2);
+            toolsSpace.gravity = Gravity.END;
+            toolsSpace.topMargin = ui.dp(8);
+            toolsSpace.setMarginEnd(ui.dp(2));
+            header.addView(pageTools, toolsSpace);
+        } else {
+            LinearLayout.LayoutParams toolsSpace = new LinearLayout.LayoutParams(-2, -2);
+            toolsSpace.setMarginStart(ui.dp(3));
+            navigation.addView(pageTools, toolsSpace);
+        }
         // HushGram's restart bar: off until a change waits on a restart, then one tap target under the list on both pages
         // (placeHeader puts it there). The tools icon and the waiting line lead, and Restart says what a tap does.
         restartRow = ui.row();
@@ -1004,6 +1028,29 @@ public final class SettingsActivity extends Activity {
             if (scrollHeader || oldBottom == oldTop || grew == 0 || scroll == null || !scroll.isShown()) return;
             scroll.scrollBy(0, grew);
         });
+    }
+
+    /** A 48 dp icon button on the tabs' surface, named for TalkBack and for a long press. */
+    private android.widget.ImageButton headerIcon(String tag, String name, android.graphics.drawable.Drawable icon, View.OnClickListener tap) {
+        android.widget.ImageButton button = new android.widget.ImageButton(this);
+        button.setTag(tag);
+        button.setImageDrawable(icon);
+        button.setScaleType(android.widget.ImageView.ScaleType.CENTER);
+        button.setPadding(0, 0, 0, 0);
+        button.setBackground(ui.interactive(ui.surface, 0, 10, ui.heading));
+        button.setContentDescription(name);
+        button.setTooltipText(name);
+        button.setOnClickListener(tap);
+        button.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        return button;
+    }
+
+    /** Scrolls the page showing by nine tenths of what fits, so the rows at the old edge stay on screen to read on from. */
+    private void pageBy(int direction) {
+        ScrollView scroll = "app".equals(page) ? appScroll : controlsScroll;
+        int viewport = scroll.getHeight() - scroll.getPaddingTop() - scroll.getPaddingBottom();
+        if (viewport <= 0) return;
+        scroll.smoothScrollBy(0, direction * viewport * 9 / 10);
     }
 
     /** Shows Undo for [what] until it's tapped, its time runs out, something else takes its place or settings close. */
