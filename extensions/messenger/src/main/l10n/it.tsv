@@ -933,6 +933,10 @@ chat_jump_next	Niente quel giorno, quindi ecco il messaggio successivo
 chat_jump_none	Nessun messaggio da quel giorno in poi
 chat_jump_no_dates	Impossibile leggere le date in questa chat
 chat_jump_no_list	Impossibile trovare i messaggi di questa chat
+chat_jump_unread	Il primo messaggio non letto
+chat_jump_unread_seeking	Cerco il primo messaggio non letto
+chat_jump_unread_found	Ecco il tuo primo messaggio non letto
+chat_jump_unread_none	Nessun messaggio non letto in questa chat
 chat_page_buttons	Pulsanti pagina su e pagina giù
 chat_page_buttons_help	Mette due pulsanti sopra la freccia che spostano la chat di una schermata in su o in giù alla volta, per rileggere una chat lunga senza scorrere di continuo.
 chat_page_up	Pagina su
