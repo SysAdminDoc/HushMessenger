@@ -40,7 +40,8 @@ import android.widget.TextView;
  * The window a shared video link plays in, over the chat it was tapped in (#188).
  *
  * <p>Nothing is scraped or downloaded. The frame loads the platform's own embed page, the one those sites publish for
- * anyone to put on a page, and the platform does the playing. YouTube's embed answers to the messages its frame
+ * anyone to put on a page, and the platform does the playing. A Facebook share link's page is read once first, without
+ * cookies, for the address of the video it stands for (#330). YouTube's embed answers to the messages its frame
  * already listens for, so there the play, pause, replay and title come from the video itself and Hush draws the
  * buttons. The other three embeds carry their own buttons inside the frame, with the title line, the full-screen
  * button and the open-in-the-app button around them.
@@ -89,9 +90,20 @@ final class LinkPlayerSheet {
 
     static volatile Frames frames = WebView::new;
 
+    /** Reads which video a Facebook share link stands for (#330). Tests swap it, since there's no network under them. */
+    interface Lookup {
+        String address(Uri share, String agent);
+    }
+
+    static volatile Lookup lookup = FacebookShare::address;
+
+    /** Where that reading runs, off the main thread since it waits on the network. Tests run it in place. */
+    static volatile java.util.concurrent.Executor lookups = work -> new Thread(work, "HushMessenger link lookup").start();
+
     private final Context context;
     private final Uri link;
-    private final LinkPlayer.Embed embed;
+    /** What the frame shows, which a Facebook share link swaps for its video's own once that's been read (#330). */
+    private LinkPlayer.Embed embed;
     private final SettingsText text;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -164,7 +176,8 @@ final class LinkPlayerSheet {
                 built.dismiss();
                 return false;
             }
-            load(embed.page);
+            if (embed.lookup) lookUp();
+            else load(embed.page);
             poll();
             showButtons();
             return true;
@@ -284,9 +297,23 @@ final class LinkPlayerSheet {
                     + (error == null ? "no reason given" : error.getErrorCode() + " " + error.getDescription()) + ")");
                 loadFailed();
             }
+
+            @Override public void onPageFinished(WebView view, String url) {
+                // Instagram's embed shows the video's first picture and waits for a tap, and a tap there could open the
+                // Instagram app instead (#330). Started from here, it plays in place the way the other three do.
+                if (closed || url == null || !LinkPlayer.INSTAGRAM.equals(embed.platform)) return;
+                if (onEmbedHost(Uri.parse(url))) view.evaluateJavascript(INSTAGRAM_PLAY, null);
+            }
         });
         return web;
     }
+
+    /**
+     * Starts the Instagram embed's video once the page has built it, trying twice a second for ten seconds. A post
+     * that's a photo has none, and this does nothing there. Sound follows the embed's own setting.
+     */
+    static final String INSTAGRAM_PLAY = "(function(){var n=0;function go(){var v=document.querySelector('video');"
+        + "if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});return;}if(++n<20)setTimeout(go,500);}go();})()";
 
     /** Whether [target] is the platform the window is showing, rather than somewhere a tap is taking the viewer. */
     boolean onEmbedHost(Uri target) {
@@ -296,8 +323,8 @@ final class LinkPlayerSheet {
 
     /**
      * Whether a load that failed is the page the window is showing, rather than one of the scripts, pictures, logging
-     * calls and stream pieces it fetches for itself (#246). That's the main frame, or for YouTube and Facebook, whose
-     * page is Hush's own wrapper, the embed frame the wrapper holds.
+     * calls and stream pieces it fetches for itself (#246). That's the main frame, or for YouTube, Facebook and TikTok,
+     * whose page is Hush's own wrapper, the embed frame the wrapper holds.
      */
     boolean isThePage(Uri target, boolean mainFrame) {
         if (mainFrame) return true;
@@ -381,7 +408,8 @@ final class LinkPlayerSheet {
         sizeStage();
         if (embed.ownControls) frame.loadDataWithBaseURL(currentHost(), youtubeDocument(page), "text/html", "utf-8", null);
         else if (embed.framed) {
-            frame.loadDataWithBaseURL(currentHost(), frameDocument(page), "text/html", "utf-8", null);
+            String document = LinkPlayer.TIKTOK.equals(embed.platform) ? tiktokDocument(page) : frameDocument(page);
+            frame.loadDataWithBaseURL(currentHost(), document, "text/html", "utf-8", null);
             watches = 0;
             handler.postDelayed(this::watchFrame, WATCH_MS);
             handler.postDelayed(this::checkVideo, CHECK_MS);
@@ -389,9 +417,56 @@ final class LinkPlayerSheet {
     }
 
     /**
+     * A Facebook share link names its video only on its own page (#330), so that page is read once, off the main
+     * thread, with the frame's own browser name and no cookies (FacebookShare). The window is up meanwhile, with its
+     * buttons, so Open in Facebook works from the start.
+     */
+    private void lookUp() {
+        sizeStage();
+        String agent = null;
+        try {
+            if (frame != null) agent = frame.getSettings().getUserAgentString();
+        } catch (RuntimeException | LinkageError noBrowser) {
+            // Read without the browser's name, Facebook answers with its error page and the link goes to the app.
+        }
+        Uri share = link;
+        String browser = agent;
+        Lookup reader = lookup;
+        lookups.execute(() -> {
+            String address = null;
+            try {
+                address = reader.address(share, browser);
+            } catch (RuntimeException | LinkageError failed) {
+                android.util.Log.w("HushMessenger", LinkPlayer.KEY + ": couldn't read the Facebook share link ("
+                    + failed.getClass().getSimpleName() + ")");
+            }
+            String found = address;
+            handler.post(() -> looked(found));
+        });
+    }
+
+    /**
+     * What the share link's page named. A video goes in the frame. Anything else, a post, a photo or a code Facebook
+     * no longer knows, goes on to the Facebook app the way a frame with no video does.
+     */
+    void looked(String address) {
+        if (closed) return;
+        LinkPlayer.Embed video = LinkPlayer.facebookVideo(address);
+        if (video == null) {
+            android.util.Log.w("HushMessenger", LinkPlayer.KEY
+                + ": Facebook's share link didn't say which video it is, so the link goes to the app");
+            handOff(link);
+            return;
+        }
+        embed = video;
+        load(embed.page);
+    }
+
+    /**
      * Asks the framed embed whether its page came up with no video in it (#269). Facebook answers a video it won't show
      * in a frame, one shared with friends only, taken down or kept off other sites, with a "Video Unavailable" page and
-     * no player at all, so the link goes on to the Facebook app, where the viewer's own account can open it.
+     * no player at all, so the link goes on to the Facebook app, where the viewer's own account can open it. TikTok's
+     * player says so in a message instead (#330), and its link goes on to the TikTok app the same way.
      */
     private void watchFrame() {
         if (closed || frame == null) return;
@@ -477,6 +552,31 @@ final class LinkPlayerSheet {
             + "return v.videoWidth+'x'+v.videoHeight+', '+Math.round(v.currentTime)+' s in, ready '+v.readyState"
             + "+(q?', '+q.totalVideoFrames+' frames, '+q.droppedVideoFrames+' dropped':'');"
             + "}catch(e){return 'not readable';}}</script></body></html>";
+    }
+
+    /**
+     * TikTok's player in a frame on a page of Hush's own (#330). The player tells the page around it how it's doing
+     * with messages marked x-tiktok-player, and only messages from TikTok's own site are read. One saying it can't play
+     * the video (TikTok keeps some videos off other sites, and some are gone) makes hushGone answer yes, so the link
+     * goes on to the TikTok app rather than leaving a dark frame or a "Watch on TikTok" card up. hushVideo gives the
+     * player's last state and error for a problem report. TikTok builds its video late, so a page with no video in it
+     * yet says nothing here.
+     */
+    static String tiktokDocument(String page) {
+        return "<!doctype html><html><head><meta charset='utf-8'>"
+            + "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            + "<style>html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden}"
+            + "iframe{border:0;width:100%;height:100%;display:block}</style></head><body>"
+            + "<iframe id='f' allow='autoplay; encrypted-media; fullscreen' allowfullscreen src='"
+            + TextUtils.htmlEncode(page) + "'></iframe>"
+            + "<script>var hushState='none',hushError=0;"
+            + "window.addEventListener('message',function(e){try{if(e.origin!=='https://www.tiktok.com')return;"
+            + "var d=typeof e.data==='string'?JSON.parse(e.data):e.data;if(!d||d['x-tiktok-player']!==true)return;"
+            + "if(d.type==='onPlayerError'){hushError=(d.value&&d.value.errorCode)||1;}"
+            + "else if(d.type==='onStateChange'){hushState=d.value;}}catch(x){}});"
+            + "function hushGone(){return hushError?true:null;}"
+            + "function hushVideo(){return 'state '+hushState+(hushError?', error '+hushError:'');}"
+            + "</script></body></html>";
     }
 
     /**

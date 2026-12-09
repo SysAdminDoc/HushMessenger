@@ -31,6 +31,9 @@
 - The patches are built with Morphe patcher 2.8.2 now, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.10.2 or newer (or Desktop to 2.6.3) before you add this release.
 - With `Keep photos at full size` or `Keep videos` on, the message log swaps a notification's small preview for the photo or video itself once it's on the phone, in encrypted chats too. Before, an entry could keep the blurry preview for good. Refs #307.
 - A HushMessenger screen or video window left open behind other apps no longer keeps the phone busy. Its shimmering title and the video window's progress checks stop while you can't see them and pick up again when you come back. Refs #320.
+- Facebook videos shared from the Facebook app play in the chat now with `Play video links in the chat` on. Those links carry a share code that Facebook's player turns away as unavailable, so HushMessenger opens the link's page once, without cookies, to find the video it points to. A share link to a post or a photo still opens in Facebook. Refs #330.
+- TikTok links play in TikTok's newer player, which starts by itself. When TikTok won't play a video outside its app, the link opens in TikTok instead of leaving a dark window or a card that says to watch it on TikTok. Refs #330.
+- Instagram videos start playing as soon as the post shows in the video window. Before, the window showed the video's first picture, and a tap on it could take you to Instagram. Refs #330.
 
 ### Checks
 
