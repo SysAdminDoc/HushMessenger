@@ -30,6 +30,7 @@
 - `Show Remove contact` puts Remove contact in the menu you get when you press and hold a chat with one person you aren't friends with. Holding someone in Messenger's contact list doesn't open any menu now, so the switch never had a place to show up and sat on "Waiting for Messenger to use it". Friends, pages and group chats don't get the row. Refs #339, #253.
 - The patches are built with Morphe patcher 2.8.2 now, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.10.2 or newer (or Desktop to 2.6.3) before you add this release.
 - With `Keep photos at full size` or `Keep videos` on, the message log swaps a notification's small preview for the photo or video itself once it's on the phone, in encrypted chats too. Before, an entry could keep the blurry preview for good. Refs #307.
+- A HushMessenger screen or video window left open behind other apps no longer keeps the phone busy. Its shimmering title and the video window's progress checks stop while you can't see them and pick up again when you come back. Refs #320.
 
 ### Checks
 

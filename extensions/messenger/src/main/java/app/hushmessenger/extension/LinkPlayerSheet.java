@@ -82,6 +82,13 @@ final class LinkPlayerSheet {
 
     static volatile Jar cookies = LinkPlayerSheet::clearBrowserState;
 
+    /** Makes the frame. Tests hand in one that counts what it's asked. */
+    interface Frames {
+        WebView make(Context context);
+    }
+
+    static volatile Frames frames = WebView::new;
+
     private final Context context;
     private final Uri link;
     private final LinkPlayer.Embed embed;
@@ -97,6 +104,9 @@ final class LinkPlayerSheet {
     FrameLayout stage;
     /** Whether a fade is waiting to run. Tracked here rather than asked of the handler, which only answers from API 29. */
     boolean fadeWaiting;
+    /** The window's tree the asking waits on while the frame is out of sight, or null while it asks. */
+    private android.view.ViewTreeObserver pollParkedOn;
+    private final android.view.ViewTreeObserver.OnPreDrawListener pollAgain = this::pollWhenSeen;
 
     /** How many times a page has been put in the frame, which stays at one across a full-screen round trip. */
     int loads;
@@ -224,7 +234,7 @@ final class LinkPlayerSheet {
 
     @SuppressWarnings("deprecation")
     private WebView buildFrame() {
-        WebView web = new WebView(context);
+        WebView web = frames.make(context);
         web.setBackgroundColor(Color.BLACK);
         // The frame takes every touch once Hush's buttons have faded, so the frame is where a tap brings them back
         // (#246). YouTube plays only through those buttons, so a tap there is only that. The other three embeds keep
@@ -495,8 +505,28 @@ final class LinkPlayerSheet {
 
     private void poll() {
         if (closed || frame == null || !embed.ownControls) return;
+        if (frame.isAttachedToWindow() && frame.getWindowVisibility() != View.VISIBLE) {
+            // The window went out of sight with Messenger behind other apps: no asking until it draws again (#320).
+            if (pollParkedOn == null) {
+                pollParkedOn = frame.getViewTreeObserver();
+                pollParkedOn.addOnPreDrawListener(pollAgain);
+            }
+            return;
+        }
         frame.evaluateJavascript("hushStatus()", this::onStatus);
         handler.postDelayed(this::poll, POLL_MS);
+    }
+
+    /** Each frame the window draws while the asking waits: it starts again once the frame can be seen. */
+    private boolean pollWhenSeen() {
+        android.view.ViewTreeObserver parked = pollParkedOn;
+        if (parked == null || closed || frame == null) return true;
+        if (frame.getWindowVisibility() == View.VISIBLE) {
+            pollParkedOn = null;
+            if (parked.isAlive()) parked.removeOnPreDrawListener(pollAgain);
+            poll();
+        }
+        return true;
     }
 
     /** The frame's answer: the player's state and the video's title, as the wrapper packs them. */
@@ -676,6 +706,9 @@ final class LinkPlayerSheet {
         closed = true;
         fadeWaiting = false;
         handler.removeCallbacksAndMessages(null);
+        android.view.ViewTreeObserver parked = pollParkedOn;
+        pollParkedOn = null;
+        if (parked != null && parked.isAlive()) parked.removeOnPreDrawListener(pollAgain);
         if (frame != null) {
             try {
                 frame.stopLoading();

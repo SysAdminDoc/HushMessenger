@@ -213,6 +213,58 @@ public class LinkPlayerTest {
         return sheet;
     }
 
+    /** A frame that counts how often it's asked where the video is, in a window the test can send out of sight. */
+    static final class CountedFrame extends android.webkit.WebView {
+        int asked;
+        int window = View.VISIBLE;
+
+        CountedFrame(Context context) {
+            super(context);
+        }
+
+        @Override public void evaluateJavascript(String script, android.webkit.ValueCallback<String> answer) {
+            if ("hushStatus()".equals(script)) asked++;
+            super.evaluateJavascript(script, answer);
+        }
+
+        /** The window state a phone reports, set by the test: a test's dialog window isn't put on a screen. */
+        @Override public int getWindowVisibility() {
+            return window;
+        }
+
+        int realWindow() {
+            return super.getWindowVisibility();
+        }
+    }
+
+    /** Left open behind other apps, the window stops asking the frame twice a second (#320). */
+    @Test public void aWindowOutOfSightStopsAskingWhereTheVideoIsUntilItsBack() {
+        LinkPlayerSheet.frames = CountedFrame::new;
+        try {
+            LinkPlayerSheet sheet = open("https://youtu.be/dQw4w9WgXcQ");
+            CountedFrame frame = (CountedFrame) sheet.frame;
+            idleMs(LinkPlayerSheet.POLL_MS * 4);
+            assertTrue("it asks while it shows: " + frame.asked + " (shown " + frame.isShown() + ", test window "
+                + frame.realWindow() + ")", frame.asked >= 3);
+            frame.window = View.GONE;
+            idleMs(LinkPlayerSheet.POLL_MS);
+            frame.asked = 0;
+            idleMs(LinkPlayerSheet.POLL_MS * 20);
+            assertEquals("out of sight it asks nothing", 0, frame.asked);
+            frame.window = View.VISIBLE;
+            // Android lays the window out again as it comes back, and that pass draws.
+            frame.requestLayout();
+            idleMs(LinkPlayerSheet.POLL_MS * 2);
+            assertTrue("it asks again once the window is back", frame.asked > 0);
+            sheet.close();
+            frame.asked = 0;
+            idleMs(LinkPlayerSheet.POLL_MS * 4);
+            assertEquals(0, frame.asked);
+        } finally {
+            LinkPlayerSheet.frames = android.webkit.WebView::new;
+        }
+    }
+
     @Test public void theJarIsEmptiedWhenTheWindowOpensAndAgainWhenItCloses() {
         LinkPlayerSheet sheet = open("https://youtu.be/dQw4w9WgXcQ");
         assertTrue("#191: Invisible buttons lists its buttons with HushMessenger's own", InvisibleButtons.isOwn(sheet.root));
