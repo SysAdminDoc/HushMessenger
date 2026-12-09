@@ -997,7 +997,7 @@ profile_menu_items.title	隱藏個人檔案選單項目
 profile_menu_items.description	從點按聊天室中訊息旁的大頭貼所顯示的選單裡，隱藏你選擇的項目。先點按任一大頭貼一次，該選單的項目就會顯示在這個開關下方供你選擇。
 # context: remove_contact, the Chat menu switch that adds Remove contact to the menu you get by holding a person who isn't a friend
 remove_contact.title	顯示「移除聯絡人」
-remove_contact.description	對不是你朋友的人，在「聯絡人」分頁、你的聯絡人清單或搜尋中長按某人時出現的選單裡，重新加入「移除聯絡人」。這會把對方從你的 Messenger 聯絡人中移除，但不會封鎖對方。
+remove_contact.description	對不是你朋友的人，在長按與單一對象的聊天，或搜尋結果、聊天列表上方那排人物中的某人時出現的選單裡，重新加入「移除聯絡人」。這會把對方從你的 Messenger 聯絡人中移除，但不會封鎖對方。
 # context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
 hide_customize.title	隱藏「自訂」
 hide_customize.description	從點按聊天室名稱後開啟的詳細資料頁面移除「自訂」按鈕，群組聊天室和一對一聊天室都適用。

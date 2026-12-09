@@ -997,7 +997,7 @@ profile_menu_items.title	Скрыть пункты меню профиля
 profile_menu_items.description	Скрывает выбранные вами пункты меню, которое появляется, когда вы нажимаете на фото человека рядом с его сообщением в чате. Нажмите на одно фото один раз, и пункты этого меню появятся под этим переключателем, чтобы вы могли их выбрать.
 # context: remove_contact, the Chat menu switch that adds Remove contact to the menu you get by holding a person who isn't a friend
 remove_contact.title	Показывать «Удалить контакт»
-remove_contact.description	Возвращает пункт «Удалить контакт» в меню, которое появляется, когда вы нажимаете и удерживаете человека на вкладке «Люди», в контактах или в поиске, для тех, кто не у вас в друзьях. Он убирает человека из ваших контактов Messenger, не блокируя его.
+remove_contact.description	Возвращает пункт «Удалить контакт» в меню, которое появляется, когда вы нажимаете и удерживаете чат с одним человеком или человека в поиске или в ряду людей над чатами, для тех, кто не у вас в друзьях. Он убирает человека из ваших контактов Messenger, не блокируя его.
 # context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
 hide_customize.title	Скрыть «Настроить»
 hide_customize.description	Убирает кнопку «Настроить» со страницы сведений, которая открывается при нажатии на название чата, в групповых чатах и в чатах с одним человеком.

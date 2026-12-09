@@ -997,7 +997,7 @@ profile_menu_items.title	Скриване на редове от менюто н
 profile_menu_items.description	Скрива избраните от вас елементи от менюто, което се отваря, когато докоснете нечия снимка до съобщението на човека в чат. Докоснете веднъж една снимка и елементите на това меню ще се появят под този превключвател, за да ги изберете.
 # context: remove_contact, the Chat menu switch that adds Remove contact to the menu you get by holding a person who isn't a friend
 remove_contact.title	Показване на „Премахване на контакта“
-remove_contact.description	Връща „Премахване на контакта“ в менюто, което се отваря, когато задържите някого в Хора, в контактите си или в търсенето, за хора, с които не сте приятели. Премахва ги от контактите ви в Messenger, без да ги блокира.
+remove_contact.description	Връща „Премахване на контакта“ в менюто, което се отваря, когато задържите чат с един човек или някого в търсенето или в реда с хора над чатовете ви, за хора, с които не сте приятели. Премахва ги от контактите ви в Messenger, без да ги блокира.
 # context: hide_customize, the Chat menu switch that hides the Customize button on the details page a tap on a chat's name opens. Use Messenger's own label for that button.
 hide_customize.title	Скриване на „Персонализиране“
 hide_customize.description	Премахва бутона „Персонализиране“ от страницата с подробности, която отваряте с докосване на името на чата, в групови чатове и в чатове с един човек.
