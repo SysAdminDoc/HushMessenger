@@ -1602,6 +1602,18 @@ public final class Settings {
         }
     }
 
+    /**
+     * A chat's voice bubble, just built from its message's id, the time it was sent and the clip's address (#239). An
+     * encrypted chat's notification names a voice message by its words alone, so this is where the log finds its file.
+     */
+    public static void encryptedVoiceBubble(Object bubble) {
+        try {
+            if (wouldUse(MessageLog.KEY)) MessageLogAttachment.voiceBubble(bubble);
+        } catch (Throwable unreadable) {
+            hookFailedPrivately(MessageLog.KEY, "Can't read a voice message's clip", unreadable);
+        }
+    }
+
     static MessageLogAttachment.Found takeIncomingMessageMedia() {
         MessageLogAttachment.Found found = INCOMING_MEDIA.get();
         INCOMING_MEDIA.remove();

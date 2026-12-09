@@ -749,6 +749,28 @@ final class MessageLogAttachment {
                 }
             }
             if (found == null) {
+                Looked near = null;
+                long nearest = NO_GAP;
+                long second = NO_GAP;
+                for (Looked held : VOICES) {
+                    long distance = gap(TIMES.get(id), held.times);
+                    if (distance <= nearest) {
+                        second = nearest;
+                        nearest = distance;
+                        near = held;
+                    } else if (distance < second) {
+                        second = distance;
+                    }
+                }
+                // The same rule voiceBubble pairs by: the one bubble in reach, or one sent at the very same moment.
+                if (near != null && nearest <= PAIR_WITHIN_MS && (nearest == 0 || second > PAIR_WITHIN_MS)) {
+                    VOICES.remove(near);
+                    PAIRED.add(near.words);
+                    found = near.found;
+                    apart = nearest;
+                }
+            }
+            if (found == null) {
                 WAITING.remove(id);
                 WAITING.put(id, thread);
             } else {
@@ -761,18 +783,276 @@ final class MessageLogAttachment {
         keep(thread, id, found);
     }
 
-    /** Takes the newest held lookup whose row names [id], or null when none does. */
+    /** Takes the newest held lookup or voice clip whose row or message names [id], or null when none does. */
     static Found takeLookedUp(String id) {
         synchronized (LOOKED) {
-            for (java.util.Iterator<Looked> newest = LOOKED.descendingIterator(); newest.hasNext(); ) {
-                Looked held = newest.next();
-                if (!held.words.contains(id)) continue;
-                newest.remove();
-                PAIRED.add(held.words);
-                return held.found;
+            for (java.util.ArrayDeque<Looked> held : java.util.Arrays.asList(LOOKED, VOICES)) {
+                for (java.util.Iterator<Looked> newest = held.descendingIterator(); newest.hasNext(); ) {
+                    Looked each = newest.next();
+                    if (!each.words.contains(id)) continue;
+                    newest.remove();
+                    PAIRED.add(each.words);
+                    return each.found;
+                }
             }
             return null;
         }
+    }
+
+    /**
+     * Voice clips whose message isn't logged yet, oldest first, at most {@link #MAX_HELD}. Kept apart from
+     * {@link #LOOKED}, since opening a chat builds every voice bubble it shows and those would push out the lookups.
+     * Guarded by LOOKED.
+     */
+    private static final java.util.ArrayDeque<Looked> VOICES = new java.util.ArrayDeque<>();
+    /** Voice bubbles already looked for in the saved log, so a chat shown again doesn't read the log again. */
+    private static final java.util.Set<java.util.Set<String>> SEARCHED = Collections.newSetFromMap(
+        new LinkedHashMap<java.util.Set<String>, Boolean>() {
+            @Override protected boolean removeEldestEntry(Map.Entry<java.util.Set<String>, Boolean> eldest) {
+                return size() > 4 * MAX_HELD;
+            }
+        });
+    /** Voice bubbles waiting for the one read of the saved log that looks for all of them. Guarded by LOOKED. */
+    private static final List<Looked> TO_SEARCH = new ArrayList<>();
+    /** The kinds of address a voice bubble held that the log doesn't read, each said once. */
+    private static final java.util.Set<String> UNREAD_SCHEMES = Collections.synchronizedSet(new java.util.HashSet<>());
+    private static final Map<Class<?>, Field> CLIP_FIELDS = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<Class<?>, java.lang.reflect.Method> ID_GETTERS = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Field NO_FIELD;
+    private static final java.lang.reflect.Method NO_GETTER;
+    static {
+        try {
+            NO_FIELD = Looked.class.getDeclaredField("found");
+            NO_GETTER = Object.class.getMethod("hashCode");
+        } catch (ReflectiveOperationException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+    }
+
+    /**
+     * #239: an encrypted chat's voice message comes through the notification as words alone ("Sent a voice message"),
+     * and nothing Messenger does with it after that hands over its clip. The chat's voice [bubble] does: each time the
+     * chat shows the message, Messenger builds the bubble's model from the message's id, the time it was sent and the
+     * clip's in-app address. The clip goes with the logged message that has that id, or failing that the one waiting
+     * message sent within {@link #PAIR_WITHIN_MS} of it, now or once it's logged. A bubble whose message was logged
+     * before Messenger last started is looked for in the saved log, by its id alone.
+     */
+    static void voiceBubble(Object bubble) {
+        if (bubble == null || !kept(AUDIO)) return;
+        Object clip = clipOf(bubble);
+        if (clip == null) return;
+        String at = clip.toString();
+        Found found;
+        if (at.startsWith("https://")) {
+            found = new Found(new String[] {at}, AUDIO, true);
+        } else if (inApp(at)) {
+            // Read from inside the app, where the file itself says it's a clip.
+            found = new Found(inAppAddresses(at), null, true);
+        } else {
+            // Only its kind, since the address itself can hold the keys to the file, and once, since every bubble shown
+            // with one would say it again.
+            String scheme = String.valueOf(Uri.parse(at).getScheme());
+            if (UNREAD_SCHEMES.add(scheme)) {
+                android.util.Log.i("HushMessenger", "message_log: a voice bubble's clip is at a " + scheme
+                    + " address the log doesn't read");
+            }
+            return;
+        }
+        java.util.Set<String> words = bubbleWords(bubble);
+        if (words.isEmpty()) return;
+        long[] times = timesOf(bubble);
+        String thread = null;
+        String id = null;
+        long apart = NO_GAP;
+        long nearest = NO_GAP;
+        boolean first;
+        boolean search;
+        synchronized (LOOKED) {
+            // Messenger builds a bubble again each time its chat is shown, and the first time already paired it.
+            if (PAIRED.contains(words)) return;
+            for (String word : words) {
+                thread = WAITING.remove(word);
+                if (thread != null) {
+                    id = word;
+                    break;
+                }
+            }
+            if (id == null) {
+                long second = NO_GAP;
+                for (Map.Entry<String, String> waiting : WAITING.entrySet()) {
+                    long distance = gap(TIMES.get(waiting.getKey()), times);
+                    if (distance < nearest) {
+                        second = nearest;
+                        nearest = distance;
+                        id = waiting.getKey();
+                    } else if (distance < second) {
+                        second = distance;
+                    }
+                }
+                // A bubble pairs by time only with the one waiting message in reach, or one sent at the very same moment:
+                // a voice message and a text sent a second apart are both within reach of either's bubble.
+                if (nearest <= PAIR_WITHIN_MS && (nearest == 0 || second > PAIR_WITHIN_MS)) {
+                    thread = WAITING.remove(id);
+                    apart = nearest;
+                } else {
+                    id = null;
+                }
+            }
+            if (id == null) {
+                VOICES.removeIf(held -> held.words.equals(words));
+                if (VOICES.size() >= MAX_HELD) VOICES.removeFirst();
+                Looked held = new Looked(words, times, found);
+                VOICES.addLast(held);
+                first = SEARCHED.add(words);
+                if (first) TO_SEARCH.add(held);
+                search = first && TO_SEARCH.size() == 1;
+            } else {
+                first = false;
+                search = false;
+                TIMES.remove(id);
+                PAIRED.add(words);
+            }
+        }
+        if (id == null) {
+            if (first) {
+                StringBuilder shapes = new StringBuilder();
+                for (String word : words) {
+                    if (shapes.length() > 0) shapes.append(", ");
+                    shapes.append(wordShape(word));
+                }
+                // Only the shapes of its texts and how far apart the times are, never a value.
+                android.util.Log.i("HushMessenger", "message_log: a voice bubble has no logged message waiting for it, "
+                    + "held (it names " + shapes + "; " + (nearest == NO_GAP ? "no waiting message has a time to compare"
+                    : "the nearest waiting message is " + nearest + " ms off") + ")");
+            }
+            if (search) searchLogSoon();
+            return;
+        }
+        android.util.Log.i("HushMessenger", "message_log: a voice bubble's clip goes with its logged message"
+            + (apart == NO_GAP ? " (by its id)" : " (paired by its time, " + apart + " ms apart)"));
+        keep(thread, id, found);
+    }
+
+    /**
+     * One read of the saved log, off the thread that builds the chat, for every voice bubble held since the last one. A
+     * bubble whose id names a saved message with nothing kept for it yet is kept with it; the rest stay held.
+     */
+    private static void searchLogSoon() {
+        try {
+            fetchOn.execute(MessageLogAttachment::searchLog);
+        } catch (RuntimeException rejected) {
+            synchronized (LOOKED) {
+                for (Looked held : TO_SEARCH) SEARCHED.remove(held.words);
+                TO_SEARCH.clear();
+            }
+            Settings.hookFailedPrivately(MessageLog.KEY, "Can't look a voice message up in the log", rejected);
+        }
+    }
+
+    private static void searchLog() {
+        List<Looked> wanted;
+        synchronized (LOOKED) {
+            wanted = new ArrayList<>(TO_SEARCH);
+            TO_SEARCH.clear();
+        }
+        if (wanted.isEmpty()) return;
+        List<MessageLog.Entry> saved = MessageLog.entries();
+        int found = 0;
+        for (Looked held : wanted) {
+            MessageLog.Entry match = null;
+            // Newest first, the way the log lists them.
+            for (MessageLog.Entry entry : saved) {
+                if (entry.id != null && !entry.id.isEmpty() && held.words.contains(entry.id)) {
+                    match = entry;
+                    break;
+                }
+            }
+            if (match == null || (match.media != null && !match.media.isEmpty())) continue;
+            synchronized (LOOKED) {
+                // Opening a chat builds its bubbles more than once, and each build is held in place of the one before,
+                // so the bubble held now is the one with these words, not always the one this read was set up for.
+                if (PAIRED.contains(held.words) || !VOICES.removeIf(each -> each.words.equals(held.words))) continue;
+                PAIRED.add(held.words);
+            }
+            found++;
+            keepNow(match.thread, match.id, held.found);
+        }
+        android.util.Log.i("HushMessenger", "message_log: " + wanted.size() + " voice bubble"
+            + (wanted.size() == 1 ? "" : "s") + " looked for in the saved log, " + found + " kept with " + (found == 1 ? "its" : "their")
+            + " message" + (found == 1 ? "" : "s"));
+    }
+
+    /** The clip's address on [bubble]: the one Uri field of the nearest class in its chain that has exactly one. */
+    private static Object clipOf(Object bubble) {
+        Class<?> type = bubble.getClass();
+        Field field = CLIP_FIELDS.get(type);
+        if (field == null) {
+            field = NO_FIELD;
+            for (Class<?> each = type; each != null && each != Object.class && field == NO_FIELD; each = each.getSuperclass()) {
+                Field only = null;
+                int count = 0;
+                for (Field candidate : each.getDeclaredFields()) {
+                    if (!URI.equals(candidate.getType().getName()) || java.lang.reflect.Modifier.isStatic(candidate.getModifiers())) continue;
+                    only = candidate;
+                    count++;
+                }
+                if (count > 1) break;
+                if (count == 1) {
+                    try {
+                        only.setAccessible(true);
+                        field = only;
+                    } catch (RuntimeException sealed) {
+                        break;
+                    }
+                }
+            }
+            CLIP_FIELDS.put(type, field);
+        }
+        if (field == NO_FIELD) return null;
+        try {
+            return field.get(bubble);
+        } catch (IllegalAccessException sealed) {
+            return null;
+        }
+    }
+
+    /** What names [bubble]'s message: its getId() and every other text on it, its superclasses' included. */
+    private static java.util.Set<String> bubbleWords(Object bubble) {
+        java.util.Set<String> words = new java.util.LinkedHashSet<>();
+        Class<?> type = bubble.getClass();
+        java.lang.reflect.Method getter = ID_GETTERS.get(type);
+        if (getter == null) {
+            getter = NO_GETTER;
+            try {
+                java.lang.reflect.Method named = type.getMethod("getId");
+                if (named.getReturnType() == String.class) {
+                    named.setAccessible(true);
+                    getter = named;
+                }
+            } catch (NoSuchMethodException | RuntimeException none) {
+                // Its other texts still name it.
+            }
+            ID_GETTERS.put(type, getter);
+        }
+        if (getter != NO_GETTER) {
+            try {
+                Object id = getter.invoke(bubble);
+                if (id instanceof String && !((String) id).isEmpty()) words.add((String) id);
+            } catch (ReflectiveOperationException | RuntimeException unread) {
+                // Its other texts still name it.
+            }
+        }
+        try {
+            for (Class<?> each = type; each != null && each != Object.class; each = each.getSuperclass()) {
+                for (Field field : textFields(each)) {
+                    Object value = field.get(bubble);
+                    if (value instanceof String && !((String) value).isEmpty()) words.add((String) value);
+                }
+            }
+        } catch (IllegalAccessException sealed) {
+            // What getId() said is still its id.
+        }
+        return words;
     }
 
     /** Every text [row] holds. Only its fields' values are read, in the order its class declares them. */
@@ -793,12 +1073,16 @@ final class MessageLogAttachment {
     static void forgetHeld() {
         HELD.clear();
         CLIP.remove();
+        UNREAD_SCHEMES.clear();
         TRYING_AGAIN.clear();
         IN_APP_MISS.remove();
         IN_APP_PREVIEW.remove();
         FULL.clear();
         synchronized (LOOKED) {
             LOOKED.clear();
+            VOICES.clear();
+            TO_SEARCH.clear();
+            SEARCHED.clear();
             WAITING.clear();
             TIMES.clear();
             PAIRED.clear();
@@ -945,7 +1229,7 @@ final class MessageLogAttachment {
             }
             // A looked-up message logged twice is handed its address twice, and a file kept the first time is its file.
             if (found.lookedUp && found.standIn == null) {
-                for (String kind : new String[] {PHOTO, VIDEO}) {
+                for (String kind : new String[] {PHOTO, VIDEO, AUDIO}) {
                     if (!kept(kind)) continue;
                     String name = name(thread, id, kind);
                     if (!keptFull(context, name)) continue;
