@@ -89,7 +89,7 @@ public class SettingsCardsTest {
     private static void checkSection(View root, SettingsUi ui, String id) {
         LinearLayout body = card(root, id);
         GradientDrawable shape = (GradientDrawable) body.getBackground();
-        assertEquals(id, 10f, shape.getCornerRadius(), 0f);
+        assertEquals(id, 14f, shape.getCornerRadius(), 0f);
         assertEquals(id, ui.card, shape.getColor().getDefaultColor());
         assertEquals(id + " starts 18 dp in", 18, left(body));
         assertEquals(id + " ends 18 dp in", WIDTH - 18, left(body) + body.getWidth());
@@ -105,8 +105,8 @@ public class SettingsCardsTest {
         assertFalse(id + ": an open section wears no outline", header.isActivated());
     }
 
-    /** Pixel reads run at 2 px a dp: at mdpi Skia draws a 1 px stroke as a faint hairline, which no phone shows. */
-    @Test @Config(qualifiers = "w411dp-h914dp-xhdpi") public void cardEdgesAreTheOutlineDrawnForReal() {
+    /** HushGram's grouped cards: the raised fill reaches the card's edge, with no outline drawn round it. */
+    @Test @Config(qualifiers = "w411dp-h914dp-xhdpi") public void cardEdgesAreTheRaisedFillWithNoOutline() {
         for (boolean light : new boolean[] {false, true}) {
             Settings.preferences.edit().clear().putBoolean("light", light).commit();
             try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
@@ -117,12 +117,8 @@ public class SettingsCardsTest {
                 Bitmap pixels = draw(body);
                 try {
                     int y = first.getTop() + first.getHeight() / 2, end = pixels.getWidth() - 1;
-                    assertEquals("1 dp outline at the start", ui.line, pixels.getPixel(0, y));
-                    assertEquals(ui.line, pixels.getPixel(1, y));
-                    assertEquals("1 dp outline at the end", ui.line, pixels.getPixel(end, y));
-                    assertEquals(ui.line, pixels.getPixel(end - 1, y));
-                    assertNotEquals("and only 1 dp", ui.line, pixels.getPixel(2, y));
-                    assertNotEquals("and only 1 dp", ui.line, pixels.getPixel(end - 2, y));
+                    assertNotEquals("no outline at the start", ui.line, pixels.getPixel(0, y));
+                    assertNotEquals("no outline at the end", ui.line, pixels.getPixel(end, y));
                 } finally { pixels.recycle(); }
             }
         }

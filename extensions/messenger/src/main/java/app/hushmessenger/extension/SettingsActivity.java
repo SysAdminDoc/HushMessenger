@@ -1283,7 +1283,7 @@ public final class SettingsActivity extends Activity {
                 // Inside the section's 1 dp outline, with HushGram's 4 dp more above the first row and below the last.
                 groupBody.setPadding(ui.dp(1), ui.dp(4), ui.dp(1), ui.dp(4));
                 // Lines only between shown controls: none above the first, none over the card's own border under the last.
-                android.graphics.drawable.GradientDrawable divider = ui.shape(ui.line, 0, 0);
+                android.graphics.drawable.GradientDrawable divider = ui.shape(ui.divider, 0, 0);
                 divider.setSize(1, ui.dp(1));
                 groupBody.setDividerDrawable(divider);
                 groupBody.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
@@ -1692,9 +1692,9 @@ public final class SettingsActivity extends Activity {
         titleLine.setTag("title_line_" + key);
         LinearLayout.LayoutParams titleSpace = new LinearLayout.LayoutParams(-1, -2);
         // A margin, since relative padding set before the row is attached stays on the right in a mirrored layout.
-        if (overlay) titleSpace.setMarginEnd(ui.dp(60));
+        if (overlay) titleSpace.setMarginEnd(ui.dp(SettingsUi.TRACK_WIDTH_DP + 12));
         // As tall as the switch track beside it, so the description starts under the track.
-        if (overlay) titleLine.setMinimumHeight(ui.dp(24));
+        if (overlay) titleLine.setMinimumHeight(ui.dp(SettingsUi.TRACK_HEIGHT_DP));
         // HushGram's row type: a 16 sp medium title over a 13 sp summary, both wrapping, an unusable row's dimmed.
         TextView titleView = ui.text(text.display(title), 16, ui.text, true);
         titleView.setLineSpacing(0, 1);
@@ -1739,9 +1739,9 @@ public final class SettingsActivity extends Activity {
         row.addView(labels, labelSpace);
         Switch control = ui.toggle(key, text.display(title), text.display((fresh ? text.format("new_setting") + ". " : "")
             + (EXPERIMENTAL.contains(key) ? text.format("experimental") + ". " : "") + description), Settings.preferences.getBoolean(key, false));
-        LinearLayout.LayoutParams switchParams = new LinearLayout.LayoutParams(ui.dp(48), -2);
+        LinearLayout.LayoutParams switchParams = new LinearLayout.LayoutParams(ui.dp(SettingsUi.TRACK_WIDTH_DP), -2);
         // Normal-size App descriptions span the panel. Large text reserves a separate switch column.
-        switchParams.setMarginStart(ui.dp(overlay ? -48 : 12));
+        switchParams.setMarginStart(ui.dp(overlay ? -SettingsUi.TRACK_WIDTH_DP : 12));
         if (overlay) {
             row.setGravity(Gravity.TOP);
             control.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);

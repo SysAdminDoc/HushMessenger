@@ -144,7 +144,7 @@ public class SettingsReliabilityTest {
                     ViewGroup row = (ViewGroup) choice.getParent();
                     ViewGroup labels = (ViewGroup) row.getChildAt(0);
                     TextView description = (TextView) labels.getChildAt(1);
-                    assertEquals(key + " uses the normal-size overlay", -48, ((ViewGroup.MarginLayoutParams) choice.getLayoutParams()).getMarginStart());
+                    assertEquals(key + " uses the normal-size overlay", -SettingsUi.TRACK_WIDTH_DP, ((ViewGroup.MarginLayoutParams) choice.getLayoutParams()).getMarginStart());
                     assertEquals(locale + " row direction", locale.endsWith("ldrtl") ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR,
                         row.getLayoutDirection());
                     // Drawing is what gives the track its bounds inside the switch.
@@ -350,8 +350,7 @@ public class SettingsReliabilityTest {
             Switch unavailable = root.findViewWithTag("bubbles");
             SettingsUi palette = new SettingsUi(screen.get(), false);
             assertEquals(1f, unavailable.getAlpha(), 0f);
-            android.graphics.drawable.GradientDrawable track = (android.graphics.drawable.GradientDrawable) unavailable.getTrackDrawable().getCurrent();
-            assertEquals(palette.track, track.getColor().getDefaultColor());
+            assertEquals(palette.track, unavailable.getTrackTintList().getColorForState(unavailable.getDrawableState(), 0));
             assertTrue(Settings.preferences.getBoolean("bubbles", false));
             assertFalse(Settings.enableBubbles());
             assertEquals("0 controls enabled", ((TextView) root.findViewWithTag("enabled_count")).getText().toString());
