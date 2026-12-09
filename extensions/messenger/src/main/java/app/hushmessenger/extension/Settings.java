@@ -2001,6 +2001,22 @@ public final class Settings {
         }
     }
 
+    /**
+     * Hide read receipts: the chat's reaction bar calls this first with its sender. Most reactions leave through the
+     * Mailbox SDK and never reach the mutation sender [reactionSent] sits in (#287), so the chat comes from the sender,
+     * and the Seen held back for it goes out. When the mutation sender sees the same reaction, nothing is left to send.
+     */
+    public static void reactionSentBy(Object sender) {
+        if (sender == null || MarkReadButton.replaying() || !enabled("hide_read_receipts")) return;
+        try {
+            Object thread = MarkReadButton.threadOf(sender);
+            if (thread == null) throw new IllegalStateException("No chat in " + sender.getClass().getName());
+            MarkReadButton.reacted(thread);
+        } catch (Throwable error) {
+            hookFailed("hide_read_receipts", "Can't send Seen for the chat you reacted in", error);
+        }
+    }
+
     /** Hide Delivered, the sub-option under Hide read receipts. */
     static final String HIDE_DELIVERED = "hide_delivered";
 
