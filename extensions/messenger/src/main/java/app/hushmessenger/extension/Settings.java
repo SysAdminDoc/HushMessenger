@@ -371,7 +371,7 @@ public final class Settings {
         }
     }
 
-    private static boolean heldBottomTab(String key) {
+    static boolean heldBottomTab(String key) {
         // putIfAbsent keeps whichever answer landed first, so two first askers can't get different answers. wouldUse runs
         // outside the map's lock because it can reach HostScreens.initializeLate, which takes a lock of its own.
         Boolean held = bottomTabs.get(key);
@@ -805,7 +805,8 @@ public final class Settings {
         }
         Boolean held = "meta_ai".equals(key) ? metaAiTab : "emoji_drawer".equals(key) ? oldEmojiDrawer
             : SEARCH_BAR.equals(key) ? keptSearchBar : LANDSCAPE.equals(key) ? landscape : OwnFont.KEY.equals(key) ? customFont
-            : FLOATING_TAB_BAR.equals(key) ? floatingBar : TAB_BAR_SCROLL_AWAY.equals(key) ? scrollAwayBar : bottomTabs.get(key);
+            : FLOATING_TAB_BAR.equals(key) ? floatingBar : TAB_BAR_SCROLL_AWAY.equals(key) ? scrollAwayBar
+            : BOTTOM_TABS.contains(key) ? bottomTabs.get(key) : PluginGate.held.get(key);
         return held == null || held == wouldUse(key) ? null : held;
     }
 
