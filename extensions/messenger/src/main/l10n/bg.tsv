@@ -169,6 +169,7 @@ call_captions_shown	Език на надписите: %1$s
 call_captions_shown_title	Език на надписите
 call_captions_shown_hint	Надписите се превеждат на телефона на този език. Списъкът е това, което телефонът ви съобщава, че може, а последният ред отваря всички други езици, които знае.
 call_captions_phone_language	Езикът на телефона (%1$s)
+call_captions_detect	Разпознаване на езика
 call_captions_untranslated_choice	Както се говори, без превод
 call_captions_loading	Проверка какво има телефонът ви
 call_captions_download	%1$s (първо се изтегля)

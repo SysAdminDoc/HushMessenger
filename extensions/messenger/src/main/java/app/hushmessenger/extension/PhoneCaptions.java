@@ -8,6 +8,7 @@ import android.content.pm.ResolveInfo;
 import android.icu.util.ULocale;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.Handler;
@@ -439,6 +440,33 @@ final class PhoneCaptions implements CallCaptions.Parts {
             .putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE);
     }
 
+    /**
+     * Has the recognizer tell which of [languages] they speak and switch to it (#311), all of them ones it has on the
+     * phone. Balanced waits for a sure answer without holding captions up for long.
+     */
+    @TargetApi(34)
+    static Intent detect(Intent session, List<String> languages) {
+        ArrayList<String> allowed = new ArrayList<>(languages);
+        return session.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true)
+            .putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES, allowed)
+            .putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH, RecognizerIntent.LANGUAGE_SWITCH_BALANCED)
+            .putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES, allowed);
+    }
+
+    /**
+     * The language the recognizer switched to, as the list has it, or null when it didn't switch. Detecting alone
+     * doesn't change what it writes, so only a switch moves the captions' language.
+     */
+    @TargetApi(34)
+    static String switchedTo(Bundle results, List<String> languages) {
+        if (results.getInt(SpeechRecognizer.LANGUAGE_SWITCH_RESULT, SpeechRecognizer.LANGUAGE_SWITCH_RESULT_NOT_ATTEMPTED)
+                != SpeechRecognizer.LANGUAGE_SWITCH_RESULT_SUCCEEDED) return null;
+        String detected = results.getString(SpeechRecognizer.DETECTED_LANGUAGE);
+        if (detected == null || detected.isEmpty()) return null;
+        String listed = matching(languages, detected);
+        return listed != null ? listed : detected;
+    }
+
     private static TranslationSpec spec(String language) {
         return new TranslationSpec(ULocale.forLanguageTag(language), TranslationSpec.DATA_FORMAT_TEXT);
     }
@@ -472,7 +500,7 @@ final class PhoneCaptions implements CallCaptions.Parts {
         private SpeechRecognizer recognizer;
         /** The recognizer app saved for this language (#244), or null for the phone's default on-device one. */
         private ComponentName service;
-        /** The language as the recognizer knows it. */
+        /** The language as the recognizer knows it, which moves with the language it detects (#311). */
         private String tag;
         /** This session's read end, ours until the recognizer has its own copy. */
         private ParcelFileDescriptor reading;
@@ -551,6 +579,7 @@ final class PhoneCaptions implements CallCaptions.Parts {
             reading = pipe[0];
             feed.into(new PipeSink(pipe[1]));
             Intent intent = callSession(tag, pipe[0]);
+            if (service == null && Build.VERSION.SDK_INT >= 34 && CallCaptions.detecting()) detect(intent, CallCaptions.detectLanguages());
             try {
                 recognizer.startListening(intent);
             } catch (RuntimeException error) {
@@ -653,6 +682,18 @@ final class PhoneCaptions implements CallCaptions.Parts {
         }
 
         @Override public void onEvent(int type, Bundle params) {}
+
+        /**
+         * Android 14 and newer, with Detect the language on (#311). Once the recognizer has switched to the language it
+         * heard, captions are translated from that one, and the next session starts in it.
+         */
+        @Override public void onLanguageDetection(Bundle results) {
+            if (ended || results == null || Build.VERSION.SDK_INT < 34) return;
+            String switched = switchedTo(results, CallCaptions.detectLanguages());
+            if (switched == null || switched.equalsIgnoreCase(tag)) return;
+            tag = switched;
+            CallCaptions.spokenIn(switched);
+        }
 
         private static String first(Bundle results) {
             List<String> heard = results == null ? null : results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);

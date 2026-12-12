@@ -169,6 +169,7 @@ call_captions_shown	Mostra i sottotitoli in: %1$s
 call_captions_shown_title	Mostra i sottotitoli in
 call_captions_shown_hint	I sottotitoli vengono tradotti sul telefono in questa lingua. L'elenco è quello che il telefono dice di saper fare, e l'ultima riga apre tutte le altre lingue che conosce.
 call_captions_phone_language	Lingua del telefono (%1$s)
+call_captions_detect	Rileva la lingua
 call_captions_untranslated_choice	Lingua originale, senza traduzione
 call_captions_loading	Controllo cosa ha il tuo telefono
 call_captions_download	%1$s (da scaricare prima)

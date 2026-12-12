@@ -11,6 +11,7 @@ import android.media.AudioFormat;
 import android.os.Bundle;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
+import android.speech.RecognitionListener;
 import android.speech.RecognitionService;
 import android.speech.RecognitionSupport;
 import android.speech.RecognizerIntent;
@@ -452,6 +453,36 @@ public class PhoneCaptionsTest {
         assertEquals("The saved app turned it down after all", text.get("call_captions_unavailable"), shown());
         assertTrue(other.isDestroyed());
         assertNull("so the next call asks again", Settings.preferences.getString(PhoneCaptions.RECOGNIZER, null));
+    }
+
+    /** #311: with Detect the language, the recognizer tells which of the phone's languages it hears and switches. */
+    @Test public void detectTheLanguageAsksTheRecognizerToTellAndTheNextSessionKeepsWhatItHeard() {
+        Settings.preferences.edit().putString(CallCaptions.DETECT_LANGUAGES, "en-US,es-ES").commit();
+        callStarts(CallCaptions.DETECT);
+        ShadowSpeechRecognizer recognizer = recognizer();
+        Intent asked = recognizer.getLastRecognizerIntent();
+        assertEquals("The phone's language first", "en-US", asked.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE));
+        assertTrue(asked.getBooleanExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, false));
+        assertEquals(Arrays.asList("en-US", "es-ES"), asked.getStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES));
+        assertEquals(RecognizerIntent.LANGUAGE_SWITCH_BALANCED, asked.getStringExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH));
+        assertEquals(Arrays.asList("en-US", "es-ES"), asked.getStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES));
+
+        RecognitionListener listener = ReflectionHelpers.getField(ReflectionHelpers.callInstanceMethod(recognizer, "getState"), "recognitionListener");
+        Bundle detected = new Bundle();
+        detected.putString(SpeechRecognizer.DETECTED_LANGUAGE, "es");
+        detected.putInt(SpeechRecognizer.LANGUAGE_SWITCH_RESULT, SpeechRecognizer.LANGUAGE_SWITCH_RESULT_NOT_ATTEMPTED);
+        listener.onLanguageDetection(detected);
+        recognizer.triggerOnEndOfSegmentedSession();
+        idle();
+        assertEquals("Detecting alone doesn't change what it writes", "en-US",
+            recognizer.getLastRecognizerIntent().getStringExtra(RecognizerIntent.EXTRA_LANGUAGE));
+
+        detected.putInt(SpeechRecognizer.LANGUAGE_SWITCH_RESULT, SpeechRecognizer.LANGUAGE_SWITCH_RESULT_SUCCEEDED);
+        listener.onLanguageDetection(detected);
+        recognizer.triggerOnEndOfSegmentedSession();
+        idle();
+        assertEquals("The next session starts in the language it switched to, as the list has it", "es-ES",
+            recognizer.getLastRecognizerIntent().getStringExtra(RecognizerIntent.EXTRA_LANGUAGE));
     }
 
     @Test public void theLanguagesOnThePhoneComeFirstAndTheRestAreTheOnesItCanFetch() {

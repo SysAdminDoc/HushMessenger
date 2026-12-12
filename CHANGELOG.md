@@ -11,6 +11,7 @@
 - Auto reply has a list of chats it answers. A chat shows up there once it sends a message one of your replies would answer, and turning any of them on means only those chats get answered. With none on, it answers everyone like before. Group chats still need `Answer in group chats too`. Refs #332.
 - `Your own chat sounds` has two more sounds, Seen and Typing, for when someone sees your message or starts typing in the chat you have open. They only play where Messenger would play its own. Every sound also has `No sound` now, so you can keep Sending quiet and still hear Sent. Refs #224.
 - The Controls and App tabs in HushMessenger's settings end in Page up and Page down buttons, so the long list moves a screen at a time, plus a Restart button that's there even when no change is waiting on a restart. With large text or on a narrow screen they get their own row under the tabs. Refs #207.
+- Live captions on calls can work out the language for you. On Android 14 and newer, when your phone's speech recognizer has two or more languages downloaded, `Language they speak` lists `Detect the language`. The recognizer tells which of those languages the other person is using and switches to it, and captions get translated from whatever it heard. Refs #311.
 
 ### Changed and fixed
 
