@@ -815,6 +815,9 @@ final class SettingsText {
         ENGLISH.put("suspended_help_link", "Open Facebook's help page");
         ENGLISH.put("meta_sees", "Meta can see this.");
         ENGLISH.put("apply_changes", "Tap to apply changes");
+        ENGLISH.put("page_reset", "Reset to defaults");
+        ENGLISH.put("page_reset_change", "reset");
+        ENGLISH.put("page_reset_none", "This page is already at its defaults.");
         ENGLISH.put("open_help", "Open Messenger from your app drawer");
         ENGLISH.put("message_log_view", "View log");
         ENGLISH.put("search_clear", "Clear");

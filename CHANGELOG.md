@@ -8,6 +8,7 @@
 - The main page of HushMessenger's settings opens with a short note about your account: Meta doesn't allow changed versions of Messenger, we haven't seen any bans reported for these patches, and switches marked with a red ! are ones Meta can see. `Got it` puts the note away for good.
 - `If your account gets suspended` at the bottom of the main page opens the steps to get it back, with a button to Facebook's help page for appeals.
 - `Show all settings as a list` puts every category's settings on one long page, the way they used to look. Tap it again for the categories. Settings open the way you left them.
+- Each category's page ends in `Reset to defaults`, which turns that page's switches off in one tap. Undo brings them all back.
 
 ### Changed and fixed
 

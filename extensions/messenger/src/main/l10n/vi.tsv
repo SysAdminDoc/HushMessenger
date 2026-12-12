@@ -1228,3 +1228,9 @@ suspended_help_link	Mở trang trợ giúp của Facebook
 meta_sees	Meta có thể thấy điều này.
 # context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
 apply_changes	Nhấn để áp dụng thay đổi
+# context: page_reset, a button at the end of a category's settings page that turns that page's switches back off, as they come
+page_reset	Đặt lại mặc định
+# context: page_reset_change, fills the Undo button after Reset to defaults (Undo %s), so it reads Undo reset. Same grammar as theme_change.
+page_reset_change	đặt lại
+# context: page_reset_none, a short message when Reset to defaults finds every switch on the page already off
+page_reset_none	Trang này đã ở mặc định rồi.

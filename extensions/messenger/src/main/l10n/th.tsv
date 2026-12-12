@@ -1228,3 +1228,9 @@ suspended_help_link	เปิดหน้าความช่วยเหลื
 meta_sees	Meta เห็นสิ่งนี้ได้
 # context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
 apply_changes	แตะเพื่อใช้การเปลี่ยนแปลง
+# context: page_reset, a button at the end of a category's settings page that turns that page's switches back off, as they come
+page_reset	คืนค่าเริ่มต้น
+# context: page_reset_change, fills the Undo button after Reset to defaults (Undo %s), so it reads Undo reset. Same grammar as theme_change.
+page_reset_change	การคืนค่าเริ่มต้น
+# context: page_reset_none, a short message when Reset to defaults finds every switch on the page already off
+page_reset_none	หน้านี้เป็นค่าเริ่มต้นอยู่แล้ว

@@ -50,6 +50,7 @@ public class ToastLengthTest {
         "scheduled_messages_cancel_failed", "scheduled_messages_canceled", "scheduled_messages_removed", "scheduled_messages_exact_missing",
         "message_log_space_restored", "message_log_media_delete_failed", "message_log_media_restore_failed",
         "chat_jump_unread_found", "chat_jump_unread_none",
+        "page_reset_none",
     };
 
     @Test public void everyToastFitsOnTwoLinesInEveryLanguage() {

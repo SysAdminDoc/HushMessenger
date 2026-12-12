@@ -55,6 +55,8 @@ public final class SettingsActivity extends Activity {
     private android.widget.ImageView heroTile;
     /** Each category's row on the main page, by section id. */
     private final Map<String, LinearLayout> categoryRows = new java.util.LinkedHashMap<>();
+    /** Each Controls category's Reset to defaults, shown only on that category's own page. */
+    private final Map<String, Button> pageResets = new java.util.LinkedHashMap<>();
     private ScrollView controlsScroll;
     private TextView reminder, wordmark, headerName, gmsCoreNotice;
     /** The bar title's visibility as last set here, so it changes only when what it should show does. */
@@ -1236,6 +1238,7 @@ public final class SettingsActivity extends Activity {
                 groupBody.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
                 group = section(content, last, groupBody);
                 groups.add(group);
+                addPageReset(group, last);
             }
             LinearLayout row = controlRow(spec[0], text.control(spec, 1), text.control(spec, 2), true);
             if ("bubbles".equals(spec[0]) || "facebook".equals(spec[0]) || Settings.TAB_BADGES.equals(spec[0]) || OwnFont.KEY.equals(spec[0])
@@ -2289,6 +2292,57 @@ public final class SettingsActivity extends Activity {
         return group;
     }
 
+    /** HushGram's Reset to defaults, under a Controls category's card. applyMode shows it on that category's page only. */
+    private void addPageReset(LinearLayout group, String id) {
+        Button reset = ui.button(text.get("page_reset"));
+        reset.setTag("page_reset_" + id);
+        reset.setOnClickListener(view -> resetPage(id));
+        reset.setVisibility(View.GONE);
+        LinearLayout.LayoutParams space = new LinearLayout.LayoutParams(-2, -2);
+        space.gravity = Gravity.CENTER_HORIZONTAL;
+        space.topMargin = ui.dp(16);
+        group.addView(reset, space);
+        pageResets.put(id, reset);
+    }
+
+    /**
+     * Reset to defaults: every switch on [id]'s page that's on goes off at once, sub-switches included, and Undo turns
+     * the same ones back on. A switch that can't be used here and a chat's own call recording switch stay as they are, and
+     * so do the page's levels, times, picked files and typed words.
+     */
+    private void resetPage(String id) {
+        LinearLayout[] parts = sections.get(id);
+        if (parts == null) return;
+        Set<String> reset = new java.util.LinkedHashSet<>();
+        for (Switch control : switches) {
+            String key = (String) control.getTag();
+            if (key == null || key.startsWith(CallRecordings.CHAT_PREFIX) || !control.isEnabled() || !within(control, parts[0])) continue;
+            if (Settings.preferences.getBoolean(key, false)) reset.add(key);
+        }
+        if (reset.isEmpty()) {
+            feedback(text.get("page_reset_none"), Toast.LENGTH_SHORT);
+            return;
+        }
+        SharedPreferences.Editor off = Settings.preferences.edit();
+        for (String key : reset) off.putBoolean(key, false);
+        off.apply();
+        refreshChoices();
+        followRestored(reset);
+        offerUndo(text.get("page_reset_change"), () -> {
+            SharedPreferences.Editor on = Settings.preferences.edit();
+            for (String key : reset) on.putBoolean(key, true);
+            on.apply();
+            refreshChoices();
+            followRestored(reset);
+        });
+    }
+
+    /** Whether [view] sits somewhere inside [parent]. */
+    private static boolean within(View view, View parent) {
+        for (android.view.ViewParent up = view.getParent(); up != null; up = up.getParent()) if (up == parent) return true;
+        return false;
+    }
+
     /** The list switch's tap: every page's settings on the main page, or a row for each category. Kept for next time. */
     private void flipSectionView() {
         if (dots != null) dots.markShown();
@@ -2375,6 +2429,8 @@ public final class SettingsActivity extends Activity {
             boolean shown = searching ? groups.contains(parts[0]) && matchedSections.contains(id) : home ? listView : id.equals(page);
             parts[0].setVisibility(shown ? View.VISIBLE : View.GONE);
             parts[1].setVisibility(searching || list ? View.VISIBLE : View.GONE);
+            Button reset = pageResets.get(id);
+            if (reset != null) reset.setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
         }
         homeGroups.setVisibility(home && !searching ? View.VISIBLE : View.GONE);
         // The long list shows every category's settings, so only the App group's own rows stay.
