@@ -59,6 +59,7 @@ internal val syntheticHooks: Map<String, Set<String>> = mapOf(
     REPLY_READ to setOf(SYNTHETIC_SEND_EVENT),
     DELIVERY_RECEIPT to setOf(SYNTHETIC_DELIVERY),
     REACTION_READ to setOf(SYNTHETIC_REACTION, SYNTHETIC_REACTION_V2),
+    REACTION_BAR_READ to setOf(SYNTHETIC_REACTION_BAR, SYNTHETIC_REACTION_BAR_E2EE),
     INSTANT_SEEN to setOf(SYNTHETIC_INSTANT_SEEN),
     "keep_unsent" to setOf("LX/SH3;->A01(Landroid/content/Intent;Lcom/facebook/auth/usersession/FbUserSession;Ljava/lang/String;Ljava/util/Map;)V"),
     "anonymous_stories" to setOf("LX/HNV;->C1V(${MONTAGE_CARD}Z)V", STORY_PREVIEW_INIT),

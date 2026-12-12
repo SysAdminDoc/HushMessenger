@@ -856,6 +856,28 @@ final class Menus {
         return owners.size() == 1 && mutations.equals(List.of("react_to_message", "react_to_message_v2")) ? sends : List.of();
     }
 
+    static final List<String> REACTION_ADD_PARAMS = List.of("Lcom/facebook/xapp/messaging/capability/vector/Capabilities;",
+        "Lcom/facebook/xapp/messaging/reactions/model/Reaction;", "Ljava/lang/Boolean;", "Ljava/lang/Long;", "Ljava/lang/Long;",
+        "Ljava/lang/String;", "Ljava/lang/String;");
+
+    /**
+     * reaction_bar_read: every reaction sender's add that sends the reaction itself, an instance (Capabilities, Reaction,
+     * Boolean, Long, Long, String, String)V method that loads "is_removal". Mirrors ReactionBarRead.kt.
+     */
+    static List<Method> reactionBarSends(List<ClassDef> classes) {
+        var sends = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) {
+            if (method.getImplementation() == null || AccessFlags.STATIC.isSet(method.getAccessFlags()) ||
+                AccessFlags.ABSTRACT.isSet(method.getAccessFlags()) || !"V".equals(method.getReturnType()) ||
+                !refParams(method).equals(REACTION_ADD_PARAMS)) continue;
+            boolean flag = false;
+            for (var i : instructions(method))
+                if (i instanceof ReferenceInstruction ri && ri.getReference() instanceof StringReference s && "is_removal".equals(s.getString())) flag = true;
+            if (flag) sends.add(method);
+        }
+        return sends;
+    }
+
     static List<Method> replyReadDispatches(List<ClassDef> classes) {
         var events = new ArrayList<Method>();
         for (var cls : classes) {
