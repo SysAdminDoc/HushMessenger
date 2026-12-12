@@ -338,6 +338,7 @@ internal val PROFILE_348023504 = ControlProfile(
         ),
         "recent_media" to setOf("LX/A9T;->A01(LX/6tp;Lkotlin/jvm/functions/Function0;)V"),
         "recovery_code_row" to setOf("LX/Wki;->render(LX/2SX;)LX/1HR;"),
+        "secure_storage_rows" to setOf("LX/Wki;->render(LX/2SX;)LX/1HR;"),
         "reels_badge" to setOf("LX/4Xd;->A08(LX/4Xd;)Z"),
         "refresh_rate" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
         "remove_contact" to setOf(

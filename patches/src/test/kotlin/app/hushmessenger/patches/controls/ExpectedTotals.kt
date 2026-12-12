@@ -6,11 +6,11 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 133
+    const val CONTROLS = 134
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 132
+    const val DIRECTED_CONTROLS = 133
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 128
+    const val REPLAYED_CONTROLS = 129
     /**
      * Hook methods per 590 build (589: 380). 590 reads the emoji drawer flag in one instance getter the renderer calls
      * straight (589: three readers). 589 read the inbox search icon flag in one shared getter (588: five readers), added
@@ -27,9 +27,10 @@ internal object ExpectedTotals {
      * Unsend dialog: its params, its middle button, and the unsend's success and failure (#207), and one answers the
      * games gate a video call asks before it offers games (#265), and one hands the keyboard check a bubble's own
      * height (#249), and one hands the log an encrypted chat's looked-up media address (#239), and one hands the log
-     * Messenger's queued lookup of an encrypted chat's new media (#70).
+     * Messenger's queued lookup of an encrypted chat's new media (#70), and the Message storage page's render method a
+     * second time, for the flag that hides Turn off and Delete secure storage (#197).
      */
-    const val HOOKS_590 = 378
+    const val HOOKS_590 = 379
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 346
+    const val DISCOVERY_FIXTURE_HOOKS = 347
 }

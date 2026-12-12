@@ -140,7 +140,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     inboundCopies, tempFolderChecks, configHolders, playoutSwitches, playoutWriters, recordHandovers, recentMediaDetectors,
     attributionUploads, instantCaptures, pinLimitLoaders, sharedFlagReaders, aiMentionShapes, imagineYourselfReaders, headerRenders, logBars,
     ringMountClasses, roundingPrinterClasses, legacyRoundings, tileShapeFlags, messageTextColumns,
-    profileMenuBuilders, profileCallRows, recoveryCodeRows, noteLimitMethods, contactMenuRows, contactDeleteCallbacks, unsendFailures, unsendChecks,
+    profileMenuBuilders, profileCallRows, recoveryCodeRows, secureStorageRenders, noteLimitMethods, contactMenuRows, contactDeleteCallbacks, unsendFailures, unsendChecks,
     searchResultSources, searchSectionTypes, aiChatLaunchers,
     storyTrayBuilders,
     messageSoundPickers,
@@ -269,6 +269,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(PHONE_ID_SYNC).addAll(findPhoneIdSync(classes))
     found.getValue(PASSKEY_LOGIN).addAll(findPasskeyLogin(classes))
     found.getValue(RECOVERY_CODE_ROW).addAll(findRecoveryCodeRow(classes))
+    found.getValue(SECURE_STORAGE_ROWS).addAll(findSecureStorageRows(classes))
     found.getValue(STORY_HOLD).addAll(findStoryHold(classes))
     found.getValue(CHAT_PREVIEW).addAll(findChatPreview(classes))
     found.getValue(CHAT_PREVIEW_SIZE).addAll(findChatPreviewSize(classes))

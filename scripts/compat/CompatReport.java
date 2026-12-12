@@ -248,6 +248,7 @@ public class CompatReport {
         PATCHES.put("Stop app list and device ID sharing", List.of("phone_id_sync"));
         PATCHES.put("Skip passkey sign-in", List.of("passkey_login"));
         PATCHES.put("Show the 40-character code option", List.of("recovery_code_row"));
+        PATCHES.put("Show turn off and delete for secure storage", List.of("secure_storage_rows"));
         PATCHES.put("Hide Suggested in search", List.of("search_sections"));
         PATCHES.put("Hide recent reels in search", List.of("search_sections"));
         PATCHES.put("Hide people you don't know in search", List.of("search_sections", "search_items"));

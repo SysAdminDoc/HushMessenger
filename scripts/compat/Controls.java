@@ -138,6 +138,7 @@ final class Controls {
         found.get("phone_id_sync").addAll(phoneIdSync(classes));
         found.get("passkey_login").addAll(passkeyLogin(classes));
         found.get("recovery_code_row").addAll(recoveryCodeRow(classes));
+        found.get("secure_storage_rows").addAll(secureStorageRows(classes));
         found.get("search_sections").addAll(searchSections(classes));
         found.get("search_items").addAll(searchItems(classes));
         found.get("ai_chat_open").addAll(aiChatOpen(classes));
