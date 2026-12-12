@@ -337,6 +337,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "people_story" to setOf("Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;->A0f(Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;)V"),
         "people_tab" to setOf("LX/UUV;->A01(LX/UUV;)V"),
         "phone_id_sync" to setOf("LX/1HZ;->A03(LX/1HZ;)Ljava/util/ArrayList;", "LX/1HZ;->A06(Ljava/lang/String;)V"),
+        "photo_details_config" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;"),
         "pin_ask" to setOf("LX/Lqo;->A02(Landroid/content/Context;Landroid/content/DialogInterface\$OnClickListener;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Lqo;LX/24p;Ljava/lang/Long;Z)V"),
         "pin_drop" to setOf("LX/Lqo;->A03(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Lqo;LX/24p;Ljava/lang/Long;Z)V"),
         "pin_full" to setOf("LX/PNp;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
@@ -429,6 +430,7 @@ internal val PROFILE_348119500 = ControlProfile(
             "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
+        "strip_photo_details" to setOf("LX/bGL;->G93(Lcom/facebook/auth/usersession/FbUserSession;LX/L8j;Ljava/lang/String;Ljava/lang/String;)LX/aFQ;"),
         "subtabs" to setOf("LX/2Sm;->run()V"),
         "suggested_replies" to setOf("LX/74s;->A06(LX/74s;)Z", "LX/75n;->A05(LX/75n;)Z", "LX/KEN;->A06()Z"),
         "system_camera" to setOf(

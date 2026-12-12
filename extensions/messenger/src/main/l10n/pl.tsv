@@ -1130,6 +1130,9 @@ hide_call_games.title	Ukryj gry w połączeniach
 hide_call_games.description	Usuwa gry z połączeń wideo, żeby nikt nie włączył żadnej przez przypadek. Znikają z menu połączenia i z listy rzeczy, które można udostępnić w połączeniu. Zmiana zadziała przy następnym połączeniu.
 original_photo.title	Zdjęcia w oryginalnej jakości
 original_photo.description	Z włączonym HD wysyła zdjęcia JPEG w pełnym rozmiarze, a nie mniejszą kopię. Lokalizacja dalej jest usuwana. Zdjęcia powyżej 20 MB dalej są zmniejszane.
+# context: strip_photo_details, the Photos and videos switch that takes where, when and on what camera a photo was taken out of the photos you send
+strip_photo_details.title	Usuń szczegóły zdjęć
+strip_photo_details.description	Usuwa z wysyłanych zdjęć informację, gdzie i kiedy je zrobiono oraz jakim aparatem. Zdjęcie dalej wyświetla się we właściwej orientacji. Małe zdjęcia, które Messenger wysłałby bez zmian, są najpierw zapisywane od nowa, tak jak już są większe.
 original_video.title	Wysyłaj filmy bez ponownego kodowania
 original_video.description	Wysyła film jako oryginalny plik, gdy Messenger na to pozwala, zamiast ponownie skompresowanej kopii. Filmy powyżej 25 MB i edytowane filmy dalej są kompresowane.
 xhe_audio.title	Napraw filmy, które się nie wysyłają

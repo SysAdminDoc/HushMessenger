@@ -1159,6 +1159,9 @@ hide_call_invite.title	Aramalarda Kişi ekle düğmesini gizle
 hide_call_invite.description	Arama ekranının sağ üst köşesindeki Kişi ekle düğmesini kaldırır, böylece yanlış bir dokunuşla kimse aramaya eklenmez. Arama ekranındaki diğer her şey yerinde kalır. Değişiklik bir sonraki aramandan itibaren geçerli olur.
 original_photo.title	Fotoğrafları orijinal kalitede gönder
 original_photo.description	HD açıkken JPEG fotoğrafları küçültülmüş bir kopya yerine tam boyutlarında gönderir. Konum bilgisi yine kaldırılır. 20 MB'tan büyük fotoğraflar yine küçültülür.
+# context: strip_photo_details, the Photos and videos switch that takes where, when and on what camera a photo was taken out of the photos you send
+strip_photo_details.title	Fotoğraf ayrıntılarını kaldır
+strip_photo_details.description	Gönderdiğin fotoğraflardan nerede, ne zaman ve hangi kamerayla çekildiklerini çıkarır. Fotoğraf yine doğru yönde görünür. Messenger'ın olduğu gibi göndereceği küçük fotoğraflar, büyüklerde zaten olduğu gibi önce yeniden kaydedilir.
 original_video.title	Videoları yeniden kodlamadan gönder
 original_video.description	Messenger izin verdiğinde videoyu yeniden sıkıştırılmış bir kopya yerine orijinal dosya olarak gönderir. 25 MB'tan büyük videolar ve düzenlenmiş videolar yine sıkıştırılır.
 xhe_audio.title	Gönderilmeyen videoları düzelt

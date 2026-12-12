@@ -6,11 +6,11 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 150
+    const val CONTROLS = 151
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 149
+    const val DIRECTED_CONTROLS = 150
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 145
+    const val REPLAYED_CONTROLS = 146
     /**
      * Hook methods per 591 build, as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth
      * banners from one gate (590: two) and has no Turn off row left on the storage page (590: one). 590 reads the emoji drawer flag in one instance getter the renderer calls
@@ -46,9 +46,10 @@ internal object ExpectedTotals {
      * Facebook app hand-off in the chat link opener and the Facebook links helper through the person's link choices
      * (#415), and one more hands an HD photo's JPEG quality to the extension (#324), and one holds back an Instant's
      * seen (#331), and two hand the reaction bar's Mailbox and encrypted senders over, so a reaction shows Seen (#287),
-     * and one hands the log a voice message's clip from its chat's voice bubble (#239).
+     * and one hands the log a voice message's clip from its chat's voice bubble (#239), and two take a photo's details
+     * out: the resizer's tag save, and the transcode config Send photos at original quality hooks too (#276).
      */
-    const val HOOKS_591 = 419
+    const val HOOKS_591 = 421
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 379
+    const val DISCOVERY_FIXTURE_HOOKS = 381
 }

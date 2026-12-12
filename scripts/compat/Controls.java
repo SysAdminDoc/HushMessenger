@@ -132,6 +132,7 @@ final class Controls {
         found.get("reaction_read").addAll(reactionSends(classes, stringTables));
         found.get("reaction_bar_read").addAll(reactionBarSends(classes));
         found.get("instant_seen").addAll(instantSeenJobs(classes));
+        found.get("strip_photo_details").addAll(photoDetailsSaves(classes));
         found.get("analytics_uploads").addAll(analyticsUploads(classes));
         found.get("analytics_uploads").addAll(boundUploadTasks(classes));
         found.get("analytics_uploads").addAll(xanalyticsUploadTimers(classes));
@@ -623,6 +624,11 @@ final class Controls {
                     !isStatic && ORIGINAL_PHOTO_HOOKS.contains(hookId(method)) &&
                     (!IMAGE_TRANSCODE_QUALITY.equals(hookId(method)) || imageQualitySite(method))) {
                     found.get("original_photo").add(method);
+                }
+
+                // photo_details_config: the same config, handed to Remove photo details on its way out (#276)
+                if ("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;".equals(cls.getType()) && photoDetailsConfig(method)) {
+                    found.get("photo_details_config").add(method);
                 }
 
                 // original_video: the video transcoder's private worker, which holds the passthrough size check

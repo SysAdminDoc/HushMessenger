@@ -1159,6 +1159,9 @@ hide_call_invite.title	ซ่อนปุ่มเพิ่มคนในกา
 hide_call_invite.description	นำปุ่มเพิ่มคนออกจากมุมขวาบนของหน้าจอการโทร เพื่อไม่ให้ใครถูกดึงเข้ามาในการโทรเพราะเผลอแตะ ส่วนอื่นๆ บนหน้าจอการโทรยังอยู่ที่เดิม การเปลี่ยนแปลงมีผลตั้งแต่การโทรครั้งถัดไป
 original_photo.title	ส่งรูปภาพด้วยคุณภาพต้นฉบับ
 original_photo.description	เมื่อเปิด HD รูปภาพ JPEG ขนาดไม่เกิน 20 MB จะส่งออกไปด้วยขนาดเต็มแทนการบีบอัดให้เล็กลงของ Messenger โดยข้อมูลตำแหน่งและกล้องจะถูกลบออกตามปกติ
+# context: strip_photo_details, the Photos and videos switch that takes where, when and on what camera a photo was taken out of the photos you send
+strip_photo_details.title	ลบรายละเอียดรูปภาพ
+strip_photo_details.description	นำข้อมูลว่าถ่ายรูปที่ไหน เมื่อไร และด้วยกล้องอะไร ออกจากรูปที่คุณส่ง รูปยังคงแสดงในแนวที่ถูกต้อง รูปขนาดเล็กที่ Messenger จะส่งไปโดยไม่แก้ไข จะถูกบันทึกใหม่ก่อน เหมือนที่ทำกับรูปขนาดใหญ่อยู่แล้ว
 original_video.title	ส่งวิดีโอโดยไม่บีบอัดใหม่
 original_video.description	วิดีโอขนาดไม่เกิน 25 MB จะส่งออกไปด้วยคุณภาพดั้งเดิมโดยไม่มีการแปลงรหัสใหม่
 xhe_audio.title	แก้ไขวิดีโอที่ส่งไม่ไป

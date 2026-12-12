@@ -918,6 +918,49 @@ final class MessageLog {
     }
 
     /**
+     * strip_photo_details: the one instance method that logs "copyExif from " and calls ExifInterface.saveAttributes()
+     * once, as invoke-virtual on one register. Mirrors StripPhotoDetails.kt's photoDetailsSave.
+     */
+    static List<Method> photoDetailsSaves(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) {
+            if (AccessFlags.STATIC.isSet(method.getAccessFlags()) || method.getImplementation() == null) continue;
+            var code = instructions(method);
+            boolean logs = false;
+            int saves = 0, at = -1;
+            for (int k = 0; k < code.size(); k++) {
+                var i = code.get(k);
+                if (i instanceof ReferenceInstruction ri && ri.getReference() instanceof StringReference s && "copyExif from ".equals(s.getString())) logs = true;
+                if ("Landroid/media/ExifInterface;->saveAttributes()V".equals(ref(i))) { saves++; at = k; }
+            }
+            if (!logs || saves != 1) continue;
+            var save = code.get(at);
+            if (save.getOpcode() != Opcode.INVOKE_VIRTUAL || !(save instanceof FiveRegisterInstruction f) || f.getRegisterCount() != 1) continue;
+            found.add(method);
+        }
+        return found.size() == 1 ? found : List.of();
+    }
+
+    /**
+     * photo_details_config: getTranscodeConfig when it names the passthrough size and the native transcoder switch and has
+     * one return-object. Mirrors StripPhotoDetails.kt's photoDetailsConfigReturn.
+     */
+    static boolean photoDetailsConfig(Method method) {
+        if (!"Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;".equals(hookId(method)) ||
+            method.getImplementation() == null) return false;
+        boolean passthrough = false, transcoder = false;
+        int returns = 0;
+        for (var i : instructions(method)) {
+            if (i instanceof ReferenceInstruction ri && ri.getReference() instanceof StringReference s) {
+                if ("PASSTHROUGH_THRESHOLD_KB".equals(s.getString())) passthrough = true;
+                if ("ENABLE_UIT_TRANSCODING".equals(s.getString())) transcoder = true;
+            }
+            if (i.getOpcode() == Opcode.RETURN_OBJECT) returns++;
+        }
+        return passthrough && transcoder && returns == 1;
+    }
+
+    /**
      * OriginalVideo.kt's videoPassthroughSite: the one size check against the bitrate limit plus Messenger's configured
      * margin, with the limit arithmetic, the metadata reads and the registers the hook needs all where 591 has them.
      */

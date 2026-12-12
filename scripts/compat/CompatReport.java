@@ -224,6 +224,7 @@ public class CompatReport {
         PATCHES.put("Allow chat bubbles", List.of("bubbles", "bubble_mode", "bubble_keyboard"));
         PATCHES.put("Use system emoji", List.of("emoji_typeface"));
         PATCHES.put("Send photos at original quality", List.of("original_photo"));
+        PATCHES.put("Remove photo details", List.of("strip_photo_details", "photo_details_config"));
         PATCHES.put("Send videos without re-encoding", List.of("original_video"));
         PATCHES.put("Fix videos that won't send", List.of("xhe_audio", "xhe_transcode"));
         PATCHES.put("Ignore the swipe up for disappearing messages", List.of("disappearing_swipe"));

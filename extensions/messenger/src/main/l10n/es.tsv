@@ -1159,6 +1159,9 @@ hide_call_invite.title	Ocultar Agregar personas en las llamadas
 hide_call_invite.description	Quita el botón Agregar personas de la esquina superior derecha de la pantalla de la llamada, para que nadie termine en una llamada por un toque sin querer. Todo lo demás en la pantalla de la llamada se queda donde estaba. El cambio se aplica desde tu próxima llamada.
 original_photo.title	Enviar fotos en calidad original
 original_photo.description	Con HD activado, envía las fotos JPEG a su tamaño completo, no una copia más pequeña. La ubicación se sigue quitando. Las fotos de más de 20 MB se siguen reduciendo.
+# context: strip_photo_details, the Photos and videos switch that takes where, when and on what camera a photo was taken out of the photos you send
+strip_photo_details.title	Quitar los datos de las fotos
+strip_photo_details.description	Quita de las fotos que envías dónde y cuándo se tomaron y con qué cámara. La foto se sigue viendo con la orientación correcta. Las fotos pequeñas que Messenger enviaría sin tocar se vuelven a guardar antes, como ya pasa con las más grandes.
 original_video.title	Enviar videos sin recodificar
 original_video.description	Envía un video como el archivo original cuando Messenger lo permite, en lugar de una copia recomprimida. Los videos de más de 25 MB y los videos editados se siguen comprimiendo.
 xhe_audio.title	Arreglar videos que no se envían

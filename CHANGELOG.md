@@ -37,6 +37,7 @@
 - `Your own chat sounds` can change the new-message notification's sound too, picked in HushMessenger's settings with no repatch. It rings from a channel of its own that Android's notification settings list as the chat channel's name plus "(your sound)", and removing the pick goes back to Messenger's sound. Refs #393.
 - New `Exact times in your chat list` switch under Inbox. Each chat in your list shows the time its last message came, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date. Refs #372.
 - `Export chat` is a new switch under Chat menu, and it starts off. Press and hold a chat in your list and tap Export chat, and the messages your phone already keeps for that chat go into a text file in Download/Messenger, oldest first, each under its time and who sent it. Nothing is downloaded or scrolled for it, so older messages your phone never kept aren't in the file, and photos and other messages without words are left out. It needs Android 10 or newer. Refs #352.
+- `Remove photo details` is a new switch under Photos and videos. It takes where and when a photo was taken, and which camera took it, out of the photos you send, and the photo still shows the right way up. Small photos that Messenger would send untouched get saved again first, the way bigger ones already are. It starts off. Refs #276.
 
 ### Changed and fixed
 

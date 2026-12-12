@@ -276,6 +276,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(REACTION_READ).addAll(findReactionRead(classes, stringTables))
     found.getValue(REACTION_BAR_READ).addAll(findReactionBarRead(classes))
     found.getValue(INSTANT_SEEN).addAll(findInstantSeen(classes))
+    found.getValue(STRIP_PHOTO_DETAILS).addAll(findStripPhotoDetails(classes))
     found.getValue(SEARCH_SECTIONS).addAll(findSearchSections(classes))
     found.getValue(SEARCH_ITEMS).addAll(findSearchItems(classes))
     found.getValue(AI_CHAT_OPEN).addAll(findAiChatOpen(classes))
@@ -653,6 +654,7 @@ private class ControlScan(
             !AccessFlags.STATIC.isSet(method.accessFlags) && refs.any { foregroundAvailability.matches(it) } &&
             CLIENT_SETTINGS_TOPIC in strings) add(AVAILABILITY_SETTING)
         if (cls.type == MEDIA_TRANSCODER && method.hookId() in ORIGINAL_PHOTO_HOOKS) add("original_photo")
+        if (cls.type == MEDIA_TRANSCODER && method.hookId() == TRANSCODE_CONFIG) add(PHOTO_DETAILS_CONFIG)
         if (cls.type == MEDIA_TRANSCODER && method.isVideoTranscode(strings)) {
             add(ORIGINAL_VIDEO)
             if (method.parsesTranscodeSource()) add(XHE_TRANSCODE)

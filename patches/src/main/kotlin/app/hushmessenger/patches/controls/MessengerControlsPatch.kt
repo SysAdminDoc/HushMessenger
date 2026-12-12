@@ -339,6 +339,8 @@ internal fun MutableMethod.validateHook(hook: String) {
         MESSAGE_LOG_LOOKUP -> validateMessageLogLookup()
         MESSAGE_LOG_PREFETCH -> validateMessageLogPrefetch()
         MESSAGE_LOG_VOICE -> validateMessageLogVoice()
+        STRIP_PHOTO_DETAILS -> validateStripPhotoDetails()
+        PHOTO_DETAILS_CONFIG -> validatePhotoDetailsConfig()
         QUIET_LOG_CHECK -> validateQuietLogCheck()
         QUIET_LOG_DROP -> validateQuietLogDrop()
         "original_photo" -> validateOriginalPhoto()
@@ -550,6 +552,8 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             MESSAGE_LOG_LOOKUP -> method.injectMessageLogLookup()
             MESSAGE_LOG_PREFETCH -> method.injectMessageLogPrefetch()
             MESSAGE_LOG_VOICE -> method.injectMessageLogVoice()
+            STRIP_PHOTO_DETAILS -> method.injectStripPhotoDetails()
+            PHOTO_DETAILS_CONFIG -> method.injectPhotoDetailsConfig()
             QUIET_LOG_CHECK -> method.injectQuietLogCheck()
             QUIET_LOG_DROP -> method.injectQuietLogDrop()
             AUTO_REPLY -> method.injectAutoReply()
@@ -1016,6 +1020,10 @@ val enableBubblesPatch = controlPatch("bubbles", "Allow chat bubbles", "Lets you
 val useSystemEmojiPatch = controlPatch("use_system_emoji", "Use system emoji", "Shows emoji in your phone's own style instead of Messenger's.", "Theme", "emoji_typeface")
 @Suppress("unused")
 val originalPhotoPatch = controlPatch("original_photo", "Send photos at original quality", "With HD on, sends a JPEG photo at its full size instead of Messenger's smaller copy, so it stays sharp. Location is still removed. Photos over 20 MB are still made smaller.", "Photos and videos")
+@Suppress("unused")
+val removePhotoDetailsPatch = controlPatch("strip_photo_details", "Remove photo details",
+    "Takes where and when a photo was taken, and the camera it came from, out of the photos you send. The photo still shows the right way up. Small photos that Messenger would send untouched get re-saved first, like bigger ones already are.",
+    "Photos and videos", STRIP_PHOTO_DETAILS, PHOTO_DETAILS_CONFIG)
 @Suppress("unused")
 val originalVideoPatch = controlPatch("original_video", "Send videos without re-encoding",
     "Sends a video as the original file instead of a recompressed copy, when Messenger allows it. Videos over 25 MB, edited videos and some formats are still compressed.", "Photos and videos")

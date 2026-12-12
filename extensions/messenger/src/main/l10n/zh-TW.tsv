@@ -1159,6 +1159,9 @@ hide_call_invite.title	隱藏通話中的「新增成員」
 hide_call_invite.description	移除通話畫面右上角的「新增成員」按鈕，避免誤觸就把別人拉進通話。通話畫面上的其他功能都維持原樣。變更從下一次通話開始生效。
 original_photo.title	以原始畫質傳送相片
 original_photo.description	啟用 HD 時，以完整尺寸傳送 JPEG 相片，不再縮小。仍會移除位置資訊。超過 20 MB 的相片仍會縮小。
+# context: strip_photo_details, the Photos and videos switch that takes where, when and on what camera a photo was taken out of the photos you send
+strip_photo_details.title	移除相片詳細資料
+strip_photo_details.description	從你傳送的相片中移除拍攝地點、時間和所用的相機。相片仍會以正確的方向顯示。Messenger 原本會原封不動傳送的小相片，會先重新儲存，就像較大的相片一樣。
 original_video.title	傳送影片時不重新編碼
 original_video.description	在 Messenger 允許時傳送影片原始檔案，取代重新壓縮的版本。超過 25 MB 的影片及編輯過的影片仍會壓縮。
 xhe_audio.title	修正無法傳送的影片
