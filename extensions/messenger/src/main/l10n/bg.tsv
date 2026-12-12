@@ -20,7 +20,6 @@ preview_title	Преглед на интерфейса на HushMessenger
 preview_notice	Преглед на интерфейса. Тези функции не променят Messenger.
 mounted_build_mismatch	Корекциите са приложени към Messenger %1$d, но в Android е инсталиран %2$d. Приложете корекциите към %2$d за Root Mount, иначе чат главите и други екрани може да се сриват.
 gmscore_without_microg	Поддръжката на GmsCore е добавена, но microG-RE не е инсталиран или е изключен, затова Messenger не може да получава известия през push услугата на Google. Инсталирайте microG-RE или приложете корекциите отново без поддръжка на GmsCore.
-open	Отваряне
 open_messenger	Отваряне на Messenger
 back	Назад
 page_up	Страница нагоре
@@ -73,7 +72,6 @@ way_logo	Задръжте логото на Messenger горе в Чатове, 
 way_drawer	Отворете настройките на HushMessenger от списъка с приложения.
 way_shortcuts_hidden	Patch controls и Restart Messenger са скрити от иконата на Messenger на началния екран.
 drawer_search	Настройки на иконата в списъка с приложения
-reset_search	Нулиране на настройките
 drawer_root	Скриване на иконата в списъка с приложения не е нужно при Root Mount. Няма отделна икона за настройки, която да се скрие.
 drawer_missing	Скриване на иконата в списъка с приложения не е налично. Този пакет с корекции няма икона за настройки, която да се скрие.
 drawer_requires_menu	За да скриете иконата в списъка с приложения, първо добавете корекцията Open settings from menu, за да можете пак да намирате тези настройки. Без нея иконата остава.
@@ -87,7 +85,6 @@ settings_open_failed	Настройките на HushMessenger не се отв�
 settings_open_instead	Patch controls: задръжте иконата на Messenger
 restart_save_failed	Запазването не успя, затова няма рестарт. Опитайте пак.
 paused	Пауза на всички промени
-search	Търсене на функция
 empty_title	Няма съвпадащи функции
 empty_help	Опитайте с друга дума или изчистете филтъра. Показани са само функциите в този пакет с корекции.
 clear	Изчистване на филтрите
@@ -576,27 +573,6 @@ report	Съобщаване за проблем
 report_help	Отваря публичен доклад в GitHub с попълнени версии и включени функции. Прегледайте го и добавете какво се е случило.
 restart_waiting_one	%d промяна чака рестарт
 restart_waiting_many	%d промени чакат рестарт
-quick_setups	Бързи набори
-quick_setups_help	Превключва група функции с едно докосване. После можете да промените всяка поотделно. Докоснете и задръжте, за да скриете тази секция.
-quick_setups_hidden	Скрито. Вижте %s във %s.
-quick_setups_home	Секция Бързи набори
-quick_setups_home_shown	Показва се. Докоснете, за да я скриете.
-quick_setups_home_hidden	Скрита. Докоснете, за да я покажете отново.
-quick_quiet	Тишина
-quick_quiet_help	Скрива рекламите, промоциите, предложените хора и подканите за растеж.
-quick_privacy	Поверителност
-quick_privacy_help	Спира качванията, които казват на Meta как използвате Messenger, включително рекламния ви идентификатор.
-quick_iphone	Като на iPhone
-quick_iphone_help	Слага заглавие Чатове горе в списъка с чатове вместо надписа, оставя лентата за търсене под него и размазва екрана зад менютата (Android 12 или по-нов), както изглежда Messenger на iPhone. Рестартирайте Messenger, за да го видите.
-quick_iphone_words	Чатове
-quick_defaults	Към стандартните
-quick_defaults_help	Изключва всички функции. Пауза и темата остават както са.
-quick_changed_one	Променена е %d функция
-quick_changed_many	Променени са %d функции
-quick_unchanged	Няма какво да се променя. Функциите вече са зададени.
-quick_missing	Функциите не са инсталирани. Нищо не се промени.
-quick_undone_one	Върната е %d функция
-quick_undone_many	Върнати са %d функции
 undo	Отмяна
 undo_action	Отмяна на %s
 credits	GPL-3.0. Включва работа от Morphe, De-Vanced, ReVanced, Doom и Messenger Cleaner.
@@ -681,8 +657,8 @@ tab_notifications_pending_on	Разделът Известия се скрива
 tab_notifications_pending_off	Разделът Известия се връща след рестарт на Messenger
 tab_stories_pending_on	Разделът Истории се скрива след рестарт на Messenger
 tab_stories_pending_off	Разделът Истории се връща след рестарт на Messenger
-error_now	Спря с грешка току-що. Подробности има в Копиране на конфигурацията в раздела Приложение.
-error_ago	Спря с грешка преди %s. Подробности има в Копиране на конфигурацията в раздела Приложение.
+error_now	Спря с грешка току-що. Подробности има в Копиране на конфигурацията под Вашите настройки.
+error_ago	Спря с грешка преди %s. Подробности има в Копиране на конфигурацията под Вашите настройки.
 changes_paused	Промени на пауза
 changes_resumed	Промените вървят
 safe_mode	Безопасен режим
@@ -1224,3 +1200,31 @@ ios_bars.title	Полупрозрачни ленти в чата
 ios_bars.description	Горната лента на чата и полето за съобщение стават прозрачни, а съобщенията се превъртат под тях и прозират размазани, както при лентите на iPhone. Нужен е Android 12 или по-нов.
 refresh_rate.title	Честота на опресняване
 refresh_rate.description	Иска от екрана честотата на опресняване, която изберете по-долу, всеки път, когато се отвори екран на Messenger, например 60 Hz за пестене на батерия или най-високата, която екранът поддържа, за по-плавно превъртане. Телефонът ви пак може да я отмени, например в режим за пестене на енергия или когато собствената му настройка за плавност на движението ограничава честотата.
+# context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
+group_content	Съдържание
+# context: group_media, a small-caps label over the Photos and videos page on the main page
+group_media	Медия и хранилище
+# context: group_look, a small-caps label over the Theme and Tab bar pages on the main page. Keep it short and different from Appearance.
+group_look	Изглед
+# context: risk_title, the title of the notice at the top of the main page about what a changed Messenger means for an account
+risk_title	За вашия акаунт
+# context: risk_summary, the notice's text. The red ! is a red exclamation mark icon on some switches.
+risk_summary	Meta не позволява променени версии на Messenger като тази. Досега не сме виждали съобщения за блокиран акаунт в Messenger заради тези пачове. Превключвателите с червен ! променят това, което Messenger казва на Meta, така че Meta вижда кога са включени.
+# context: got_it, the button that closes the notice for good
+got_it	Разбрах
+# context: suspended, a row near the bottom of the main page that opens steps for a suspended account
+suspended	Ако акаунтът ви бъде спрян
+# context: suspended_step_appeal, a step under If your account gets suspended
+suspended_step_appeal	Отворете Messenger, Facebook или facebook.com в браузър, влезте и следвайте стъпките на екрана за спиране. В известието пише колко време имате за обжалване.
+# context: suspended_step_check, a step under If your account gets suspended
+suspended_step_check	Може да ви поиска видео селфи или снимка на документ за самоличност. Това е обичайната проверка на Meta.
+# context: suspended_step_wait, a step under If your account gets suspended
+suspended_step_wait	Не правете нов акаунт, докато чакате, и не обръщайте внимание на никого, който предлага да върне акаунта ви срещу пари.
+# context: suspended_step_switches, a step under If your account gets suspended. The red ! is a red exclamation mark icon on some switches.
+suspended_step_switches	Когато влезете отново, можете да изключите превключвателите с червен !, за да вижда Meta по-малко.
+# context: suspended_help_link, a link under the steps that opens Facebook's help page for suspended accounts in the browser
+suspended_help_link	Отвори помощната страница на Facebook
+# context: meta_sees, a red line under a switch that changes what Messenger tells Meta, like read receipts or typing
+meta_sees	Meta вижда това.
+# context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
+apply_changes	Докоснете, за да приложите промените

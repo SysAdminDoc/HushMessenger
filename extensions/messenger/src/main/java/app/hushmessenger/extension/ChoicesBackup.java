@@ -16,7 +16,7 @@ import android.widget.Toast;
 import java.util.Map;
 
 /**
- * The App tab's choices backup: Export and Import through the clipboard, and Save and Read through a file the phone's
+ * Your choices' backup: Export and Import through the clipboard, and Save and Read through a file the phone's
  * picker chooses, which a job copies off the main thread with a deadline and a Cancel. One per settings page.
  */
 final class ChoicesBackup {

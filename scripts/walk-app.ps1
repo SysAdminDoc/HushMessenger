@@ -118,7 +118,7 @@ $WalkDefaultScreens = [string[]]@($WalkSteps | Where-Object { $_.Kind -ceq 'link
 # SettingsActivity isn't exported, so adb opens it through the entry other apps use, which passes on the two extras below.
 $WalkSettingsEntry = 'app.hushmessenger.extension.SettingsEntry'
 $WalkPageExtra = 'app.hushmessenger.page'
-# SettingsActivity.OPEN_EXTRA: settings sections start closed, so a sheet step opens the one holding its button.
+# SettingsActivity.OPEN_EXTRA: a sheet step opens the category page holding its button.
 $WalkSectionExtra = 'app.hushmessenger.open'
 
 function Resolve-WalkOutcome {
@@ -990,9 +990,9 @@ function Invoke-WalkApp {
             switch ($definition.Kind) {
                 'settings' { $launch = Start-WalkSettings $definition.Page }
                 'sheet' {
-                    $launch = Start-WalkSettings 'controls' $definition.Section
+                    $launch = Start-WalkSettings 'home' $definition.Section
                     Start-Sleep -Seconds $SettleSeconds
-                    if (-not (Invoke-WalkFindAndTap $definition.Button)) { $problem = "$($definition.Id): couldn't find its $($definition.Button) button on the Controls page" }
+                    if (-not (Invoke-WalkFindAndTap $definition.Button)) { $problem = "$($definition.Id): couldn't find its $($definition.Button) button on its $($definition.Section) page" }
                 }
                 default { $launch = Start-WalkMessenger $definition $uri }
             }

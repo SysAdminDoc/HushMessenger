@@ -20,7 +20,6 @@ preview_title	HushMessenger arayüz önizlemesi
 preview_notice	Arayüz önizlemesi. Bu kontroller Messenger'ı değiştirmez.
 mounted_build_mismatch	Bu, Messenger %1$d sürümünden yamalandı ama Android'de %2$d yüklü. Root Mount için %2$d sürümünü yamala, yoksa sohbet balonları ve diğer ekranlar çökebilir.
 gmscore_without_microg	GmsCore support yamalı ama microG-RE yüklü değil ya da kapalı. Messenger bu yüzden Google'ın anlık bildirim hizmetinden bildirim alamaz. microG-RE'yi yükle ya da GmsCore support olmadan yeniden yamala.
-open	Aç
 open_messenger	Messenger'ı aç
 back	Geri
 page_up	Sayfa yukarı
@@ -73,7 +72,6 @@ way_logo	Bu ayarları açmak için Sohbetler'in üstündeki Messenger logosuna u
 way_drawer	HushMessenger ayarlarını uygulama çekmecenden aç.
 way_shortcuts_hidden	'Patch controls' ve 'Restart Messenger', Messenger'ın ana ekran simgesinden gizlendi.
 drawer_search	Uygulama çekmecesi simgesi ayarları
-reset_search	Ayarları sıfırla
 drawer_root	Root Mount'ta 'Uygulama çekmecesi simgesini gizle' gerekmez. Gizlenecek ayrı bir ayarlar simgesi yok.
 drawer_missing	'Uygulama çekmecesi simgesini gizle' kullanılamıyor. Bu yama paketinde gizlenecek ayarlar simgesi yok.
 drawer_requires_menu	Uygulama çekmecesi simgesini gizlemek için önce 'Open settings from menu' yamasını ekle, böylece bu ayarları yine bulabilirsin. O olmadan simge kalır.
@@ -87,7 +85,6 @@ settings_open_failed	HushMessenger ayarları açılamadı.
 settings_open_instead	Patch controls: Messenger'ın ana ekran simgesine uzun bas
 restart_save_failed	Kaydedilemedi, Messenger yeniden başlamadı.
 paused	Tüm değişiklikleri duraklat
-search	Kontrol bul
 empty_title	Eşleşen kontrol yok
 empty_help	Başka bir kelime dene ya da filtreyi temizle. Yalnızca bu yama paketindeki kontroller listelenir.
 clear	Filtreleri temizle
@@ -576,27 +573,6 @@ report	Sorun bildir
 report_help	Sürümlerin ve açık kontrollerin doldurulmuş olarak herkese açık bir GitHub raporu açar. Göz gezdir ve ne olduğunu ekle.
 restart_waiting_one	%d değişiklik yeniden başlatmayı bekliyor
 restart_waiting_many	%d değişiklik yeniden başlatmayı bekliyor
-quick_setups	Hızlı kurulumlar
-quick_setups_help	Bir grup kontrolü tek dokunuşla değiştirir. Sonra her birini yine ayrı ayrı değiştirebilirsin. Bu bölümü gizlemek için basılı tut.
-quick_setups_hidden	Gizlendi. %2$s > %1$s
-quick_setups_home	Hızlı kurulumlar bölümü
-quick_setups_home_shown	Gösteriliyor. Gizlemek için dokun.
-quick_setups_home_hidden	Gizli. Yeniden göstermek için dokun.
-quick_quiet	Sessiz
-quick_quiet_help	Reklamları, tanıtımları, önerilen kişileri ve büyüme önerilerini gizler.
-quick_privacy	Gizlilik
-quick_privacy_help	Messenger'ı nasıl kullandığını Meta'ya bildiren yüklemeleri, reklam kimliğin de dahil, durdurur.
-quick_iphone	iPhone görünümü
-quick_iphone_help	Sohbet listenin üstüne yazı logosu yerine Sohbetler başlığı koyar, arama çubuğunu altında tutar ve menülerin arkasındaki ekranı bulanıklaştırır (Android 12 veya daha yenisi), tıpkı Messenger'ın iPhone'daki görünümü gibi. Görmek için Messenger'ı yeniden başlat.
-quick_iphone_words	Sohbetler
-quick_defaults	Varsayılanlara dön
-quick_defaults_help	Tüm kontrolleri kapatır. Duraklatma ve tema olduğu gibi kalır.
-quick_changed_one	%d kontrol değiştirildi
-quick_changed_many	%d kontrol değiştirildi
-quick_unchanged	Değişecek bir şey yok. Bu kontroller zaten ayarlıydı.
-quick_missing	Bu kontroller yüklü değil. Hiçbir şey değişmedi.
-quick_undone_one	%d kontrol eski haline döndü
-quick_undone_many	%d kontrol eski haline döndü
 undo	Geri al
 undo_action	Geri al: %s
 credits	GPL-3.0. Morphe, De-Vanced, ReVanced, Doom ve Messenger Cleaner projelerinden çalışmalar içerir.
@@ -681,8 +657,8 @@ tab_notifications_pending_on	Bildirimler sekmesi, Messenger yeniden başladıkta
 tab_notifications_pending_off	Bildirimler sekmesi, Messenger yeniden başladıktan sonra geri gelir
 tab_stories_pending_on	Hikayeler sekmesi, Messenger yeniden başladıktan sonra gizlenir
 tab_stories_pending_off	Hikayeler sekmesi, Messenger yeniden başladıktan sonra geri gelir
-error_now	Az önce bir hatayla durdu. Ayrıntılar için Uygulama sekmesindeki 'Kurulumu kopyala' seçeneğine bak.
-error_ago	%s önce bir hatayla durdu. Ayrıntılar için Uygulama sekmesindeki 'Kurulumu kopyala' seçeneğine bak.
+error_now	Az önce bir hatayla durdu. Ayrıntılar için Seçimlerin altındaki 'Kurulumu kopyala' seçeneğine bak.
+error_ago	%s önce bir hatayla durdu. Ayrıntılar için Seçimlerin altındaki 'Kurulumu kopyala' seçeneğine bak.
 changes_paused	Değişiklikler duraklatıldı
 changes_resumed	Değişiklikler sürdürüldü
 safe_mode	Güvenli mod
@@ -1224,3 +1200,31 @@ ios_bars.title	Yarı saydam sohbet çubukları
 ios_bars.description	Sohbetin üst çubuğu ve mesaj kutusu yarı saydam olur, mesajlar altlarından kayar ve bulanık görünür, iPhone'daki çubuklar gibi. Android 12 veya sonrası gerekir.
 refresh_rate.title	Ekran yenileme hızı
 refresh_rate.description	Bir Messenger ekranı her açıldığında ekrandan aşağıda seçtiğin yenileme hızını ister, örneğin pil tasarrufu için 60 Hz ya da daha akıcı kaydırma için ekranının en yüksek hızı. Telefonun yine de bunu yok sayabilir, örneğin güç tasarrufu modunda ya da kendi hareket akıcılığı ayarı hızı sınırladığında.
+# context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
+group_content	İçerik
+# context: group_media, a small-caps label over the Photos and videos page on the main page
+group_media	Medya ve depolama
+# context: group_look, a small-caps label over the Theme and Tab bar pages on the main page. Keep it short and different from Appearance.
+group_look	Görünüş
+# context: risk_title, the title of the notice at the top of the main page about what a changed Messenger means for an account
+risk_title	Hesabın hakkında
+# context: risk_summary, the notice's text. The red ! is a red exclamation mark icon on some switches.
+risk_summary	Meta, Messenger'ın bunun gibi değiştirilmiş sürümlerine izin vermez. Şimdiye kadar bu yamaları kullandığı için yasaklanan bir Messenger hesabıyla ilgili bir bildirim görmedik. Kırmızı ! işaretli anahtarlar, Messenger'ın Meta'ya söylediklerini değiştirir, bu yüzden Meta bunların ne zaman açık olduğunu görebilir.
+# context: got_it, the button that closes the notice for good
+got_it	Anladım
+# context: suspended, a row near the bottom of the main page that opens steps for a suspended account
+suspended	Hesabın askıya alınırsa
+# context: suspended_step_appeal, a step under If your account gets suspended
+suspended_step_appeal	Messenger'ı, Facebook'u ya da bir tarayıcıda facebook.com'u aç, giriş yap ve askıya alma ekranındaki adımları izle. Bildirim, itiraz etmek için ne kadar vaktin olduğunu söyler.
+# context: suspended_step_check, a step under If your account gets suspended
+suspended_step_check	Senden video selfie ya da kimliğinin fotoğrafını isteyebilir. Bu, Meta'nın olağan kontrolüdür.
+# context: suspended_step_wait, a step under If your account gets suspended
+suspended_step_wait	Beklerken yeni hesap açma ve hesabını para karşılığında geri almayı teklif edenleri dikkate alma.
+# context: suspended_step_switches, a step under If your account gets suspended. The red ! is a red exclamation mark icon on some switches.
+suspended_step_switches	Yeniden girdiğinde, Meta daha az görsün diye kırmızı ! işaretli anahtarları kapatabilirsin.
+# context: suspended_help_link, a link under the steps that opens Facebook's help page for suspended accounts in the browser
+suspended_help_link	Facebook'un yardım sayfasını aç
+# context: meta_sees, a red line under a switch that changes what Messenger tells Meta, like read receipts or typing
+meta_sees	Meta bunu görebilir.
+# context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
+apply_changes	Değişiklikleri uygulamak için dokun

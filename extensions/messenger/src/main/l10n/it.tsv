@@ -20,7 +20,6 @@ preview_title	Anteprima dell'interfaccia di HushMessenger
 preview_notice	Anteprima dell'interfaccia. Questi controlli non cambiano Messenger.
 mounted_build_mismatch	È stato patchato da Messenger %1$d, ma Android ha installato %2$d. Patcha %2$d per Root Mount, altrimenti le bolle di chat e altre schermate possono andare in crash.
 gmscore_without_microg	Il supporto GmsCore è stato aggiunto con la patch, ma microG-RE non è installato o è disattivato, quindi Messenger non può ricevere notifiche tramite il servizio push di Google. Installa microG-RE, oppure patcha di nuovo senza il supporto GmsCore.
-open	Apri
 open_messenger	Apri Messenger
 back	Indietro
 page_up	Pagina su
@@ -73,7 +72,6 @@ way_logo	Tieni premuto il logo di Messenger in cima a Chat per aprire queste imp
 way_drawer	Apri le impostazioni di HushMessenger dal cassetto delle app.
 way_shortcuts_hidden	Patch controls e Restart Messenger sono nascosti dall'icona di Messenger nella schermata Home.
 drawer_search	Impostazioni dell'icona nel cassetto delle app
-reset_search	Ripristina le impostazioni
 drawer_root	Nascondi l'icona nel cassetto delle app non serve con Root Mount. Non c'è un'icona separata delle impostazioni da nascondere.
 drawer_missing	Nascondi l'icona nel cassetto delle app non è disponibile. Questo pacchetto di patch non ha un'icona delle impostazioni da nascondere.
 drawer_requires_menu	Per nascondere l'icona nel cassetto delle app, prima aggiungi la patch Open settings from menu, così puoi ancora trovare queste impostazioni. Senza, l'icona resta.
@@ -87,7 +85,6 @@ settings_open_failed	Impossibile aprire HushMessenger.
 settings_open_instead	Tieni premuta l'icona di Messenger: Patch controls
 restart_save_failed	Salvataggio fallito, Messenger non riavviato.
 paused	Sospendi tutte le modifiche
-search	Trova un controllo
 empty_title	Nessun controllo corrisponde
 empty_help	Prova con un'altra parola o togli il filtro. Sono elencati solo i controlli presenti in questo pacchetto di patch.
 clear	Cancella i filtri
@@ -576,27 +573,6 @@ report	Segnala un problema
 report_help	Apre una segnalazione pubblica su GitHub con le tue versioni e i controlli che hai attivi già compilati. Controllala e aggiungi cosa è successo.
 restart_waiting_one	%d modifica aspetta un riavvio
 restart_waiting_many	%d modifiche aspettano un riavvio
-quick_setups	Configurazioni rapide
-quick_setups_help	Imposta un gruppo di controlli con un tocco. Puoi comunque cambiarli uno per uno dopo. Tieni premuto per nascondere questa sezione.
-quick_setups_hidden	Tocca %s sotto %s.
-quick_setups_home	Configurazioni rapide
-quick_setups_home_shown	Visibile. Tocca per nasconderla.
-quick_setups_home_hidden	Nascosta. Tocca per mostrarla di nuovo.
-quick_quiet	Tranquillo
-quick_quiet_help	Nasconde pubblicità, promozioni, persone suggerite e inviti a crescere.
-quick_privacy	Privacy
-quick_privacy_help	Blocca gli invii che dicono a Meta come usi Messenger, compreso il tuo ID pubblicità.
-quick_iphone	Look da iPhone
-quick_iphone_help	Mette un titolo Chat in cima all'elenco delle chat al posto del logo, tiene la barra di ricerca sotto e sfoca lo schermo dietro i menu (Android 12 o versioni successive), come Messenger appare su iPhone. Riavvia Messenger per vederlo.
-quick_iphone_words	Chat
-quick_defaults	Torna ai predefiniti
-quick_defaults_help	Disattiva tutti i controlli. La pausa e il tema restano come sono.
-quick_changed_one	%d controllo cambiato
-quick_changed_many	%d controlli cambiati
-quick_unchanged	Niente da cambiare: erano già impostati.
-quick_missing	Controlli non installati. Niente è cambiato.
-quick_undone_one	%d controllo ripristinato
-quick_undone_many	%d controlli ripristinati
 undo	Annulla
 undo_action	Annulla %s
 credits	GPL-3.0. Include lavoro di Morphe, De-Vanced, ReVanced, Doom e Messenger Cleaner.
@@ -681,8 +657,8 @@ tab_notifications_pending_on	La scheda Notifiche sparisce dopo il riavvio di Mes
 tab_notifications_pending_off	La scheda Notifiche torna dopo il riavvio di Messenger
 tab_stories_pending_on	La scheda Storie sparisce dopo il riavvio di Messenger
 tab_stories_pending_off	La scheda Storie torna dopo il riavvio di Messenger
-error_now	Si è fermato con un errore proprio ora. Copia la configurazione nella scheda App ha i dettagli.
-error_ago	Si è fermato con un errore %s fa. Copia la configurazione nella scheda App ha i dettagli.
+error_now	Si è fermato con un errore proprio ora. Copia la configurazione in Le tue scelte ha i dettagli.
+error_ago	Si è fermato con un errore %s fa. Copia la configurazione in Le tue scelte ha i dettagli.
 changes_paused	Modifiche sospese
 changes_resumed	Modifiche riprese
 safe_mode	Modalità provvisoria
@@ -1224,3 +1200,31 @@ ios_bars.title	Barre della chat traslucide
 ios_bars.description	La barra in alto della chat e la casella del messaggio diventano trasparenti, con i messaggi che scorrono sotto e si vedono sfocati, come fanno le barre su iPhone. Serve Android 12 o versioni successive.
 refresh_rate.title	Frequenza di aggiornamento dello schermo
 refresh_rate.description	Chiede allo schermo la frequenza di aggiornamento che scegli qui sotto ogni volta che si apre una schermata di Messenger, come 60 Hz per risparmiare batteria o la più alta che lo schermo supporta per uno scorrimento più fluido. Il telefono può comunque ignorarla, per esempio in modalità risparmio energetico o quando la sua impostazione di fluidità del movimento limita la frequenza.
+# context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
+group_content	Contenuti
+# context: group_media, a small-caps label over the Photos and videos page on the main page
+group_media	Media e archiviazione
+# context: group_look, a small-caps label over the Theme and Tab bar pages on the main page. Keep it short and different from Appearance.
+group_look	Stile
+# context: risk_title, the title of the notice at the top of the main page about what a changed Messenger means for an account
+risk_title	Il tuo account
+# context: risk_summary, the notice's text. The red ! is a red exclamation mark icon on some switches.
+risk_summary	Meta non consente versioni modificate di Messenger come questa. Finora non abbiamo visto segnalazioni di account Messenger bloccati per aver usato queste patch. Gli interruttori con un ! rosso cambiano ciò che Messenger comunica a Meta, quindi Meta può vedere quando sono attivi.
+# context: got_it, the button that closes the notice for good
+got_it	Ho capito
+# context: suspended, a row near the bottom of the main page that opens steps for a suspended account
+suspended	Se il tuo account viene sospeso
+# context: suspended_step_appeal, a step under If your account gets suspended
+suspended_step_appeal	Apri Messenger, Facebook o facebook.com in un browser, accedi e segui i passaggi nella schermata di sospensione. L'avviso indica quanto tempo hai per fare ricorso.
+# context: suspended_step_check, a step under If your account gets suspended
+suspended_step_check	Potrebbe chiederti un video selfie o una foto del tuo documento d'identità. È il normale controllo di Meta.
+# context: suspended_step_wait, a step under If your account gets suspended
+suspended_step_wait	Non creare un nuovo account mentre aspetti e ignora chi si offre di recuperare il tuo account a pagamento.
+# context: suspended_step_switches, a step under If your account gets suspended. The red ! is a red exclamation mark icon on some switches.
+suspended_step_switches	Quando rientri, puoi disattivare gli interruttori con un ! rosso così Meta vede meno.
+# context: suspended_help_link, a link under the steps that opens Facebook's help page for suspended accounts in the browser
+suspended_help_link	Apri la pagina di assistenza di Facebook
+# context: meta_sees, a red line under a switch that changes what Messenger tells Meta, like read receipts or typing
+meta_sees	Meta può vederlo.
+# context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
+apply_changes	Tocca per applicare le modifiche

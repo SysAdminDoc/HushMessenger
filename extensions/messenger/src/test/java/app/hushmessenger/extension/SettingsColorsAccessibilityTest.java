@@ -120,8 +120,9 @@ public class SettingsColorsAccessibilityTest {
                 View root = screen.get().getWindow().getDecorView();
                 List<String> bad = new ArrayList<>();
                 int seen = 0;
-                for (String tab : new String[] {"tab_controls", "tab_app"}) {
-                    root.findViewWithTag(tab).performClick();
+                // The main page's cards, then every category's in the long list, or the other way round.
+                for (int view = 0; view < 2; view++) {
+                    if (view == 1) root.findViewWithTag("view_toggle").performClick();
                     lay(root);
                     seen += corners(root, bad);
                 }

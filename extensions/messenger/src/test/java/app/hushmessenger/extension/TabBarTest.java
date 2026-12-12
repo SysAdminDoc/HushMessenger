@@ -120,7 +120,6 @@ public class TabBarTest {
         OpenSections.only("tab_bar");
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_controls").performClick();
             Switch control = root.findViewWithTag(Settings.TAB_BAR_SCROLL_AWAY);
             TextView label = root.findViewWithTag("active_" + Settings.TAB_BAR_SCROLL_AWAY);
             assertFalse(control.isChecked());

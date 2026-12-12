@@ -20,7 +20,6 @@ preview_title	HushMessenger 介面預覽
 preview_notice	介面預覽。這些控制項不會變更 Messenger。
 mounted_build_mismatch	此版本是從 Messenger %1$d 修補的，但 Android 安裝的是 %2$d。請修補 %2$d 再使用 Root Mount，否則聊天大頭貼和其他畫面可能會當機。
 gmscore_without_microg	已修補 GmsCore support，但未安裝 microG-RE 或已將其停用。因此 Messenger 無法透過 Google 的推播服務接收通知。請安裝 microG-RE，或不選 GmsCore support 重新修補。
-open	開啟
 open_messenger	開啟 Messenger
 back	返回
 page_up	上一頁
@@ -73,7 +72,6 @@ way_logo	長按「聊天室」頂端的 Messenger 標誌即可開啟此設定畫
 way_drawer	從應用程式抽屜開啟 HushMessenger 設定。
 way_shortcuts_hidden	已隱藏主畫面上 Messenger 圖示的「Patch controls（修補功能控制）」與「Restart Messenger（重新啟動 Messenger）」捷徑。
 drawer_search	應用程式抽屜圖示設定
-reset_search	重設設定
 drawer_root	以 Root Mount 安裝時，不需要使用「隱藏應用程式抽屜圖示」，因為沒有獨立的設定圖示可隱藏。
 drawer_missing	無法使用「隱藏應用程式抽屜圖示」。此修補套件未提供可隱藏的設定圖示。
 drawer_requires_menu	若要隱藏應用程式抽屜圖示，請先套用「從選單開啟設定」修補功能，確保仍能找到此設定畫面。否則圖示會保留。
@@ -87,7 +85,6 @@ settings_open_failed	無法開啟 HushMessenger 設定。
 settings_open_instead	Patch controls：長按 Messenger 的主畫面圖示
 restart_save_failed	無法儲存，因此未重新啟動 Messenger。請再試一次。
 paused	暫停所有變更
-search	搜尋控制項
 empty_title	沒有符合的控制項
 empty_help	請嘗試其他關鍵字，或清除篩選條件。這裡只會列出此修補套件中的控制項。
 clear	清除篩選條件
@@ -576,27 +573,6 @@ report	回報問題
 report_help	開啟公開的 GitHub 問題回報，並預先填入你的版本與已啟用的控制項。請先檢查內容，再補充問題經過。
 restart_waiting_one	有 %d 項變更等待重新啟動
 restart_waiting_many	有 %d 項變更等待重新啟動
-quick_setups	快速設定
-quick_setups_help	點一下即可套用一組控制項設定，之後仍可逐項調整。長按可隱藏此區塊。
-quick_setups_hidden	已隱藏。請點選「%2$s」下的「%1$s」。
-quick_setups_home	快速設定區塊
-quick_setups_home_shown	目前顯示。點一下可隱藏。
-quick_setups_home_hidden	目前隱藏。點一下可重新顯示。
-quick_quiet	清爽模式
-quick_quiet_help	隱藏廣告、宣傳內容、推薦聯絡人與邀請新增聯絡人的提示。
-quick_privacy	隱私
-quick_privacy_help	停止上傳會向 Meta 透露你如何使用 Messenger 的資料，包括你的廣告 ID。
-quick_iphone	iPhone 外觀
-quick_iphone_help	在聊天室清單頂端以「聊天室」標題取代文字標誌，保留下方的搜尋列，並讓選單背後的畫面變模糊（Android 12 以上），就像 iPhone 上的 Messenger。重新啟動 Messenger 即可看到。
-quick_iphone_words	聊天室
-quick_defaults	還原預設設定
-quick_defaults_help	停用所有控制項。暫停狀態與主題維持不變。
-quick_changed_one	已變更 %d 個控制項
-quick_changed_many	已變更 %d 個控制項
-quick_unchanged	沒有需要變更的項目。這些控制項已是指定設定。
-quick_missing	尚未安裝這些控制項。未變更任何設定。
-quick_undone_one	已還原 %d 個控制項
-quick_undone_many	已還原 %d 個控制項
 undo	復原
 undo_action	復原「%s」
 credits	GPL-3.0。包含來自 Morphe、De-Vanced、ReVanced、Doom 與 Messenger Cleaner 的成果。
@@ -681,8 +657,8 @@ tab_notifications_pending_on	重新啟動 Messenger 後隱藏「通知」分頁
 tab_notifications_pending_off	重新啟動 Messenger 後恢復顯示「通知」分頁
 tab_stories_pending_on	重新啟動 Messenger 後隱藏「限時動態」分頁
 tab_stories_pending_off	重新啟動 Messenger 後恢復顯示「限時動態」分頁
-error_now	剛剛因錯誤而停止。請在「應用程式」分頁點選「複製設定資訊」查看詳細資料。
-error_ago	%s前因錯誤而停止。請在「應用程式」分頁點選「複製設定資訊」查看詳細資料。
+error_now	剛剛因錯誤而停止。請在「你的設定」點選「複製設定資訊」查看詳細資料。
+error_ago	%s前因錯誤而停止。請在「你的設定」點選「複製設定資訊」查看詳細資料。
 changes_paused	已暫停變更
 changes_resumed	已恢復變更
 safe_mode	安全模式
@@ -1224,3 +1200,31 @@ ios_bars.title	半透明聊天列
 ios_bars.description	聊天室的頂端列和訊息框變成半透明，訊息會從下面滑過並透出模糊的樣子，就像 iPhone 的列一樣。需要 Android 12 或更新版本。
 refresh_rate.title	螢幕更新頻率
 refresh_rate.description	每次開啟 Messenger 的畫面時，都會向螢幕要求你在下方選擇的更新頻率，例如用 60 Hz 省電，或用螢幕最高的頻率讓捲動更流暢。手機仍可能不採用，例如在省電模式下，或手機本身的動態流暢度設定限制了頻率時。
+# context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
+group_content	內容
+# context: group_media, a small-caps label over the Photos and videos page on the main page
+group_media	媒體與儲存空間
+# context: group_look, a small-caps label over the Theme and Tab bar pages on the main page. Keep it short and different from Appearance.
+group_look	樣式
+# context: risk_title, the title of the notice at the top of the main page about what a changed Messenger means for an account
+risk_title	關於你的帳號
+# context: risk_summary, the notice's text. The red ! is a red exclamation mark icon on some switches.
+risk_summary	Meta 不允許使用像這樣經過修改的 Messenger。到目前為止，我們還沒看到任何 Messenger 帳號因使用這些修補程式而遭停權的回報。標有紅色 ! 的開關會改變 Messenger 告訴 Meta 的內容，因此 Meta 能看出它們何時開啟。
+# context: got_it, the button that closes the notice for good
+got_it	我知道了
+# context: suspended, a row near the bottom of the main page that opens steps for a suspended account
+suspended	如果你的帳號遭到停用
+# context: suspended_step_appeal, a step under If your account gets suspended
+suspended_step_appeal	開啟 Messenger、Facebook，或在瀏覽器中開啟 facebook.com，登入後依照停用畫面上的步驟操作。通知會說明你有多少時間可以申訴。
+# context: suspended_step_check, a step under If your account gets suspended
+suspended_step_check	系統可能會要求你提供自拍影片或身分證件照片，這是 Meta 的一般驗證。
+# context: suspended_step_wait, a step under If your account gets suspended
+suspended_step_wait	等待期間不要建立新帳號，也別理會任何說要收費幫你取回帳號的人。
+# context: suspended_step_switches, a step under If your account gets suspended. The red ! is a red exclamation mark icon on some switches.
+suspended_step_switches	重新登入後，你可以關閉標有紅色 ! 的開關，讓 Meta 看到的更少。
+# context: suspended_help_link, a link under the steps that opens Facebook's help page for suspended accounts in the browser
+suspended_help_link	開啟 Facebook 說明頁面
+# context: meta_sees, a red line under a switch that changes what Messenger tells Meta, like read receipts or typing
+meta_sees	Meta 看得到這項設定。
+# context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
+apply_changes	輕觸以套用變更

@@ -20,7 +20,6 @@ preview_title	Vista previa de la interfaz de HushMessenger
 preview_notice	Vista previa de la interfaz. Estos controles no cambian Messenger.
 mounted_build_mismatch	Esto se parcheó a partir de Messenger %1$d, pero Android tiene instalada la versión %2$d. Parchea la %2$d para Root Mount, o las burbujas de chat y otras pantallas pueden fallar.
 gmscore_without_microg	GmsCore support está parcheado, pero microG-RE no está instalado o está desactivado, así que Messenger no puede recibir notificaciones a través del servicio push de Google. Instala microG-RE o vuelve a parchear sin GmsCore support.
-open	Abrir
 open_messenger	Abrir Messenger
 back	Atrás
 page_up	Subir una página
@@ -73,7 +72,6 @@ way_logo	Mantén presionado el logo de Messenger en la parte superior de Chats p
 way_drawer	Abre los ajustes de HushMessenger desde el cajón de aplicaciones.
 way_shortcuts_hidden	Patch controls y Restart Messenger están ocultos en el icono de Messenger de la pantalla de inicio.
 drawer_search	Ajustes del icono del cajón de aplicaciones
-reset_search	Restablecer ajustes
 drawer_root	Ocultar el icono del cajón de aplicaciones no hace falta en Root Mount. No hay un icono de ajustes aparte que ocultar.
 drawer_missing	Ocultar el icono del cajón de aplicaciones no está disponible. Este paquete de parches no tiene icono de ajustes que ocultar.
 drawer_requires_menu	Para ocultar el icono del cajón de aplicaciones, primero aplica el parche Open settings from menu, así podrás seguir encontrando estos ajustes. Sin él, el icono se queda.
@@ -87,7 +85,6 @@ settings_open_failed	No se pudieron abrir los ajustes de HushMessenger.
 settings_open_instead	Mantén presionado el icono de Messenger: Patch controls
 restart_save_failed	No se guardó y Messenger no se reinició.
 paused	Pausar todos los cambios
-search	Buscar un control
 empty_title	Ningún control coincide
 empty_help	Prueba con otra palabra o borra el filtro. Solo aparecen los controles de este paquete de parches.
 clear	Borrar filtros
@@ -576,27 +573,6 @@ report	Informar de un problema
 report_help	Abre un informe público en GitHub que ya incluye tus versiones y los controles que tienes activados. Revísalo y añade lo que pasó.
 restart_waiting_one	%d cambio espera un reinicio
 restart_waiting_many	%d cambios esperan un reinicio
-quick_setups	Configuraciones rápidas
-quick_setups_help	Cambia un conjunto de controles con un toque. Después puedes cambiar cada uno por separado. Mantén presionado para ocultar esta sección.
-quick_setups_hidden	Oculta. Toca %s en %s.
-quick_setups_home	Configuraciones rápidas
-quick_setups_home_shown	Visible. Toca para ocultarla.
-quick_setups_home_hidden	Oculta. Toca para volver a mostrarla.
-quick_quiet	Tranquilo
-quick_quiet_help	Oculta anuncios, promociones, personas sugeridas y avisos de crecimiento.
-quick_privacy	Privacidad
-quick_privacy_help	Detiene los envíos que le cuentan a Meta cómo usas Messenger, incluido tu ID de publicidad.
-quick_iphone	Estilo iPhone
-quick_iphone_help	Pone un título Chats en la parte superior de tu lista de chats en lugar del logotipo, mantiene la barra de búsqueda debajo y desenfoca la pantalla detrás de los menús (Android 12 o posterior), como se ve Messenger en un iPhone. Reinicia Messenger para verlo.
-quick_iphone_words	Chats
-quick_defaults	Volver a los valores predeterminados
-quick_defaults_help	Desactiva todos los controles. La pausa y el tema se quedan como están.
-quick_changed_one	Se cambió %d control
-quick_changed_many	Se cambiaron %d controles
-quick_unchanged	Nada que cambiar. Ya estaban así.
-quick_missing	Esos controles no están instalados. No cambió nada.
-quick_undone_one	Se restauró %d control
-quick_undone_many	Se restauraron %d controles
 undo	Deshacer
 undo_action	Deshacer %s
 credits	GPL-3.0. Incluye trabajo de Morphe, De-Vanced, ReVanced, Doom y Messenger Cleaner.
@@ -681,8 +657,8 @@ tab_notifications_pending_on	La pestaña Notificaciones se oculta cuando Messeng
 tab_notifications_pending_off	La pestaña Notificaciones vuelve cuando Messenger se reinicie
 tab_stories_pending_on	La pestaña Historias se oculta cuando Messenger se reinicie
 tab_stories_pending_off	La pestaña Historias vuelve cuando Messenger se reinicie
-error_now	Se detuvo con un error ahora mismo. En la pestaña Aplicación, Copiar configuración tiene los detalles.
-error_ago	Se detuvo con un error hace %s. En la pestaña Aplicación, Copiar configuración tiene los detalles.
+error_now	Se detuvo con un error ahora mismo. En Tus opciones, Copiar configuración tiene los detalles.
+error_ago	Se detuvo con un error hace %s. En Tus opciones, Copiar configuración tiene los detalles.
 changes_paused	Cambios en pausa
 changes_resumed	Cambios reanudados
 safe_mode	Modo seguro
@@ -1224,3 +1200,31 @@ ios_bars.title	Barras del chat translúcidas
 ios_bars.description	La barra de arriba del chat y la caja de mensajes se vuelven translúcidas, con los mensajes pasando por debajo y asomando borrosos, como lo hacen las barras de un iPhone. Necesita Android 12 o posterior.
 refresh_rate.title	Frecuencia de actualización de la pantalla
 refresh_rate.description	Pide a la pantalla la frecuencia de actualización que elijas abajo cada vez que se abre una pantalla de Messenger, como 60 Hz para ahorrar batería o la más rápida de tu pantalla para un desplazamiento más fluido. El teléfono aún puede ignorarla, por ejemplo en modo de ahorro de energía o cuando su propio ajuste de fluidez de movimiento limita la frecuencia.
+# context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
+group_content	Contenido
+# context: group_media, a small-caps label over the Photos and videos page on the main page
+group_media	Multimedia y almacenamiento
+# context: group_look, a small-caps label over the Theme and Tab bar pages on the main page. Keep it short and different from Appearance.
+group_look	Aspecto
+# context: risk_title, the title of the notice at the top of the main page about what a changed Messenger means for an account
+risk_title	Sobre tu cuenta
+# context: risk_summary, the notice's text. The red ! is a red exclamation mark icon on some switches.
+risk_summary	Meta no permite versiones modificadas de Messenger como esta. Hasta ahora no hemos visto ningún informe de cuentas de Messenger bloqueadas por usar estos parches. Los interruptores con un ! rojo cambian lo que Messenger le dice a Meta, así que Meta puede ver cuándo están activados.
+# context: got_it, the button that closes the notice for good
+got_it	Entendido
+# context: suspended, a row near the bottom of the main page that opens steps for a suspended account
+suspended	Si suspenden tu cuenta
+# context: suspended_step_appeal, a step under If your account gets suspended
+suspended_step_appeal	Abre Messenger, Facebook o facebook.com en un navegador, inicia sesión y sigue los pasos de la pantalla de suspensión. El aviso indica cuánto tiempo tienes para apelar.
+# context: suspended_step_check, a step under If your account gets suspended
+suspended_step_check	Puede pedirte un video selfie o una foto de tu documento de identidad. Es la comprobación habitual de Meta.
+# context: suspended_step_wait, a step under If your account gets suspended
+suspended_step_wait	No crees una cuenta nueva mientras esperas e ignora a quien se ofrezca a recuperar tu cuenta a cambio de dinero.
+# context: suspended_step_switches, a step under If your account gets suspended. The red ! is a red exclamation mark icon on some switches.
+suspended_step_switches	Cuando vuelvas a entrar, puedes desactivar los interruptores marcados con un ! rojo para que Meta vea menos.
+# context: suspended_help_link, a link under the steps that opens Facebook's help page for suspended accounts in the browser
+suspended_help_link	Abrir la página de ayuda de Facebook
+# context: meta_sees, a red line under a switch that changes what Messenger tells Meta, like read receipts or typing
+meta_sees	Meta puede ver esto.
+# context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
+apply_changes	Toca para aplicar los cambios

@@ -47,14 +47,15 @@ public class SettingsRestartBarTest {
             assertEquals("Off until a change waits on a restart", View.GONE, bar.getVisibility());
             ((Switch) root.findViewWithTag("meta_ai")).performClick();
             lay(root);
-            for (String page : new String[] {"controls", "app"}) {
-                root.findViewWithTag("tab_" + page).performClick();
+            // The main page, then a category's page.
+            for (String page : new String[] {"home", "navigation"}) {
+                if (!"home".equals(page)) root.findViewWithTag("category_" + page).performClick();
                 lay(root);
                 assertTrue(page, bar.isShown());
                 ViewGroup parent = (ViewGroup) bar.getParent();
-                assertSame(page + ": under the list, not a row in it", ((View) root.findViewWithTag(page + "_page")).getParent(), parent);
+                View list = root.findViewWithTag("controls_page");
+                assertSame(page + ": under the list, not a row in it", list.getParent(), parent);
                 assertEquals(page + ": last on the screen", parent.getChildCount() - 1, parent.indexOfChild(bar));
-                View list = root.findViewWithTag(page + "_page");
                 assertTrue(page + ": below the page", top(bar) >= top(list) + list.getHeight() + 8);
                 assertEquals(page, 18, left(bar));
                 assertEquals(page, WIDTH - 18, left(bar) + bar.getWidth());
@@ -89,10 +90,10 @@ public class SettingsRestartBarTest {
             bar.performClick();
             Intent restart = Shadows.shadowOf(screen.get()).getNextStartedActivity();
             assertEquals(RestartActivity.class.getName(), restart.getComponent().getClassName());
-            assertEquals("controls", restart.getStringExtra(SettingsReopen.EXTRA));
-            root.findViewWithTag("tab_app").performClick();
+            assertEquals("home", restart.getStringExtra(SettingsReopen.EXTRA));
+            root.findViewWithTag("category_navigation").performClick();
             bar.performClick();
-            assertEquals("app", Shadows.shadowOf(screen.get()).getNextStartedActivity().getStringExtra(SettingsReopen.EXTRA));
+            assertEquals("navigation", Shadows.shadowOf(screen.get()).getNextStartedActivity().getStringExtra(SettingsReopen.EXTRA));
         }
     }
 

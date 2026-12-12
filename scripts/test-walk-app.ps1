@@ -59,7 +59,7 @@ try {
         "Skipping settings and the chat with one default link and one extra should plan the inbox and just those ($(@($trimmed | ForEach-Object { $_.Id }) -join ' '))."
     $noSheets = @(Get-WalkPlan -SkipSettings $false -Thread '1' -Visit $WalkDefaultScreens -AppliedPatches @('Hide Meta AI') | ForEach-Object { $_.Id })
     Assert-WalkApp ($noSheets.Count -eq 7 -and $noSheets -cnotcontains 'auto-reply') 'Without the sheet patches the sheets should not be planned.'
-    # Settings sections start closed, so each sheet step opens the one its button sits in, by the id SettingsActivity uses.
+    # Each sheet step opens the category page its button sits on, by the id SettingsActivity uses.
     $settingsSource = Get-Content -Raw (Join-Path $PSScriptRoot '..\extensions\messenger\src\main\java\app\hushmessenger\extension\SettingsActivity.java')
     Assert-WalkApp ($settingsSource -match 'OPEN_EXTRA = "app\.hushmessenger\.open"' -and $WalkSectionExtra -ceq 'app.hushmessenger.open') `
         'The walk should open sections through the extra SettingsActivity reads.'
@@ -248,11 +248,15 @@ try {
     Assert-WalkApp ($never -eq '' -and $settle.Reads -eq 3) "A screen that never dumps should give up after three tries ($($settle.Reads) reads)."
 
     # The walk's own judgment of a step, the same one publish makes again.
-    $controls = Get-WalkStepDefinition 'settings-controls'
-    Assert-WalkApp ($null -eq (Test-WalkStepScreen -Definition $controls -Activity 'com.facebook.orca/app.hushmessenger.extension.SettingsActivity' -Xml (Get-WalkFixtureXml 'settings-controls'))) `
-        'The Controls page should pass its own step.'
-    Assert-WalkApp ((Test-WalkStepScreen -Definition $controls -Activity 'com.facebook.orca/app.hushmessenger.extension.SettingsActivity' -Xml (Get-WalkFixtureXml 'settings-app')) -like "*doesn't show what it should*") `
-        'The App page should not pass for the Controls step.'
+    $mainStep = Get-WalkStepDefinition 'settings-home'
+    Assert-WalkApp ($null -eq (Test-WalkStepScreen -Definition $mainStep -Activity 'com.facebook.orca/app.hushmessenger.extension.SettingsActivity' -Xml (Get-WalkFixtureXml 'settings-home'))) `
+        'The main page should pass its own step.'
+    Assert-WalkApp ((Test-WalkStepScreen -Definition $mainStep -Activity 'com.facebook.orca/app.hushmessenger.extension.SettingsActivity' -Xml (Get-WalkFixtureXml 'settings-choices')) -like "*doesn't show what it should*") `
+        'The Your choices page should not pass for the main page step.'
+    # A category page's own title reads "Privacy", which the main page's step must not take for its PRIVACY group name.
+    $privacyPage = (Get-WalkFixtureXml 'settings-home') -replace 'text="PRIVACY"', 'text="Privacy"'
+    Assert-WalkApp ((Test-WalkStepScreen -Definition $mainStep -Activity 'com.facebook.orca/app.hushmessenger.extension.SettingsActivity' -Xml $privacyPage) -like "*doesn't show what it should*") `
+        'The Privacy page should not pass for the main page step.'
 
     # A patched APK is used again only for the same bundle, stock APK and key, and only while it's unchanged.
     $patchDir = Join-Path $work 'patched'

@@ -953,7 +953,6 @@ public class HostScreensTest {
         HostScreens.publishShortcuts(app);
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_app").performClick();
             SettingsText words = new SettingsText(screen.get());
             for (String key : List.of("hide_menu_row", Settings.HIDE_ICON_SHORTCUTS, Settings.HIDE_LOGO_PRESS))
                 assertTrue(key, ((android.widget.Switch) root.findViewWithTag(key)).isEnabled());
@@ -993,7 +992,6 @@ public class HostScreensTest {
         HostScreens.publishShortcuts(app);
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_app").performClick();
             ((android.widget.Switch) root.findViewWithTag(Settings.HIDE_ICON_SHORTCUTS)).setChecked(true);
             assertFalse(((android.widget.Switch) root.findViewWithTag("hide_menu_row")).isEnabled());
             ((android.widget.Switch) root.findViewWithTag(Settings.HIDE_ICON_SHORTCUTS)).setChecked(false);
@@ -1014,7 +1012,6 @@ public class HostScreensTest {
             if (mounted) mount();
             try (var screen = controller.setup()) {
                 View root = screen.get().getWindow().getDecorView();
-                root.findViewWithTag("tab_app").performClick();
                 TextView help = root.findViewWithTag("access_help");
                 assertEquals(new SettingsText(app).get(mounted ? "access_help_hosted_menu" : "access_help_menu"), help.getText().toString());
                 assertEquals(mounted, root.findViewWithTag("hide_drawer_icon") == null);

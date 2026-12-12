@@ -1243,7 +1243,6 @@ public class ChoiceBackupTest {
             try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
                 SettingsActivity activity = screen.get();
                 View root = activity.getWindow().getDecorView();
-                root.findViewWithTag("tab_app").performClick();
                 startFile(activity, true, Uri.parse("content://choices/native-render"));
                 assertTrue(started.await(5, TimeUnit.SECONDS));
                 View cancel = root.findViewWithTag("cancel_choices_file");

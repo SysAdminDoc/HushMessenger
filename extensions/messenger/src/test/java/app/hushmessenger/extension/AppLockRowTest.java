@@ -40,7 +40,6 @@ public class AppLockRowTest {
         ComponentName page = stockPage();
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_app").performClick();
             View row = root.findViewWithTag("app_lock");
             assertNotNull("App lock row on the App tab", row);
             assertTrue(row.isEnabled());
@@ -65,13 +64,12 @@ public class AppLockRowTest {
     @Test public void aBuildWithoutThePageShowsTheRowDimmedWithWhereToLookInstead() {
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_app").performClick();
             ViewGroup row = root.findViewWithTag("app_lock");
             assertNotNull(row);
             assertFalse(row.isEnabled());
             assertFalse(row.isClickable());
             String where = "Messenger's App lock page wasn't found in this build. Look under Privacy and safety in Messenger's settings.";
-            assertEquals(where, ((TextView) row.getChildAt(1)).getText().toString());
+            assertEquals(where, ((TextView) root.findViewWithTag("app_lock_unavailable")).getText().toString());
             assertEquals("App lock. " + where, row.getContentDescription().toString());
             row.performClick();
             assertNull(Shadows.shadowOf(screen.get()).getNextStartedActivity());
@@ -82,7 +80,6 @@ public class AppLockRowTest {
         stockPage();
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_app").performClick();
             Runnable undo = SupportRowTest.denyLaunches(screen.get());
             try {
                 root.findViewWithTag("app_lock").performClick();

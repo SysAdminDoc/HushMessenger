@@ -20,7 +20,6 @@ preview_title	ตัวอย่างหน้าตา HushMessenger
 preview_notice	ตัวอย่างหน้าตา UI ตัวควบคุมเหล่านี้จะไม่เปลี่ยนแปลง Messenger จริง
 mounted_build_mismatch	เวอร์ชันนี้ได้รับการแพตช์จาก Messenger %1$d แต่ใน Android ติดตั้งเวอร์ชัน %2$d ไว้ โปรดแพตช์เวอร์ชัน %2$d สำหรับ Root Mount มิฉะนั้นฟองสบู่แชทและหน้าจออื่นๆ อาจขัดข้องได้
 gmscore_without_microg	แพตช์ GmsCore support ไว้แล้ว แต่ไม่ได้ติดตั้ง microG-RE หรือปิดไว้อยู่ Messenger จึงรับการแจ้งเตือนผ่านบริการพุชของ Google ไม่ได้ ติดตั้ง microG-RE หรือแพตช์ใหม่โดยไม่เลือก GmsCore support
-open	เปิด
 open_messenger	เปิด Messenger
 back	ย้อนกลับ
 page_up	เลื่อนขึ้นหนึ่งหน้า
@@ -73,7 +72,6 @@ way_logo	กดค้างที่โลโก้ Messenger ด้านบน
 way_drawer	เปิดการตั้งค่า HushMessenger จากหน้ารวมแอปของคุณ
 way_shortcuts_hidden	Patch controls และ Restart Messenger ถูกซ่อนจากไอคอน Messenger บนหน้าจอหลัก
 drawer_search	การตั้งค่าไอคอนในหน้ารวมแอป
-reset_search	รีเซ็ตการตั้งค่า
 drawer_root	ไม่จำเป็นต้องซ่อนไอคอนในหน้ารวมแอปบน Root Mount เนื่องจากไม่มีไอคอนการตั้งค่าแยกต่างหากให้ซ่อน
 drawer_missing	ตัวเลือกซ่อนไอคอนในหน้ารวมแอปไม่พร้อมใช้งาน ชุดแพตช์นี้ไม่มีไอคอนการตั้งค่าให้ซ่อน
 drawer_requires_menu	หากต้องการซ่อนไอคอนในหน้ารวมแอป ให้แพตช์ "เปิดการตั้งค่าจากเมนู" ก่อน เพื่อให้คุณยังคงค้นหาการตั้งค่านี้ได้ หากไม่มี ไอคอนจะยังคงอยู่
@@ -87,7 +85,6 @@ settings_open_failed	ไม่สามารถเปิดการตั้�
 settings_open_instead	Patch controls: กดค้างที่ไอคอน Messenger บนหน้าจอหลัก
 restart_save_failed	ไม่สามารถบันทึกได้ จึงไม่ได้เริ่มต้น Messenger ใหม่ โปรดลองอีกครั้ง
 paused	หยุดการเปลี่ยนแปลงทั้งหมดชั่วคราว
-search	ค้นหาการควบคุม
 empty_title	ไม่พบการควบคุมที่ตรงกัน
 empty_help	ลองใช้คำอื่น หรือล้างตัวกรอง ระบบจะแสดงเฉพาะการควบคุมที่มีอยู่ในชุดแพตช์นี้เท่านั้น
 clear	ล้างตัวกรอง
@@ -576,27 +573,6 @@ report	รายงานปัญหา
 report_help	เปิดหน้ารายงานปัญหาบน GitHub แบบสาธารณะพร้อมกรอกเวอร์ชันและตัวควบคุมที่คุณเปิดใช้งานไว้ล่วงหน้า โปรดตรวจสอบก่อนแล้วจึงระบุสิ่งที่เกิดขึ้น
 restart_waiting_one	มี %d การเปลี่ยนแปลงที่รอการเริ่มต้นแอปใหม่
 restart_waiting_many	มี %d การเปลี่ยนแปลงที่รอการเริ่มต้นแอปใหม่
-quick_setups	การตั้งค่าด่วน
-quick_setups_help	เปลี่ยนชุดการควบคุมได้ในแตะเดียว คุณยังสามารถปรับเปลี่ยนทีละรายการภายหลังได้ กดค้างเพื่อซ่อนส่วนนี้
-quick_setups_hidden	ซ่อนอยู่ แตะ %s ใต้ %s
-quick_setups_home	ส่วนการตั้งค่าด่วน
-quick_setups_home_shown	กำลังแสดง แตะเพื่อซ่อน
-quick_setups_home_hidden	ซ่อนอยู่ แตะเพื่อแสดงอีกครั้ง
-quick_quiet	โหมดเงียบสงบ (Quiet)
-quick_quiet_help	ซ่อนโฆษณา โปรโมชัน คนที่คุณอาจรู้จัก และคำแนะนำให้เพิ่มเพื่อน
-quick_privacy	โหมดความเป็นส่วนตัว (Privacy)
-quick_privacy_help	หยุดการอัปโหลดข้อมูลที่บอก Meta ว่าคุณใช้งาน Messenger อย่างไร รวมถึง Advertising ID ของคุณ
-quick_iphone	หน้าตาแบบ iPhone
-quick_iphone_help	แสดงหัวข้อ "แชท" ที่ด้านบนแทนโลโก้ Messenger คงแถบค้นหาไว้ด้านล่าง และเบลอหน้าจอด้านหลังเมนู (Android 12 ขึ้นไป) เหมือนหน้าตาของ Messenger บน iPhone ต้องเริ่มต้น Messenger ใหม่
-quick_iphone_words	แชท
-quick_defaults	คืนค่าเริ่มต้น
-quick_defaults_help	ปิดการควบคุมทุกตัว สถานะหยุดชั่วคราวและธีมจะคงเดิม
-quick_changed_one	เปลี่ยนการควบคุมแล้ว %d รายการ
-quick_changed_many	เปลี่ยนการควบคุมแล้ว %d รายการ
-quick_unchanged	ไม่มีรายการที่ต้องเปลี่ยนแปลง การควบคุมเหล่านั้นได้รับการตั้งค่าไว้แล้ว
-quick_missing	ไม่ได้ติดตั้งตัวควบคุมเหล่านั้น จึงไม่มีการเปลี่ยนแปลง
-quick_undone_one	คืนค่าการควบคุมเดิมแล้ว %d รายการ
-quick_undone_many	คืนค่าการควบคุมเดิมแล้ว %d รายการ
 undo	เลิกทำ
 undo_action	เลิกทำ "%s"
 credits	GPL-3.0 รวมผลงานจาก Morphe, De-Vanced, ReVanced, Doom และ Messenger Cleaner
@@ -681,8 +657,8 @@ tab_notifications_pending_on	แท็บการแจ้งเตือนจ
 tab_notifications_pending_off	แท็บการแจ้งเตือนจะกลับมาแสดงหลังจากเริ่มต้น Messenger ใหม่
 tab_stories_pending_on	แท็บสตอรี่จะถูกซ่อนหลังจากเริ่มต้น Messenger ใหม่
 tab_stories_pending_off	แท็บสตอรี่จะกลับมาแสดงหลังจากเริ่มต้น Messenger ใหม่
-error_now	หยุดทำงานเนื่องจากข้อผิดพลาดเมื่อสักครู่ แตะ "คัดลอกข้อมูลการตั้งค่า" ในแท็บแอปเพื่อดูรายละเอียด
-error_ago	หยุดทำงานเนื่องจากข้อผิดพลาดเมื่อ %s ที่แล้ว แตะ "คัดลอกข้อมูลการตั้งค่า" ในแท็บแอปเพื่อดูรายละเอียด
+error_now	หยุดทำงานเนื่องจากข้อผิดพลาดเมื่อสักครู่ แตะ "คัดลอกข้อมูลการตั้งค่า" ใน "ตัวเลือกของคุณ" เพื่อดูรายละเอียด
+error_ago	หยุดทำงานเนื่องจากข้อผิดพลาดเมื่อ %s ที่แล้ว แตะ "คัดลอกข้อมูลการตั้งค่า" ใน "ตัวเลือกของคุณ" เพื่อดูรายละเอียด
 changes_paused	หยุดการเปลี่ยนแปลงชั่วคราว
 changes_resumed	กลับมาใช้การเปลี่ยนแปลงแล้ว
 safe_mode	โหมดปลอดภัย (Safe mode)
@@ -1224,3 +1200,31 @@ ios_bars.title	แถบแชทแบบโปร่งแสง
 ios_bars.description	แถบด้านบนของแชทและกล่องข้อความจะกลายเป็นโปร่งแสง ข้อความเลื่อนอยู่ใต้แถบและเห็นเบลอ ๆ ผ่านแถบ เหมือนแถบบน iPhone ต้องใช้ Android 12 หรือใหม่กว่า
 refresh_rate.title	อัตรารีเฟรชหน้าจอ
 refresh_rate.description	ขอให้หน้าจอใช้อัตรารีเฟรชที่คุณเลือกด้านล่างทุกครั้งที่หน้าจอของ Messenger เปิดขึ้น เช่น 60 Hz เพื่อประหยัดแบตเตอรี่ หรืออัตราสูงสุดที่หน้าจอทำได้เพื่อให้เลื่อนได้ลื่นขึ้น โทรศัพท์อาจยังไม่ทำตาม เช่น ในโหมดประหยัดพลังงาน หรือเมื่อการตั้งค่าความลื่นไหลของภาพเคลื่อนไหวในโทรศัพท์จำกัดอัตราไว้
+# context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
+group_content	เนื้อหา
+# context: group_media, a small-caps label over the Photos and videos page on the main page
+group_media	สื่อและพื้นที่จัดเก็บ
+# context: group_look, a small-caps label over the Theme and Tab bar pages on the main page. Keep it short and different from Appearance.
+group_look	รูปลักษณ์
+# context: risk_title, the title of the notice at the top of the main page about what a changed Messenger means for an account
+risk_title	เกี่ยวกับบัญชีของคุณ
+# context: risk_summary, the notice's text. The red ! is a red exclamation mark icon on some switches.
+risk_summary	Meta ไม่อนุญาตให้ใช้ Messenger เวอร์ชันที่ดัดแปลงแบบนี้ จนถึงตอนนี้เรายังไม่เห็นรายงานว่าบัญชี Messenger ถูกแบนเพราะใช้แพตช์เหล่านี้ สวิตช์ที่มีเครื่องหมาย ! สีแดงจะเปลี่ยนสิ่งที่ Messenger บอก Meta ดังนั้น Meta จึงเห็นได้เมื่อเปิดใช้งาน
+# context: got_it, the button that closes the notice for good
+got_it	เข้าใจแล้ว
+# context: suspended, a row near the bottom of the main page that opens steps for a suspended account
+suspended	หากบัญชีของคุณถูกระงับ
+# context: suspended_step_appeal, a step under If your account gets suspended
+suspended_step_appeal	เปิด Messenger, Facebook หรือ facebook.com ในเบราว์เซอร์ ลงชื่อเข้าใช้ แล้วทำตามขั้นตอนบนหน้าจอการระงับ ประกาศจะบอกว่าคุณมีเวลาอุทธรณ์นานเท่าไร
+# context: suspended_step_check, a step under If your account gets suspended
+suspended_step_check	อาจขอวิดีโอเซลฟีหรือรูปถ่ายบัตรประจำตัว ซึ่งเป็นการตรวจสอบตามปกติของ Meta
+# context: suspended_step_wait, a step under If your account gets suspended
+suspended_step_wait	อย่าสร้างบัญชีใหม่ระหว่างรอ และอย่าสนใจคนที่เสนอจะกู้บัญชีให้โดยเรียกเงิน
+# context: suspended_step_switches, a step under If your account gets suspended. The red ! is a red exclamation mark icon on some switches.
+suspended_step_switches	เมื่อกลับเข้าได้แล้ว คุณปิดสวิตช์ที่มีเครื่องหมาย ! สีแดงได้ เพื่อให้ Meta เห็นน้อยลง
+# context: suspended_help_link, a link under the steps that opens Facebook's help page for suspended accounts in the browser
+suspended_help_link	เปิดหน้าความช่วยเหลือของ Facebook
+# context: meta_sees, a red line under a switch that changes what Messenger tells Meta, like read receipts or typing
+meta_sees	Meta เห็นสิ่งนี้ได้
+# context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
+apply_changes	แตะเพื่อใช้การเปลี่ยนแปลง

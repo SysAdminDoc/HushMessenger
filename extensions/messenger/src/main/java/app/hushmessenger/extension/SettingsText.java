@@ -146,7 +146,6 @@ final class SettingsText {
         ENGLISH.put("preview_notice", "UI preview. These controls don't change Messenger.");
         ENGLISH.put("mounted_build_mismatch", "This was patched from Messenger %1$d, but Android has %2$d installed. Patch %2$d for Root Mount, or chat heads and other screens can crash.");
         ENGLISH.put("gmscore_without_microg", "GmsCore support is patched in, but microG-RE isn't installed or is turned off, so Messenger can't get notifications through Google's push service. Install microG-RE, or patch again without GmsCore support.");
-        ENGLISH.put("open", "Open");
         ENGLISH.put("open_messenger", "Open Messenger");
         ENGLISH.put("back", "Back");
         ENGLISH.put("page_up", "Page up");
@@ -201,13 +200,12 @@ final class SettingsText {
         ENGLISH.put("menu_rows_empty", "Open Messenger's Menu tab or side menu once, and its rows show up here for you to hide.");
         ENGLISH.put("menu_log_out", "Log out row in the Menu tab");
         ENGLISH.put("menu_log_out_help", "Puts Log out in Messenger's Menu tab, under Settings. It signs you out the way Messenger's own Log out does.");
-        // With the icon shortcuts hidden, the App tab lists what's left, one sentence each.
+        // With the icon shortcuts hidden, Quick access lists what's left, one sentence each.
         ENGLISH.put("way_menu", "Open HushMessenger settings from its row in Messenger's Menu tab or side menu.");
         ENGLISH.put("way_logo", "Long-press the Messenger logo at the top of Chats to open these settings.");
         ENGLISH.put("way_drawer", "Open HushMessenger settings from your app drawer.");
         ENGLISH.put("way_shortcuts_hidden", "Patch controls and Restart Messenger are hidden from Messenger's home screen icon.");
         ENGLISH.put("drawer_search", "App drawer icon settings");
-        ENGLISH.put("reset_search", "Reset settings");
         ENGLISH.put("drawer_root", "Hide app drawer icon isn't needed on Root Mount. There is no separate settings icon to hide.");
         ENGLISH.put("drawer_missing", "Hide app drawer icon isn't available. This patch bundle has no settings icon to hide.");
         ENGLISH.put("drawer_requires_menu", "To hide the app drawer icon, patch in Open settings from menu first, so you can still find these settings. Without it, the icon stays.");
@@ -221,7 +219,6 @@ final class SettingsText {
         ENGLISH.put("settings_open_instead", "Patch controls: long-press Messenger's home screen icon");
         ENGLISH.put("restart_save_failed", "Couldn't save, so Messenger wasn't restarted. Try again.");
         ENGLISH.put("paused", "Pause all changes");
-        ENGLISH.put("search", "Find a control");
         ENGLISH.put("empty_title", "No controls match");
         ENGLISH.put("empty_help", "Try a different word, or clear the filter. Only the controls in this patch bundle are listed.");
         ENGLISH.put("clear", "Clear filters");
@@ -694,27 +691,6 @@ final class SettingsText {
         ENGLISH.put("report_help", "Opens a public GitHub report with your versions and the controls you have on filled in. Look it over and add what happened.");
         ENGLISH.put("restart_waiting_one", "%d change waits for a restart");
         ENGLISH.put("restart_waiting_many", "%d changes wait for a restart");
-        ENGLISH.put("quick_setups", "Quick setups");
-        ENGLISH.put("quick_setups_help", "Switches a set of controls in one tap. You can still change each one afterward. Press and hold to hide this section.");
-        ENGLISH.put("quick_setups_hidden", "Hidden. Tap %s under %s.");
-        ENGLISH.put("quick_setups_home", "Quick setups section");
-        ENGLISH.put("quick_setups_home_shown", "Shown. Tap to hide it.");
-        ENGLISH.put("quick_setups_home_hidden", "Hidden. Tap to show it again.");
-        ENGLISH.put("quick_quiet", "Quiet");
-        ENGLISH.put("quick_quiet_help", "Hides ads, promotions, suggested people and growth prompts.");
-        ENGLISH.put("quick_privacy", "Privacy");
-        ENGLISH.put("quick_privacy_help", "Stops the uploads that tell Meta how you use Messenger, your advertising ID included.");
-        ENGLISH.put("quick_iphone", "iPhone look");
-        ENGLISH.put("quick_iphone_help", "Puts a Chats title at the top of your chat list in place of the wordmark, keeps the search bar under it and blurs the screen behind menus (Android 12 or newer), the way Messenger looks on an iPhone. Restart Messenger to see it.");
-        ENGLISH.put("quick_iphone_words", "Chats");
-        ENGLISH.put("quick_defaults", "Back to defaults");
-        ENGLISH.put("quick_defaults_help", "Turns every control off. Pause and the theme stay as they are.");
-        ENGLISH.put("quick_changed_one", "Changed %d control");
-        ENGLISH.put("quick_changed_many", "Changed %d controls");
-        ENGLISH.put("quick_unchanged", "Nothing to change. Those controls were already set.");
-        ENGLISH.put("quick_missing", "Those controls aren't installed. Nothing changed.");
-        ENGLISH.put("quick_undone_one", "Put back %d control");
-        ENGLISH.put("quick_undone_many", "Put back %d controls");
         ENGLISH.put("undo", "Undo");
         ENGLISH.put("undo_action", "Undo %s");
         ENGLISH.put("credits", "GPL-3.0. Includes work from Morphe, De-Vanced, ReVanced, Doom and Messenger Cleaner.");
@@ -801,8 +777,8 @@ final class SettingsText {
         ENGLISH.put("tab_notifications_pending_off", "The Notifications tab comes back after Messenger restarts");
         ENGLISH.put("tab_stories_pending_on", "The Stories tab is hidden after Messenger restarts");
         ENGLISH.put("tab_stories_pending_off", "The Stories tab comes back after Messenger restarts");
-        ENGLISH.put("error_now", "Stopped with an error just now. Copy setup on the App tab has details.");
-        ENGLISH.put("error_ago", "Stopped with an error %s ago. Copy setup on the App tab has details.");
+        ENGLISH.put("error_now", "Stopped with an error just now. Copy setup in Your choices has details.");
+        ENGLISH.put("error_ago", "Stopped with an error %s ago. Copy setup in Your choices has details.");
         ENGLISH.put("changes_paused", "Changes paused");
         ENGLISH.put("changes_resumed", "Changes resumed");
         ENGLISH.put("safe_mode", "Safe mode");
@@ -823,6 +799,22 @@ final class SettingsText {
         ENGLISH.put("results_many", "%d of %d installed controls");
         ENGLISH.put("group_on", "%1$d/%2$d");
         ENGLISH.put("group_on_help", "%1$d of %2$d on");
+        // The main page's groups of categories, after HushGram's.
+        ENGLISH.put("group_content", "Content");
+        ENGLISH.put("group_media", "Media and storage");
+        ENGLISH.put("group_look", "Look");
+        // What a changed Messenger means for an account. No Messenger account has been reported banned for these patches.
+        ENGLISH.put("risk_title", "About your account");
+        ENGLISH.put("risk_summary", "Meta doesn't allow changed versions of Messenger like this one. So far we haven't seen any reports of Messenger accounts being banned for using these patches. Switches with a red ! change what Messenger tells Meta, so Meta can see when they're on.");
+        ENGLISH.put("got_it", "Got it");
+        ENGLISH.put("suspended", "If your account gets suspended");
+        ENGLISH.put("suspended_step_appeal", "Open Messenger, Facebook or facebook.com in a browser, sign in and follow the steps on the suspension screen. The notice says how long you have to appeal.");
+        ENGLISH.put("suspended_step_check", "It may ask for a video selfie or a photo of your ID. That's Meta's normal check.");
+        ENGLISH.put("suspended_step_wait", "Don't make a new account while you wait, and ignore anyone who offers to get your account back for money.");
+        ENGLISH.put("suspended_step_switches", "When you're back in, you can turn off the switches marked with a red ! so Meta sees less.");
+        ENGLISH.put("suspended_help_link", "Open Facebook's help page");
+        ENGLISH.put("meta_sees", "Meta can see this.");
+        ENGLISH.put("apply_changes", "Tap to apply changes");
         ENGLISH.put("open_help", "Open Messenger from your app drawer");
         ENGLISH.put("message_log_view", "View log");
         ENGLISH.put("search_clear", "Clear");

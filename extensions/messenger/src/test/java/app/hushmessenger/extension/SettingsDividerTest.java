@@ -40,7 +40,6 @@ public class SettingsDividerTest {
             Settings.preferences.edit().clear().putBoolean("light", light).commit();
             try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
                 View root = screen.get().getWindow().getDecorView();
-                root.findViewWithTag("tab_controls").performClick();
                 View facebook = root.findViewWithTag("facebook");
                 assertTrue(facebook instanceof Switch);
                 View wrapper = facebook;

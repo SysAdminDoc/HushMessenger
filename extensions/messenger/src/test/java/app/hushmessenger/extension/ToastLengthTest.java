@@ -26,8 +26,8 @@ public class ToastLengthTest {
         "font_file_not_font", "font_file_wont_load", "font_file_not_saved", "font_file_stopped", "font_file_timeout",
         "font_adjust_failed", "bubble_settings_missing", "export_failed", "choices_file_save_failed", "exported", "choices_file_no_picker",
         "choices_file_saved", "choices_file_changed", "choices_file_timeout", "choices_file_timeout_read",
-        "restore_failed", "quick_unchanged", "font_file_set", "font_file_set_off",
-        "quick_missing", "local_search_open_failed", "call_recording_failed", "copied", "copy_failed", "message_log_set_aside_failed", "message_log_cleared",
+        "restore_failed", "font_file_set", "font_file_set_off",
+        "local_search_open_failed", "call_recording_failed", "copied", "copy_failed", "message_log_set_aside_failed", "message_log_cleared",
         "message_log_clear_failed", "auto_reply_saved_none", "import_empty", "import_invalid", "import_no_choices",
         "import_too_large", "import_zip_too_large", "export_too_large",
         "import_auto_reply_off", "open_help", "no_browser", "page_blocked", "camera_missing", "camera_failed",
@@ -66,7 +66,6 @@ public class ToastLengthTest {
 
     private static void toasts(SettingsText words, List<String> cut) {
         for (String key : PLAIN) check(cut, key, words.get(key));
-        check(cut, "quick_setups_hidden", words.get("quick_setups_hidden", words.format("quick_setups_home"), words.format("choices")));
         check(cut, "font_file_too_large", words.get("font_file_too_large", FontFile.MAX_MEGABYTES));
         check(cut, "home_header_too_large", words.get("home_header_too_large", HomeHeaderPicture.MAX_MEGABYTES));
         check(cut, "own_chat_sounds_too_large", words.get("own_chat_sounds_too_large", OwnChatSounds.MAX_MEGABYTES));
@@ -91,10 +90,6 @@ public class ToastLengthTest {
         }
         // The choices only match a backup that left the pause as it was, so a match never says the pause lifted.
         check(cut, "import_same", words.get("import_same") + " " + words.get("changes_paused") + ".");
-        for (int count : new int[] {1, 12}) {
-            check(cut, "quick_changed", words.count("quick_changed", count));
-            check(cut, "quick_undone", words.count("quick_undone", count));
-        }
         for (String mode : new String[] {"stock", "chat_heads", "native"})
             check(cut, "bubble_changed " + mode, words.get("bubble_changed", words.base("bubble_" + mode)));
         for (String style : TonePalette.STYLES)

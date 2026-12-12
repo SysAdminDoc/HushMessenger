@@ -20,7 +20,6 @@ preview_title	Xem trước giao diện HushMessenger
 preview_notice	Xem trước giao diện. Các điều khiển này sẽ không làm thay đổi Messenger.
 mounted_build_mismatch	Bản này được vá từ Messenger %1$d, nhưng Android đang cài bản %2$d. Hãy vá bản %2$d để dùng Root Mount, nếu không bong bóng chat và các màn hình khác có thể bị lỗi.
 gmscore_without_microg	Bản này đã vá GmsCore support, nhưng microG-RE chưa được cài hoặc đang bị tắt. Vì vậy Messenger không nhận được thông báo qua dịch vụ đẩy của Google. Hãy cài microG-RE, hoặc vá lại mà không chọn GmsCore support.
-open	Mở
 open_messenger	Mở Messenger
 back	Quay lại
 page_up	Lên một trang
@@ -73,7 +72,6 @@ way_logo	Nhấn giữ logo Messenger ở đầu 'Đoạn chat' để mở màn h
 way_drawer	Mở Cài đặt HushMessenger từ ngăn kéo ứng dụng.
 way_shortcuts_hidden	Đã ẩn phím tắt 'Điều khiển bản vá (Patch controls)' và 'Khởi động lại Messenger (Restart Messenger)' của biểu tượng Messenger trên màn hình chính.
 drawer_search	Cài đặt biểu tượng ngăn kéo ứng dụng
-reset_search	Đặt lại cài đặt
 drawer_root	Khi cài đặt bằng Root Mount, không cần sử dụng 'Ẩn biểu tượng trong ngăn kéo ứng dụng' vì không có biểu tượng cài đặt riêng để ẩn.
 drawer_missing	Không thể sử dụng 'Ẩn biểu tượng trong ngăn kéo ứng dụng'. Gói bản vá này không cung cấp biểu tượng cài đặt có thể ẩn.
 drawer_requires_menu	Để ẩn biểu tượng trong ngăn kéo ứng dụng, trước tiên hãy áp dụng tính năng vá 'Mở cài đặt từ menu' để đảm bảo bạn vẫn có thể tìm thấy màn hình cài đặt này. Nếu không, biểu tượng sẽ được giữ lại.
@@ -87,7 +85,6 @@ settings_open_failed	Không thể mở Cài đặt HushMessenger.
 settings_open_instead	Nhấn giữ biểu tượng Messenger: Patch controls
 restart_save_failed	Chưa lưu được nên Messenger chưa khởi động lại.
 paused	Tạm dừng mọi thay đổi
-search	Tìm kiếm điều khiển
 empty_title	Không có điều khiển phù hợp
 empty_help	Vui lòng thử từ khóa khác hoặc xóa bộ lọc. Chỉ các điều khiển trong gói bản vá này mới được liệt kê ở đây.
 clear	Xóa bộ lọc
@@ -576,27 +573,6 @@ report	Báo cáo sự cố
 report_help	Mở trang báo cáo sự cố công khai trên GitHub, điền trước phiên bản và các điều khiển đã bật của bạn. Vui lòng kiểm tra nội dung trước khi bổ sung quá trình xảy ra sự cố.
 restart_waiting_one	Có %d thay đổi đang chờ khởi động lại
 restart_waiting_many	Có %d thay đổi đang chờ khởi động lại
-quick_setups	Cài đặt nhanh
-quick_setups_help	Nhấn một lần để áp dụng một nhóm cài đặt điều khiển, sau đó bạn vẫn có thể điều chỉnh từng mục. Nhấn giữ để ẩn phần này.
-quick_setups_hidden	Đã ẩn. Nhấn %1$s ở %2$s.
-quick_setups_home	Phần cài đặt nhanh
-quick_setups_home_shown	Hiện đang hiển thị. Nhấn một lần để ẩn.
-quick_setups_home_hidden	Hiện đang ẩn. Nhấn một lần để hiển thị lại.
-quick_quiet	Chế độ gọn gàng
-quick_quiet_help	Ẩn quảng cáo, nội dung quảng cáo, liên hệ được đề xuất và lời nhắc mời thêm liên hệ.
-quick_privacy	Quyền riêng tư
-quick_privacy_help	Dừng tải lên dữ liệu tiết lộ cho Meta cách bạn sử dụng Messenger, bao gồm cả ID quảng cáo của bạn.
-quick_iphone	Giao diện iPhone
-quick_iphone_help	Đặt tiêu đề Đoạn chat ở đầu danh sách đoạn chat thay cho logo chữ, giữ thanh tìm kiếm bên dưới và làm mờ màn hình phía sau menu (Android 12 trở lên), giống Messenger trên iPhone. Khởi động lại Messenger để thấy thay đổi.
-quick_iphone_words	Đoạn chat
-quick_defaults	Khôi phục cài đặt mặc định
-quick_defaults_help	Vô hiệu hóa tất cả các điều khiển. Trạng thái tạm dừng và chủ đề được giữ nguyên.
-quick_changed_one	Đã thay đổi %d điều khiển
-quick_changed_many	Đã thay đổi %d điều khiển
-quick_unchanged	Không có gì cần đổi. Đã đặt sẵn rồi.
-quick_missing	Chưa cài các điều khiển này. Không có gì đổi.
-quick_undone_one	Đã hoàn tác %d điều khiển
-quick_undone_many	Đã hoàn tác %d điều khiển
 undo	Hoàn tác
 undo_action	Hoàn tác '%s'
 credits	GPL-3.0. Bao gồm các thành quả từ Morphe, De-Vanced, ReVanced, Doom và Messenger Cleaner.
@@ -681,8 +657,8 @@ tab_notifications_pending_on	Ẩn tab 'Thông báo' sau khi khởi động lại
 tab_notifications_pending_off	Hiển thị lại tab 'Thông báo' sau khi khởi động lại Messenger
 tab_stories_pending_on	Ẩn tab 'Tin' sau khi khởi động lại Messenger
 tab_stories_pending_off	Hiển thị lại tab 'Tin' sau khi khởi động lại Messenger
-error_now	Vừa dừng lại do lỗi. Vui lòng nhấn 'Sao chép thông tin cài đặt' trong tab 'Ứng dụng' để xem chi tiết.
-error_ago	Đã dừng lại do lỗi cách đây %s. Vui lòng nhấn 'Sao chép thông tin cài đặt' trong tab 'Ứng dụng' để xem chi tiết.
+error_now	Vừa dừng lại do lỗi. Vui lòng nhấn 'Sao chép thông tin cài đặt' trong 'Cài đặt của bạn' để xem chi tiết.
+error_ago	Đã dừng lại do lỗi cách đây %s. Vui lòng nhấn 'Sao chép thông tin cài đặt' trong 'Cài đặt của bạn' để xem chi tiết.
 changes_paused	Đã tạm dừng thay đổi
 changes_resumed	Đã tiếp tục thay đổi
 safe_mode	Chế độ an toàn
@@ -1224,3 +1200,31 @@ ios_bars.title	Thanh chat trong mờ
 ios_bars.description	Thanh trên cùng của đoạn chat và hộp tin nhắn trở nên trong mờ, tin nhắn chạy bên dưới và hiện lên mờ qua thanh, giống các thanh trên iPhone. Cần Android 12 hoặc mới hơn.
 refresh_rate.title	Tần số quét màn hình
 refresh_rate.description	Yêu cầu màn hình dùng tần số quét bạn chọn bên dưới mỗi khi một màn hình của Messenger mở ra, chẳng hạn 60 Hz để tiết kiệm pin hoặc mức nhanh nhất màn hình làm được để cuộn mượt hơn. Điện thoại vẫn có thể bỏ qua yêu cầu này, ví dụ khi ở chế độ tiết kiệm pin hoặc khi cài đặt độ mượt chuyển động của máy giới hạn tần số.
+# context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
+group_content	Nội dung
+# context: group_media, a small-caps label over the Photos and videos page on the main page
+group_media	Phương tiện và bộ nhớ
+# context: group_look, a small-caps label over the Theme and Tab bar pages on the main page. Keep it short and different from Appearance.
+group_look	Phong cách
+# context: risk_title, the title of the notice at the top of the main page about what a changed Messenger means for an account
+risk_title	Về tài khoản của bạn
+# context: risk_summary, the notice's text. The red ! is a red exclamation mark icon on some switches.
+risk_summary	Meta không cho phép các phiên bản Messenger đã sửa đổi như bản này. Đến nay chúng tôi chưa thấy báo cáo nào về tài khoản Messenger bị cấm vì dùng các bản vá này. Các công tắc có dấu ! màu đỏ thay đổi những gì Messenger gửi cho Meta, nên Meta có thể thấy khi chúng được bật.
+# context: got_it, the button that closes the notice for good
+got_it	Đã hiểu
+# context: suspended, a row near the bottom of the main page that opens steps for a suspended account
+suspended	Nếu tài khoản của bạn bị đình chỉ
+# context: suspended_step_appeal, a step under If your account gets suspended
+suspended_step_appeal	Mở Messenger, Facebook hoặc facebook.com trong trình duyệt, đăng nhập và làm theo các bước trên màn hình đình chỉ. Thông báo cho biết bạn có bao lâu để kháng nghị.
+# context: suspended_step_check, a step under If your account gets suspended
+suspended_step_check	Có thể bạn sẽ được yêu cầu quay video selfie hoặc chụp ảnh giấy tờ tùy thân. Đó là bước kiểm tra thông thường của Meta.
+# context: suspended_step_wait, a step under If your account gets suspended
+suspended_step_wait	Đừng tạo tài khoản mới trong lúc chờ và đừng tin ai đề nghị lấy lại tài khoản cho bạn để đổi lấy tiền.
+# context: suspended_step_switches, a step under If your account gets suspended. The red ! is a red exclamation mark icon on some switches.
+suspended_step_switches	Khi vào lại được, bạn có thể tắt các công tắc có dấu ! màu đỏ để Meta thấy ít hơn.
+# context: suspended_help_link, a link under the steps that opens Facebook's help page for suspended accounts in the browser
+suspended_help_link	Mở trang trợ giúp của Facebook
+# context: meta_sees, a red line under a switch that changes what Messenger tells Meta, like read receipts or typing
+meta_sees	Meta có thể thấy điều này.
+# context: apply_changes, the green button at the bottom of settings while a change waits for Messenger to restart
+apply_changes	Nhấn để áp dụng thay đổi

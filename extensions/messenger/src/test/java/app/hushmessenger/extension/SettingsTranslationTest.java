@@ -113,6 +113,11 @@ public class SettingsTranslationTest {
         return pairs.toArray(new String[0][]);
     }
 
+    /** Search's hint, the first words on the main page. */
+    private static String searchHint(View root) {
+        return ((EditText) root.findViewWithTag("find_control")).getHint().toString();
+    }
+
     private static boolean showsText(View view, String text) {
         if (view instanceof TextView && text.equals(((TextView) view).getText().toString()) && view.isShown()) return true;
         if (view instanceof ViewGroup) {
@@ -198,7 +203,6 @@ public class SettingsTranslationTest {
         RuntimeEnvironment.setQualifiers("es-rES-w400dp-h800dp-mdpi");
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_app").performClick();
             assertTrue(showsText(root, "ES Use a light background in settings, 100% of the time."));
             // A line that won't format shows in English instead.
             assertTrue(showsText(root, new SettingsText(Locale.US).get("check_updates_help")));
@@ -212,7 +216,7 @@ public class SettingsTranslationTest {
         RuntimeEnvironment.setQualifiers("es-rMX-w400dp-h800dp-mdpi");
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            assertEquals("ES Controls", ((TextView) root.findViewWithTag("tab_controls")).getText().toString());
+            assertEquals("ES Search settings", searchHint(root));
             assertTrue(showsText(root, "ES Hide People You May Know"));
             assertTrue(showsText(root, "ES Hides suggested people in chats, search and stories, and on the People and Notifications tabs. Good if you only want people you know."));
             assertFalse(showsText(root, "Hide People You May Know"));
@@ -248,9 +252,9 @@ public class SettingsTranslationTest {
     /** #281: a language picked under Appearance wins over Messenger's, stays out of backups, and Same as Messenger undoes it. */
     @Test public void aPickedSettingsLanguageWinsOverMessengersAndStaysOutOfBackups() {
         String spanishControls = SettingsTranslations.LOCALES.get("es").get("controls");
+        String spanishSearch = SettingsTranslations.LOCALES.get("es").get("search_settings");
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_app").performClick();
             assertTrue(((android.widget.RadioButton) root.findViewWithTag(SettingsLanguageRow.FOLLOW)).isChecked());
             // Every shipped table is offered, named in its own language.
             for (String tag : new String[] {"bg", "es", "it", "ru", "th", "tr", "vi", "zh-TW"}) {
@@ -261,19 +265,18 @@ public class SettingsTranslationTest {
             root.findViewWithTag(SettingsText.PICKED_LANGUAGE + "_es").performClick();
             // The pick reopens the settings, already in Spanish.
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
-            assertEquals(spanishControls, ((TextView) screen.get().getWindow().getDecorView().findViewWithTag("tab_controls")).getText().toString());
+            assertEquals(spanishSearch, searchHint(screen.get().getWindow().getDecorView()));
         }
         assertEquals("es", Settings.preferences.getString(SettingsText.PICKED_LANGUAGE, null));
         assertEquals(spanishControls, new SettingsText(RuntimeEnvironment.getApplication()).get("controls"));
         assertFalse(ChoiceCodec.encode(Settings.preferences, Settings.installed).contains(SettingsText.PICKED_LANGUAGE));
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            assertEquals(spanishControls, ((TextView) root.findViewWithTag("tab_controls")).getText().toString());
-            root.findViewWithTag("tab_app").performClick();
+            assertEquals(spanishSearch, searchHint(root));
             assertTrue(((android.widget.RadioButton) root.findViewWithTag(SettingsText.PICKED_LANGUAGE + "_es")).isChecked());
             root.findViewWithTag(SettingsLanguageRow.FOLLOW).performClick();
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
-            assertEquals("Controls", ((TextView) screen.get().getWindow().getDecorView().findViewWithTag("tab_controls")).getText().toString());
+            assertEquals("Search settings", searchHint(screen.get().getWindow().getDecorView()));
         }
         assertNull(Settings.preferences.getString(SettingsText.PICKED_LANGUAGE, null));
         assertEquals("Controls", new SettingsText(RuntimeEnvironment.getApplication()).get("controls"));
@@ -322,7 +325,7 @@ public class SettingsTranslationTest {
         RuntimeEnvironment.setQualifiers("zh-rTW-w400dp-h800dp-mdpi");
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            assertEquals("功能控制", ((TextView) root.findViewWithTag("tab_controls")).getText().toString());
+            assertEquals("搜尋設定", searchHint(root));
             assertTrue(showsText(root, "隱藏你可能認識的人"));
             root.findViewWithTag("people").performClick();
             assertEquals(Map.of("people", true), Settings.preferences.getAll());
@@ -350,7 +353,6 @@ public class SettingsTranslationTest {
         Map<String, ?> before = Settings.preferences.getAll();
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
-            root.findViewWithTag("tab_app").performClick();
             root.findViewWithTag("copy_setup").performClick();
             String report = screen.get().getSystemService(android.content.ClipboardManager.class)
                 .getPrimaryClip().getItemAt(0).getText().toString();

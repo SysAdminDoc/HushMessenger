@@ -5,12 +5,18 @@
 ### New
 
 - `Record calls` has a new switch, `Hide Pause and Stop while recording`. While a call records, the two buttons stay off the call screen, and the recording notification (or hanging up) stops it. If Messenger can't show that notification, or you swipe it away, the buttons come back. Refs #341.
+- The main page of HushMessenger's settings opens with a short note about your account: Meta doesn't allow changed versions of Messenger, we haven't seen any bans reported for these patches, and switches marked with a red ! are ones Meta can see. `Got it` puts the note away for good.
+- `If your account gets suspended` at the bottom of the main page opens the steps to get it back, with a button to Facebook's help page for appeals.
+- `Show all settings as a list` puts every category's settings on one long page, the way they used to look. Tap it again for the categories. Settings open the way you left them.
 
 ### Changed and fixed
 
 - The Record button stays on top of anything the call screen adds after it, like a video call's picture, which could cover it and take its taps. Refs #303.
 - **Tooling:** The release walk opens each listed device's own Messenger before patching and passes over one that opens on its login screen, saying why, so a signed-out phone or emulator no longer fails the walk six minutes in.
 - With `Jump to the first message or a date` on, tapping a date between the messages opens the day picker again. Messenger 591 puts the date in the same row as the message under it, and that row was left alone because messages take taps of their own.
+- HushMessenger's settings look like HushGram's now. The main page lists the categories in groups (Privacy, Content, Media and storage, Look, App), each with a colored icon, and a tap opens that category on a page of its own. Back takes you to the main page. The cards are raised with no outline, the page is black on the dark look, and the switches are green when on. Search finds settings in every category from the main page.
+- `Pause all changes` is the first row of the App group now. `Copy choices` and `Paste choices` sit near the bottom of the main page with `Report a problem` and `Support HushMessenger`.
+- Quick setups are gone from settings. Every switch they turned on or off stays the way it is, and nothing you picked changes.
 
 ## 0.34.0 (2026-12-23)
 
