@@ -77,6 +77,7 @@ class ControlDiscoveryTest {
                     "original_photo" -> when {
                         id == TRANSCODE_CONFIG -> TRANSCODE_CONFIG_BODY
                         id == DECODE_BITMAP -> DECODE_BITMAP_BODY
+                        id == IMAGE_TRANSCODE_QUALITY -> IMAGE_QUALITY_BODY
                         id.endsWith(")[B") -> "const/4 v0, 0x0\nreturn-object v0"
                         else -> "return-void"
                     }
@@ -140,7 +141,7 @@ class ControlDiscoveryTest {
                 // The parameterless gates, Meta AI search's among them, are instance gates.
                 val staticGate = (key in pluginGates || key == "growth_story_card" || key == "growth_active_status") &&
                     !id.substringAfter('(').startsWith(')')
-                fixtureMethod(id, body, registers = when (key) { "original_photo" -> 22; ORIGINAL_VIDEO -> 24;"chat_animation", "chat_legacy" -> 5; else -> 8 }, flags = AccessFlags.PUBLIC.value or
+                fixtureMethod(id, body, registers = when (key) { "original_photo" -> if (id == IMAGE_TRANSCODE_QUALITY) IMAGE_QUALITY_REGISTERS else 22; ORIGINAL_VIDEO -> 24;"chat_animation", "chat_legacy" -> 5; else -> 8 }, flags = AccessFlags.PUBLIC.value or
                     if (staticGate) AccessFlags.STATIC.value else 0)
             }
         }

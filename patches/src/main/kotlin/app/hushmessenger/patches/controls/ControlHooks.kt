@@ -94,7 +94,7 @@ internal const val TRANSCODE_IMAGE_ASYNC = "$MEDIA_TRANSCODER->transcodeImageAsy
 /** The config map that picks msys's native photo transcoder, and the Java one's decode; native code calls both by name. */
 internal const val TRANSCODE_CONFIG = "$MEDIA_TRANSCODER->getTranscodeConfig()Ljava/util/Map;"
 internal const val DECODE_BITMAP = "$MEDIA_TRANSCODER->decodeBitmap(Ljava/lang/String;DD)Landroid/graphics/Bitmap;"
-internal val ORIGINAL_PHOTO_HOOKS = setOf(TRANSCODE_IMAGE, TRANSCODE_IMAGE_ASYNC, TRANSCODE_CONFIG, DECODE_BITMAP)
+internal val ORIGINAL_PHOTO_HOOKS = setOf(TRANSCODE_IMAGE, TRANSCODE_IMAGE_ASYNC, TRANSCODE_CONFIG, DECODE_BITMAP, IMAGE_TRANSCODE_QUALITY)
 private const val DECODE_FILE = "Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;"
 private const val BITMAP = "Landroid/graphics/Bitmap;"
 /** Bitmap.createScaledBitmap's own shape, and 587's helper that always filters and so drops the flag. */
@@ -952,6 +952,7 @@ internal fun MutableMethod.validateOriginalPhoto() {
     when (hookId()) {
         TRANSCODE_CONFIG -> transcodeConfigReturn()
         DECODE_BITMAP -> decodeFileCall()
+        IMAGE_TRANSCODE_QUALITY -> validateImageQuality()
     }
 }
 
@@ -1016,6 +1017,10 @@ internal fun MutableMethod.injectOriginalPhoto() {
                 invoke-static/range {p1 .. p5}, $ORIGINAL_PHOTO->decodeHeight(Ljava/lang/String;DD)D
                 move-result-wide p4
             """.trimIndent())
+            return
+        }
+        IMAGE_TRANSCODE_QUALITY -> {
+            injectImageQuality()
             return
         }
     }

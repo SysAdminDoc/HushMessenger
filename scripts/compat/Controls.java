@@ -617,7 +617,8 @@ final class Controls {
 
                 // original_photo: the encrypted-chat photo transcoder's entry points, its config and its Java decode, named the same in every build
                 if ("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;".equals(cls.getType()) &&
-                    !isStatic && ORIGINAL_PHOTO_HOOKS.contains(hookId(method))) {
+                    !isStatic && ORIGINAL_PHOTO_HOOKS.contains(hookId(method)) &&
+                    (!IMAGE_TRANSCODE_QUALITY.equals(hookId(method)) || imageQualitySite(method))) {
                     found.get("original_photo").add(method);
                 }
 

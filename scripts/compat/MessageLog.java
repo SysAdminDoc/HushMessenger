@@ -822,6 +822,30 @@ final class MessageLog {
         return low != null && low.size() == 1 && low.equals(high) ? low.iterator().next() : -1;
     }
 
+    static final String IMAGE_TRANSCODE_QUALITY =
+        "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getImageTranscodeQuality(Landroid/graphics/Bitmap;Ljava/util/Map;)I";
+
+    /**
+     * OriginalPhotoQuality.kt's imageQualityReturn: the last instruction returns vQ right after `move-result vQ` of
+     * Math.max(II)I, nothing jumps onto either, vQ and the bitmap and extras parameters fit four bits, and nothing in the
+     * method writes the bitmap or the extras.
+     */
+    static boolean imageQualitySite(Method method) {
+        if (!IMAGE_TRANSCODE_QUALITY.equals(hookId(method)) || method.getImplementation() == null) return false;
+        var code = instructions(method);
+        int at = code.size() - 1;
+        if (at < 2 || code.get(at).getOpcode() != Opcode.RETURN || code.get(at - 1).getOpcode() != Opcode.MOVE_RESULT) return false;
+        int quality = register(code.get(at));
+        if (register(code.get(at - 1)) != quality) return false;
+        if (code.get(at - 2).getOpcode() != Opcode.INVOKE_STATIC || !"Ljava/lang/Math;->max(II)I".equals(ref(code.get(at - 2)))) return false;
+        var targets = mediaTargets(method);
+        if (targets.contains(at) || targets.contains(at - 1)) return false;
+        int extras = method.getImplementation().getRegisterCount() - 1, bitmap = extras - 1;
+        if (quality > 15 || extras > 15) return false;
+        for (var i : code) if (writes(i, bitmap) || writes(i, extras)) return false;
+        return true;
+    }
+
     /**
      * OriginalVideo.kt's videoPassthroughSite: the one size check against the bitrate limit plus Messenger's configured
      * margin, with the limit arithmetic, the metadata reads and the registers the hook needs all where 591 has them.
