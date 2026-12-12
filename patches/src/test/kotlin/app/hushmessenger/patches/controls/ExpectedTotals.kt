@@ -44,9 +44,10 @@ internal object ExpectedTotals {
      * and gates the photo's sender where it used to answer at the capture callback (#375), and one hands the browser
      * launcher's reason check, which a link card takes, the Open web links externally answer (#358), and two pass the
      * Facebook app hand-off in the chat link opener and the Facebook links helper through the person's link choices
-     * (#415), and one more hands an HD photo's JPEG quality to the extension (#324).
+     * (#415), and one more hands an HD photo's JPEG quality to the extension (#324), and one holds back an Instant's
+     * seen (#331).
      */
-    const val HOOKS_591 = 415
+    const val HOOKS_591 = 416
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 375
+    const val DISCOVERY_FIXTURE_HOOKS = 376
 }

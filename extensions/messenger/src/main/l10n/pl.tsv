@@ -1197,7 +1197,7 @@ keep_unsent.description	Zostawia wiadomości na ekranie, gdy ktoś cofnie ich wy
 hidden_words.title	Ukryj wiadomości z Twoimi słowami
 hidden_words.description	Ukrywa wiadomości zawierające wybrane słowa. Wpisz je poniżej, oddzielone przecinkami. Wiadomość z jednym z nich pokazuje się w czacie jako [ukryta] zamiast swoich słów i nie ma dla niej powiadomienia. Nic nie jest odsyłane ani usuwane, więc wiadomość dalej jest u nadawcy, a Twoje wiadomości wychodzą jak zawsze. Ostatnia linijka na liście czatów dalej pokazuje podgląd wiadomości z Messengera.
 anonymous_stories.title	Oglądaj relacje anonimowo
-anonymous_stories.description	Otwiera relacje innych bez dodawania Cię do listy oglądających. Messenger dalej oznacza je u Ciebie jako wyświetlone.
+anonymous_stories.description	Otwiera relacje i Instants innych bez dodawania Cię do listy oglądających. Messenger dalej oznacza je u Ciebie jako wyświetlone.
 save_stories.title	Zapisuj każdą relację
 save_stories.description	Dodaje Zapisz do menu Więcej opcji w relacjach innych, żeby zachować zdjęcie albo film na telefonie.
 blocked_list_pictures.title	Ukryj zdjęcia na liście zablokowanych

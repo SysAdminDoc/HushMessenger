@@ -1230,7 +1230,7 @@ keep_unsent.description	Trong các phòng chat được hỗ trợ, giữ lại 
 hidden_words.title	Ẩn tin nhắn có từ bạn chọn
 hidden_words.description	Ẩn những tin nhắn có chứa các từ bạn chọn. Hãy nhập các từ đó bên dưới, cách nhau bằng dấu phẩy. Tin nhắn đến có một trong các từ đó sẽ hiện là [hidden] trong phòng chat thay cho nội dung, và không có thông báo nào xuất hiện. Không có gì được gửi lại và không có gì bị xóa, nên tin nhắn vẫn còn ở phía người gửi, còn tin nhắn bạn gửi đi vẫn như thường. Dòng cuối trong danh sách chat vẫn hiện bản xem trước của Messenger.
 anonymous_stories.title	Xem tin ẩn danh
-anonymous_stories.description	Khi xem tin của người khác, bạn sẽ không bị thêm vào danh sách người xem. Messenger vẫn sẽ đánh dấu là đã xem ở phía bạn.
+anonymous_stories.description	Khi xem tin và Instants của người khác, bạn sẽ không bị thêm vào danh sách người xem. Messenger vẫn sẽ đánh dấu là đã xem ở phía bạn.
 save_stories.title	Lưu bất kỳ tin nào
 save_stories.description	Thêm 'Lưu' vào menu 'Tùy chọn khác' của tin người khác, cho phép bạn lưu ảnh hoặc video về điện thoại.
 blocked_list_pictures.title	Ẩn ảnh trong danh sách chặn

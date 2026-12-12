@@ -71,6 +71,7 @@
 - A link the message log kept, like a reel or post someone shared and then unsent, now opens when you tap it. The rest of the message can still be selected and copied. Refs #354.
 - Report a problem's `Last crash` line now says where a crash came from when Android itself turned Messenger down. It names every exception in the chain, the part of Messenger Android was starting, the first line of Messenger's own code under Android's and what Android said, where before it read as just two class names. An exception Messenger threw still never has its message saved. Refs #353.
 - `Send photos at original quality` keeps big HD photos sharp. Messenger gave a photo 4032 pixels or more on its long side its lowest quality, so it came out smoothed even with the switch on. Now an HD send of a big photo goes out at quality 95, and previews and normal sends keep Messenger's own. Refs #324.
+- `View stories anonymously` covers Instants too. Opening someone's Instant no longer tells them you saw it, and Messenger still marks it seen on your side. Refs #331.
 
 ### Checks
 

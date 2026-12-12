@@ -130,6 +130,7 @@ final class Controls {
         found.get("reply_read").addAll(replyReadDispatches(classes));
         found.get("delivery_receipt").addAll(deliveryReceiptSends(classes));
         found.get("reaction_read").addAll(reactionSends(classes, stringTables));
+        found.get("instant_seen").addAll(instantSeenJobs(classes));
         found.get("analytics_uploads").addAll(analyticsUploads(classes));
         found.get("analytics_uploads").addAll(boundUploadTasks(classes));
         found.get("analytics_uploads").addAll(xanalyticsUploadTimers(classes));

@@ -1579,4 +1579,48 @@ final class Extras {
         for (var cls : classes) for (var method : cls.getMethods()) if (states.contains(method) || boxes.contains(method)) found.add(method);
         return found;
     }
+
+    static final String INSTANT_SEEN_WORKER = "Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;";
+
+    /**
+     * InstantSeen.kt's instantSeenSite: in the Instants seen job, a static call answering a List, its result in vL,
+     * `if-nez vL` onto the join, `sget-object vL` of the empty list, then the join. The first List.size() after the join
+     * asks vL alone and nothing between writes it. Exactly one such join.
+     */
+    static boolean instantSeenSite(Method method) {
+        if (!INSTANT_SEEN_WORKER.equals(method.getDefiningClass()) || !"Ljava/lang/Object;".equals(method.getReturnType()) ||
+            method.getImplementation() == null) return false;
+        var code = instructions(method);
+        var targets = mediaTargets(method);
+        int[] addresses = new int[code.size() + 1];
+        for (int i = 0; i < code.size(); i++) addresses[i + 1] = addresses[i] + code.get(i).getCodeUnits();
+        int sites = 0;
+        for (int at = 4; at < code.size(); at++) {
+            var made = code.get(at - 4);
+            if ((made.getOpcode() != Opcode.INVOKE_STATIC && made.getOpcode() != Opcode.INVOKE_STATIC_RANGE) ||
+                !(((ReferenceInstruction) made).getReference() instanceof MethodReference call) || !"Ljava/util/List;".equals(call.getReturnType())) continue;
+            if (code.get(at - 3).getOpcode() != Opcode.MOVE_RESULT_OBJECT) continue;
+            int list = register(code.get(at - 3));
+            var test = code.get(at - 2);
+            if (test.getOpcode() != Opcode.IF_NEZ || register(test) != list) continue;
+            if (addresses[at - 2] + ((OffsetInstruction) test).getCodeOffset() != addresses[at] || !targets.contains(at)) continue;
+            var empty = code.get(at - 1);
+            if (empty.getOpcode() != Opcode.SGET_OBJECT || register(empty) != list) continue;
+            int size = -1;
+            for (int i = at; i < code.size() && size < 0; i++) if ("Ljava/util/List;->size()I".equals(ref(code.get(i)))) size = i;
+            if (size < 0 || !callArgs(code.get(size)).equals(List.of(list))) continue;
+            boolean written = false;
+            for (int i = at; i < size; i++) if (writes(code.get(i), list)) written = true;
+            if (!written) sites++;
+        }
+        return sites == 1;
+    }
+
+    /** instant_seen: the Instants seen job's one method that builds the id list. Mirrors findInstantSeen. */
+    static List<Method> instantSeenJobs(List<ClassDef> classes) {
+        var jobs = new ArrayList<Method>();
+        for (var cls : classes) if (INSTANT_SEEN_WORKER.equals(cls.getType()))
+            for (var method : cls.getMethods()) if (instantSeenSite(method)) jobs.add(method);
+        return jobs.size() == 1 ? jobs : List.of();
+    }
 }

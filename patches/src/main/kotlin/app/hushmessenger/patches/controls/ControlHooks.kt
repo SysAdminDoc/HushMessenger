@@ -274,6 +274,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(PROFILE_MENU_CALL).addAll(findProfileMenuCalls(classes, profileMenus, stringTables))
     found.getValue(CALL_AGAIN_BUTTON).addAll(findCallAgainButtons(classes, stringTables))
     found.getValue(REACTION_READ).addAll(findReactionRead(classes, stringTables))
+    found.getValue(INSTANT_SEEN).addAll(findInstantSeen(classes))
     found.getValue(SEARCH_SECTIONS).addAll(findSearchSections(classes))
     found.getValue(SEARCH_ITEMS).addAll(findSearchItems(classes))
     found.getValue(AI_CHAT_OPEN).addAll(findAiChatOpen(classes))

@@ -244,6 +244,7 @@ internal val PROFILE_348119500 = ControlProfile(
             "LX/Ur8;->A00(LX/34A;LX/OdB;LX/ULO;LX/Wwa;JZZZ)LX/Wpw;", "LX/Xuk;->A09(LX/ULO;LX/XZP;Z)V",
             "LX/Xuk;->A0A(Landroid/graphics/Bitmap;LX/XZP;)Z",
         ),
+        "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4Ka;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/Vmf;->A0Y(LX/Vmf;)V"),
         "invisible_buttons" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "ios_bars" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),

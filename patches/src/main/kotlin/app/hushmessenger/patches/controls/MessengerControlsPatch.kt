@@ -356,6 +356,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         "avatar_tabs" -> validateKeyboardTabsInline()
         "typing_mailbox" -> validateOutgoingTyping()
         "anonymous_stories" -> validateStorySeen()
+        INSTANT_SEEN -> validateInstantSeen()
         "growth_notes" -> validateNotesTips()
         "bubbles" -> validateBubbleEligibility()
         "bubble_mode" -> validateNativeBubbleMode()
@@ -565,6 +566,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             "avatar_tabs" -> method.injectKeyboardTabsInline()
             "typing_mailbox" -> method.injectOutgoingTyping()
             "anonymous_stories" -> method.injectStorySeen()
+            INSTANT_SEEN -> method.injectInstantSeen()
             "growth_notes" -> method.injectNotesTips()
             MARK_READ_LOCALLY -> method.injectMarkReadLocally()
             UNREAD_BADGE -> method.injectUnreadBadge()
@@ -1312,15 +1314,18 @@ private val anonymousStoriesResources = patch(description = "Record HushMessenge
 @Suppress("unused")
 val anonymousStoriesPatch = patch(
     name = "View stories anonymously",
-    description = "Opens other people's stories without adding you to their viewer list. Messenger still marks them as seen on your side. Starts off. Turn it on in HushMessenger settings > Controls.",
+    description = "Opens other people's stories and Instants without adding you to their viewer list. Messenger still marks them as seen on your side. Starts off. Turn it on in HushMessenger settings > Controls.",
     default = true,
 ) {
     category("Privacy")
     compatibleWith(MessengerTarget.COMPATIBILITY)
     dependsOn(settingsExtension, anonymousStoriesResources)
     execute {
-        validateControls(discoveredControls, setOf("anonymous_stories"))
+        validateControls(discoveredControls, setOf("anonymous_stories", INSTANT_SEEN))
         val handler = discoveredControls.getValue("anonymous_stories").single { it.definingClass != MONTAGE_BUCKET_PREVIEW }.let { original ->
+            mutableClassDefBy(original.definingClass).methods.single { it.hookId() == original.hookId() }
+        }
+        val instantSeen = discoveredControls.getValue(INSTANT_SEEN).single().let { original ->
             mutableClassDefBy(original.definingClass).methods.single { it.hookId() == original.hookId() }
         }
         // The read set and the story preview are checked before the first edit, so a build that moved either fails
@@ -1331,7 +1336,8 @@ val anonymousStoriesPatch = patch(
         val ring = previewClass.validateStoryRing()
         val viewerClass = mutableClassDefBy(MONTAGE_VIEWER)
         val viewerCreated = viewerClass.storyViewerCreated().let { found -> viewerClass.methods.single { it.hookId() == found.hookId() } }
-        injectControl("anonymous_stories", mapOf("anonymous_stories" to listOf(handler)))
+        // An Instant's seen leaves from its own job, which hands its ids to the extension first (#331).
+        injectControl("anonymous_stories", mapOf("anonymous_stories" to listOf(handler), INSTANT_SEEN to listOf(instantSeen)))
         readSetClass.methods.single { it.hookId() == readSet.add }.injectStoryReadSetAdd(readSet)
         readSetClass.methods.single { it.name == "<init>" }.injectStoryReadSetSeed(readSet)
         // The chat list's ring reads the preview, which Messenger fills from the server's seen state alone (#35).

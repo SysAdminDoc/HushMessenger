@@ -1230,7 +1230,7 @@ keep_unsent.description	在支援的聊天室中，當對方收回訊息後仍�
 hidden_words.title	隱藏含有你的字詞的訊息
 hidden_words.description	隱藏含有你指定字詞的訊息。請在下方輸入這些字詞，並以逗號分隔。收到的訊息若含有其中任一字詞，聊天室中會改為顯示 [hidden]，也不會跳出通知。不會回傳任何內容，也不會刪除任何東西，所以傳送訊息的人那邊仍然看得到，而你自己傳出的訊息也和平常一樣。聊天列表最下方那一行仍會顯示 Messenger 自己的訊息預覽。
 anonymous_stories.title	匿名觀看限時動態
-anonymous_stories.description	觀看他人的限時動態時，不會將你加入觀看者名單。Messenger 仍會在你這一端將其標示為已看過。
+anonymous_stories.description	觀看他人的限時動態和 Instants 時，不會將你加入觀看者名單。Messenger 仍會在你這一端將其標示為已看過。
 save_stories.title	儲存任何限時動態
 save_stories.description	在他人限時動態的「更多選項」選單中加入「儲存」，讓你將相片或影片儲存在手機上。
 blocked_list_pictures.title	隱藏封鎖名單上的大頭貼照

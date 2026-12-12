@@ -1230,7 +1230,7 @@ keep_unsent.description	Biri mesajının gönderimini geri aldıktan sonra, bunu
 hidden_words.title	Kendi kelimelerinle mesaj gizle
 hidden_words.description	Seçtiğin kelimeleri içeren mesajları gizler. Kelimeleri aşağıya virgülle ayırarak yaz. İçinde bu kelimelerden biri olan bir mesaj geldiğinde sohbette metni yerine [hidden] görünür ve bildirim çıkmaz. Geri bir şey gönderilmez ve hiçbir şey silinmez, mesaj onu yazan kişide olduğu gibi kalır, senin gönderdiğin mesajlar da her zamanki gibi gider. Sohbet listesinin alt satırında Messenger'ın kendi önizlemesi görünmeye devam eder.
 anonymous_stories.title	Hikayeleri anonim görüntüle
-anonymous_stories.description	Diğer kişilerin hikayelerini, seni görüntüleyenler listesine eklemeden açar. Messenger senin tarafında onları yine görüldü olarak işaretler.
+anonymous_stories.description	Diğer kişilerin hikayelerini ve Instants'larını, seni görüntüleyenler listesine eklemeden açar. Messenger senin tarafında onları yine görüldü olarak işaretler.
 save_stories.title	Her hikayeyi kaydet
 save_stories.description	Diğer kişilerin hikayelerindeki Diğer seçenekler menüsüne Kaydet ekler, böylece fotoğrafı veya videoyu telefonunda saklayabilirsin.
 blocked_list_pictures.title	Engellenenler listesinde resimleri gizle

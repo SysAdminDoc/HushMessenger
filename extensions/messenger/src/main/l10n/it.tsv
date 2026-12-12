@@ -1230,7 +1230,7 @@ keep_unsent.description	Tiene i messaggi sullo schermo dopo che qualcuno ne annu
 hidden_words.title	Nascondi i messaggi con le tue parole
 hidden_words.description	Nasconde i messaggi che contengono parole che scegli. Scrivile qui sotto, separate da virgole. Un messaggio che arriva con una di queste compare come [nascosto] nella chat al posto delle sue parole, e non parte nessuna notifica. Non viene rimandato indietro né eliminato niente, quindi il messaggio c'è ancora per chi l'ha inviato, e i messaggi che invii partono come sempre. L'ultima riga dell'elenco delle chat mostra ancora l'anteprima del messaggio di Messenger.
 anonymous_stories.title	Guarda le storie in anonimo
-anonymous_stories.description	Apre le storie degli altri senza aggiungerti al loro elenco di visualizzazioni. Messenger le segna comunque come viste dalla tua parte.
+anonymous_stories.description	Apre le storie e gli Instants degli altri senza aggiungerti al loro elenco di visualizzazioni. Messenger le segna comunque come viste dalla tua parte.
 save_stories.title	Salva qualsiasi storia
 save_stories.description	Aggiunge Salva al menu Altre opzioni sulle storie degli altri, così puoi tenere la foto o il video sul telefono.
 blocked_list_pictures.title	Nascondi le foto dei bloccati
