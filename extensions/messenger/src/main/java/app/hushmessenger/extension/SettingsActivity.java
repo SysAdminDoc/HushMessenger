@@ -55,6 +55,8 @@ public final class SettingsActivity extends Activity {
     private android.widget.ImageView heroTile;
     /** Each category's row on the main page, by section id. */
     private final Map<String, LinearLayout> categoryRows = new java.util.LinkedHashMap<>();
+    /** The chips on a category's page. */
+    private CategoryStrip strip;
     /** Each Controls category's Reset to defaults, shown only on that category's own page. */
     private final Map<String, Button> pageResets = new java.util.LinkedHashMap<>();
     private ScrollView controlsScroll;
@@ -461,6 +463,10 @@ public final class SettingsActivity extends Activity {
         ui.add(controlsPage, reminder, 0);
         buildApp(controlsContent);
         buildHome(controlsContent);
+        // A chip for each category, in the main page's order.
+        List<String[]> chips = new ArrayList<>();
+        for (String id : categoryRows.keySet()) chips.add(new String[] {id, text.get(titleId(id)), sectionIcon(id)});
+        strip.fill(chips, this::showPage);
         // A page this build doesn't have (an older build's id, a category with nothing installed) opens the main page.
         if (!sections.containsKey(page)) page = "home";
         paintNewSections();
@@ -965,6 +971,14 @@ public final class SettingsActivity extends Activity {
         restartNow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         restartRow.addView(restartNow, new LinearLayout.LayoutParams(-1, -2));
         restartRow.setVisibility(View.GONE);
+        // HushGram's chips (CategoryStrip): every category, on a category's page only. Under the bar, they stay at the top
+        // while the page scrolls. They span the screen, past the bar's 16 dp.
+        strip = new CategoryStrip(ui);
+        LinearLayout.LayoutParams stripSpace = new LinearLayout.LayoutParams(-1, -2);
+        stripSpace.setMarginStart(-ui.dp(16));
+        stripSpace.setMarginEnd(-ui.dp(16));
+        header.addView(strip.view(), stripSpace);
+        strip.view().setVisibility(View.GONE);
         undoButton = ui.button("");
         undoButton.setTag("undo");
         undoButton.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -2433,6 +2447,8 @@ public final class SettingsActivity extends Activity {
             if (reset != null) reset.setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
         }
         homeGroups.setVisibility(home && !searching ? View.VISIBLE : View.GONE);
+        strip.view().setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
+        if (!home) strip.select(page);
         // The long list shows every category's settings, so only the App group's own rows stay.
         for (LinearLayout row : categoryRows.values()) row.setVisibility(listView ? View.GONE : View.VISIBLE);
         for (int i = 1; i < homeGroups.getChildCount(); i += 2) {

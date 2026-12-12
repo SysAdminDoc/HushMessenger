@@ -503,10 +503,13 @@ public class SettingsNavigationTest {
             root.findViewWithTag("category_privacy").performClick();
             settle(controls);
             assertEquals(0, controls.getScrollY());
-            int pageEnd = Math.max(0, controls.getChildAt(0).getHeight() - viewport);
+            // The chips over a category's page leave the list a little less of the window, and a step is nine tenths of that.
+            int pageViewport = controls.getHeight() - controls.getPaddingTop() - controls.getPaddingBottom();
+            assertTrue(pageViewport < viewport);
+            int pageEnd = Math.max(0, controls.getChildAt(0).getHeight() - pageViewport);
             down.performClick();
             settle(controls);
-            assertEquals(Math.min(step, pageEnd), controls.getScrollY());
+            assertEquals(Math.min(pageViewport * 9 / 10, pageEnd), controls.getScrollY());
 
             restart.performClick();
             Intent next = Shadows.shadowOf(screen.get()).getNextStartedActivity();

@@ -26,17 +26,22 @@ public class SettingsAccessibilityTest {
     @Before public void reset() {
         Settings.initialize(RuntimeEnvironment.getApplication());
         Settings.preferences.edit().clear().commit();
-        OpenSections.all();
+        OpenSections.only();
     }
 
-    @Test public void everyTapTargetOnBothPagesHasANameAndRoomForAFinger() {
+    @Test public void everyTapTargetOnTheMainPageAndACategorysHasANameAndRoomForAFinger() {
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
             float density = root.getResources().getDisplayMetrics().density;
             List<String> problems = new ArrayList<>();
             int checked = 0;
-            for (String page : new String[] {"controls", "app"}) {
-                root.findViewWithTag("tab_" + page).performClick();
+            // The main page, a category's page with its chips, and one of the App group's.
+            for (String page : new String[] {"home", "privacy", "appearance"}) {
+                if (!"home".equals(page)) {
+                    screen.get().showPage("home");
+                    Shadows.shadowOf(Looper.getMainLooper()).idle();
+                    root.findViewWithTag("category_" + page).performClick();
+                }
                 Shadows.shadowOf(Looper.getMainLooper()).idle();
                 List<View> targets = new ArrayList<>();
                 collect(root, targets);
