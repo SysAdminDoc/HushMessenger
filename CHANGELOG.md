@@ -14,6 +14,7 @@
 
 ### Changed and fixed
 
+- When your phone's own speech recognizer turns a language down, Live captions on calls asks the phone's other recognizer apps too (Samsung phones carry their own next to Google's). One that has the language on the phone, or can download it, and takes it the way a call asks gets saved for that language, and calls listen through it. Settings still checks before it saves, so a language nothing on the phone can do is still turned down there. Refs #244.
 - The message log's `Unsent` filter shows from the start now. It used to turn up only after something had been unsent, so it looked like it was missing. Refs #272.
 - `See-through tab bar` on Frosted really blurs the chats behind the floating tab bar now, on Android 12 and newer. Before, Frosted was only the most solid of the four levels. Refs #277.
 - The `Facebook package to open` option of `Clone install under another package name` gives HushFacebook's clone (com.facebook.katana.hush) as its example now. The old example didn't match it. Refs #283.
