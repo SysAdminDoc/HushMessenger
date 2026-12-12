@@ -281,7 +281,11 @@ final class SettingsUi {
      * the row's layout direction and dim with it.
      */
     LayerDrawable rowParts(Drawable base, String icon, int start, boolean chevron, int end) {
-        Drawable glyph = SettingsIcons.icon(context, icon, heading);
+        return rowParts(base, SettingsIcons.icon(context, icon, heading), start, chevron, end);
+    }
+
+    /** The same, with [glyph] drawn in the icon's place, like the red ! on a switch Meta can see. */
+    LayerDrawable rowParts(Drawable base, Drawable glyph, int start, boolean chevron, int end) {
         LayerDrawable parts = new LayerDrawable(chevron
             ? new Drawable[] {base, glyph, new Chevron(muted, dp(2))} : new Drawable[] {base, glyph});
         parts.setLayerGravity(1, Gravity.START | Gravity.CENTER_VERTICAL);

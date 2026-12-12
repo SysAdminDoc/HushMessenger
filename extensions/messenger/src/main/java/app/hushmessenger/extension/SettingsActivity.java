@@ -1679,6 +1679,16 @@ public final class SettingsActivity extends Activity {
             if (!available) summary.setAlpha(0.75f);
             ui.add(labels, summary, 4);
         }
+        // #345: a switch that changes what Messenger tells Meta says so in the account notice's red, under its words, and
+        // reads it out after them. Its icon's place gets the red ! (below).
+        boolean metaSees = MetaSees.marked(key);
+        if (metaSees) {
+            TextView sees = ui.text(text.get("meta_sees"), 13, RiskNotice.red(ui), false);
+            sees.setTag("meta_sees_" + key);
+            sees.setLineSpacing(0, 1);
+            ui.add(labels, sees, 4);
+            description = description.isEmpty() ? text.format("meta_sees") : description + " " + text.format("meta_sees");
+        }
         // Why the switch is off limits, on its own line at full strength: dimmed with the summary it fell under 4.5:1.
         if (!available) {
             TextView why = ui.text(text.display(reason), 13, ui.muted, false);
@@ -1771,7 +1781,8 @@ public final class SettingsActivity extends Activity {
         });
         // A group draws the lines between its controls, so a control's own buttons sit above the line, not below it.
         // The icon is drawn by the background, 30 dp from the screen edge in a section card or an App panel.
-        row.setBackground(ui.rowParts(ui.interactive(0, 0, 6), rowIcon(key), divided ? 11 : 0, false, 0));
+        row.setBackground(metaSees ? ui.rowParts(ui.interactive(0, 0, 6), MetaSees.bang(ui, available), divided ? 11 : 0, false, 0)
+            : ui.rowParts(ui.interactive(0, 0, 6), rowIcon(key), divided ? 11 : 0, false, 0));
         // After the background, which would otherwise set the padding.
         row.setPadding(ui.dp(divided ? 11 : 0), ui.dp(divided ? 10 : 0), ui.dp(divided ? 11 : 0), ui.dp(divided ? 10 : 0));
         if (divided) row.setMinimumHeight(ui.dp(64));

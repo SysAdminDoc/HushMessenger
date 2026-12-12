@@ -271,7 +271,8 @@ public class SettingsCardsTest {
     private static int checkRow(String key, LinearLayout row, boolean inCard) {
         LayerDrawable parts = bounded(row);
         Drawable icon = parts.getDrawable(1);
-        assertTrue(key + " has an icon", icon instanceof BitmapDrawable);
+        // A switch Meta can see wears the red ! in the icon's place (#345).
+        assertTrue(key + " has an icon", MetaSees.marked(key) ? icon instanceof RiskNotice.Bang : icon instanceof BitmapDrawable);
         assertEquals(key, Gravity.START | Gravity.CENTER_VERTICAL, parts.getLayerGravity(1));
         assertEquals(key, 24, parts.getLayerWidth(1));
         assertEquals(key, 24, parts.getLayerHeight(1));
