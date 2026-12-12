@@ -143,7 +143,6 @@ public final class SettingsActivity extends Activity {
     private LinearLayout emptyState;
     /** Shown on every page while a change waits for Messenger to restart. */
     private LinearLayout restartRow;
-    private TextView restartWaiting;
     /** The list switch's row, and the card it sits on: at the bottom of the main page, or under Search in the long list. */
     private LinearLayout viewToggle, viewCard;
     /** Shown above the page for a few seconds after Clear log, which acts at once with no dialog. */
@@ -921,43 +920,48 @@ public final class SettingsActivity extends Activity {
         if (ui.largeText) toolsSpace.gravity = Gravity.END;
         brand.addView(pageTools, toolsSpace);
         header.addView(brand, brandSpace(header));
-        // HushGram's restart bar: off until a change waits on a restart, then one tap target under the list on every page
-        // (placeHeader puts it there). The tools icon and the waiting line lead, and Restart says what a tap does.
+        // HushGram's Restart now (SettingsDialog.restartBar and paintRestart): off until a change waits on a restart, then
+        // one green button under the list on every page (placeRestartBar puts it there), in every look. The restart glyph's
+        // tile leads and a white chevron as wide as the tile ends it, so "Tap to apply changes" sits in the true middle.
         restartRow = ui.row();
         restartRow.setTag("restart_row");
         restartRow.setGravity(Gravity.CENTER_VERTICAL);
-        if (ui.largeText) restartRow.setOrientation(LinearLayout.VERTICAL);
-        restartRow.setBackground(ui.interactive(ui.card, ui.heading, 12, ui.heading));
-        // After the background, which would otherwise set the padding.
-        restartRow.setPaddingRelative(ui.dp(16), ui.dp(12), ui.dp(20), ui.dp(12));
+        android.graphics.drawable.GradientDrawable restartSurface = new android.graphics.drawable.GradientDrawable();
+        restartSurface.setColor(SettingsUi.RESTART_GREEN);
+        restartSurface.setCornerRadius(ui.dp(SettingsUi.CARD_RADIUS));
+        restartRow.setBackground(new android.graphics.drawable.RippleDrawable(
+            android.content.res.ColorStateList.valueOf(SettingsUi.RESTART_TINT), restartSurface, restartSurface));
+        restartRow.setElevation(ui.dp(6));
         restartRow.setMinimumHeight(ui.dp(56));
         restartRow.setClickable(true);
         restartRow.setFocusable(true);
         restartRow.setOnClickListener(view -> HostScreens.restartInto(this, page));
+        // How many changes wait is said with the button's words, and said again when the count changes.
+        restartRow.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         restartRow.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 info.setClassName(Button.class.getName());
             }
         });
-        restartWaiting = ui.text("", 15, ui.text, false);
-        restartWaiting.setTag("restart_waiting");
-        restartWaiting.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        restartWaiting.setGravity(Gravity.CENTER_VERTICAL);
-        restartWaiting.setCompoundDrawablesRelativeWithIntrinsicBounds(SettingsIcons.icon(this, SettingsIcons.TOOLS, ui.heading), null, null, null);
-        restartWaiting.setCompoundDrawablePadding(ui.dp(14));
-        restartRow.addView(restartWaiting, new LinearLayout.LayoutParams(ui.largeText ? -1 : 0, -2, ui.largeText ? 0 : 1));
-        TextView restartNow = ui.text(text.get("restart"), 15, ui.heading, true);
+        TextView restartNow = ui.text(text.get("apply_changes"), 15, android.graphics.Color.WHITE, true);
         restartNow.setTag("restart_now");
-        // The bar takes the tap and the screen reader's focus, so the label only names what it does.
-        restartNow.setOnClickListener(view -> HostScreens.restartInto(this, page));
+        restartNow.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        restartNow.setGravity(Gravity.CENTER);
+        restartNow.setMinHeight(ui.dp(56));
+        restartNow.setPaddingRelative(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        restartNow.setCompoundDrawablePadding(ui.dp(14));
+        android.graphics.drawable.Drawable restartTile = CategoryTiles.tile(this, SettingsIcons.TOOLS, SettingsUi.RESTART_TINT,
+            CategoryTiles.TILE_DP, CategoryTiles.GLYPH_INSET_DP, CategoryTiles.RADIUS_DP);
+        restartTile.setBounds(0, 0, ui.dp(CategoryTiles.TILE_DP), ui.dp(CategoryTiles.TILE_DP));
+        Chevron restartChevron = new Chevron(android.graphics.Color.WHITE, ui.dp(2));
+        restartChevron.setBounds(0, 0, ui.dp(CategoryTiles.TILE_DP), ui.dp(24));
+        restartNow.setCompoundDrawablesRelative(restartTile, null, restartChevron, null);
+        // The button takes the tap and the screen reader's focus.
         restartNow.setClickable(false);
         restartNow.setFocusable(false);
-        LinearLayout.LayoutParams restartParams = new LinearLayout.LayoutParams(-2, -2);
-        // Stacked under large text, it starts where the waiting line's words do, past the icon.
-        restartParams.setMarginStart(ui.dp(ui.largeText ? 38 : 12));
-        restartParams.topMargin = ui.dp(ui.largeText ? 8 : 0);
-        restartRow.addView(restartNow, restartParams);
+        restartNow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        restartRow.addView(restartNow, new LinearLayout.LayoutParams(-1, -2));
         restartRow.setVisibility(View.GONE);
         undoButton = ui.button("");
         undoButton.setTag("undo");
@@ -1072,8 +1076,8 @@ public final class SettingsActivity extends Activity {
         int waiting = RestartWaiting.count(Settings.preferences, keys, readAtStart());
         restartRow.setVisibility(waiting > 0 ? View.VISIBLE : View.GONE);
         if (waiting > 0) {
-            String line = text.count("restart_waiting", waiting);
-            if (!line.contentEquals(restartWaiting.getText())) restartWaiting.setText(line);
+            String said = text.get("apply_changes") + ". " + text.count("restart_waiting", waiting);
+            if (!android.text.TextUtils.equals(said, restartRow.getContentDescription())) restartRow.setContentDescription(said);
         }
     }
 

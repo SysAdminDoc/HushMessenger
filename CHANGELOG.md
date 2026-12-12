@@ -17,6 +17,7 @@
 - HushMessenger's settings look like HushGram's now. The main page lists the categories in groups (Privacy, Content, Media and storage, Look, App), each with a colored icon, and a tap opens that category on a page of its own. Back takes you to the main page. The cards are raised with no outline, the page is black on the dark look, and the switches are green when on. Search finds settings in every category from the main page.
 - `Pause all changes` is the first row of the App group now. `Copy choices` and `Paste choices` sit near the bottom of the main page with `Report a problem` and `Support HushMessenger`.
 - Quick setups are gone from settings. Every switch they turned on or off stays the way it is, and nothing you picked changes.
+- When a change needs Messenger to restart, a green `Tap to apply changes` button shows under the settings on every page. It goes away again if you flip the switch back.
 
 ## 0.34.0 (2026-12-23)
 

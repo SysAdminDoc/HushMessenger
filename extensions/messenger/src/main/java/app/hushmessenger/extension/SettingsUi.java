@@ -31,6 +31,10 @@ final class SettingsUi {
     static final int RECORDING = 0xffd32f2f, CALL_SCRIM = 0xe6202124;
     /** The Record button's press, a white wash that shows on the red and on the dark glass alike. */
     static final int CALL_RIPPLE = 0x40ffffff;
+    /** HushGram's Restart now (SettingsDialog.RESTART_GREEN, Material green 800) in every look: white on it is 5.13:1. */
+    static final int RESTART_GREEN = 0xff2e7d32;
+    /** The see-through white the restart glyph's tile and the button's press use on that green. */
+    static final int RESTART_TINT = 0x40ffffff;
 
     SettingsUi(Context context, boolean light) { this(context, light, null); }
 

@@ -17,7 +17,6 @@ import android.graphics.drawable.shapes.Shape;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Switch;
-import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -436,7 +435,8 @@ public class AvatarShapeTest {
             root.findViewWithTag(Settings.AVATAR_SHAPE).performClick();
             assertTrue(Settings.preferences.getBoolean(Settings.AVATAR_SHAPE, false));
             assertTrue(root.findViewWithTag("restart_row").isShown());
-            assertEquals("1 change waits for a restart", ((TextView) root.findViewWithTag("restart_waiting")).getText().toString());
+            assertEquals("Tap to apply changes. 1 change waits for a restart",
+                root.findViewWithTag("restart_row").getContentDescription().toString());
             root.findViewWithTag(Settings.AVATAR_SHAPE).performClick();
             assertEquals(View.GONE, root.findViewWithTag("restart_row").getVisibility());
         }
