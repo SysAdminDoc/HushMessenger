@@ -73,6 +73,7 @@
 - `Send photos at original quality` keeps big HD photos sharp. Messenger gave a photo 4032 pixels or more on its long side its lowest quality, so it came out smoothed even with the switch on. Now an HD send of a big photo goes out at quality 95, and previews and normal sends keep Messenger's own. Refs #324.
 - `View stories anonymously` covers Instants too. Opening someone's Instant no longer tells them you saw it, and Messenger still marks it seen on your side. Refs #331.
 - With `Hide read receipts` on, reacting to a message from the reaction bar now sends the Seen the chat was holding back, the same as replying does. Most reactions went out a way the switch didn't see, so the chat stayed unread for the other person. Refs #287.
+- The message log keeps voice messages from end-to-end encrypted chats. Once you open the chat and its voice bubble shows, the clip is saved with the logged message, so you can still play it if it's unsent. Refs #239.
 
 ### Checks
 

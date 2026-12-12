@@ -45,9 +45,10 @@ internal object ExpectedTotals {
      * launcher's reason check, which a link card takes, the Open web links externally answer (#358), and two pass the
      * Facebook app hand-off in the chat link opener and the Facebook links helper through the person's link choices
      * (#415), and one more hands an HD photo's JPEG quality to the extension (#324), and one holds back an Instant's
-     * seen (#331), and two hand the reaction bar's Mailbox and encrypted senders over, so a reaction shows Seen (#287).
+     * seen (#331), and two hand the reaction bar's Mailbox and encrypted senders over, so a reaction shows Seen (#287),
+     * and one hands the log a voice message's clip from its chat's voice bubble (#239).
      */
-    const val HOOKS_591 = 418
+    const val HOOKS_591 = 419
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 378
+    const val DISCOVERY_FIXTURE_HOOKS = 379
 }

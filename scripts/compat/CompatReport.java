@@ -266,7 +266,7 @@ public class CompatReport {
         PATCHES.put("Hide Create story", List.of("story_create_tile"));
         PATCHES.put("Show pinned messages", List.of("pinned_bar"));
         PATCHES.put("Keep a message log", List.of("message_log", "unsent_recall", "unsent_clear", "message_log_button", "message_log_click",
-            "quiet_log_check", "quiet_log_drop", "message_log_media", "message_log_lookup", "message_log_prefetch", "hidden_chat_list", "hidden_chat_row", "hidden_chat_tap"));
+            "quiet_log_check", "quiet_log_drop", "message_log_media", "message_log_lookup", "message_log_prefetch", "message_log_voice", "hidden_chat_list", "hidden_chat_row", "hidden_chat_tap"));
         // No hooks of its own: it runs in the row text getter Keep unsent messages reads and the notification pair the log reads.
         PATCHES.put("Hide messages with your words", List.of("unsent_indicator", "message_log", "quiet_log_drop"));
         // No hooks of its own either: the same row text getter and the log's notification hook.

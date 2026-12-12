@@ -509,6 +509,77 @@ final class MessageLog {
         return returns > 0;
     }
 
+    static final String VOICE_CLIP = "Landroid/net/Uri;";
+
+    /**
+     * message_log_voice: the one constructor of the class the held message's voice cast names (menuAudioMessage, the way
+     * the Save row finds it, 591's string table included), when that class has one instance Uri field and a getId()String
+     * on its class chain, and the constructor fits messageLogVoiceSite. Mirrors MessageLogVoice.kt.
+     */
+    static List<Method> messageLogVoice(List<ClassDef> classes, Map<String, Map<Integer, String>> tables) {
+        var bubble = menuAudioMessage(classes, tables);
+        if (bubble == null) return List.of();
+        var byType = new HashMap<String, ClassDef>();
+        for (var c : classes) byType.putIfAbsent(c.getType(), c);
+        var model = byType.get(bubble);
+        if (model == null) return List.of();
+        int clips = 0;
+        for (var f : model.getFields()) if (!AccessFlags.STATIC.isSet(f.getAccessFlags()) && VOICE_CLIP.equals(f.getType())) clips++;
+        if (clips != 1) return List.of();
+        boolean namesItsMessage = false;
+        var type = model;
+        for (int depth = 0; type != null && depth < 8 && !namesItsMessage; depth++) {
+            for (var m : type.getMethods()) {
+                if ("getId".equals(m.getName()) && m.getParameterTypes().isEmpty() && "Ljava/lang/String;".equals(m.getReturnType()) &&
+                    !AccessFlags.STATIC.isSet(m.getAccessFlags())) namesItsMessage = true;
+            }
+            type = byType.get(type.getSuperclass());
+        }
+        if (!namesItsMessage) return List.of();
+        Method constructor = null;
+        for (var m : model.getMethods()) {
+            if (!"<init>".equals(m.getName())) continue;
+            if (constructor != null) return List.of();
+            constructor = m;
+        }
+        if (constructor == null || messageLogVoiceSite(constructor) < 0) return List.of();
+        return List.of(constructor);
+    }
+
+    /**
+     * The voice bubble model's constructor: an instance <init> returning V that stores a Uri field of its own class on
+     * this, never writes over this (a wide write counts for both its registers), and has one return-void nothing jumps
+     * onto. Answers that return's index, or -1.
+     */
+    static int messageLogVoiceSite(Method method) {
+        if (!"<init>".equals(method.getName()) || AccessFlags.STATIC.isSet(method.getAccessFlags()) ||
+            !"V".equals(method.getReturnType()) || method.getImplementation() == null) return -1;
+        int parameterRegisters = 0;
+        for (var p : refParams(method)) parameterRegisters += "J".equals(p) || "D".equals(p) ? 2 : 1;
+        int self = method.getImplementation().getRegisterCount() - parameterRegisters - 1;
+        if (self < 0) return -1;
+        var code = instructions(method);
+        boolean storesClip = false;
+        for (var i : code) {
+            if (i.getOpcode() != Opcode.IPUT_OBJECT || ((TwoRegisterInstruction) i).getRegisterB() != self) continue;
+            var field = (FieldReference) ((ReferenceInstruction) i).getReference();
+            if (method.getDefiningClass().equals(field.getDefiningClass()) && VOICE_CLIP.equals(field.getType())) storesClip = true;
+        }
+        if (!storesClip) return -1;
+        for (var i : code) {
+            if (!i.getOpcode().setsRegister() || !(i instanceof OneRegisterInstruction o)) continue;
+            if (o.getRegisterA() == self || (i.getOpcode().setsWideRegister() && o.getRegisterA() + 1 == self)) return -1;
+        }
+        int site = -1;
+        for (int k = 0; k < code.size(); k++) {
+            if (code.get(k).getOpcode() != Opcode.RETURN_VOID) continue;
+            if (site >= 0) return -1;
+            site = k;
+        }
+        if (site < 0 || contactJumpTargets(method).contains(site)) return -1;
+        return site;
+    }
+
     static final String MEDIA_PREFETCH_TASK = "ForegroundPrefetchMediaMessages";
 
     /**

@@ -299,6 +299,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "message_log_lookup" to setOf("LX/8pD;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8pC;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9wz;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9ws;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_voice" to setOf("LX/6cS;-><init>(LX/7TO;)V"),
         "moments" to setOf("LX/j76;->A05()Z", "LX/kkT;->A05()Z"),
         "mqtt_telemetry" to setOf(
             "LX/11T;->A0M(Ljava/lang/String;)V",

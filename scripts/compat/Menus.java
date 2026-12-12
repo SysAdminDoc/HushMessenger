@@ -326,6 +326,33 @@ final class Menus {
             m.getDefiningClass().equals(field.getDefiningClass()) && "Ljava/lang/Object;".equals(field.getType()) && register(read) == register(cast);
     }
 
+    /**
+     * The class the one method taking a held message as a voice message casts it to, the first check-cast within four
+     * instructions after the cast's error text (a literal, or 591's string table). Any other method naming the text has to
+     * be a merged callback body, or none is trusted. Mirrors audioMessageType in SaveVoiceMenu.kt.
+     */
+    static String menuAudioMessage(List<ClassDef> classes, Map<String, Map<Integer, String>> tables) {
+        var casters = new ArrayList<Method>();
+        for (var c : classes) for (var m : c.getMethods())
+            if ("V".equals(m.getReturnType()) && m.getImplementation() != null && !stringLoads(instructions(m), AUDIO_MESSAGE_CAST, tables).isEmpty()) casters.add(m);
+        Method asks = null;
+        MethodReference modelGetter = null;
+        for (var m : casters) {
+            var getter = menuAudioRowModel(instructions(m), tables);
+            if (getter == null) continue;
+            if (asks != null) return null;
+            asks = m;
+            modelGetter = getter;
+        }
+        if (asks == null) return null;
+        for (var m : casters) if (m != asks && !menuMergedAudioTake(m, modelGetter.getReturnType(), tables)) return null;
+        var caster = instructions(asks);
+        var named = stringLoads(caster, AUDIO_MESSAGE_CAST, tables).get(0);
+        for (int i = named[1] + 1; i < Math.min(named[1] + 5, caster.size()); i++)
+            if (caster.get(i).getOpcode() == Opcode.CHECK_CAST) return ref(caster.get(i));
+        return null;
+    }
+
     /** The sheet and its tap, taken only when every piece their stubs are written from reads as expected and is public. */
     static List<Method> saveVoiceSheet(List<ClassDef> classes, Map<String, ClassDef> byType, Map<String, Map<Integer, String>> tables) {
         Method sheet = null;

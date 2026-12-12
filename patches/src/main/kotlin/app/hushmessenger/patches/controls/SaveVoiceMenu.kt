@@ -501,6 +501,13 @@ private fun audioCaster(classes: Iterable<ClassDef>): Method? {
     return asks.takeIf { casters.all { it === asks || it.isMergedAudioTake(model) } }
 }
 
+/** The class [audioCaster] casts the held message to: the first check-cast within four instructions after the cast's text. */
+internal fun audioMessageType(classes: Iterable<ClassDef>): String? {
+    val caster = audioCaster(classes)?.menuCode() ?: return null
+    val named = caster.stringLoads(AUDIO_MESSAGE_CAST).firstOrNull() ?: return null
+    return caster.drop(named.end + 1).take(4).firstOrNull { it.opcode == Opcode.CHECK_CAST }?.menuRef()?.toString()
+}
+
 /** The older menu's constructor and tap, then the More sheet and its tap, or none when any piece of the recipe doesn't resolve. */
 internal fun findSaveVoiceMenu(classes: Iterable<ClassDef>): List<Method> {
     saveVoiceMenuRecipe = resolveSaveVoiceMenu(classes)
