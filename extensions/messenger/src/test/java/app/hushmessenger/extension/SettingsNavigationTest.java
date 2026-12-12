@@ -224,8 +224,8 @@ public class SettingsNavigationTest {
             java.util.List<String> expected = new java.util.ArrayList<>(java.util.List.of("category_pause", "category_quick_access"));
             // The Menu tab's page comes only with the Menu row patch.
             if (root.findViewWithTag("menu_tab") != null) expected.add("category_menu_tab");
-            expected.addAll(java.util.List.of("category_appearance", "category_about", "category_choices", "category_usage", "app_lock", "log_out",
-                "source_licenses", "open_messenger", "restart_messenger"));
+            expected.addAll(java.util.List.of("category_appearance", "category_about", "category_choices", "category_usage", "app_lock",
+                SettingsLockRow.ROW, "log_out", "source_licenses", "open_messenger", "restart_messenger"));
             assertEquals(expected, app);
             assertEquals(java.util.List.of("category_privacy", "category_tracking"), rowTags(root.findViewWithTag("home_card_privacy")));
             assertEquals(java.util.List.of("category_photos_videos"), rowTags(root.findViewWithTag("home_card_group_media")));

@@ -46,9 +46,10 @@ public class AppLockRowTest {
             assertTrue(row.isClickable());
             assertEquals("App lock. Opens Messenger's own App lock page, so you can turn the lock on or off even when"
                 + " Privacy and safety doesn't show it.", row.getContentDescription().toString());
-            // Just above Log out, with the other rows that leave for a Messenger screen.
+            // Above Lock these settings and Log out, with the other rows that act.
             ViewGroup tab = (ViewGroup) row.getParent();
-            assertEquals(tab.indexOfChild(root.findViewWithTag("log_out")) - 1, tab.indexOfChild(row));
+            assertEquals(tab.indexOfChild(root.findViewWithTag(SettingsLockRow.ROW)) - 1, tab.indexOfChild(row));
+            assertEquals(tab.indexOfChild(root.findViewWithTag("log_out")) - 2, tab.indexOfChild(row));
             row.performClick();
             Intent opened = Shadows.shadowOf(screen.get()).getNextStartedActivity();
             assertEquals(page, opened.getComponent());

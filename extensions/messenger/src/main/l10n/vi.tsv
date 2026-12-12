@@ -1234,3 +1234,59 @@ page_reset	Đặt lại mặc định
 page_reset_change	đặt lại
 # context: page_reset_none, a short message when Reset to defaults finds every switch on the page already off
 page_reset_none	Trang này đã ở mặc định rồi.
+# context: settings_lock, the App group's row that puts a PIN or password on HushMessenger's own settings, apart from Messenger's App lock
+settings_lock	Khóa phần cài đặt này
+# context: settings_lock_on, the line under Lock these settings while a PIN or password is set
+settings_lock_on	Bật
+# context: settings_lock_off, the line under Lock these settings while no PIN or password is set
+settings_lock_off	Tắt
+# context: settings_lock_help, the help under the lock sheet's title. Clearing data is Android's Settings, Apps, Messenger, Storage, Clear data
+settings_lock_help	Hỏi mã PIN hoặc mật khẩu trước khi mở phần cài đặt này, dù bạn vào từ đâu. Khóa ứng dụng của Messenger là riêng. Xóa dữ liệu của Messenger trong phần cài đặt ứng dụng của Android sẽ gỡ khóa này và đăng xuất bạn.
+# context: settings_lock_new, hint in the first field of the lock sheet
+settings_lock_new	Mã PIN hoặc mật khẩu mới
+# context: settings_lock_again, hint in the second field of the lock sheet, the same PIN or password once more
+settings_lock_again	Nhập lại
+# context: settings_lock_turn_on, the lock sheet's button that saves the PIN or password and turns the lock on
+settings_lock_turn_on	Bật
+# context: settings_lock_change, the lock sheet's button that saves a new PIN or password while the lock is on
+settings_lock_change	Đổi
+# context: settings_lock_turn_off, the lock sheet's button that takes the lock off at once (Undo can bring it back)
+settings_lock_turn_off	Tắt
+# context: settings_lock_short, shown when the PIN or password is too short, too long or only spaces
+settings_lock_short	Dùng từ 4 đến 64 ký tự.
+# context: settings_lock_mismatch, shown when the two fields of the lock sheet differ
+settings_lock_mismatch	Hai lần nhập không khớp.
+# context: settings_lock_failed, short message (toast, two short lines at most) when the lock couldn't be saved
+settings_lock_failed	Không lưu được. Vui lòng thử lại.
+# context: settings_lock_set, short message (toast) after the lock is turned on
+settings_lock_set	Đã bật khóa cài đặt
+# context: settings_lock_changed, short message (toast) after a new PIN or password is saved
+settings_lock_changed	Đã đổi mã PIN hoặc mật khẩu
+# context: settings_lock_undo, fills the Undo button after Turn off (Undo %s), so it reads Undo lock off. Same grammar as theme_change.
+settings_lock_undo	tắt khóa
+# context: settings_lock_allow_biometrics, a switch in the lock sheet: the phone's fingerprint or face can unlock settings as well
+settings_lock_allow_biometrics	Vân tay hoặc khuôn mặt cũng mở được
+# context: settings_lock_allow_biometrics_help, under the fingerprint or face switch
+settings_lock_allow_biometrics_help	Dùng vân tay và khuôn mặt đã lưu trong cài đặt điện thoại.
+# context: settings_lock_cancel, the button on Android's fingerprint or face prompt that closes it, to type the PIN or password instead
+settings_lock_cancel	Dùng mã PIN hoặc mật khẩu
+# context: settings_lock_field_hint, hint in the field on the locked screen
+settings_lock_field_hint	Mã PIN hoặc mật khẩu
+# context: settings_locked, title of the screen shown in place of settings while the lock asks
+settings_locked	Cài đặt đang bị khóa
+# context: settings_locked_help, under the locked screen's title
+settings_locked_help	Nhập mã PIN hoặc mật khẩu để mở cài đặt HushMessenger.
+# context: settings_locked_unlock, the locked screen's button that checks the PIN or password
+settings_locked_unlock	Mở khóa
+# context: settings_locked_wrong, shown when the PIN or password typed on the locked screen is wrong
+settings_locked_wrong	Không đúng.
+# context: settings_locked_wait, shown after a wrong try until the next one can go; %s is a short time like 4s or 2m
+settings_locked_wait	Thử lại sau %s.
+# context: settings_locked_biometrics, the locked screen's button that opens Android's fingerprint or face prompt
+settings_locked_biometrics	Dùng vân tay hoặc khuôn mặt
+# context: settings_locked_prompt, title on Android's fingerprint or face prompt
+settings_locked_prompt	Mở cài đặt HushMessenger
+# context: settings_locked_biometrics_failed, shown on the locked screen when Android's prompt fails to open
+settings_locked_biometrics_failed	Không mở được hộp vân tay hoặc khuôn mặt. Hãy dùng mã PIN hoặc mật khẩu.
+# context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
+settings_locked_forgot	Quên rồi? Bạn có thể xóa dữ liệu của Messenger trong phần cài đặt ứng dụng của Android để gỡ khóa. Việc này cũng đăng xuất bạn khỏi Messenger và đặt lại mọi cài đặt ở đây.

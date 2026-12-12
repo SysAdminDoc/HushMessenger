@@ -1234,3 +1234,59 @@ page_reset	Varsayılanlara sıfırla
 page_reset_change	sıfırlama
 # context: page_reset_none, a short message when Reset to defaults finds every switch on the page already off
 page_reset_none	Bu sayfa zaten varsayılan ayarlarda.
+# context: settings_lock, the App group's row that puts a PIN or password on HushMessenger's own settings, apart from Messenger's App lock
+settings_lock	Bu ayarları kilitle
+# context: settings_lock_on, the line under Lock these settings while a PIN or password is set
+settings_lock_on	Açık
+# context: settings_lock_off, the line under Lock these settings while no PIN or password is set
+settings_lock_off	Kapalı
+# context: settings_lock_help, the help under the lock sheet's title. Clearing data is Android's Settings, Apps, Messenger, Storage, Clear data
+settings_lock_help	Bu ayarlar açılmadan önce, nereden girersen gir, PIN veya şifre ister. Messenger'ın uygulama kilidi ayrıdır. Android'in uygulama ayarlarında Messenger'ın verilerini temizlemek bu kilidi kaldırır ve oturumunu da kapatır.
+# context: settings_lock_new, hint in the first field of the lock sheet
+settings_lock_new	Yeni PIN veya şifre
+# context: settings_lock_again, hint in the second field of the lock sheet, the same PIN or password once more
+settings_lock_again	Tekrar yaz
+# context: settings_lock_turn_on, the lock sheet's button that saves the PIN or password and turns the lock on
+settings_lock_turn_on	Aç
+# context: settings_lock_change, the lock sheet's button that saves a new PIN or password while the lock is on
+settings_lock_change	Değiştir
+# context: settings_lock_turn_off, the lock sheet's button that takes the lock off at once (Undo can bring it back)
+settings_lock_turn_off	Kapat
+# context: settings_lock_short, shown when the PIN or password is too short, too long or only spaces
+settings_lock_short	4 ile 64 karakter kullan.
+# context: settings_lock_mismatch, shown when the two fields of the lock sheet differ
+settings_lock_mismatch	İkisi aynı değil.
+# context: settings_lock_failed, short message (toast, two short lines at most) when the lock couldn't be saved
+settings_lock_failed	Kaydedilemedi. Tekrar dene.
+# context: settings_lock_set, short message (toast) after the lock is turned on
+settings_lock_set	Ayar kilidi açık
+# context: settings_lock_changed, short message (toast) after a new PIN or password is saved
+settings_lock_changed	PIN veya şifre değişti
+# context: settings_lock_undo, fills the Undo button after Turn off (Undo %s), so it reads Undo lock off. Same grammar as theme_change.
+settings_lock_undo	kilidi kapatma
+# context: settings_lock_allow_biometrics, a switch in the lock sheet: the phone's fingerprint or face can unlock settings as well
+settings_lock_allow_biometrics	Parmak izi veya yüz de açar
+# context: settings_lock_allow_biometrics_help, under the fingerprint or face switch
+settings_lock_allow_biometrics_help	Telefon ayarlarında kayıtlı parmak izlerini ve yüzü kullanır.
+# context: settings_lock_cancel, the button on Android's fingerprint or face prompt that closes it, to type the PIN or password instead
+settings_lock_cancel	PIN veya şifre kullan
+# context: settings_lock_field_hint, hint in the field on the locked screen
+settings_lock_field_hint	PIN veya şifre
+# context: settings_locked, title of the screen shown in place of settings while the lock asks
+settings_locked	Ayarlar kilitli
+# context: settings_locked_help, under the locked screen's title
+settings_locked_help	HushMessenger ayarlarını açmak için PIN'ini veya şifreni gir.
+# context: settings_locked_unlock, the locked screen's button that checks the PIN or password
+settings_locked_unlock	Kilidi aç
+# context: settings_locked_wrong, shown when the PIN or password typed on the locked screen is wrong
+settings_locked_wrong	Doğru değil.
+# context: settings_locked_wait, shown after a wrong try until the next one can go; %s is a short time like 4s or 2m
+settings_locked_wait	%s sonra tekrar dene.
+# context: settings_locked_biometrics, the locked screen's button that opens Android's fingerprint or face prompt
+settings_locked_biometrics	Parmak izi veya yüz kullan
+# context: settings_locked_prompt, title on Android's fingerprint or face prompt
+settings_locked_prompt	HushMessenger ayarlarını aç
+# context: settings_locked_biometrics_failed, shown on the locked screen when Android's prompt fails to open
+settings_locked_biometrics_failed	Parmak izi veya yüz penceresi açılmadı. PIN'ini veya şifreni kullan.
+# context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
+settings_locked_forgot	Unuttun mu? Kilidi kaldırmak için Android'in uygulama ayarlarında Messenger'ın verilerini temizleyebilirsin. Bu, Messenger'dan da çıkış yapar ve buradaki tüm ayarları sıfırlar.

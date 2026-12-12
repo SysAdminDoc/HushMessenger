@@ -59,6 +59,8 @@ public final class SettingsActivity extends Activity {
     private CategoryStrip strip;
     /** Each Controls category's Reset to defaults, shown only on that category's own page. */
     private final Map<String, Button> pageResets = new java.util.LinkedHashMap<>();
+    /** #356: the App group's Lock these settings row, and the screen in settings' place while the lock asks. */
+    final SettingsLockRow settingsLock = new SettingsLockRow(this);
     private ScrollView controlsScroll;
     private TextView reminder, wordmark, headerName, gmsCoreNotice;
     /** The bar title's visibility as last set here, so it changes only when what it should show does. */
@@ -157,6 +159,14 @@ public final class SettingsActivity extends Activity {
     private boolean undoLaidOut;
     /** Between onStart and onStop. A Clear that finishes while settings are out of sight is final at once. */
     boolean started;
+    /** Between onResume and onPause. */
+    private boolean resumed;
+    /** Whether settings are built. False while Lock these settings asks (#356), when the screen holds only its question. */
+    private boolean built;
+    /** What a remade screen was given, kept for building once the lock opens. */
+    private Bundle lockedState;
+    /** Results from other screens that came in while the lock asked, handed over once settings are built. */
+    private final List<Runnable> afterUnlock = new ArrayList<>();
     static final int UNDO_MILLIS = 10_000;
     static final int SAVE_CHOICES = 7101, READ_CHOICES = 7102, PICK_FONT = 7103, PICK_AUTO_REPLY_PICTURE = 7104, SAVE_MESSAGE_LOG = 7105,
         PICK_HOME_HEADER = 7106, PICK_TAB_ICON = 7107, PICK_RECORDING_FOLDER = 7108, SAVE_THEME = 7109, READ_THEME = 7110,
@@ -363,14 +373,44 @@ public final class SettingsActivity extends Activity {
         getWindow().setStatusBarColor(ui.background);
         getWindow().getDecorView().setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        // #356: with Lock these settings on, every way in (the Menu tab row, the logo's long press, the shortcuts and the
+        // drawer entry, a reopen after a restart) lands here, so this asks first and builds nothing behind it. The message
+        // log and a chat's Schedule a message only show their sheet, which isn't settings.
+        if (SettingsLock.asks(this) && !onlyForTheLog() && !onlyForTheSchedule()) {
+            lockedState = state;
+            setContentView(settingsLock.gate(this::unlocked));
+            return;
+        }
+        build(state);
+    }
+
+    /** The page the intent asks for: back on the one a restart was asked from, or the category a link names. */
+    private String openedFor() {
+        String asked = getIntent().getStringExtra(OPEN_EXTRA);
+        return asked != null ? asked : getIntent().getStringExtra(SettingsReopen.EXTRA);
+    }
+
+    /** The lock said yes: settings build now, where they were headed, and catch up on what they missed while it asked. */
+    private void unlocked() {
+        if (isFinishing() || isDestroyed() || built) return;
+        build(lockedState);
+        lockedState = null;
+        if (started) Settings.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);
+        if (resumed) whileShown();
+        List<Runnable> missed = new ArrayList<>(afterUnlock);
+        afterUnlock.clear();
+        for (Runnable result : missed) result.run();
+    }
+
+    @SuppressWarnings("deprecation")
+    private void build(Bundle state) {
+        built = true;
         if (state != null) {
             page = SettingsReopen.page(state.getString("page", "home"));
             restoreControlsScroll = state.getInt("controls_scroll");
             homeScroll = state.getInt("home_scroll");
         } else {
-            // Reopened after a restart asked for here: back on the page it was asked from. A link to a category opens it.
-            String asked = getIntent().getStringExtra(OPEN_EXTRA);
-            page = SettingsReopen.page(asked != null ? asked : getIntent().getStringExtra(SettingsReopen.EXTRA));
+            page = SettingsReopen.page(openedFor());
         }
         listView = sectionStore().getBoolean(LIST_VIEW, false);
         // The list of open sections older versions kept here, which any launch could once add to.
@@ -523,18 +563,35 @@ public final class SettingsActivity extends Activity {
         if (onlyForTheSchedule() && !isChangingConfigurations() && !isFinishing()) finish();
     }
 
-    @Override public Object onRetainNonConfigurationInstance() { return messageLog.retained(); }
+    @Override public Object onRetainNonConfigurationInstance() { return built ? messageLog.retained() : null; }
 
     @Override protected void onStart() {
         super.onStart();
         started = true;
-        Settings.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);
+        // Out of sight too long, and the lock asks again when settings show (onResume).
+        SettingsLock.back();
+        if (built) Settings.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);
     }
 
     @Override protected void onResume() {
         super.onResume();
+        resumed = true;
+        tripStarted = false;
         // Back on screen, so Back can close settings for good without leaving a card (#54).
         inRecents(this, false);
+        // #356: locked again while they were away. After any result from a screen they opened has arrived, so remaking
+        // the screen keeps it, along with the page and any open sheet.
+        if (built && SettingsLock.asks(this) && !onlyForTheLog() && !onlyForTheSchedule()) {
+            View content = findViewById(android.R.id.content);
+            if (content != null) content.setVisibility(View.INVISIBLE);
+            recreate();
+            return;
+        }
+        if (built) whileShown();
+    }
+
+    /** What settings catch up on each time they show: choices changed elsewhere and the lists that come from Messenger. */
+    private void whileShown() {
         refreshChoices();
         if (hiddenChats != null) fillHiddenChats();
         if (quietCallers != null) fillQuietCallers();
@@ -558,11 +615,12 @@ public final class SettingsActivity extends Activity {
     }
 
     @Override protected void onPause() {
+        resumed = false;
         // Coming back from an Android screen measures the list again, and a focused search then pulls it back up to its
         // cursor. One scrolled out of sight lets go, so the list stays where it was.
         if (search != null && search.hasFocus() && !inList(search)) search.clearFocus();
         // Before the window hides: what's on show now has been seen.
-        if (dots != null) {
+        if (dots != null && built) {
             dots.markShown();
             dots.save();
         }
@@ -572,23 +630,45 @@ public final class SettingsActivity extends Activity {
     @Override protected void onStop() {
         // Leaving settings makes a Clear final, one still running included.
         started = false;
-        homeHeader.saveWords();
-        hiddenWords.saveWords();
-        messageLog.stop();
-        endUndo();
+        if (built) {
+            homeHeader.saveWords();
+            hiddenWords.saveWords();
+            messageLog.stop();
+            endUndo();
+        }
         Settings.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);
+        // A rotation or a dark mode change isn't leaving.
+        if (!isChangingConfigurations()) SettingsLock.away();
         super.onStop();
     }
 
     @Override protected void onDestroy() {
-        autoReplies.destroy();
-        messageLog.destroy();
-        scheduledMessages.destroy();
-        backup.destroy();
-        themeColors.destroy();
-        updates.cancelUpdateCheck();
-        if (licenses != null) licenses.dialog.dismiss();
+        if (built) {
+            autoReplies.destroy();
+            messageLog.destroy();
+            scheduledMessages.destroy();
+            backup.destroy();
+            themeColors.destroy();
+            updates.cancelUpdateCheck();
+            if (licenses != null) licenses.dialog.dismiss();
+        }
+        settingsLock.destroy();
+        // Closed for good, and the next open asks. A screen remade for a turn or a lock that asks again isn't closing.
+        if (isFinishing() && !isChangingConfigurations()) SettingsLock.closed();
         super.onDestroy();
+    }
+
+    /** Whether settings themselves are starting the screen that's about to show, like a file picker or a web page. */
+    private boolean tripStarted;
+
+    @Override public void startActivityForResult(Intent intent, int request, Bundle options) {
+        tripStarted = true;
+        try {
+            super.startActivityForResult(intent, request, options);
+        } catch (RuntimeException failed) {
+            tripStarted = false;
+            throw failed;
+        }
     }
 
     /**
@@ -599,6 +679,8 @@ public final class SettingsActivity extends Activity {
 
     @Override protected void onUserLeaveHint() {
         super.onUserLeaveHint();
+        // #356: Home or Recents locks settings at once. A screen settings open themselves doesn't.
+        if (!tripStarted) SettingsLock.closed();
         if (Settings.preferences.getBoolean(IN_RECENTS, false)) inRecents(this, true);
     }
 
@@ -683,7 +765,9 @@ public final class SettingsActivity extends Activity {
      */
     @Override public void onConfigurationChanged(android.content.res.Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        if (lightTheme != SettingsTheme.light(this)) refreshChoices();
+        if (lightTheme == SettingsTheme.light(this)) return;
+        if (built) refreshChoices();
+        else recreate();
     }
 
     private String accessHelpText() {
@@ -2106,8 +2190,9 @@ public final class SettingsActivity extends Activity {
     }
 
     /**
-     * The App group's rows that act rather than open a category: Messenger's App lock page (#256), Log out (#88), Source
-     * and licenses, Open Messenger and Restart Messenger. One this build or phone can't use says why under its name.
+     * The App group's rows that act rather than open a category: Messenger's App lock page (#256), Lock these settings
+     * (#356), Log out (#88), Source and licenses, Open Messenger and Restart Messenger. One this build or phone can't use
+     * says why under its name.
      */
     private void addAppActions(LinearLayout card) {
         // Messenger hides its Privacy and safety row on some accounts and phones while a lock already on keeps locking,
@@ -2117,6 +2202,8 @@ public final class SettingsActivity extends Activity {
         if (AppLock.available(this)) explained(appLock, "app_lock");
         else CategoryRows.unavailable(ui, appLock, text.get("app_lock_unavailable"));
         card.addView(appLock, new LinearLayout.LayoutParams(-1, -2));
+        // #356: a PIN or password on these settings, apart from Messenger's App lock just above.
+        settingsLock.addTo(card);
         // Messenger's own Log out, no dialog in front of it. It acts on the spot, so it gets no chevron.
         LinearLayout logOut = CategoryRows.row(ui, "log_out", SettingsIcons.PERSON, CategoryTiles.color("log_out"), text.get("log_out"), false,
             this::logOut);
@@ -2226,6 +2313,11 @@ public final class SettingsActivity extends Activity {
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
+        // A picker's answer for settings brought back while the lock asks waits for them to be built.
+        if (!built) {
+            afterUnlock.add(() -> onActivityResult(request, result, data));
+            return;
+        }
         super.onActivityResult(request, result, data);
         if (request == SAVE_MESSAGE_LOG) {
             messageLog.saveResult(result, data);
@@ -2493,6 +2585,8 @@ public final class SettingsActivity extends Activity {
 
     /** Back inside settings: a search ends first, then a category's page goes back to the main page. */
     private boolean backInside() {
+        // While the lock asks, Back leaves for Messenger.
+        if (!built) return false;
         if (search != null && search.length() > 0) {
             search.setText("");
             // On a phone the keyboard's own Back closes it first, so the search is done with: let go of it, or a later
@@ -2679,6 +2773,13 @@ public final class SettingsActivity extends Activity {
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {
+        if (!built) {
+            // Still asking: what settings were going to show is kept for when they're built.
+            if (lockedState != null) state.putAll(lockedState);
+            else if (getIntent() != null) state.putString("page", SettingsReopen.page(openedFor()));
+            super.onSaveInstanceState(state);
+            return;
+        }
         Bundle draft = autoReplies.autoReplyDraft();
         if (draft != null) state.putBundle("auto_reply_draft", draft);
         messageLog.saveState(state);

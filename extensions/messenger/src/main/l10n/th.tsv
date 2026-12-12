@@ -1234,3 +1234,59 @@ page_reset	คืนค่าเริ่มต้น
 page_reset_change	การคืนค่าเริ่มต้น
 # context: page_reset_none, a short message when Reset to defaults finds every switch on the page already off
 page_reset_none	หน้านี้เป็นค่าเริ่มต้นอยู่แล้ว
+# context: settings_lock, the App group's row that puts a PIN or password on HushMessenger's own settings, apart from Messenger's App lock
+settings_lock	ล็อกการตั้งค่าเหล่านี้
+# context: settings_lock_on, the line under Lock these settings while a PIN or password is set
+settings_lock_on	เปิด
+# context: settings_lock_off, the line under Lock these settings while no PIN or password is set
+settings_lock_off	ปิด
+# context: settings_lock_help, the help under the lock sheet's title. Clearing data is Android's Settings, Apps, Messenger, Storage, Clear data
+settings_lock_help	ขอ PIN หรือรหัสผ่านก่อนเปิดการตั้งค่าเหล่านี้ ไม่ว่าจะเข้าทางไหน ล็อกแอปของ Messenger แยกต่างหาก การล้างข้อมูลของ Messenger ในการตั้งค่าแอปของ Android จะลบล็อกนี้และออกจากระบบด้วย
+# context: settings_lock_new, hint in the first field of the lock sheet
+settings_lock_new	PIN หรือรหัสผ่านใหม่
+# context: settings_lock_again, hint in the second field of the lock sheet, the same PIN or password once more
+settings_lock_again	พิมพ์อีกครั้ง
+# context: settings_lock_turn_on, the lock sheet's button that saves the PIN or password and turns the lock on
+settings_lock_turn_on	เปิด
+# context: settings_lock_change, the lock sheet's button that saves a new PIN or password while the lock is on
+settings_lock_change	เปลี่ยน
+# context: settings_lock_turn_off, the lock sheet's button that takes the lock off at once (Undo can bring it back)
+settings_lock_turn_off	ปิด
+# context: settings_lock_short, shown when the PIN or password is too short, too long or only spaces
+settings_lock_short	ใช้ 4 ถึง 64 ตัวอักษร
+# context: settings_lock_mismatch, shown when the two fields of the lock sheet differ
+settings_lock_mismatch	ทั้งสองไม่ตรงกัน
+# context: settings_lock_failed, short message (toast, two short lines at most) when the lock couldn't be saved
+settings_lock_failed	บันทึกไม่ได้ โปรดลองอีกครั้ง
+# context: settings_lock_set, short message (toast) after the lock is turned on
+settings_lock_set	เปิดล็อกการตั้งค่าแล้ว
+# context: settings_lock_changed, short message (toast) after a new PIN or password is saved
+settings_lock_changed	เปลี่ยน PIN หรือรหัสผ่านแล้ว
+# context: settings_lock_undo, fills the Undo button after Turn off (Undo %s), so it reads Undo lock off. Same grammar as theme_change.
+settings_lock_undo	การปิดล็อก
+# context: settings_lock_allow_biometrics, a switch in the lock sheet: the phone's fingerprint or face can unlock settings as well
+settings_lock_allow_biometrics	ลายนิ้วมือหรือใบหน้าก็เปิดได้
+# context: settings_lock_allow_biometrics_help, under the fingerprint or face switch
+settings_lock_allow_biometrics_help	ใช้ลายนิ้วมือและใบหน้าที่บันทึกไว้ในการตั้งค่าโทรศัพท์
+# context: settings_lock_cancel, the button on Android's fingerprint or face prompt that closes it, to type the PIN or password instead
+settings_lock_cancel	ใช้ PIN หรือรหัสผ่าน
+# context: settings_lock_field_hint, hint in the field on the locked screen
+settings_lock_field_hint	PIN หรือรหัสผ่าน
+# context: settings_locked, title of the screen shown in place of settings while the lock asks
+settings_locked	การตั้งค่าถูกล็อกอยู่
+# context: settings_locked_help, under the locked screen's title
+settings_locked_help	ใส่ PIN หรือรหัสผ่านเพื่อเปิดการตั้งค่า HushMessenger
+# context: settings_locked_unlock, the locked screen's button that checks the PIN or password
+settings_locked_unlock	ปลดล็อก
+# context: settings_locked_wrong, shown when the PIN or password typed on the locked screen is wrong
+settings_locked_wrong	ไม่ถูกต้อง
+# context: settings_locked_wait, shown after a wrong try until the next one can go; %s is a short time like 4s or 2m
+settings_locked_wait	ลองอีกครั้งใน %s
+# context: settings_locked_biometrics, the locked screen's button that opens Android's fingerprint or face prompt
+settings_locked_biometrics	ใช้ลายนิ้วมือหรือใบหน้า
+# context: settings_locked_prompt, title on Android's fingerprint or face prompt
+settings_locked_prompt	เปิดการตั้งค่า HushMessenger
+# context: settings_locked_biometrics_failed, shown on the locked screen when Android's prompt fails to open
+settings_locked_biometrics_failed	หน้าต่างลายนิ้วมือหรือใบหน้าไม่เปิด โปรดใช้ PIN หรือรหัสผ่าน
+# context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
+settings_locked_forgot	ลืมใช่ไหม คุณล้างข้อมูลของ Messenger ในการตั้งค่าแอปของ Android เพื่อลบล็อกได้ ซึ่งจะออกจากระบบ Messenger และรีเซ็ตการตั้งค่าทั้งหมดที่นี่ด้วย

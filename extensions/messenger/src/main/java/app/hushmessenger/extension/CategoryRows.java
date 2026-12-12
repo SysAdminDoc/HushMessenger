@@ -115,6 +115,26 @@ final class CategoryRows {
         return (TextView) (second instanceof LinearLayout ? ((LinearLayout) second).getChildAt(0) : second);
     }
 
+    /** Puts [words] in a muted line under the row's title, for a state like On or Off, and returns the line. */
+    static TextView line(SettingsUi ui, LinearLayout row, String words) {
+        TextView title = title(row);
+        LinearLayout column;
+        if (title.getParent() != row) {
+            column = (LinearLayout) title.getParent();
+        } else {
+            column = ui.column();
+            LinearLayout.LayoutParams wordsSpace = (LinearLayout.LayoutParams) title.getLayoutParams();
+            row.removeView(title);
+            column.addView(title, new LinearLayout.LayoutParams(-1, -2));
+            row.addView(column, 1, wordsSpace);
+        }
+        TextView line = ui.text(words, 13, ui.muted, false);
+        LinearLayout.LayoutParams lineSpace = new LinearLayout.LayoutParams(-1, -2);
+        lineSpace.topMargin = ui.dp(2);
+        column.addView(line, lineSpace);
+        return line;
+    }
+
     /** Dims a row that can't do anything here and says why under its title, which keeps its full contrast. */
     static void unavailable(SettingsUi ui, LinearLayout row, String why) {
         row.setOnClickListener(null);

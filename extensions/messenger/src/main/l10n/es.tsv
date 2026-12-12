@@ -1234,3 +1234,59 @@ page_reset	Restablecer valores predeterminados
 page_reset_change	el restablecimiento
 # context: page_reset_none, a short message when Reset to defaults finds every switch on the page already off
 page_reset_none	Esta página ya tiene los valores predeterminados.
+# context: settings_lock, the App group's row that puts a PIN or password on HushMessenger's own settings, apart from Messenger's App lock
+settings_lock	Bloquear estos ajustes
+# context: settings_lock_on, the line under Lock these settings while a PIN or password is set
+settings_lock_on	Activado
+# context: settings_lock_off, the line under Lock these settings while no PIN or password is set
+settings_lock_off	Desactivado
+# context: settings_lock_help, the help under the lock sheet's title. Clearing data is Android's Settings, Apps, Messenger, Storage, Clear data
+settings_lock_help	Pide un PIN o una contraseña antes de abrir estos ajustes, entres por donde entres. El bloqueo de la app de Messenger es aparte. Borrar los datos de Messenger en los ajustes de apps de Android quita este bloqueo y también cierra tu sesión.
+# context: settings_lock_new, hint in the first field of the lock sheet
+settings_lock_new	Nuevo PIN o contraseña
+# context: settings_lock_again, hint in the second field of the lock sheet, the same PIN or password once more
+settings_lock_again	Escríbelo otra vez
+# context: settings_lock_turn_on, the lock sheet's button that saves the PIN or password and turns the lock on
+settings_lock_turn_on	Activar
+# context: settings_lock_change, the lock sheet's button that saves a new PIN or password while the lock is on
+settings_lock_change	Cambiar
+# context: settings_lock_turn_off, the lock sheet's button that takes the lock off at once (Undo can bring it back)
+settings_lock_turn_off	Desactivar
+# context: settings_lock_short, shown when the PIN or password is too short, too long or only spaces
+settings_lock_short	Usa de 4 a 64 caracteres.
+# context: settings_lock_mismatch, shown when the two fields of the lock sheet differ
+settings_lock_mismatch	No coinciden.
+# context: settings_lock_failed, short message (toast, two short lines at most) when the lock couldn't be saved
+settings_lock_failed	No se pudo guardar. Inténtalo de nuevo.
+# context: settings_lock_set, short message (toast) after the lock is turned on
+settings_lock_set	Bloqueo de ajustes activado
+# context: settings_lock_changed, short message (toast) after a new PIN or password is saved
+settings_lock_changed	PIN o contraseña cambiados
+# context: settings_lock_undo, fills the Undo button after Turn off (Undo %s), so it reads Undo lock off. Same grammar as theme_change.
+settings_lock_undo	la desactivación del bloqueo
+# context: settings_lock_allow_biometrics, a switch in the lock sheet: the phone's fingerprint or face can unlock settings as well
+settings_lock_allow_biometrics	La huella o la cara también lo abren
+# context: settings_lock_allow_biometrics_help, under the fingerprint or face switch
+settings_lock_allow_biometrics_help	Usa las huellas y la cara guardadas en los ajustes del teléfono.
+# context: settings_lock_cancel, the button on Android's fingerprint or face prompt that closes it, to type the PIN or password instead
+settings_lock_cancel	Usar PIN o contraseña
+# context: settings_lock_field_hint, hint in the field on the locked screen
+settings_lock_field_hint	PIN o contraseña
+# context: settings_locked, title of the screen shown in place of settings while the lock asks
+settings_locked	Los ajustes están bloqueados
+# context: settings_locked_help, under the locked screen's title
+settings_locked_help	Escribe tu PIN o contraseña para abrir los ajustes de HushMessenger.
+# context: settings_locked_unlock, the locked screen's button that checks the PIN or password
+settings_locked_unlock	Desbloquear
+# context: settings_locked_wrong, shown when the PIN or password typed on the locked screen is wrong
+settings_locked_wrong	No es correcto.
+# context: settings_locked_wait, shown after a wrong try until the next one can go; %s is a short time like 4s or 2m
+settings_locked_wait	Vuelve a intentarlo en %s.
+# context: settings_locked_biometrics, the locked screen's button that opens Android's fingerprint or face prompt
+settings_locked_biometrics	Usar huella o cara
+# context: settings_locked_prompt, title on Android's fingerprint or face prompt
+settings_locked_prompt	Abrir los ajustes de HushMessenger
+# context: settings_locked_biometrics_failed, shown on the locked screen when Android's prompt fails to open
+settings_locked_biometrics_failed	No se abrió el aviso de huella o cara. Usa tu PIN o contraseña.
+# context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
+settings_locked_forgot	¿Lo olvidaste? Puedes borrar los datos de Messenger en los ajustes de apps de Android para quitar el bloqueo. Eso también cierra tu sesión en Messenger y restablece todos los ajustes de aquí.
