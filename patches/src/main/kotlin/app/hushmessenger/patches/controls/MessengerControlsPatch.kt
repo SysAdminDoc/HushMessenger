@@ -163,6 +163,8 @@ internal fun MutableMethod.validateHook(hook: String) {
         "ai_sticker_cell" -> validateAiStickerCell()
         "ai_sticker_grid" -> validateAiStickerGrid()
         "screenshot_viewers" -> validateScreenshotViewer()
+        "allow_screenshot" -> if (isMergedRecordingAccept() && recordingDetectorEntry() == null)
+            throw PatchException("Messenger controls: ${hookId()} is a merged recording Consumer with no detector case") else validateSwitch()
         "subtabs" -> validateSubtabs()
         "browser" -> validateBrowserPreference()
         "people_jewel" -> validatePeopleSection()
@@ -344,8 +346,11 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             "typing" -> method.injectSwitch("$SETTINGS->suppressTyping()Z", "0x0")
             "bubbles" -> method.injectSwitch("$SETTINGS->enableBubbles()Z", "0x1")
             "bubble_mode" -> method.injectNativeBubbleMode()
-            "allow_screenshot" -> if (method.isProtectedViewerWindow()) method.injectProtectedViewerWindow()
-                else method.injectSwitch("$SETTINGS->allowScreenshot()Z", "0x0")
+            "allow_screenshot" -> when {
+                method.isProtectedViewerWindow() -> method.injectProtectedViewerWindow()
+                method.isMergedRecordingAccept() -> method.injectMergedRecordingAccept()
+                else -> method.injectSwitch("$SETTINGS->allowScreenshot()Z", "0x0")
+            }
             HIDE_READ_RECEIPTS -> method.injectChatSeen()
             REPLY_READ -> method.injectReplyRead()
             DELIVERY_RECEIPT -> method.injectDeliveryReceipt()

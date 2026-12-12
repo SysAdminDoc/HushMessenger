@@ -301,12 +301,12 @@ class LinkPlayerTest {
     }
 
     /**
-     * #246: the gate goes where the card's external block starts building its intent, in both families' shapes. The scheme
+     * #246: the gate goes where the card's external block starts building its intent, in both shapes builds have used. The scheme
      * checks that jumped to the block now land on the gate, a no runs the block as Messenger wrote it, and every register
      * the gate touches comes off the block's own instructions.
      */
     @Test fun aCardsExternalLinkPassesTheExtensionBeforeItsIntentIsBuilt() {
-        for ((family, intent) in mapOf("347617503" to BLOKS_INTENT_NEW, "347617497" to BLOKS_INTENT_HELPER)) {
+        for ((family, intent) in mapOf("built in place" to BLOKS_INTENT_NEW, "through a helper" to BLOKS_INTENT_HELPER)) {
             val method = bloksOpen(intent = intent)
             val before = method.code()
             val site = assertNotNull(method.bloksLaunchSite(), family)

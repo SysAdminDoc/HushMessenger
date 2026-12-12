@@ -392,7 +392,13 @@ class MediaCaptionDirectTest {
             assertEquals("thread_view", before[site.at].loaded(), code)
             assertEquals((before[site.at] as OneRegisterInstruction).registerA, site.media, code)
             assertEquals(before[site.at + 1].argument(2), site.message, code)
-            assertEquals(editorOwnTaskFlag(classes), site.flag, code)
+            // 589's send helper starts the block itself, so the editor's own-task flag guards its one caller instead.
+            val flag = editorOwnTaskFlag(classes)
+            if (site.flag == null) {
+                val id = direct.hookId()
+                val guarded = classes.flatMap { it.methods }.count { it.captionHelperGuard(id) == flag }
+                assertEquals(1, guarded, code)
+            } else assertEquals(flag, site.flag, code)
             val landings = direct.landings()
             direct.injectMediaCaptionDirect()
             val after = direct.code()

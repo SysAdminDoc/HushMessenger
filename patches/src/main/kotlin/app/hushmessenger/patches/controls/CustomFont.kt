@@ -142,9 +142,14 @@ internal fun Method.isFontRepository() = AccessFlags.STATIC.isSet(accessFlags) &
     fontParameters().let { it.size == 4 && it[0].startsWith("L") && it[1] == definingClass && it[2] !in WIDE_TYPES && it[3] == "I" } &&
     fontCode().any { it.fontCall()?.toString() == ENUM_NAME } && holds(FONT_REPOSITORY_ANCHOR)
 
-/** The Roboto builder: the phone's sans-serif at the weight a text style names. */
+/**
+ * The Roboto builder: the phone's sans-serif at the weight a text style names. 590 dropped its unused Context
+ * (`LX/2qY;->A00(Integer)`), and its per-weight entries call it instead of carrying their own copy.
+ */
 internal fun Method.isFontRoboto() = AccessFlags.STATIC.isSet(accessFlags) && returnType == TYPEFACE &&
-    fontParameters() == listOf(CONTEXT, "Ljava/lang/Integer;") && holds(FONT_ROBOTO_ANCHOR)
+    fontParameters() in ROBOTO_BUILDER_PARAMETERS && holds(FONT_ROBOTO_ANCHOR)
+
+private val ROBOTO_BUILDER_PARAMETERS = setOf(listOf(CONTEXT, "Ljava/lang/Integer;"), listOf("Ljava/lang/Integer;"))
 
 /**
  * Family B's copies of the builder for one weight each (Regular, Bold): an instance (Context)Typeface method that still
@@ -161,9 +166,9 @@ private fun robotoBuilders(holders: Set<Method>): List<Method> {
     return if (copies.all { it.isFontRobotoCopy(builder.definingClass) }) listOf(builder) + copies else emptyList()
 }
 
-/** A copy validates against the profile's own builder, the one static (Context, Integer) entry. */
+/** A copy validates against the profile's own builder, the one static entry that takes the weight last. */
 private fun Method.copiesProfiledRoboto() = activeProfile.hooks.getValue(FONT_ROBOTO)
-    .filter { it.endsWith("(${CONTEXT}Ljava/lang/Integer;)$TYPEFACE") }.any { isFontRobotoCopy(it.substringBefore("->")) }
+    .filter { it.endsWith("Ljava/lang/Integer;)$TYPEFACE") }.any { isFontRobotoCopy(it.substringBefore("->")) }
 
 /** MIG's typeface by name: a repository family by its constant's name, else Android's family of that name. */
 internal fun Method.isFontByName() = AccessFlags.STATIC.isSet(accessFlags) && returnType == TYPEFACE &&

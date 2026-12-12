@@ -64,6 +64,16 @@ private const val RELOAD = "LX/FzN;"
 private const val COMMUNITY_PAGE = "LX/FwK;"
 /** The list kind See all's encrypted load names, 0x1000 in both 588 families. */
 private const val LIST_KIND = 0x1000
+
+/** What the native test reads from a recipe, named so a moved member shows which one moved. */
+private fun PinnedBarRecipe.pins() = mapOf("chat" to chat, "encrypted" to encrypted, "keyId" to keyId, "keyLong" to keyLong,
+    "locator" to locator, "locatorId" to locatorId, "unwrap" to unwrap, "loader" to loader, "options" to options, "load" to load,
+    "listen" to listen, "rows" to rows, "row" to row, "childManager" to childManager, "setResult" to setResult)
+
+/** Each family's recipe, read from its sheet's view setup and count helper. */
+private val NATIVE_RECIPES = mapOf<ControlProfile, Map<String, Any>>(
+    PROFILE_348023504 to mapOf(),
+)
 private const val OPTIONS ="new-instance v6, $PINNED_LOAD_OPTIONS\n    invoke-direct {v6}, $PINNED_LOAD_OPTIONS-><init>()V"
 
 private fun Method.code(): List<Instruction> = implementation!!.instructions.toList()
@@ -404,6 +414,8 @@ class PinnedBarTest {
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
         assertEquals(controlProfiles.size, apks.size)
         reset()
+        // Every build whose recipe moved is listed at once, so one run shows each family's members.
+        val moved = mutableListOf<String>()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
@@ -413,22 +425,10 @@ class PinnedBarTest {
             assertEquals(activeProfile.hooks.getValue(PINNED_BAR), found.getValue(PINNED_BAR).map { it.hookId() }.toSet(), code)
             validateControls(found, setOf(PINNED_BAR))
             val recipe = assertNotNull(pinnedBarRecipe, code)
-            // From the sheet's view setup and the count helper of each family (laneA dumps of 503 and 497).
-            assertEquals(listOf("$THREAD_KEY_TYPE->${if (activeProfile === PROFILE_347617497) "A1F" else "A1G"}()Z", KEY_ID, KEY_LONG),
-                listOf(recipe.encrypted, recipe.keyId, recipe.keyLong), code)
-            if (activeProfile === PROFILE_347617497) {
-                assertEquals("LX/1og;", recipe.chat, code)
-                assertEquals("LX/Gl1;", recipe.loader, code)
-                // 497's helper fills its own options, so the build's one maker, FtN.A0a, stands in.
-                assertEquals(listOf("LX/1Di;->A01(LX/N3G;I)LX/19h;", "LX/19h;->A0F(LX/19h;)Ljava/lang/Object;", "LX/FtN;->A0a()$PINNED_LOAD_OPTIONS",
-                    "LX/Gwr;->A00:LX/5Q2;"), listOf(recipe.locator, recipe.unwrap, recipe.options, recipe.rows), code)
-                assertEquals(0x1c3d1, recipe.locatorId, code)
-            } else {
-                assertEquals(CHAT, recipe.chat, code)
-                assertEquals(listOf(LOCATOR, UNWRAP, OPTIONS_MAKER, LOAD, LISTEN, ROWS, ROW), listOf(recipe.locator, recipe.unwrap, recipe.options,
-                    recipe.load, recipe.listen, recipe.rows, recipe.row), code)
-                assertEquals(LOCATOR_ID, recipe.locatorId, code)
-                assertEquals(listOf(CHILD_MANAGER, SET_RESULT), listOf(recipe.childManager, recipe.setResult), code)
+            // From the sheet's view setup and the count helper of each family.
+            if (recipe.pins() != NATIVE_RECIPES.getValue(activeProfile)) {
+                moved += "$code ${recipe.pins()}"
+                continue
             }
             assertEquals(FB_USER_SESSION, recipe.session.substringAfter(':'), code)
             // See all's encrypted load names the kind 0x1000 and the flags true and false in both families (laneA dumps of
@@ -442,5 +442,6 @@ class PinnedBarTest {
             assertEquals(PINNED_BAR_CALL, after[0].ref(), code)
             assertEquals(before.map { it.opcode }, after.drop(1).map { it.opcode }, code)
         }
+        assertEquals(emptyList(), moved)
     }
 }

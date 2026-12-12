@@ -345,7 +345,9 @@ internal fun Method.publishesPinnedJumps(manager: String, classOf: (String) -> C
         if (params.size != 3 || params[1] != LIFECYCLE_OWNER || params[2] != STRING) continue
         val args = code[i] as FiveRegisterInstruction
         val key = code[i - 1]
-        if (key.opcode != Opcode.CONST_STRING || key.text() != PINNED_RESULT_KEY || (key as OneRegisterInstruction).registerA != args.registerF) continue
+        // 589's string pool puts the key past 65535, so it loads with the jumbo form.
+        if ((key.opcode != Opcode.CONST_STRING && key.opcode != Opcode.CONST_STRING_JUMBO) || key.text() != PINNED_RESULT_KEY ||
+            (key as OneRegisterInstruction).registerA != args.registerF) continue
         val made = (i - 1 downTo 0).firstOrNull {
             code[it].opcode == Opcode.NEW_INSTANCE && (code[it] as OneRegisterInstruction).registerA == args.registerD
         } ?: continue

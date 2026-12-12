@@ -121,7 +121,6 @@ class ControlDiscoveryTest {
             val extra = when (type) {
                 "LX/Txc;" -> listOf(fixtureMethod("LX/Txc;->CH7(Landroid/view/ViewGroup;I)LX/4jw;",
                     "new-instance v0, LX/TxV;\nconst/4 v0, 0x0\nreturn-object v0"))
-                "LX/JZ6;" -> listOf(peopleTabFetchMethod())
                 // The chat fragment also takes the result a pasted photo goes in as.
                 "LX/1hl;" -> listOf(pasteResultMethod())
                 else -> emptyList()
@@ -131,7 +130,7 @@ class ControlDiscoveryTest {
         } + listOf(fixtureClass(IMMUTABLE_LIST, listOf(
             fixtureMethod("$IMMUTABLE_LIST->copyOf(Ljava/util/Collection;)$IMMUTABLE_LIST",
                 "const/4 v0, 0x0\nreturn-object v0", flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value),
-        )), peopleJewelKeyHolder(), storyCardKeyHolder(), debugDumperFixture(), messageWrapperFixture(type = "LX/K1Y;"), searchFieldFixture()) +
+        )), fixtureClass(PEOPLE_TAB_LOAD_MORE, listOf(peopleTabLoadMoreInit())), peopleJewelKeyHolder(), storyCardKeyHolder(), rowNamesFixture(), messageWrapperFixture(type = "LX/K1Y;"), searchFieldFixture()) +
             aiStickerCellFixture(grid = true) + galleryTempFileFixture() + communityInboxFixture().filter { it.type != IMMUTABLE_LIST } + emojiDrawerFixture() + searchIconFixture() + emojiSearchFixture() + tabBadgesFixture() + tabConfigFixture() + menuTabFlagFixture() + tabLabelsFixture() + tabIconsFixture() + aiMentionsFixture() + searchBarFixture() + searchScreenFixture() + profileHeaderFixture() + aiMentionRowsFixture() + aiSummaryFixture() + shareCopyFixture() + disappearingSwipeFixture() + recentMediaFixture() + instantsButtonFixture() + saveVoiceMenuFixture().filter { it.type != MESSAGE } + messageActionsFixture() + analyticsUploadFixture() + attributionUploadFixture() + adEventsFixture() + dwellTrackingFixture() + mqttClientFixture() + linkPlayerFixture(browserCheck = false) + pinnedChatLimitFixture() + pinnedChatsFixture() + hiddenChatsMenuFixture() + nearbyScansFixture() + phoneIdFixture() + passkeyLoginFixture() + storyHoldFixture() + chatPreviewFixture() + chatPreviewSizeFixture() + inboxTypingFixture() + mediaCaptionFixture() + mediaCaptionDirectFixture() + mediaCaptionChipFixture() + landscapeFixture() + blockedListPicturesFixture() + restrictedNotifyFixture() + shareStoryFixture() + shareTargetFixture() + tabBarFixture() + tabSwipeFixture() + floatingPillFixture() + avatarShapeFixture() + quietCallsFixture() + quietModeFixture() + carMessagesFixture() + localChatSearchFixture() + localReadFixture() + callRecordingFixture() + homeHeaderFixture() + markReadFixture(immutableList = false) + textFieldFixture() + messageLogFixture() + encryptedTranslatorFixture() + lookupFetcherFixture() + mediaPrefetcherFixture() + quietSenderFixture() + messageLogButtonFixture() + readReceiptsFixture() + systemCameraFixture() + galleryToChatFixture() + pastePhotoFixture() + instantGalleryFixture() + specialContactsFixture() + appearOfflineFixture() + menuBlurFixture() + chatHeadVideoFixture() + screenRecordingFixture() + grootTextureFixture() + callButtonBuiltFixture() + callButtonListsFixture(immutableList = false) + viewOnceAnywhereFixture() + profileMenuItemsFixture() + recoveryCodeRowFixture() + longerNotesFixture() + refreshRateFixture() + reactionFixture() + searchSectionsFixture(source = false) + storyTrayFixture() + openChatSoundFixture() + ownChatSoundsFixture() + markReadLocallyFixture() + unreadBadgeFixture() + confirmStrangersFixture() + removeContactFixture() + selectAllFixture() + unsendMoreFixture() + chatBarMenuFixture() + callGamesFixture() + bubbleKeyboardFixture() + customFontFixture() +
             syntheticHooks.getValue("screenshot_viewers").map { screenshotViewerFixture(it) }
                 .groupBy { it.definingClass }.map { (type, group) -> fixtureClass(type, group) })
@@ -191,29 +190,43 @@ class ControlDiscoveryTest {
         for (key in syntheticHooks.keys) validateControls(found, setOf(key))
     }
 
+    /**
+     * Names the row getters the way 590's CQL rows do, one column each (590 dropped the debug writer 589 named them by).
+     * It's built on a cursor rather than a result set, so it takes no hooks itself and the profile keeps its one wrapper.
+     */
+    private fun rowNamesFixture() = cqlRowFixture(type = "Lfixture/RowNames;", init = "Landroid/database/Cursor;")
+
     /** #172: encrypted chats' CQL row classes take both unsent hooks next to the list wrapper's. */
     @Test fun encryptedChatRowsGetTheUnsentHooksNextToTheListWrapper() {
         val wrapper = messageWrapperFixture(type = "LX/K1Y;", otidGetter = "CA3", stampGetters = true)
-        fun unsent(dumper: MutableClass, vararg rows: MutableClass) = mirroredControls(listOf(dumper, wrapper) + rows)
+        fun unsent(vararg rows: MutableClass) = mirroredControls(listOf(wrapper) + rows)
             .filterKeys { it == "unsent_indicator" || it == "delta_unsent" }.mapValues { (_, found) -> found.map { it.hookId() }.sorted() }
-        val withOtid = debugDumperFixture(otidGetter = "CA2", stampGetters = true)
-        assertEquals(mapOf(
+        val both = mapOf(
             "delta_unsent" to listOf("LX/K1Y;->Btd(I)Z", "Lfixture/CqlRow;->Btd(I)Z"),
             "unsent_indicator" to listOf("LX/K1Y;->BWo(I)Ljava/lang/String;", "Lfixture/CqlRow;->BWo(I)Ljava/lang/String;"),
-        ), unsent(withOtid, cqlRowFixture()))
+        )
+        assertEquals(both, unsent(cqlRowFixture()))
+        // 589's Redex inlined four row classes' constructors where the rows are made, so they have none of their own.
+        assertEquals(both, unsent(cqlRowFixture(init = null)))
+        // 590's LX/jp6;, LX/jp7; and LX/jp8; ask their CQL base for the flag, so they don't name it but still take the hooks.
+        assertEquals(both, unsent(rowNamesFixture(), cqlRowFixture(unsentHelper = "Lfixture/CqlBase;->A1Q(Lfixture/CqlBase;I)Z")))
         val wrapperOnly = mapOf(
             "delta_unsent" to listOf("LX/K1Y;->Btd(I)Z"),
             "unsent_indicator" to listOf("LX/K1Y;->BWo(I)Ljava/lang/String;"),
         )
         for ((name, rows) in listOf(
-            "no threading id getter" to unsent(withOtid, cqlRowFixture(otidGetter = null)),
-            "another row interface" to unsent(withOtid, cqlRowFixture(interfaceType = "Lfixture/OtherRow;")),
-            "not built on a result set" to unsent(withOtid, cqlRowFixture(init = "Landroid/database/Cursor;")),
-            "a debug writer without the threading id" to unsent(debugDumperFixture(stampGetters = true), cqlRowFixture()),
+            "no threading id getter" to unsent(rowNamesFixture(), cqlRowFixture(otidGetter = null)),
+            "not built on a result set" to unsent(rowNamesFixture(), cqlRowFixture(init = "Landroid/database/Cursor;")),
             // The text hook's helper also reads the row's time, sender and content type (#172 on 587).
-            "no time, sender or type getters" to unsent(withOtid, cqlRowFixture(stampGetters = false)),
-            "a debug writer without the time" to unsent(debugDumperFixture(otidGetter = "CA2"), cqlRowFixture()),
+            "no time, sender or type getters" to unsent(rowNamesFixture(), cqlRowFixture(stampGetters = false)),
         )) assertEquals(wrapperOnly, rows, name)
+        // The rows have to agree on the interface and the names, or none are named and neither hook is found.
+        val none = mapOf("delta_unsent" to emptyList<String>(), "unsent_indicator" to emptyList())
+        for ((name, rows) in listOf(
+            "no row reads every column" to unsent(cqlRowFixture(otidGetter = null)),
+            "another row interface" to unsent(rowNamesFixture(), cqlRowFixture(interfaceType = "Lfixture/OtherRow;")),
+            "another name for the text" to unsent(rowNamesFixture(), cqlRowFixture(textGetter = "BWp")),
+        )) assertEquals(none, rows, name)
     }
 
     @Test fun theStoryRingHookIsOnlyThePreviewConstructorThatTakesTheCard() {
@@ -265,13 +278,11 @@ class ControlDiscoveryTest {
         }
     }
 
-    @Test fun peopleTabHandlerIsFoundOnlyThroughItsFetchCoroutine() {
+    @Test fun peopleTabHandlerIsFoundOnlyThroughItsLoadMoreErrorHandler() {
         val fixture = completeFixture()
         validateControls(mirroredControls(fixture), setOf("people_tab"))
-        val withoutFetch = fixture.map { cls ->
-            if (cls.type != "LX/JZ6;") cls else fixtureClass(cls.type, cls.methods.filter { it.name != "A03" })
-        }
-        assertTrue(mirroredControls(withoutFetch).getValue("people_tab").isEmpty())
+        val withoutErrorHandler = fixture.filter { it.type != PEOPLE_TAB_LOAD_MORE }
+        assertTrue(mirroredControls(withoutErrorHandler).getValue("people_tab").isEmpty())
     }
 
     @Test fun screenshotHooksNeedTheCaptureInterfaceAndTheSecureFlag() {

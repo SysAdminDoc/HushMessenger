@@ -315,6 +315,17 @@ class CustomFontTest {
         assertEquals(FONT_ROBOTO_CALL, builder.code()[at].reference())
     }
 
+    /** 590's builder takes the weight alone (`LX/2qY;->A00(Integer)`), and its per-weight entries call it. */
+    @Test fun aBuilderWithoutItsContextIsStillTheRobotoBuilder() {
+        val id = "LX/2qY;->A00(Ljava/lang/Integer;)$TYPEFACE"
+        val builder = fixtureMethod(id, ROBOTO_BODY.replace("{p1}", "{p0}"), registers = 3, flags = STATIC)
+        val found = findCustomFont(customFontFixture().filter { it.type != "LX/1z1;" } + fixtureClass("LX/2qY;", listOf(builder)))
+        assertEquals(listOf(id), found.getValue(FONT_ROBOTO).map { it.hookId() })
+        injectAndCheck(FONT_ROBOTO, builder, id)
+        val wrong = fixtureMethod("LX/2qY;->A00(Ljava/lang/String;)$TYPEFACE", ROBOTO_BODY.replace("{p1}", "{p0}"), registers = 3, flags = STATIC)
+        assertFailsWith<PatchException> { wrong.validateCustomFont(FONT_ROBOTO) }
+    }
+
     @Test fun familyBsInstanceCopiesOfTheRobotoBuilderAreHookedBesideIt() {
         val copy = fixtureClass("LX/2KO;", listOf(fixtureMethod(FONT_ROBOTO_COPY, robotoCopyBody(), registers = 4)))
         val found = findCustomFont(customFontFixture() + copy)

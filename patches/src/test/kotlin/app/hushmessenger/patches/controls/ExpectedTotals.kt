@@ -12,8 +12,10 @@ internal object ExpectedTotals {
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
     const val REPLAYED_CONTROLS = 128
     /**
-     * Hook methods per 588 build, armv7 included (587: 324, with five AI mention rows to 588's six). Three of them read
-     * the emoji drawer flag (586: seven), three hold back the active status (#243), one picks how a sent video
+     * Hook methods per 590 build (589: 380). 590 reads the emoji drawer flag in one instance getter the renderer calls
+     * straight (589: three readers). 589 read the inbox search icon flag in one shared getter (588: five readers), added
+     * a static builder to the instant capture (588: one hook) and hooked six message row classes for each of the two
+     * unsent marks, its constructor-less rows included (588: three each), as 590 does. Three hold back the active status (#243), one picks how a sent video
      * draws (#104), one opens the chat sounds (#224), five send the words before a photo the editor sends by itself
      * or hands back, the attachment chip's editor included (#236), two send a preview card's TikTok and Instagram links past the link player (#246), one holds the first send to someone who isn't a friend (#207), eight hand
      * Remove contact the four contact menus' rows and taps (#253), four read the flags that move the chat bar's
@@ -27,7 +29,7 @@ internal object ExpectedTotals {
      * height (#249), and one hands the log an encrypted chat's looked-up media address (#239), and one hands the log
      * Messenger's queued lookup of an encrypted chat's new media (#70).
      */
-    const val HOOKS_588 = 377
+    const val HOOKS_590 = 378
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 345
+    const val DISCOVERY_FIXTURE_HOOKS = 346
 }

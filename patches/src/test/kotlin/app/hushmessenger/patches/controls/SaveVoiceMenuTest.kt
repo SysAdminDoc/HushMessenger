@@ -58,8 +58,11 @@ private val PUBLIC_STATIC = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value
 /** The synthetic labels for the two hooks, named after the first build they were found in. */
 internal const val MENU_ROWS_CTOR = "$MENU_PARAMS-><init>($PARAMS_BUILDER)V"
 internal const val MENU_TAP = "$TAP_OWNER->E0b($MENU_ITEM$OBJECT)Z"
-internal const val MENU_SHEET = "$SHEET->E0d(LX/1RI;LX/5Fw;$ROW$HOLD_TYPE)V"
+internal const val MENU_SHEET = "$SHEET->E0d(LX/1RI;LX/5Fw;$ROW$DRAWER_METADATA$HOLD_TYPE)V"
 internal const val MENU_SHEET_TAP = "$SHEET_TAP->E0b($MENU_ITEM$OBJECT)Z"
+
+/** 589's tap hands the row on to the sheet's listener through a range: the sheet's five parameters, the map fourth. */
+private const val LISTENER_CALL = "invoke-interface/range {v0 .. v5}, $LISTENER->FA8(LX/1RI;LX/5Fw;$ROW$DRAWER_METADATA$HOLD_TYPE)V"
 
 private val ROWS_BODY = """
     invoke-direct {v5}, $OBJECT-><init>()V
@@ -129,7 +132,7 @@ private val SAVE_ROW_BODY = """
 
 private val SHEET_BODY = """
     move-object/from16 v5, v20
-    move-object/from16 v4, v23
+    move-object/from16 v4, v24
     move-object v0, v4
     invoke-interface {v0}, $MODEL_GETTER
     move-result-object v0
@@ -149,19 +152,19 @@ private val SHEET_BODY = """
 """.trimIndent()
 
 private val SHEET_TAP_BODY = """
-    iget v0, v5, $SHEET_TAP->${'$'}t:I
+    iget v0, v6, $SHEET_TAP->${'$'}t:I
     if-eqz v0, :tap
-    iget-object v0, v5, $SHEET_TAP->A03:$OBJECT
+    iget-object v0, v6, $SHEET_TAP->A03:$OBJECT
     check-cast v0, LX/6W8;
     const/4 v0, 0x0
     return v0
     :tap
-    iget-object v0, v5, $SHEET_TAP->A03:$OBJECT
+    iget-object v0, v6, $SHEET_TAP->A03:$OBJECT
     check-cast v0, $SHEET
-    iget v2, v6, $MENU_ITEM->A03:I
-    iget-object v0, v5, $SHEET_TAP->A01:$OBJECT
-    check-cast v0, $HOLD_TYPE
-    invoke-interface {v3, v2, v1, v4, v0}, $LISTENER->E0d(LX/1RI;LX/5Fw;$ROW$HOLD_TYPE)V
+    iget v2, v7, $MENU_ITEM->A03:I
+    iget-object v5, v6, $SHEET_TAP->A01:$OBJECT
+    check-cast v5, $HOLD_TYPE
+    $LISTENER_CALL
     const/4 v0, 0x1
     return v0
 """.trimIndent()
@@ -239,12 +242,12 @@ private fun classifierClass(withStep: Boolean = true, secondStep: Boolean = fals
         fixtureMethod(ASK, "invoke-static {v1, v3}, $CLASSIFY\nmove-result-object v0\nreturn-object v0", 4))
 private fun kindClass(fieldType: String = KIND) = fixtureClass(KIND, extraFields = listOf(field(KIND, "A03", fieldType, PUBLIC_STATIC)))
 private fun audioDataClass(uriFlags: Int = PUBLIC) = fixtureClass(MENU_AUDIO_DATA, extraFields = listOf(field(MENU_AUDIO_DATA, "A01", URI, uriFlags)))
-private fun sheetMethod(body: String = SHEET_BODY, registers: Int = 24, flags: Int = PUBLIC) = fixtureMethod(MENU_SHEET, body, registers, flags)
+private fun sheetMethod(body: String = SHEET_BODY, registers: Int = 25, flags: Int = PUBLIC) = fixtureMethod(MENU_SHEET, body, registers, flags)
 private fun sheetClass(method: Method = sheetMethod(), sessionFlags: Int = PUBLIC, sessions: Int = 1, flags: Int = PUBLIC) = fixtureClass(SHEET, listOf(method),
     extraFields = (0 until sessions).map { field(SHEET, "A01$it", FB_USER_SESSION, sessionFlags) }, flags = flags)
 private fun sheetBuilderClass(addFlags: Int = PUBLIC) = fixtureClass(PARAMS_BUILDER, listOf(constructor(PARAMS_BUILDER),
     fixtureMethod("$PARAMS_BUILDER->A00($MENU_ITEM)V", "return-void", 2, addFlags)))
-private fun sheetTapMethod(body: String = SHEET_TAP_BODY, registers: Int = 8) = fixtureMethod(MENU_SHEET_TAP, body, registers)
+private fun sheetTapMethod(body: String = SHEET_TAP_BODY, registers: Int = 9) = fixtureMethod(MENU_SHEET_TAP, body, registers)
 private fun sheetTapClass(method: Method = sheetTapMethod(), fieldFlags: Int = PUBLIC, flags: Int = PUBLIC) = fixtureClass(SHEET_TAP, listOf(method, constructor(SHEET_TAP)),
     extraFields = listOf(field(SHEET_TAP, "A01", OBJECT, fieldFlags), field(SHEET_TAP, "A03", OBJECT), field(SHEET_TAP, "${'$'}t", "I")), flags = flags)
 private fun holdClass(modelFlags: Int = PUBLIC) = fixtureClass(HOLD_TYPE, listOf(fixtureMethod(MODEL_GETTER, "const/4 v0, 0x0\nreturn-object v0", 2, modelFlags)))
@@ -368,7 +371,10 @@ class SaveVoiceMenuTest {
             "a sheet that overwrites the hold first" to saveVoiceMenuFixture(sheetClass(sheetMethod(changed(SHEET_BODY, "move-object v0, v4", "const/4 v4, 0x0")))),
             "a sheet that overwrites half the hold" to saveVoiceMenuFixture(sheetClass(sheetMethod(changed(SHEET_BODY, "move-object v0, v4", "const-wide/16 v3, 0x0")))),
             "a sheet that copies the hold after making the builder" to saveVoiceMenuFixture(sheetClass(sheetMethod(changed(changed(SHEET_BODY,
-                "move-object/from16 v4, v23\n", ""), "invoke-direct {v8}, $PARAMS_BUILDER-><init>()V\n", "invoke-direct {v8}, $PARAMS_BUILDER-><init>()V\nmove-object/from16 v4, v23\n")))),
+                "move-object/from16 v4, v24\n", ""), "invoke-direct {v8}, $PARAMS_BUILDER-><init>()V\n", "invoke-direct {v8}, $PARAMS_BUILDER-><init>()V\nmove-object/from16 v4, v24\n")))),
+            "588's sheet of four parameters" to saveVoiceMenuFixture(sheetClass(fixtureMethod(MENU_SHEET.replace(DRAWER_METADATA, ""),
+                changed(SHEET_BODY, "move-object/from16 v4, v24", "move-object/from16 v4, v23"), 24))),
+            "a sheet with another map fourth" to saveVoiceMenuFixture(sheetClass(fixtureMethod(MENU_SHEET.replace(DRAWER_METADATA, "Ljava/util/Map;"), SHEET_BODY, 25))),
             "a sheet with no local left" to saveVoiceMenuFixture(sheetClass(sheetMethod().starved())),
             "a builder that isn't made just before its constructor" to saveVoiceMenuFixture(sheetClass(sheetMethod(changed(SHEET_BODY,
                 "new-instance v8, $PARAMS_BUILDER\n", "new-instance v8, $PARAMS_BUILDER\nconst/4 v0, 0x0\n")))),
@@ -379,10 +385,13 @@ class SaveVoiceMenuTest {
             "a builder that adds nothing" to saveVoiceMenuFixture(sheetBuilderClass(addFlags = AccessFlags.PRIVATE.value)),
             "a sheet with no tap on its dialog" to saveVoiceMenuFixture(sheetClass(sheetMethod(changed(SHEET_BODY, "iput-object v10, v8, $MENU_FRAGMENT->A02:LX/9wt;\n", "")))),
             "a sheet tap with no local left" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod().starved())),
-            "a sheet tap that reads no row id" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, "iget v2, v6, $MENU_ITEM->A03:I\n", "")))),
-            "a sheet tap that hands on to nothing" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, "invoke-interface {v3, v2, v1, v4, v0}, $LISTENER->E0d(LX/1RI;LX/5Fw;$ROW$HOLD_TYPE)V\n", "")))),
+            "a sheet tap that reads no row id" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, "iget v2, v7, $MENU_ITEM->A03:I\n", "")))),
+            "a sheet tap that hands on to nothing" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, "$LISTENER_CALL\n", "")))),
+            "a sheet tap that hands on to 588's four-parameter listener" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, "$LISTENER_CALL\n",
+                "invoke-interface {v3, v2, v1, v5, v0}, $LISTENER->E0d(LX/1RI;LX/5Fw;$ROW$HOLD_TYPE)V\n")))),
+            "a sheet tap whose listener's fourth isn't the map" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, DRAWER_METADATA, "Ljava/util/Map;")))),
             "a sheet tap that doesn't read the sheet" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, "check-cast v0, $SHEET\n", "")))),
-            "a sheet tap that doesn't read the hold" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, "check-cast v0, $HOLD_TYPE\n", "")))),
+            "a sheet tap that doesn't read the hold" to saveVoiceMenuFixture(sheetTapClass(sheetTapMethod(changed(SHEET_TAP_BODY, "check-cast v5, $HOLD_TYPE\n", "")))),
             "a sheet tap that keeps the hold private" to saveVoiceMenuFixture(sheetTapClass(fieldFlags = privateField)),
             "a sheet tap in a private class" to saveVoiceMenuFixture(sheetTapClass(flags = 0)),
             "no place that takes a voice message" to saveVoiceMenuFixture().filter { it.type != CASTER },
@@ -411,7 +420,7 @@ class SaveVoiceMenuTest {
 
     @Test fun twoSheetsAreTooManyToTrust() {
         val other = "LX/61A;"
-        val second = fixtureClass(other, listOf(fixtureMethod(MENU_SHEET.replace(SHEET, other), SHEET_BODY, 24)), extraFields = listOf(field(other, "A01", FB_USER_SESSION)))
+        val second = fixtureClass(other, listOf(fixtureMethod(MENU_SHEET.replace(SHEET, other), SHEET_BODY, 25)), extraFields = listOf(field(other, "A01", FB_USER_SESSION)))
         assertEquals(emptySet(), found(saveVoiceMenuFixture() + second))
     }
 
@@ -584,7 +593,7 @@ class SaveVoiceMenuTest {
         val call = code[0]
         assertEquals(Opcode.INVOKE_STATIC_RANGE, call.opcode)
         assertEquals(SAVE_VOICE_MENU_SHEET_CLICKED, call.reference())
-        assertEquals(5, (call as RegisterRangeInstruction).startRegister, "This and the row")
+        assertEquals(6, (call as RegisterRangeInstruction).startRegister, "This and the row")
         assertEquals(2, call.registerCount)
         assertEquals(Opcode.MOVE_RESULT, code[1].opcode)
         assertEquals(0, (code[1] as OneRegisterInstruction).registerA)
