@@ -154,6 +154,12 @@ final class SettingsText {
         // The list switch says what a tap shows.
         ENGLISH.put("show_as_list", "Show all settings as a list");
         ENGLISH.put("show_by_category", "Show settings by category");
+        // HushGram's descriptions switch and the pictures in a switch's help sheet.
+        ENGLISH.put("show_descriptions", "Show descriptions under the names");
+        ENGLISH.put("hide_descriptions", "Put descriptions behind the ?");
+        ENGLISH.put("picture_off", "Off");
+        ENGLISH.put("picture_on", "On");
+        ENGLISH.put("picture_said", "Picture: %s off, then on");
         // The patches' version, then Messenger's.
         ENGLISH.put("header_version", "Version %1$s for Messenger %2$s");
         ENGLISH.put("header_version_alone", "Version %s");

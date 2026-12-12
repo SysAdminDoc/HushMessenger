@@ -1290,3 +1290,13 @@ settings_locked_prompt	เปิดการตั้งค่า HushMessenger
 settings_locked_biometrics_failed	หน้าต่างลายนิ้วมือหรือใบหน้าไม่เปิด โปรดใช้ PIN หรือรหัสผ่าน
 # context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
 settings_locked_forgot	ลืมใช่ไหม คุณล้างข้อมูลของ Messenger ในการตั้งค่าแอปของ Android เพื่อลบล็อกได้ ซึ่งจะออกจากระบบ Messenger และรีเซ็ตการตั้งค่าทั้งหมดที่นี่ด้วย
+# context: show_descriptions, a row at the bottom of the settings main page; a tap shows what each switch does under its name instead of behind a small ? beside the name
+show_descriptions	แสดงคำอธิบายใต้ชื่อ
+# context: hide_descriptions, the same row while descriptions show; a tap puts them back behind the small ? beside each switch's name (the ? stays a question mark)
+hide_descriptions	ซ่อนคำอธิบายไว้หลังปุ่ม ?
+# context: picture_off, the label under the left of two small phone pictures in a setting's help sheet: the screen with the setting off
+picture_off	ปิด
+# context: picture_on, the label under the right of the two pictures: the screen with the setting on
+picture_on	เปิด
+# context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
+picture_said	ภาพ: %s ปิด แล้วเปิด

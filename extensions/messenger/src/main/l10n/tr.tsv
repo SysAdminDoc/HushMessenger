@@ -1290,3 +1290,13 @@ settings_locked_prompt	HushMessenger ayarlarını aç
 settings_locked_biometrics_failed	Parmak izi veya yüz penceresi açılmadı. PIN'ini veya şifreni kullan.
 # context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
 settings_locked_forgot	Unuttun mu? Kilidi kaldırmak için Android'in uygulama ayarlarında Messenger'ın verilerini temizleyebilirsin. Bu, Messenger'dan da çıkış yapar ve buradaki tüm ayarları sıfırlar.
+# context: show_descriptions, a row at the bottom of the settings main page; a tap shows what each switch does under its name instead of behind a small ? beside the name
+show_descriptions	Açıklamaları adların altında göster
+# context: hide_descriptions, the same row while descriptions show; a tap puts them back behind the small ? beside each switch's name (the ? stays a question mark)
+hide_descriptions	Açıklamaları ? işaretinin arkasına koy
+# context: picture_off, the label under the left of two small phone pictures in a setting's help sheet: the screen with the setting off
+picture_off	Kapalı
+# context: picture_on, the label under the right of the two pictures: the screen with the setting on
+picture_on	Açık
+# context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
+picture_said	Resim: %s kapalı, sonra açık

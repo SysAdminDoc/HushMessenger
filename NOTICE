@@ -31,8 +31,9 @@ SysAdminDoc/HushMessenger#402, under GPL-3.0.
 The runtime settings and checked Messenger integrations are HushMessenger changes.
 The settings page layout (its header, groups of categories with colored
 tiles, account notice, cards, title gradient and icons), the red ! on
-switches Meta can see, the green Tap to apply changes button and Reset to
-defaults are ported from HushGram (https://github.com/SysAdminDoc/HushGram),
+switches Meta can see, the green Tap to apply changes button, the category
+chips, Reset to defaults, the ? help sheet and the pictures of look settings
+are ported from HushGram (https://github.com/SysAdminDoc/HushGram),
 the Instagram member of the Hush family, under GPL-3.0. Lock these
 settings keeps its PIN the way HushGram's PinLock does and asks for a
 fingerprint or face the way its MessagesLock does. The icons came to

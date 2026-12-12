@@ -1290,3 +1290,13 @@ settings_locked_prompt	Mở cài đặt HushMessenger
 settings_locked_biometrics_failed	Không mở được hộp vân tay hoặc khuôn mặt. Hãy dùng mã PIN hoặc mật khẩu.
 # context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
 settings_locked_forgot	Quên rồi? Bạn có thể xóa dữ liệu của Messenger trong phần cài đặt ứng dụng của Android để gỡ khóa. Việc này cũng đăng xuất bạn khỏi Messenger và đặt lại mọi cài đặt ở đây.
+# context: show_descriptions, a row at the bottom of the settings main page; a tap shows what each switch does under its name instead of behind a small ? beside the name
+show_descriptions	Hiện mô tả dưới tên
+# context: hide_descriptions, the same row while descriptions show; a tap puts them back behind the small ? beside each switch's name (the ? stays a question mark)
+hide_descriptions	Ẩn mô tả sau dấu ?
+# context: picture_off, the label under the left of two small phone pictures in a setting's help sheet: the screen with the setting off
+picture_off	Tắt
+# context: picture_on, the label under the right of the two pictures: the screen with the setting on
+picture_on	Bật
+# context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
+picture_said	Hình: %s tắt, rồi bật

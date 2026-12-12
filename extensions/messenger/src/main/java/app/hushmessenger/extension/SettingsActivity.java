@@ -132,9 +132,15 @@ public final class SettingsActivity extends Activity {
      * category. Kept in a store of its own, so it isn't a settings change and never reaches a backup.
      */
     static final String SECTIONS_STORE = "hushmessenger_sections", LIST_VIEW = "list";
+    /** HushGram's descriptions switch, in the same store: true puts what each switch does back under its name. */
+    static final String DESCRIPTIONS = "descriptions";
     /** A category page to open on arrival, for a link or a check that has to reach a row inside it. */
     static final String OPEN_EXTRA = "app.hushmessenger.open";
-    private boolean listView;
+    private boolean listView, descriptionsShown;
+    /** A category page's switch rows with a "?": title, description line (or null), key, title words, description words. */
+    private final Map<TextView, Object[]> described = new java.util.WeakHashMap<>();
+    /** The help sheet a "?" opened, closed with settings. */
+    private android.app.Dialog helpSheet;
     /** Each section's label row and body, by id. */
     private final Map<String, LinearLayout[]> sections = new java.util.LinkedHashMap<>();
     /** True while a search is typed: every page's matches show on one list. */
@@ -150,7 +156,7 @@ public final class SettingsActivity extends Activity {
     /** Shown on every page while a change waits for Messenger to restart. */
     private LinearLayout restartRow;
     /** The list switch's row, and the card it sits on: at the bottom of the main page, or under Search in the long list. */
-    private LinearLayout viewToggle, viewCard;
+    private LinearLayout viewToggle, viewCard, descriptionsToggle;
     /** Shown above the page for a few seconds after Clear log, which acts at once with no dialog. */
     private Button undoButton;
     /** What Undo does and when its time runs out. Main thread only, null when nothing can be taken back. */
@@ -415,6 +421,7 @@ public final class SettingsActivity extends Activity {
         listView = sectionStore().getBoolean(LIST_VIEW, false);
         // The list of open sections older versions kept here, which any launch could once add to.
         if (sectionStore().contains("open")) sectionStore().edit().remove("open").apply();
+        descriptionsShown = sectionStore().getBoolean(DESCRIPTIONS, false);
         // What Messenger read as it started, as near as settings can tell, so the restart row knows what changed since.
         RestartWaiting.baseline(Settings.preferences, readAtStart());
         LinearLayout root = new LinearLayout(this) {
@@ -653,6 +660,7 @@ public final class SettingsActivity extends Activity {
             if (licenses != null) licenses.dialog.dismiss();
         }
         settingsLock.destroy();
+        if (helpSheet != null) helpSheet.dismiss();
         // Closed for good, and the next open asks. A screen remade for a turn or a lock that asks again isn't closing.
         if (isFinishing() && !isChangingConfigurations()) SettingsLock.closed();
         super.onDestroy();
@@ -1757,11 +1765,20 @@ public final class SettingsActivity extends Activity {
             titleLine.badge(badge);
         }
         labels.addView(titleLine, titleSpace);
+        TextView summary = null;
         if (!description.isEmpty()) {
-            TextView summary = ui.text(text.display(description), 13, ui.muted, false);
+            summary = ui.text(text.display(description), 13, ui.muted, false);
             summary.setLineSpacing(0, 1);
             if (!available) summary.setAlpha(0.75f);
             ui.add(labels, summary, 4);
+        }
+        // HushGram's "?" (item 12): a category page's switch keeps what it does behind it (applyDescriptions). The App
+        // group's pages keep theirs in sight, since they say how to find settings again, and get a "?" only for a picture.
+        boolean category = !sectionOf(key).isEmpty();
+        if (category && summary != null || Sketches.has(key)) {
+            Object[] described = {titleView, category ? summary : null, key, text.display(title), text.display(description)};
+            this.described.put(titleView, described);
+            describe(described);
         }
         // #345: a switch that changes what Messenger tells Meta says so in the account notice's red, under its words, and
         // reads it out after them. Its icon's place gets the red ! (below).
@@ -1881,6 +1898,11 @@ public final class SettingsActivity extends Activity {
                 || MaterialYouTheme.LIGHT_KEY.equals(key) || MaterialYouTheme.LIGHT_GRAYS_KEY.equals(key))
             return SettingsIcons.forKey(key, sectionIcon("appearance"));
         if ("check_updates".equals(key)) return SettingsIcons.forKey(key, sectionIcon("about"));
+        return SettingsIcons.forKey(key, sectionIcon(sectionOf(key)));
+    }
+
+    /** The category [key]'s switch sits in, or "" for the App group's own rows. */
+    static String sectionOf(String key) {
         // A switch under another one takes that one's section, derived from Settings.SUB_SWITCHES so new sub-switches can't drift.
         String owner = Settings.SUB_SWITCHES.get(key);
         String parent = owner != null ? owner
@@ -1888,9 +1910,8 @@ public final class SettingsActivity extends Activity {
             : key.startsWith(QuietCalls.CHAT_PREFIX) ? QuietCalls.KEY
             : key.startsWith(AutoReply.CHAT_PREFIX) ? AutoReply.KEY
             : key;
-        String section = "";
-        for (String[] spec : CONTROLS) if (spec[0].equals(parent)) { section = spec[3]; break; }
-        return SettingsIcons.forKey(key, sectionIcon(section));
+        for (String[] spec : CONTROLS) if (spec[0].equals(parent)) return spec[3];
+        return "";
     }
 
     /** Each section's icon, for its rows that have none of their own. */
@@ -2127,6 +2148,10 @@ public final class SettingsActivity extends Activity {
         viewToggle = CategoryRows.row(ui, "view_toggle", SettingsIcons.MENU, CategoryTiles.color("view_list"), text.get("show_as_list"), false,
             this::flipSectionView);
         viewCard.addView(viewToggle, new LinearLayout.LayoutParams(-1, -2));
+        // HushGram's descriptions switch: what each switch does under its name, or behind a "?" beside it.
+        descriptionsToggle = CategoryRows.row(ui, "descriptions_toggle", SettingsIcons.ABOUT, CategoryTiles.color("view_list"),
+            text.get("show_descriptions"), false, this::flipDescriptions);
+        viewCard.addView(descriptionsToggle, new LinearLayout.LayoutParams(-1, -2));
         // Copy and Paste, the same as Your choices' buttons.
         LinearLayout backupCard = homeCard(rightToLeft, 22);
         backupCard.addView(CategoryRows.row(ui, "home_export", SettingsIcons.EXPORT, CategoryTiles.color("backup_export"), text.get("export"), false,
@@ -2469,8 +2494,48 @@ public final class SettingsActivity extends Activity {
         if (listView) controlsScroll.post(() -> controlsScroll.scrollTo(0, 0));
     }
 
+    /** The descriptions switch's tap: what each switch does under its name, or behind its "?". Kept for next time. */
+    private void flipDescriptions() {
+        descriptionsShown = !descriptionsShown;
+        sectionStore().edit().putBoolean(DESCRIPTIONS, descriptionsShown).apply();
+        applyDescriptions();
+        updateViewToggle();
+    }
+
+    /**
+     * Puts each category page's switch descriptions under the names or behind a "?", as the descriptions switch says.
+     * A search shows them, since a row may match by a word of its description, and so does a screen reader exploring by
+     * touch, which reads the row's words instead. A row with a picture keeps its "?" either way, except then.
+     */
+    private void applyDescriptions() {
+        for (Object[] row : new ArrayList<>(described.values())) describe(row);
+    }
+
+    private void describe(Object[] row) {
+        android.view.accessibility.AccessibilityManager access = getSystemService(android.view.accessibility.AccessibilityManager.class);
+        boolean reader = access != null && access.isTouchExplorationEnabled();
+        TextView title = (TextView) row[0], summary = (TextView) row[1];
+        String key = (String) row[2], words = (String) row[3], help = (String) row[4];
+        DescriptionInfo.bind(ui, title, summary, !descriptionsShown && !searching && !reader && summary != null,
+            Sketches.has(key) && !searching && !reader, () -> showHelp(key, words, help));
+    }
+
+    /** The help sheet for [key]'s row, in place of one already open. */
+    private void showHelp(String key, String title, String words) {
+        if (helpSheet != null) helpSheet.dismiss();
+        helpSheet = HelpSheet.show(this, ui, text, key, title, words);
+    }
+
     /** Words the list switch for what a tap shows: the long list, or the categories. */
     private void updateViewToggle() {
+        if (descriptionsToggle != null) {
+            String says = text.get(descriptionsShown ? "hide_descriptions" : "show_descriptions");
+            TextView words = CategoryRows.title(descriptionsToggle);
+            if (!says.contentEquals(words.getText())) {
+                words.setText(says);
+                descriptionsToggle.setContentDescription(says);
+            }
+        }
         if (viewToggle == null) return;
         String label = text.get(listView ? "show_by_category" : "show_as_list");
         TextView title = CategoryRows.title(viewToggle);
@@ -2568,6 +2633,7 @@ public final class SettingsActivity extends Activity {
         if (!home && !searching) drawerSearchLink.setVisibility(View.GONE);
         controlsPage.setAccessibilityPaneTitle(home ? text.get("settings") : text.get(titleId(page)));
         updateViewToggle();
+        applyDescriptions();
         syncBackCallback();
         updateBarTitle();
     }

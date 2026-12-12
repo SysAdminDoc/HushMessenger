@@ -1290,3 +1290,13 @@ settings_locked_prompt	Apri le impostazioni di HushMessenger
 settings_locked_biometrics_failed	La richiesta di impronta o volto non si è aperta. Usa il PIN o la password.
 # context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
 settings_locked_forgot	Non lo ricordi? Puoi cancellare i dati di Messenger nelle impostazioni app di Android per rimuovere il blocco. Così esci anche da Messenger e tutte le impostazioni qui tornano come all'inizio.
+# context: show_descriptions, a row at the bottom of the settings main page; a tap shows what each switch does under its name instead of behind a small ? beside the name
+show_descriptions	Mostra le descrizioni sotto i nomi
+# context: hide_descriptions, the same row while descriptions show; a tap puts them back behind the small ? beside each switch's name (the ? stays a question mark)
+hide_descriptions	Metti le descrizioni dietro il ?
+# context: picture_off, the label under the left of two small phone pictures in a setting's help sheet: the screen with the setting off
+picture_off	Disattivato
+# context: picture_on, the label under the right of the two pictures: the screen with the setting on
+picture_on	Attivo
+# context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
+picture_said	Immagine: %s disattivato, poi attivo

@@ -212,8 +212,10 @@ public class SettingsTranslationTest {
     @Test public void aLocaleTableTranslatesTheScreenAndKeepsPreferenceKeysAndEnglishSearch() {
         SettingsTranslations.add("es", marked(englishIds()));
         assertEquals(List.of(), problems(SettingsTranslations.LOCALES.get("es")));
-        // A regional locale uses its language's table.
+        // A regional locale uses its language's table. Descriptions under the names, so the translated one shows.
         RuntimeEnvironment.setQualifiers("es-rMX-w400dp-h800dp-mdpi");
+        RuntimeEnvironment.getApplication().getSharedPreferences(SettingsActivity.SECTIONS_STORE, 0).edit()
+            .putBoolean(SettingsActivity.DESCRIPTIONS, true).commit();
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
             assertEquals("ES Search settings", searchHint(root));

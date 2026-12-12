@@ -42,9 +42,11 @@ public class SettingsCardsTest {
     private static final int WIDTH = 411, HEIGHT = 914;
     private static final String[] APP_SECTIONS = {"pause", "quick_access", "appearance", "about", "choices", "usage"};
     private static final String[] APP_ROWS = {"app_lock", SettingsLockRow.ROW, "log_out", "source_licenses", "open_messenger", "restart_messenger"};
-    private static final String[] BOTTOM_ROWS = {"report_problem", "view_toggle", "home_export", "home_import", RiskNotice.SUSPENDED, "support"};
+    private static final String[] BOTTOM_ROWS = {"report_problem", "view_toggle", "descriptions_toggle", "home_export", "home_import",
+        RiskNotice.SUSPENDED, "support"};
     /** The rows that act on the spot, so they end with no chevron. */
-    private static final List<String> IN_PLACE = List.of("log_out", "restart_messenger", "view_toggle", "home_export", "home_import");
+    private static final List<String> IN_PLACE = List.of("log_out", "restart_messenger", "view_toggle", "descriptions_toggle", "home_export",
+        "home_import");
 
     @Before public void reset() {
         Settings.initialize(RuntimeEnvironment.getApplication());

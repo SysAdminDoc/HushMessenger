@@ -1290,3 +1290,13 @@ settings_locked_prompt	開啟 HushMessenger 設定
 settings_locked_biometrics_failed	指紋或臉孔提示沒有開啟，請改用 PIN 碼或密碼。
 # context: settings_locked_forgot, the last line of the locked screen, for someone who forgot the PIN or password
 settings_locked_forgot	忘記了嗎？你可以在 Android 的應用程式設定中清除 Messenger 的資料來移除鎖定。這也會讓你登出 Messenger，並重設這裡的所有設定。
+# context: show_descriptions, a row at the bottom of the settings main page; a tap shows what each switch does under its name instead of behind a small ? beside the name
+show_descriptions	在名稱下方顯示說明
+# context: hide_descriptions, the same row while descriptions show; a tap puts them back behind the small ? beside each switch's name (the ? stays a question mark)
+hide_descriptions	把說明收進 ? 裡
+# context: picture_off, the label under the left of two small phone pictures in a setting's help sheet: the screen with the setting off
+picture_off	關閉
+# context: picture_on, the label under the right of the two pictures: the screen with the setting on
+picture_on	開啟
+# context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
+picture_said	圖片：%s 關閉，然後開啟

@@ -111,7 +111,10 @@ final class NewRowDots {
     static final class Dot extends GradientDrawable {}
 
     static boolean dotted(View view) {
-        return view instanceof TextView && ((TextView) view).getCompoundDrawablesRelative()[2] instanceof Dot;
+        if (!(view instanceof TextView)) return false;
+        android.graphics.drawable.Drawable end = ((TextView) view).getCompoundDrawablesRelative()[2];
+        // A row's "?" shares the title's end with the dot (DescriptionInfo.Beside).
+        return end instanceof Dot || end instanceof DescriptionInfo.Beside && ((DescriptionInfo.Beside) end).first instanceof Dot;
     }
 
     /** Whether a dot is anywhere under [view]. */
