@@ -110,7 +110,7 @@ class LandscapeTest {
         assertEquals(setOf(SYNTHETIC_PORTRAIT_LOCK), SYNTHETIC_PROFILE.hooks.getValue(LANDSCAPE_LOCK))
         assertEquals(setOf(SYNTHETIC_MEDIA_ORIENTATION), SYNTHETIC_PROFILE.hooks.getValue(LANDSCAPE_MEDIA))
         assertEquals(setOf("LX/08C;->A0K()Z"), BASE_PROFILE.hooks.getValue(LANDSCAPE_LOCK))
-        assertEquals(setOf("LX/7v7;->A00(LX/7v7;I)V"), BASE_PROFILE.hooks.getValue(LANDSCAPE_MEDIA))
+        assertEquals(setOf("LX/6ok;->A00(LX/6ok;I)V"), BASE_PROFILE.hooks.getValue(LANDSCAPE_MEDIA))
     }
 
     // The lock's answer is changed at each return, so a check that reads something else, or one whose returns or

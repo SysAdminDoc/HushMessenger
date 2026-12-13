@@ -25,8 +25,6 @@ import java.security.MessageDigest
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.*
 
-/** Emoji drawer flag reads in 587 and 588, one in each of their three drawer hooks. 586 had seven. */
-private const val EMOJI_DRAWER_READS = 3
 
 /**
  * The AI sticker cell under the names the fixtures build it with: 590's own Nwn (its four builds share one dex), the
@@ -821,8 +819,9 @@ class NativeMediaControlsTest {
             validateControls(discovered, setOf("ai_sticker_cell", "screenshot_viewers", EMOJI_DRAWER, ANALYTICS_UPLOADS, MESSAGE_LOG))
             // The emoji drawer rides on the same discovery: every flag read takes the helper and nothing else moves.
             val drawerReads = discovered.getValue(EMOJI_DRAWER).sumOf { assertEmojiDrawerInjected(it, "$code ${it.hookId()}") }
-            // 586's family B asked one shared getter for all of them. Every 587 and 588 build, armv7 included, reads in each hook.
-            assertEquals(EMOJI_DRAWER_READS, drawerReads, code)
+            // 586's family B asked one shared getter for all of them. Since 587 each hook reads the flag once (587 and 588
+            // had three hooks, 590 has its getter alone), so the reads follow the build's own hook count.
+            assertEquals(activeProfile.hooks.getValue(EMOJI_DRAWER).size, drawerReads, code)
             // So do the analytics uploads: each entry point keeps every original instruction after the switch's guard.
             for (native in discovered.getValue(ANALYTICS_UPLOADS)) {
                 val method = MutableMethod(native)

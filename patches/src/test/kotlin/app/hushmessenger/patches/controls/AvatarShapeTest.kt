@@ -193,9 +193,9 @@ class AvatarShapeTest {
             "LX/$placeholder;->draw(Landroid/graphics/Canvas;)V")
         fun ring(spec: String, drawable: String) = setOf("LX/$spec;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/$drawable;->draw(Landroid/graphics/Canvas;)V")
-        assertEquals(setOf("LX/7VQ;-><init>([FFZZZ)V", "LX/SVr;->A04(LX/V64;LX/7RJ;)V") + tile("2wU", "2uR", "2wl", "2yT"),
+        assertEquals(setOf("LX/4uT;-><init>([FFZZZ)V", "LX/ZOt;->A04(LX/cCa;LX/4xs;)V") + tile("2xY", "2w2", "2xi", "2y3"),
             BASE_PROFILE.hooks.getValue(AVATAR_SHAPE))
-        assertEquals(ring("39L", "39a"), BASE_PROFILE.hooks.getValue(STORY_RING))
+        assertEquals(ring("4hd", "4us"), BASE_PROFILE.hooks.getValue(STORY_RING))
     }
 
     // Only some pictures changing would look broken, so anything we can't prove about either path gets no hook at all.

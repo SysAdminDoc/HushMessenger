@@ -114,7 +114,7 @@ class ViewOnceAnywhereTest {
         assertEquals(ViewOnceGate(VIEW_ONCE_BUILDER, VIEW_ONCE_COMPONENT, 1), viewOnceGate)
         assertEquals(setOf(SYNTHETIC_VIEW_ONCE), SYNTHETIC_PROFILE.hooks.getValue(VIEW_ONCE_ANYWHERE))
         // The fixtures keep 587's names. 589 renames the builder and both its scope types.
-        assertEquals(setOf("LX/5wo;->render(LX/4ln;LX/6A1;$VIEW_ONCE_CAPABILITIES)V"), BASE_PROFILE.hooks.getValue(VIEW_ONCE_ANYWHERE))
+        assertEquals(setOf("LX/9bD;->render(LX/6tp;LX/Vsc;$VIEW_ONCE_CAPABILITIES)V"), BASE_PROFILE.hooks.getValue(VIEW_ONCE_ANYWHERE))
         assertEquals(8, host().validateViewOnceAnywhere())
     }
 

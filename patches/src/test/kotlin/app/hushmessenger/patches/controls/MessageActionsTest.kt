@@ -359,7 +359,9 @@ class MessageActionsTest {
             assertEquals(activeProfile.hooks.getValue(MESSAGE_ACTIONS_MORE), more.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(MESSAGE_ACTIONS to bar, MESSAGE_ACTIONS_MORE to more), setOf(MESSAGE_ACTIONS, MESSAGE_ACTIONS_MORE))
             for (site in bar) MutableMethod(site).injectMessageActions()
-            // The real sheet is save_voice_menu's too, so both go in, in both orders.
+            // The real sheet is save_voice_menu's too, so both go in, in both orders. 590 looks Save video's tag up in a
+            // Redex string table, which findControls reads before the finders run.
+            activeStringTables = redexStringTables(classes)
             val sheets = findSaveVoiceMenu(classes)
             assertNotNull(saveVoiceMenuRecipe, code)
             val shared = sheets.single { it.hookId() == more.single().hookId() }

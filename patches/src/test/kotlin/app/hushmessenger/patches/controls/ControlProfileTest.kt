@@ -27,7 +27,8 @@ class ControlProfileTest {
             }
             assertEquals(ExpectedTotals.HOOKS_590, profile.hooks.values.sumOf { it.size })
         }
-        assertEquals(3, BASE_PROFILE.hooks.getValue(EMOJI_DRAWER).size)
+        // 590 reads the redesign flag in its getter alone, which the renderer calls by id (588 had three readers).
+        assertEquals(1, BASE_PROFILE.hooks.getValue(EMOJI_DRAWER).size)
     }
 
     @Test fun theVersionCodePicksTheProfile() {
