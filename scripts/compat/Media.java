@@ -974,9 +974,11 @@ final class Media {
      */
     static String captureLauncherType(Method m) {
         if (!"V".equals(m.getReturnType())) return null;
-        // 590's helper takes the capabilities first and the event second.
-        boolean casts = AccessFlags.STATIC.isSet(m.getAccessFlags()) && m.getParameterTypes().stream().anyMatch(t ->
-            "Lcom/facebook/xapp/messaging/composer/camera/event/ActivateCameraEvent;".equals(t.toString()));
+        // The helper takes the event first (586), or second right after the capabilities (590).
+        var types = m.getParameterTypes().stream().map(Object::toString).toList();
+        String event = "Lcom/facebook/xapp/messaging/composer/camera/event/ActivateCameraEvent;";
+        boolean casts = AccessFlags.STATIC.isSet(m.getAccessFlags()) && !types.isEmpty() && (event.equals(types.get(0)) ||
+            (types.size() > 1 && COMPOSER_CAPABILITIES.equals(types.get(0)) && event.equals(types.get(1))));
         if (AccessFlags.STATIC.isSet(m.getAccessFlags()) && !casts) return null;
         var calls = new ArrayList<MethodReference>();
         for (var i : m.getImplementation().getInstructions()) {

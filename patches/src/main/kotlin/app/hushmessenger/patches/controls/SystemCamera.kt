@@ -119,7 +119,9 @@ private fun MethodReference.isLauncherCall() = returnType == "Z" && parameterTyp
 internal fun Method.captureLauncherType(): String? {
     if (returnType != "V") return null
     val code = implementation?.instructions ?: return null
-    val carries = if (AccessFlags.STATIC.isSet(accessFlags)) parameterTypes.any { it.toString() == ACTIVATE_CAMERA }
+    val carries = if (AccessFlags.STATIC.isSet(accessFlags)) parameterTypes.map { it.toString() }.let { types ->
+            types.firstOrNull() == ACTIVATE_CAMERA || (types.getOrNull(0) == CAPABILITIES && types.getOrNull(1) == ACTIVATE_CAMERA)
+        }
         else code.any { it.opcode == Opcode.CHECK_CAST && ((it as ReferenceInstruction).reference as? TypeReference)?.type == ACTIVATE_CAMERA }
     if (!carries) return null
     return code.filter { it.opcode == Opcode.INVOKE_INTERFACE }.mapNotNull { it.methodRef()?.takeIf { ref -> ref.isLauncherCall() } }
