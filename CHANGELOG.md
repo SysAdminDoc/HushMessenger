@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Checks
+
+- For developers, the release walk now moves a walk-list device that a retarget left on an older Messenger build up to the newest stock build in place, instead of passing it over. A device whose own build goes back on after the walk is still passed over. For 0.33.0 the emulator had to be moved to 590 by hand before it could walk.
+
 ## 0.33.0 (2026-12-12)
 
 ### New
