@@ -72,7 +72,13 @@ private fun PinnedBarRecipe.pins() = mapOf("chat" to chat, "encrypted" to encryp
 
 /** Each family's recipe, read from its sheet's view setup and count helper. */
 private val NATIVE_RECIPES = mapOf<ControlProfile, Map<String, Any>>(
-    PROFILE_348023504 to mapOf(),
+    // 590 (504 and 523 dex dumps): the count helper asks LX/1Gg;->A01 through its wrapper LX/1Gg;->A02(session, 1, 98890).
+    PROFILE_348023504 to mapOf("chat" to "LX/1sN;", "encrypted" to "$THREAD_KEY_TYPE->A1B()Z", "keyId" to KEY_ID, "keyLong" to KEY_LONG,
+        "locator" to "LX/1Gg;->A01(LX/Q62;I)LX/1Bc;", "locatorId" to 98890, "unwrap" to "LX/8Uw;->A0l(LX/1Bc;)Ljava/lang/Object;",
+        "loader" to "LX/FQs;", "options" to "LX/QHD;->A0I()$PINNED_LOAD_OPTIONS",
+        "load" to "LX/FQs;->A01(${PINNED_LOAD_OPTIONS}Ljava/lang/String;IJZZ)$MAILBOX_FUTURE", "listen" to "LX/3B2;->GQ4($MAILBOX_CALLBACK)V",
+        "rows" to "LX/U7i;->A00:LX/6kr;", "row" to "LX/8Me;", "childManager" to "$ANDROIDX_FRAGMENT->getChildFragmentManager()LX/0Wk;",
+        "setResult" to "LX/0Wk;->A1T(Ljava/lang/String;Landroid/os/Bundle;)V"),
 )
 private const val OPTIONS ="new-instance v6, $PINNED_LOAD_OPTIONS\n    invoke-direct {v6}, $PINNED_LOAD_OPTIONS-><init>()V"
 
@@ -170,11 +176,18 @@ private fun pageLoad(owner: String = PAGE, kind: String = "const/16 v7, $LIST_KI
 /** A community chat's page load, which names no kind and reads another store. */
 private fun communityLoad() = pageLoad(COMMUNITY_PAGE, "const/4 v7, 0x0", 0, 0, "LX/HWh;->A01:J", "LX/HWh;->A00:J")
 
-/** The count helper. 503's calls the options maker, 497's fills its own options in place ([OPTIONS]). */
-private fun countHelper(rows: String = ROWS, options: String = "invoke-static {}, $OPTIONS_MAKER\n    move-result-object v6") =
+/** 590's wrapper around the locator (LX/1Gg;->A02): it checks the session against the middle number, then asks with the id. */
+private const val WRAPPER = "LX/1DJ;->A02($SESSION_HOLDER" + "II)LX/19I;"
+private const val WRAPPER_BODY = "invoke-static {p0, p1}, LX/ZGV;->A13(Ljava/lang/Object;I)V\ninvoke-static {p0, p2}, $LOCATOR\n" +
+    "move-result-object v0\nreturn-object v0"
+private const val ASK_WRAPPER = "const/4 v1, 0x1\n    invoke-static {p0, v1, v0}, $WRAPPER"
+
+/** The count helper. 503's calls the options maker, 497's fills its own options in place ([OPTIONS]), 590's [ASK_WRAPPER]. */
+private fun countHelper(rows: String = ROWS, options: String = "invoke-static {}, $OPTIONS_MAKER\n    move-result-object v6",
+    ask: String = "invoke-static {p0, v0}, $LOCATOR") =
     fixtureMethod("$PINNED_COUNT_HELPER->A00($SESSION_HOLDER$RESULT)V", """
     const v0, $LOCATOR_ID
-    invoke-static {p0, v0}, $LOCATOR
+    $ask
     move-result-object v0
     $options
     invoke-static {v0}, $UNWRAP
@@ -307,6 +320,30 @@ class PinnedBarTest {
     @Test fun aHelperThatFillsItsOwnOptionsTakesTheBuildsOneMaker() {
         val recipe = assertNotNull(resolve(pinnedFixture(fixtureClass(PINNED_COUNT_HELPER, listOf(countHelper(options = OPTIONS))))))
         assertEquals(OPTIONS_MAKER, recipe.options)
+    }
+
+    @Test fun a590HelperThatAsksThroughAWrapperNamesTheLocatorItself() {
+        fun locators(wrapper: String) = fixtureClass("LX/1DJ;", listOf(fixtureMethod(LOCATOR, "const/4 v0, 0x0\nreturn-object v0", 3, PUBLIC or STATIC),
+            fixtureMethod(WRAPPER, wrapper, 3, PUBLIC or STATIC)))
+        fun resolveWith(wrapper: String) = resolve(pinnedFixture(fixtureClass(PINNED_COUNT_HELPER, listOf(countHelper(ask = ASK_WRAPPER))), locators(wrapper)))
+        val recipe = assertNotNull(resolveWith(WRAPPER_BODY))
+        assertEquals(listOf(LOCATOR, LOCATOR_ID, SESSION_HOLDER), listOf(recipe.locator, recipe.locatorId, recipe.sessionType))
+        // The load asks the locator itself with the id the helper hands the wrapper.
+        val built = pinnedBarBuilders(recipe) { pinnedBarStub(it) }[0].second.code()
+        val ask = built.indexOfFirst { it.ref() == LOCATOR }
+        assertEquals(LOCATOR_ID, (built[ask - 1] as NarrowLiteralInstruction).narrowLiteral)
+        assertEquals((built[ask - 1] as OneRegisterInstruction).registerA, (built[ask] as FiveRegisterInstruction).registerD)
+
+        // A wrapper that asks with the middle number, does anything more, or checks the session some other way isn't the one.
+        val changed = mapOf(
+            "asks with the middle number" to WRAPPER_BODY.replace("{p0, p2}", "{p0, p1}"),
+            "does more" to WRAPPER_BODY.replace("move-result-object v0\n", "move-result-object v0\nconst/4 v1, 0x0\n"),
+            "another check" to WRAPPER_BODY.replace("A13(Ljava/lang/Object;I)V", "A13(Ljava/lang/Object;I)Z"),
+        )
+        for ((case, body) in changed) {
+            assertTrue(body != WRAPPER_BODY, case)
+            assertNull(resolveWith(body), case)
+        }
     }
 
     @Test fun aChangedPieceLeavesNoRecipe() {
