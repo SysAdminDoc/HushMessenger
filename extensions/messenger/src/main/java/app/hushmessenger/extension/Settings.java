@@ -3101,13 +3101,14 @@ public final class Settings {
 
     /**
      * Messenger's typeface repository hands over each font family it resolves, with the weight asked for. The Optimistic
-     * families become the phone's font or the picked file. Roboto Mono and the rest stay Messenger's.
+     * families become the phone's font or the picked file. Roboto Mono and the rest stay Messenger's. 590's repository
+     * reuses the family's register, so it hands over its cache key instead: the family's name, then the weight when one
+     * was asked for.
      */
     public static android.graphics.Typeface customFontRepository(android.graphics.Typeface original, Object family, int weight) {
         try {
             if (!customFontOn()) return original;
-            String name = family instanceof Enum ? ((Enum<?>) family).name() : null;
-            return fontUsed(original, OwnFont.replace(original, name, weight));
+            return fontUsed(original, OwnFont.replace(original, OwnFont.familyName(family, weight), weight));
         } catch (RuntimeException | LinkageError error) {
             hookFailed(OwnFont.KEY, "Can't change Messenger's font", error);
             return original;
