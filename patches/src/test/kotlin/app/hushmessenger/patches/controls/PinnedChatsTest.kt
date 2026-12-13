@@ -125,6 +125,25 @@ private val PIN_ROW_BODY = """
 
 private val STATIC_ROW = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value
 
+/** 590's key test, a static summary helper, and one of the summary helpers its Pin row asks once the flags are read. */
+private const val KEY_HELPER = "LX/E0T;->A1V($THREAD_SUMMARY)Z"
+private const val LATER_HELPER = "LX/2we;->A01($THREAD_SUMMARY)Z"
+
+/** 590's row check: the key test goes to [KEY_HELPER] before either flag is read, and [LATER_HELPER] comes after them. */
+private val PIN_ROW_BODY_590 = PIN_ROW_BODY
+    .replace("iget-object v6, p1, $PIN_KEY_FIELD\n", "invoke-static {p1}, $KEY_HELPER\nmove-result v6\n")
+    .replace(":yes\n", ":yes\ninvoke-static {p1}, $LATER_HELPER\nmove-result v6\n")
+
+/** Both helpers read the chat's key, as 590's LX/E0T;->A1V and LX/2we;->A01 do. */
+private fun pinHelpers() = listOf(KEY_HELPER, LATER_HELPER).map { id ->
+    fixtureClass(id.substringBefore("->"), listOf(fixtureMethod(id, """
+        iget-object v0, p0, $PIN_KEY_FIELD
+        invoke-virtual {v0}, $THREAD_KEY_TYPE->A1E()Z
+        move-result v0
+        return v0
+    """.trimIndent(), registers = 2, flags = STATIC_ROW)))
+}
+
 private fun pinRow(body: String = PIN_ROW_BODY, id: String = SYNTHETIC_PIN_ROW, registers: Int = 11) =
     fixtureMethod(id, body, registers = registers, flags = STATIC_ROW)
 
@@ -367,6 +386,25 @@ class PinnedChatsTest {
         val classes = listOf(inboxSupplierClass(), inboxObserverClass())
         val route = resolvePinnedChatRoute(pinRow(), inboxItemsMethod()) { type -> classes.firstOrNull { it.type == type } }
         assertEquals("$PIN_KEY_FIELD|$PIN_FLAG|$PIN_OTHER_FLAG|$PIN_LIST_FIELD|$INBOX_ROUTE", route.toString())
+    }
+
+    // 590 (PinMenuItemImplementation.A00) asks a static helper for the key test before it reads either flag, then more
+    // summary helpers once they're read. Only the one before the flags names the key.
+    @Test fun a590RowsKeyIsTheOneItsHelperBeforeTheFlagsReads() {
+        val unpin = pinRow(PIN_ROW_BODY_590.replace("invoke-static {p1}, $LATER_HELPER\nmove-result v6\n", ""), id = SYNTHETIC_UNPIN_ROW)
+        val found = mirroredControls(pinnedChatsFixture(row = pinRow(PIN_ROW_BODY_590), unpin = unpin) + pinnedChatLimitFixture() + pinHelpers())
+        assertEquals(setOf(SYNTHETIC_PIN_ROW, SYNTHETIC_UNPIN_ROW), found.getValue(PIN_ROWS).map { it.hookId() }.toSet())
+        validateControls(found, setOf(PIN_ROWS))
+        val classes = listOf(inboxSupplierClass(), inboxObserverClass()) + pinHelpers()
+        val classOf = { type: String -> classes.firstOrNull { it.type == type } }
+        val route = resolvePinnedChatRoute(pinRow(PIN_ROW_BODY_590), inboxItemsMethod(), classOf)
+        assertEquals("$PIN_KEY_FIELD|$PIN_FLAG|$PIN_OTHER_FLAG|$PIN_LIST_FIELD|$INBOX_ROUTE", route.toString())
+        // Two helpers before the flags leave no telling which one tests the key, so the row is refused.
+        val twoFirst = PIN_ROW_BODY_590.replace("invoke-static {p1}, $KEY_HELPER\n", "invoke-static {p1}, $LATER_HELPER\nmove-result v6\ninvoke-static {p1}, $KEY_HELPER\n")
+        assertTrue(mirroredControls(pinnedChatsFixture(row = pinRow(twoFirst), unpin = unpin) + pinnedChatLimitFixture() + pinHelpers())
+            .getValue(PIN_ROWS).isEmpty())
+        assertFailsWith<PatchException> { injectControl(PIN_ROWS, mapOf(PIN_ROWS to listOf(pinRow(twoFirst)))) }
+        assertFailsWith<PatchException> { resolvePinnedChatRoute(pinRow(twoFirst), inboxItemsMethod(), classOf) }
     }
 
     @Test fun oneMissingPieceOffersNoPinHooksOfItsKind() {

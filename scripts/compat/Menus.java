@@ -1275,15 +1275,18 @@ final class Menus {
         if (impl == null) return false;
         var code = instructions(m);
         var flags = new HashSet<String>();
+        var helpers = new HashSet<String>();
         boolean key = false;
         for (var i : code) {
-            // 590 hands the key test to a static (ThreadSummary)Z helper. Mirrors pinFields.
-            if (i.getOpcode() == Opcode.INVOKE_STATIC && i instanceof ReferenceInstruction ci && ci.getReference() instanceof MethodReference helper &&
-                "Z".equals(helper.getReturnType()) && refParams(helper).equals(List.of(THREAD_SUMMARY_TYPE))) key = true;
+            // 590 hands the key test to one static (ThreadSummary)Z helper before either flag is read; the ones the Pin row
+            // asks after the flags don't count. Mirrors pinFields.
+            if (flags.isEmpty() && i.getOpcode() == Opcode.INVOKE_STATIC && i instanceof ReferenceInstruction ci && ci.getReference() instanceof MethodReference helper &&
+                "Z".equals(helper.getReturnType()) && refParams(helper).equals(List.of(THREAD_SUMMARY_TYPE))) helpers.add(helper.toString());
             if (!(i instanceof ReferenceInstruction ri) || !(ri.getReference() instanceof FieldReference f) || !THREAD_SUMMARY_TYPE.equals(f.getDefiningClass())) continue;
             if (i.getOpcode() == Opcode.IGET_OBJECT && THREAD_KEY.equals(f.getType())) key = true;
             if (i.getOpcode() == Opcode.IGET_BOOLEAN) flags.add(f.toString());
         }
+        if (helpers.size() == 1) key = true;
         int summary = impl.getRegisterCount() - 2;
         if (!key || flags.size() < 2 || summary < 0 || summary > 15) return false;
         boolean returned = false;

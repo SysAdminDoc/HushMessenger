@@ -184,9 +184,13 @@ private fun Method.pinFields(classOf: ((String) -> ClassDef?)? = null): PinField
     if (flags.size < 2) return null
     val direct = fields.firstOrNull { (opcode, field) -> opcode == Opcode.IGET_OBJECT && field.type == THREAD_KEY_TYPE }?.second
     if (direct != null) return PinFields(direct.toString(), flags[1], flags[0])
-    // 590 hands the key test to a static (ThreadSummary)Z helper, and the key is the one that helper reads.
+    // 590 hands the key test to a static (ThreadSummary)Z helper before it reads either flag, and the key is the one that
+    // helper reads. The Pin row asks more such helpers after the flags (LX/2we;->A01 and the rest), which don't count.
     fun MethodReference.isKeyCheck() = returnType == "Z" && parameterTypes.map { it.toString() } == listOf(THREAD_SUMMARY)
-    val check = code.mapNotNull { i -> ((i as? ReferenceInstruction)?.reference as? MethodReference)?.takeIf { i.opcode == Opcode.INVOKE_STATIC && it.isKeyCheck() } }
+    val firstFlag = code.indexOfFirst { i ->
+        i.opcode == Opcode.IGET_BOOLEAN && ((i as ReferenceInstruction).reference as? FieldReference)?.definingClass == THREAD_SUMMARY
+    }
+    val check = code.take(firstFlag).mapNotNull { i -> ((i as? ReferenceInstruction)?.reference as? MethodReference)?.takeIf { i.opcode == Opcode.INVOKE_STATIC && it.isKeyCheck() } }
         .distinctBy { it.toString() }.singleOrNull() ?: return null
     if (classOf == null) return PinFields(null, flags[1], flags[0])
     val helper = classOf(check.definingClass)?.methods?.singleOrNull { it.name == check.name && it.isKeyCheck() } ?: return null
