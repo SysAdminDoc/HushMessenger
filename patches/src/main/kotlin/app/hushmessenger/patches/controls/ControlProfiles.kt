@@ -338,7 +338,6 @@ internal val PROFILE_348023504 = ControlProfile(
         ),
         "recent_media" to setOf("LX/A9T;->A01(LX/6tp;Lkotlin/jvm/functions/Function0;)V"),
         "recovery_code_row" to setOf("LX/Wki;->render(LX/2SX;)LX/1HR;"),
-        "secure_storage_rows" to setOf("LX/Wki;->render(LX/2SX;)LX/1HR;"),
         "reels_badge" to setOf("LX/4Xd;->A08(LX/4Xd;)Z"),
         "refresh_rate" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
         "remove_contact" to setOf(
@@ -364,6 +363,7 @@ internal val PROFILE_348023504 = ControlProfile(
         "search_items" to setOf("LX/Y43;-><init>(LX/W1Q;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableMap;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/Set;Z)V"),
         "search_sections" to setOf("LX/Y5j;-><init>(Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;I)V"),
         "secure_chat" to setOf("LX/1sN;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
+        "secure_storage_rows" to setOf("LX/Wki;->render(LX/2SX;)LX/1HR;"),
         "select_all_bar" to setOf("LX/2ib;->DaC()Ljava/util/List;"),
         "select_all_click" to setOf("LX/2ib;->Exg(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;I)V"),
         "select_all_state" to setOf("LX/2A4;->A00(Lcom/google/common/collect/ImmutableList;)V"),

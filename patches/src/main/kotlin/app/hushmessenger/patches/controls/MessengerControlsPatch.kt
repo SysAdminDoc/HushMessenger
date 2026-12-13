@@ -1238,7 +1238,7 @@ val saveStoriesPatch = patch(
     description = "Adds Save to the More options menu on other people's stories, so you can keep their photo or video on your phone. Starts off. Turn it on in HushMessenger settings > Controls.",
     default = true,
 ) {
-    category("Privacy")
+    category("Photos and videos")
     compatibleWith(MessengerTarget.COMPATIBILITY)
     dependsOn(settingsExtension, saveStoriesResources)
     execute {
