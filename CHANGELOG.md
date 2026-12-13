@@ -42,6 +42,7 @@
 ### Checks
 
 - For developers, the build runs on Gradle 9.9.4, outside the four Gradle security advisories published on November 19, and on the Morphe settings plugin 2.3.0, which brings the Android Gradle plugin 9.5.3. The Gradle Plugin Portal publishes that plugin as `software.morphe.patches` now, and the patcher comes from Maven Central as `io.github.morpheapp:morphe-patcher` 2.9.0 (its jar is the same file GitHub Packages served). Bouncy Castle is 1.87 everywhere the build pulls it in. The plugin stamps the list of patch classes it adds to the bundle with the clock, so `buildAndroid` puts every entry back on the manifest's fixed time and two builds of one commit still come out the same.
+- For developers, lint 9.5.3 follows ShortcutManager's worker thread annotations through every caller, so the Menu row's check for the launcher shortcut and the shortcut's use report now run on the shortcut thread. The check answers from the last read and asks for a new one in the background.
 - For developers, the release script now waits up to 8 minutes for GitHub to serve the new source index. Right after the push, GitHub's raw copy can stay on the old one for about 5 minutes.
 
 ## 0.32.0 (2026-11-29)
