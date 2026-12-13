@@ -279,6 +279,7 @@ class SaveVoiceMenuTest {
     @AfterTest fun reset() {
         activeProfile = SYNTHETIC_PROFILE
         saveVoiceMenuRecipe = null
+        activeStringTables = emptyMap()
     }
 
     private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(SAVE_VOICE_MENU).map { it.hookId() }.toSet()
@@ -522,6 +523,43 @@ class SaveVoiceMenuTest {
         }
     }
 
+    /** 590's string table Save video's row reads its tag from, cut down to two tags under 0x930 and 0x931. */
+    private val tagPool = "LX/8Uu;->A00(I)Ljava/lang/String;"
+    private fun tagPoolClass() = fixtureClass("LX/8Uu;", listOf(fixtureMethod(tagPool, """
+        packed-switch p0, :keys
+        const-string v0, ""
+        return-object v0
+        :image
+        const-string v0, "save_image"
+        return-object v0
+        :video
+        const-string v0, "$MENU_SAVE_VIDEO"
+        return-object v0
+        :keys
+        .packed-switch 0x930
+            :image
+            :video
+        .end packed-switch
+    """.trimIndent(), 1, PUBLIC_STATIC)))
+
+    private fun pooledSaveRow(key: Int) = saveRowClass(changed(SAVE_ROW_BODY, "const-string v0, \"$MENU_SAVE_VIDEO\"",
+        "const/16 v0, $key\ninvoke-static {v0}, $tagPool\nmove-result-object v0"))
+
+    // 590 (LX/V0N;->Ai8) looks Save video's tag up in a string table. A whole scan reads the build's tables only after its
+    // shared walk, so the walk's row check can't hang on the tag, or a patch run would find no row on 590.
+    @Test fun aSaveVideoRowWhoseTagComesFromAStringTableIsFoundByAWholeScan() {
+        assertEquals(setOf(MENU_ROWS_CTOR, MENU_TAP, MENU_SHEET, MENU_SHEET_TAP), found(saveVoiceMenuFixture(pooledSaveRow(0x931)) + tagPoolClass()))
+        validateControls(mirroredControls(saveVoiceMenuFixture(pooledSaveRow(0x931)) + tagPoolClass()), setOf(SAVE_VOICE_MENU))
+        val cases = mapOf(
+            "a key for another tag" to saveVoiceMenuFixture(pooledSaveRow(0x930)) + tagPoolClass(),
+            "no table" to saveVoiceMenuFixture(pooledSaveRow(0x931)),
+        )
+        for ((case, classes) in cases) {
+            assertEquals(emptySet(), found(classes), case)
+            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU)) }
+        }
+    }
+
     @Test fun aNewMenusRowsPassTheExtensionOnTheirWayIntoTheMenu() {
         val method = rowsMethod()
         val before = method.code()
@@ -706,7 +744,10 @@ class SaveVoiceMenuTest {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
             val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val sites = findSaveVoiceMenu(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val classes = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+            // 590 looks Save video's tag up in a Redex string table, which findControls reads before the finders run.
+            activeStringTables = redexStringTables(classes)
+            val sites = findSaveVoiceMenu(classes)
             assertEquals(activeProfile.hooks.getValue(SAVE_VOICE_MENU), sites.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(SAVE_VOICE_MENU to sites), setOf(SAVE_VOICE_MENU))
             val recipe = assertNotNull(saveVoiceMenuRecipe, code)

@@ -324,7 +324,7 @@ internal fun resolveSaveVoiceMenu(classes: Iterable<ClassDef>): SaveVoiceMenuRec
     if (listOf(builderId, builderIcon, builderTitle, builderTag).any { !openField(it, write = true) } || !openField(idStore.menuField()!!)) return null
 
     // The icon is the constant Save video's row stores in the builder's icon field.
-    val saveRow = saveVideoRows.methods(classes).singleOrNull() ?: return null
+    val saveRow = saveVideoRow(classes) ?: return null
     val saveCode = saveRow.menuCode()
     val iconStore = saveCode.indexOfFirst { it.opcode == Opcode.IPUT && it.menuRef()?.toString() == builderIcon.toString() }
     if (iconStore < 1) return null
@@ -452,8 +452,15 @@ private fun Method.isAudioPrefetch(): Boolean {
 /** The older menu's taps, before the pool each one reads its row's message from is looked at. */
 internal val menuTaps = methodCheck { _, m -> m.returnType == "Z" && m.menuTapSite() != null }
 
-// 590 looks the tag up in a string table, so the literal or the lookup counts.
-internal val saveVideoRows = methodCheck { _, m -> m.returnType == MENU_ITEM && m.menuCode().indexOfAnchor(MENU_SAVE_VIDEO) >= 0 }
+/**
+ * The menu rows, which [saveVideoRow] narrows to Save video's. The shared walk answers this before findControls reads
+ * the build's string tables, so the check itself stays off the tag, which 590 looks up in one.
+ */
+internal val saveVideoRows = methodCheck { _, m -> m.returnType == MENU_ITEM }
+
+/** Save video's row: the one menu row that names its tag, the literal or (590) its string table lookup. */
+private fun saveVideoRow(classes: Iterable<ClassDef>) =
+    saveVideoRows.methods(classes).filter { it.menuCode().indexOfAnchor(MENU_SAVE_VIDEO) >= 0 }.singleOrNull()
 
 internal val moreSheets = methodCheck { _, m -> m.moreSheetSite() != null }
 
