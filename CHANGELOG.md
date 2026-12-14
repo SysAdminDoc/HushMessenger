@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed and fixed
+
+- A cloned Messenger 590 installs again. Android stopped it with "Failed to install app", because 590 brought a screen whose task name starts with a colon and the clone put its own name in front of that. Names like that are left alone now, since Android already ties them to the clone. Refs #366, #374.
+
 ### Checks
 
 - For developers, the release walk now moves a walk-list device that a retarget left on an older Messenger build up to the newest stock build in place, instead of passing it over. A device whose own build goes back on after the walk is still passed over. For 0.33.0 the emulator had to be moved to 590 by hand before it could walk.
