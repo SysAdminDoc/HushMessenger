@@ -30,11 +30,14 @@ internal const val SECURE_STORAGE_ROWS_CALL = "$SETTINGS->secureStorageHidden(I)
 
 /**
  * The titles "Manage secure storage", "Turn off secure storage" and "Delete secure storage" in 590's string packs.
- * 348023504's pack numbers all three three higher than the other builds'.
+ * 348023504's pack numbers all three three higher than the other arm64 builds', the armv7 builds' packs all three
+ * two higher than the arm64 builds', and 348023501's all three three higher than those.
  */
 private val SECURE_STORAGE_TITLES = setOf(
     Triple(0x7f1417b2, 0x7f1417cf, 0x7f1417a3),
     Triple(0x7f1417b5, 0x7f1417d2, 0x7f1417a6),
+    Triple(0x7f1417b4, 0x7f1417d1, 0x7f1417a5),
+    Triple(0x7f1417b7, 0x7f1417d4, 0x7f1417a8),
 )
 
 /** Where the flag is read: the read's index, the register it lands in, and the titles that proved the page. */

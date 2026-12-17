@@ -855,8 +855,11 @@ final class Menus {
      */
     static final int[] REPLY_READ_SHAPE = {4, 3, 10, 23, 20, 6, 26, 18, 8, 85, 266, 12, 3, 22, 39};
 
-    /** Each shape by its body size: 440 instructions on 590. */
-    static final Map<Integer, int[]> REPLY_READ_SHAPES = Map.of(440, REPLY_READ_SHAPE);
+    /** The armv7 dispatcher: 442 instructions, with the dispatch two later and every other piece where the arm64 one has it. */
+    static final int[] REPLY_READ_SHAPE_V7 = {4, 3, 10, 23, 20, 6, 26, 18, 8, 85, 268, 12, 3, 22, 39};
+
+    /** Each shape by its body size: 440 instructions on 590's arm64 builds, 442 on its armv7 ones. */
+    static final Map<Integer, int[]> REPLY_READ_SHAPES = Map.of(440, REPLY_READ_SHAPE, 442, REPLY_READ_SHAPE_V7);
 
     /**
      * reply_read injects at a fixed index, so ReadReceipts.kt's validateReplyRead pins the method's shape. The same

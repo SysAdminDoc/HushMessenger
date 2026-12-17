@@ -91,11 +91,18 @@ internal val expectedGuardOwners = mapOf(
     ),
 )
 
-/** The three permission loads in 590.0.0.61.199's builds. Generated from 348023504's record. */
+/** The three permission loads in 590.0.0.61.199's arm64 builds. Generated from 348023504's record. */
 internal val expectedDexSites348023504 = mapOf(
     "LX/0jl;->A00()Ljava/lang/String;@7" to APP_COMMUNICATION_FORMAT,
     "LX/0zG;->A03()V@25" to APP_COMMUNICATION,
     "LX/1ic;->A0F(Lcom/facebook/auth/usersession/FbUserSession;LX/1ic;Ljava/lang/String;Ljava/lang/String;)V@34" to APP_COMMUNICATION,
+)
+
+/** The three permission loads in 590.0.0.61.199's armv7 builds. Generated from 348023501's record. */
+internal val expectedDexSites348023501 = mapOf(
+    "LX/0jv;->A00()Ljava/lang/String;@7" to APP_COMMUNICATION_FORMAT,
+    "LX/112;->A03()V@25" to APP_COMMUNICATION,
+    "LX/1j4;->A0F(Lcom/facebook/auth/usersession/FbUserSession;LX/1j4;Ljava/lang/String;Ljava/lang/String;)V@34" to APP_COMMUNICATION,
 )
 
 /** The loads an unknown build is checked against. */
@@ -103,10 +110,15 @@ internal val expectedDexSites = expectedDexSites348023504
 
 /** Each supported build's permission loads, by version code, as scripts/profiles records them. */
 internal val expectedDexSitesByBuild: Map<Int, Map<String, String>> = mapOf(
+    348023501 to expectedDexSites348023501,
     348023504 to expectedDexSites348023504,
     348023523 to expectedDexSites348023504,
+    348023570 to expectedDexSites348023501,
+    348023591 to expectedDexSites348023501,
     348023594 to expectedDexSites348023504,
     348023597 to expectedDexSites348023504,
+    348023603 to expectedDexSites348023501,
+    348109934 to expectedDexSites348023501,
 )
 
 internal fun expectedDexSitesFor(

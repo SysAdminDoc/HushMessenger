@@ -841,7 +841,9 @@ final class MessageLog {
         var mul = twoRegister(code, constant ? c - 5 : c - 7, Opcode.MUL_LONG_2ADDR);
         var duration = twoRegister(code, constant ? c - 6 : c - 8, Opcode.IGET_WIDE);
         var widen = twoRegister(code, constant ? c - 7 : c - 9, Opcode.INT_TO_LONG);
-        var bytes = twoRegister(code, constant ? c - 9 : c - 11, Opcode.IGET_WIDE);
+        // 590's armv7 builds read the size into a low register and move its pair into the compare's size register.
+        boolean movedBytes = !constant && code.get(c - 11).getOpcode() == Opcode.MOVE_WIDE;
+        var bytes = twoRegister(code, constant ? c - 9 : movedBytes ? c - 12 : c - 11, Opcode.IGET_WIDE);
         if (add == null || div == null || mul == null || duration == null || widen == null || bytes == null) return false;
         int temp = register(code.get(constant ? c - 2 : c - 6));
         if (constant) {
@@ -857,7 +859,11 @@ final class MessageLog {
             widen.getRegisterA() != limit || widen.getRegisterB() != limit) return false;
         var bytesField = (FieldReference) ((ReferenceInstruction) bytes).getReference();
         var durationField = (FieldReference) ((ReferenceInstruction) duration).getReference();
-        if (bytes.getRegisterA() != size || !"J".equals(bytesField.getType()) || !"J".equals(durationField.getType()) ||
+        if (movedBytes) {
+            var move = (TwoRegisterInstruction) code.get(c - 11);
+            if (move.getRegisterA() != size || move.getRegisterB() != bytes.getRegisterA()) return false;
+        } else if (bytes.getRegisterA() != size) return false;
+        if (!"J".equals(bytesField.getType()) || !"J".equals(durationField.getType()) ||
             !bytesField.getDefiningClass().equals(durationField.getDefiningClass()) || bytesField.getName().equals(durationField.getName()) ||
             bytes.getRegisterB() != duration.getRegisterB()) return false;
         // Nothing between the size read and the compare may write the size pair.

@@ -68,7 +68,11 @@ final class Inbox {
     static final List<AiCellShape> AI_CELL_SHAPES = List.of(
         new AiCellShape(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL, 1, 33),
         // 590's 348023504: its own Generate label, the same render.
-        new AiCellShape(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL_504, 1, 33));
+        new AiCellShape(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL_504, 1, 33),
+        // 590's armv7 builds: their own Generate label, a render one instruction longer.
+        new AiCellShape(GENERATE_AI_LABEL, 4, 125, GENERATE_MENU_LABEL_V7, 1, 33),
+        // 348023501: its own Generate label three resources on from the other armv7 builds', the same render.
+        new AiCellShape(GENERATE_AI_LABEL, 4, 125, GENERATE_MENU_LABEL_V7_501, 1, 33));
     record FoundAiCell(AiCell cell, Method render) {}
     static List<FoundAiCell> discoverAiCells(List<ClassDef> classes) {
         var byType = new HashMap<String, List<ClassDef>>();

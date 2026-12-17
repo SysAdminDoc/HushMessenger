@@ -7,6 +7,8 @@ package app.hushmessenger.patches.coexist
 
 import app.hushmessenger.patches.MessengerTarget
 import app.hushmessenger.patches.controls.BASE_PROFILE
+import app.hushmessenger.patches.controls.PROFILE_348023501
+import app.hushmessenger.patches.controls.PROFILE_348023570
 import app.hushmessenger.patches.controls.DEFAULT_STRINGS
 import app.hushmessenger.patches.controls.MANIFEST_STRINGS
 import app.hushmessenger.patches.controls.SETTINGS_LABEL
@@ -350,13 +352,18 @@ private const val CLICK = "->onClick(Landroid/view/View;)V"
 /**
  * Each build family's backup lookup and attachment check, then every setPackage call that sends Messenger to itself:
  * the in-app broadcast sender, the push notification's click and link intents, the bulk delete link in the inbox and
- * the story link button. 590's four arm64 builds share one family. The native test checks them on every supported build.
+ * the story link button. 590's arm64 builds share one family and its armv7 builds another; 348023570's armv7 build
+ * keeps its own profile but the same sites. The native test checks them on every supported build.
  */
 internal fun expectedCloneSitesFor(versionCode: String): Set<String> {
     validateVersionCode(versionCode)
     return when (controlProfileFor(versionCode)) {
         BASE_PROFILE -> setOf("LX/hx4;-><init>()V", "LX/4XA;$ATTACHMENT_CHECK", "LX/3Ih;$BROADCAST@1",
             "LX/50X;->A04${NOTIFICATION}LX/5Bn;@230", "LX/50X;->A04${NOTIFICATION}LX/5Bn;@326", "LX/G7N;$CLICK@72", "LX/Ung;$CLICK@69")
+        PROFILE_348023501 -> setOf("LX/IQW;-><init>()V", "LX/4WR;$ATTACHMENT_CHECK", "LX/3J2;$BROADCAST@1",
+            "LX/4zr;->A05${NOTIFICATION}LX/5As;@189", "LX/4zr;->A05${NOTIFICATION}LX/5As;@285", "LX/IkQ;$CLICK@201", "LX/Ikl;$CLICK@63")
+        PROFILE_348023570 -> setOf("LX/IQW;-><init>()V", "LX/4WR;$ATTACHMENT_CHECK", "LX/3J2;$BROADCAST@1",
+            "LX/4zr;->A05${NOTIFICATION}LX/5As;@189", "LX/4zr;->A05${NOTIFICATION}LX/5As;@285", "LX/IkQ;$CLICK@201", "LX/Ikl;$CLICK@63")
         else -> fail("version code $versionCode has no checked clone sites")
     }
 }

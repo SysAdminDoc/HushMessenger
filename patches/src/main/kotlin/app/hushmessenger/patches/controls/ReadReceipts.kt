@@ -211,7 +211,15 @@ internal val REPLY_READ_SHAPE = ReplyReadShape(sizes = setOf(440), registers = 3
     session = 20, sessionReg = 6, nullThread = 26, nullReg = 18, threadReg = 8, absent = 85, dispatch = 266, dispatchStart = 12, stage = 3,
     stringReg = 22)
 
-internal val REPLY_READ_SHAPES = listOf(REPLY_READ_SHAPE)
+/**
+ * The armv7 dispatcher: the same body in the same 39-register frame with every piece where the arm64 one has it,
+ * but 442 instructions and the dispatch two later.
+ */
+internal val REPLY_READ_SHAPE_V7 = ReplyReadShape(sizes = setOf(442), registers = 39, event = 4, eventReg = 3, composer = 10, composerReg = 23,
+    session = 20, sessionReg = 6, nullThread = 26, nullReg = 18, threadReg = 8, absent = 85, dispatch = 268, dispatchStart = 12, stage = 3,
+    stringReg = 22)
+
+internal val REPLY_READ_SHAPES = listOf(REPLY_READ_SHAPE, REPLY_READ_SHAPE_V7)
 
 /** The known shape a dispatcher of this body size and frame has, or null. */
 private fun MutableMethod.replyReadShape(size: Int) =

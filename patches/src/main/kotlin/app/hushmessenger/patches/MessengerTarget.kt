@@ -7,7 +7,9 @@ import app.morphe.patcher.patch.SupportedAbi
 
 /**
  * The stock Messenger builds the patches were checked against. On the day 590 came out APKMirror listed four arm64
- * builds of it (two at 120-160dpi, two at 360-480dpi) and no armv7 one yet, and every one is here, sharing one profile.
+ * builds of it (two at 120-160dpi, two at 360-480dpi) and no armv7 one yet; the armv7 builds it listed in the days
+ * after are here too. The arm64 builds share one profile, and the armv7 ones share another (348023570 its own,
+ * under other Redex names).
  *
  * A version name alone is insufficient: Meta publishes several DEX variants with that name. Each
  * build is recorded in scripts/profiles by CompatReport; the APKs themselves are local research
@@ -19,16 +21,24 @@ internal object MessengerTarget {
 
     /** Each supported version name and the version codes of its checked builds. */
     val VERSIONS: Map<String, List<Int>> = mapOf(
-        "590.0.0.61.199" to listOf(348023504, 348023523, 348023594, 348023597),
+        "590.0.0.61.199" to listOf(
+            348023501, 348023504, 348023523, 348023570, 348023591,
+            348023594, 348023597, 348023603, 348109934,
+        ),
     )
     val VERSION_CODES = VERSIONS.values.flatten()
 
     /** The ABI each checked build is for, as its record's APK ships native code for. */
     val ABIS: Map<Int, SupportedAbi> = mapOf(
+        348023501 to SupportedAbi.ARMEABI_V7A,
         348023504 to SupportedAbi.ARM64_V8A,
         348023523 to SupportedAbi.ARM64_V8A,
+        348023570 to SupportedAbi.ARMEABI_V7A,
+        348023591 to SupportedAbi.ARMEABI_V7A,
         348023594 to SupportedAbi.ARM64_V8A,
         348023597 to SupportedAbi.ARM64_V8A,
+        348023603 to SupportedAbi.ARMEABI_V7A,
+        348109934 to SupportedAbi.ARMEABI_V7A,
     )
 
     /**

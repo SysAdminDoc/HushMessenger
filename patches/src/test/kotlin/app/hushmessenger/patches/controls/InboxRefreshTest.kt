@@ -23,10 +23,11 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 /**
- * Every 590 build names the supplier's static subscribe call A0C, and like 589's it carries the Function0 its observer
- * runs once rows arrive (588: A0B with no Function0, 587: A0A).
+ * Every 590 build names the supplier's static subscribe call A0C (A0D on armv7), and like 589's it carries the
+ * Function0 its observer runs once rows arrive (588: A0B with no Function0, 587: A0A).
  */
 private val STOCK_590_INBOX_ROUTE = InboxRefreshRoute("$INBOX_SUPPLIER->A0C(${INBOX_SUPPLIER}Lkotlin/jvm/functions/Function0;Z)V", "$INBOX_SUPPLIER->A00:I")
+private val STOCK_590_INBOX_ROUTE_V7 = InboxRefreshRoute("$INBOX_SUPPLIER->A0D(${INBOX_SUPPLIER}Lkotlin/jvm/functions/Function0;Z)V", "$INBOX_SUPPLIER->A00:I")
 
 class InboxRefreshTest {
     @AfterTest fun reset() {
@@ -190,7 +191,8 @@ class InboxRefreshTest {
             val discovered = mirroredControls(listOf(byType.getValue(INBOX_SUPPLIER)))
             validateControls(discovered, setOf(INBOX_REFRESH_HOOK))
             val native = discovered.getValue(INBOX_REFRESH_HOOK).single()
-            assertEquals(STOCK_590_INBOX_ROUTE, resolveInboxRefresh(native) { byType[it] }, code)
+            assertEquals(if (activeProfile === BASE_PROFILE) STOCK_590_INBOX_ROUTE else STOCK_590_INBOX_ROUTE_V7,
+                resolveInboxRefresh(native) { byType[it] }, code)
             val items = MutableMethod(native)
             val before = items.implementation!!.instructions.toList()
             val tries = items.implementation!!.tryBlocks.map { it.startCodeAddress to it.codeUnitCount }

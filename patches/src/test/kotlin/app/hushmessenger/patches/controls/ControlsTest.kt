@@ -528,6 +528,21 @@ class ControlsTest {
         assertEquals(Opcode.RETURN_VOID, code[13].opcode)
     }
 
+    @Test fun peopleTabFlowGetsEmptySuggestionsThroughItsFlowOnArmv7() {
+        // 590's armv7 builds set the pair on the flow through its interface, with the flow as the receiver.
+        val publish = peopleTabMethod(interfaceSet = true)
+        val original = publish.implementation!!.instructions.toList()
+        publish.injectPeopleTab()
+        val code = publish.implementation!!.instructions.toList()
+        fun ref(index: Int) = (code[index] as ReferenceInstruction).reference.toString()
+        fun args(index: Int) = (code[index] as FiveRegisterInstruction).let { listOf(it.registerCount, it.registerC, it.registerD) }
+        assertEquals("LX/QIc;->A0C:LX/Du1;", ref(5))
+        assertEquals("LX/Du1;->GTr(Ljava/lang/Object;)V", ref(12))
+        assertEquals(Opcode.INVOKE_INTERFACE, code[12].opcode)
+        assertEquals(listOf(2, 1, 0), args(12))
+        assertEquals(original, code.drop(14))
+    }
+
     @Test fun searchSuggestionsSourceReturnsNoSectionsOnlyWhileTheSwitchIsOn() {
         val source = peopleSearchMethod()
         val original = source.implementation!!.instructions.toList()

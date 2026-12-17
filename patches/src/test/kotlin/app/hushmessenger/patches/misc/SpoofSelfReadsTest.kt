@@ -1,6 +1,7 @@
 package app.hushmessenger.patches.misc
 
 import app.hushmessenger.patches.MessengerTarget
+import app.hushmessenger.patches.controls.controlProfileFor
 import app.hushmessenger.patches.controls.fixtureMethod
 import app.hushmessenger.patches.controls.hookId
 import app.morphe.patcher.patch.PatchException
@@ -221,9 +222,10 @@ class SpoofSelfReadsTest {
         // Every build's miscount is listed at once, with its readers, so one run shows what moved.
         val miscounts = mutableListOf<String>()
         for (apk in apks) {
+            val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
             val methods = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes.flatMap { it.methods } }
-            val expected = SELF_VERSION_READS
+            val expected = selfVersionReadsExpected(controlProfileFor(code))
             val reads = findSelfVersionReads(methods)
             if (reads.values.sum() != expected) {
                 miscounts += "${apk.fileName} ${reads.values.sum()} not $expected: ${reads.entries.map { "${it.key.hookId()} x${it.value}" }.sorted()}"

@@ -79,6 +79,19 @@ private val NATIVE_RECIPES = mapOf<ControlProfile, Map<String, Any>>(
         "load" to "LX/FQs;->A01(${PINNED_LOAD_OPTIONS}Ljava/lang/String;IJZZ)$MAILBOX_FUTURE", "listen" to "LX/3B2;->GQ4($MAILBOX_CALLBACK)V",
         "rows" to "LX/U7i;->A00:LX/6kr;", "row" to "LX/8Me;", "childManager" to "$ANDROIDX_FRAGMENT->getChildFragmentManager()LX/0Wk;",
         "setResult" to "LX/0Wk;->A1T(Ljava/lang/String;Landroid/os/Bundle;)V"),
+    // 590's armv7 builds (501 and 570 dex dumps): the same recipe in both, locatorId 180328 through LX/1H8's wrapper.
+    PROFILE_348023501 to mapOf("chat" to "LX/1sp;", "encrypted" to "$THREAD_KEY_TYPE->A1C()Z", "keyId" to KEY_ID, "keyLong" to KEY_LONG,
+        "locator" to "LX/1H8;->A01(LX/MgQ;I)LX/1C4;", "locatorId" to 180328, "unwrap" to "LX/8Ug;->A0n(LX/1C4;)Ljava/lang/Object;",
+        "loader" to "LX/UD1;", "options" to "LX/TVz;->A0R()$PINNED_LOAD_OPTIONS",
+        "load" to "LX/UD1;->A01(${PINNED_LOAD_OPTIONS}Ljava/lang/String;IJZZ)$MAILBOX_FUTURE", "listen" to "LX/3BV;->GQH($MAILBOX_CALLBACK)V",
+        "rows" to "LX/UZS;->A00:LX/6kO;", "row" to "LX/8MK;", "childManager" to "$ANDROIDX_FRAGMENT->getChildFragmentManager()LX/0X0;",
+        "setResult" to "LX/0X0;->A1T(Ljava/lang/String;Landroid/os/Bundle;)V"),
+    PROFILE_348023570 to mapOf("chat" to "LX/1sp;", "encrypted" to "$THREAD_KEY_TYPE->A1C()Z", "keyId" to KEY_ID, "keyLong" to KEY_LONG,
+        "locator" to "LX/1H8;->A01(LX/MgQ;I)LX/1C4;", "locatorId" to 180328, "unwrap" to "LX/8Ug;->A0n(LX/1C4;)Ljava/lang/Object;",
+        "loader" to "LX/UD1;", "options" to "LX/TVz;->A0R()$PINNED_LOAD_OPTIONS",
+        "load" to "LX/UD1;->A01(${PINNED_LOAD_OPTIONS}Ljava/lang/String;IJZZ)$MAILBOX_FUTURE", "listen" to "LX/3BV;->GQH($MAILBOX_CALLBACK)V",
+        "rows" to "LX/UZS;->A00:LX/6kO;", "row" to "LX/8MK;", "childManager" to "$ANDROIDX_FRAGMENT->getChildFragmentManager()LX/0X0;",
+        "setResult" to "LX/0X0;->A1T(Ljava/lang/String;Landroid/os/Bundle;)V"),
 )
 private const val OPTIONS ="new-instance v6, $PINNED_LOAD_OPTIONS\n    invoke-direct {v6}, $PINNED_LOAD_OPTIONS-><init>()V"
 

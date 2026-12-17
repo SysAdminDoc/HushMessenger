@@ -3,6 +3,7 @@ package app.hushmessenger.patches
 import app.hushmessenger.patches.coexist.expectedDexSitesFor
 import app.hushmessenger.patches.controls.BASE_PROFILE
 import app.hushmessenger.patches.controls.ControlProfile
+import app.hushmessenger.patches.controls.PROFILE_348023501
 import app.hushmessenger.patches.controls.PROFILE_348023504
 import app.hushmessenger.patches.controls.controlProfileFor
 import com.android.tools.smali.dexlib2.Opcode
@@ -90,6 +91,11 @@ class CompatProfileTest {
 
     @Test fun record348023504GeneratesItsProfileAndSitesExactlyAsInTheSource(@TempDir dir: Path) =
         assertRecordGeneratesTheSource(348023504, PROFILE_348023504, dir)
+
+    // 348023570's profile is its own, but its permission loads are the armv7 family's, so only its base gets this test;
+    // everyRecordedBuildMatchesTheKotlinTables checks its record line by line like the others.
+    @Test fun record348023501GeneratesItsProfileAndSitesExactlyAsInTheSource(@TempDir dir: Path) =
+        assertRecordGeneratesTheSource(348023501, PROFILE_348023501, dir)
 
     private fun assertRecordGeneratesTheSource(code: Int, profile: ControlProfile, dir: Path) {
         assertSame(profile, controlProfileFor("$code"))

@@ -53,6 +53,8 @@ private fun Instruction.field() = (this as? ReferenceInstruction)?.reference as?
  *     cmp-long vR, vSize, vLimit     <- returned
  *     if-gez vR, :reencode
  *
+ * 590's armv7 builds read the size into a low register and move its pair into the compare's size register.
+ *
  * 586, like 583, derives the margin from the target bitrate instead of using a fixed 5 MB:
  *
  *     const-wide/16 vT, 8000
@@ -90,7 +92,9 @@ internal fun Method.videoPassthroughSite(): Int {
     val mul = twoReg(if (constant) c - 5 else c - 7, Opcode.MUL_LONG_2ADDR)
     val duration = twoReg(if (constant) c - 6 else c - 8, Opcode.IGET_WIDE)
     val widen = twoReg(if (constant) c - 7 else c - 9, Opcode.INT_TO_LONG)
-    val bytes = twoReg(if (constant) c - 9 else c - 11, Opcode.IGET_WIDE)
+    // 590's armv7 builds read the size into a low register and move its pair into the compare's size register.
+    val movedBytes = !constant && code[c - 11].opcode == Opcode.MOVE_WIDE
+    val bytes = twoReg(if (constant) c - 9 else if (movedBytes) c - 12 else c - 11, Opcode.IGET_WIDE)
     val temp = (code[if (constant) c - 2 else c - 6] as OneRegisterInstruction).registerA
     if (constant) {
         if ((code[c - 2] as OneRegisterInstruction).registerA != temp) videoTranscodeChanged("margin register")
@@ -104,9 +108,15 @@ internal fun Method.videoPassthroughSite(): Int {
         mul.registerA != limit || mul.registerB != duration.registerA || widen.registerA != limit || widen.registerB != limit) {
         videoTranscodeChanged("limit arithmetic")
     }
-    val bytesField = code[if (constant) c - 9 else c - 11].field() ?: videoTranscodeChanged("size field")
+    val bytesField = code[if (constant) c - 9 else if (movedBytes) c - 12 else c - 11].field() ?: videoTranscodeChanged("size field")
     val durationField = code[if (constant) c - 6 else c - 8].field() ?: videoTranscodeChanged("duration field")
-    if (bytes.registerA != size || bytesField.type != "J" || durationField.type != "J" ||
+    if (movedBytes) {
+        val move = code[c - 11] as TwoRegisterInstruction
+        if (move.registerA != size || move.registerB != bytes.registerA) videoTranscodeChanged("size copy")
+    } else if (bytes.registerA != size) {
+        videoTranscodeChanged("metadata reads")
+    }
+    if (bytesField.type != "J" || durationField.type != "J" ||
         bytesField.definingClass != durationField.definingClass || bytesField.name == durationField.name ||
         bytes.registerB != duration.registerB) videoTranscodeChanged("metadata reads")
     // Nothing between the size read and the compare may write the size pair.

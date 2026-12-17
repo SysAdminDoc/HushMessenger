@@ -32,14 +32,14 @@ def elf(alignment=16384, machine=183, address=0):
     return bytes(data)
 
 
-def elf32(alignment=4096):
+def elf32(alignment=4096, machine=40, address=0):
     # A 32-bit ARM shared object: 52-byte header, one 32-byte PT_LOAD entry right after it.
     data = bytearray(116)
     data[:7] = b"\x7fELF\x01\x01\x01"
-    struct.pack_into("<HHI", data, 16, 3, 40, 1)
+    struct.pack_into("<HHI", data, 16, 3, machine, 1)
     struct.pack_into("<I", data, 28, 52)
     struct.pack_into("<HHH", data, 40, 52, 32, 1)
-    struct.pack_into("<IIIIIIII", data, 52, 1, 0, 0, 0, len(data), len(data), 5, alignment)
+    struct.pack_into("<IIIIIIII", data, 52, 1, 0, address, 0, len(data), len(data), 5, alignment)
     return bytes(data)
 
 
@@ -87,6 +87,66 @@ class NativeChecks(unittest.TestCase):
                 archive.writestr(LIBRARY_V7A, elf32())
             with self.assertRaisesRegex(ValueError, "one ABI"):
                 checker.native_libraries(path, 4096, True)
+
+    def test_armeabi_v7a_libraries_are_validated_as_elf32(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "native.apk"
+            apk_file(path, elf32(), name=LIBRARY_V7A)
+            libraries, alignment, compressed, abi = checker.native_libraries(
+                path, 4096, True
+            )
+            self.assertEqual(
+                libraries, {LIBRARY_V7A: hashlib.sha256(elf32()).hexdigest()}
+            )
+            self.assertEqual((alignment, compressed, abi), (4096, 1, "armeabi-v7a"))
+            for data, page_size in (
+                (elf32(machine=183), 4096),
+                (elf(), 4096),
+                (elf32(), 16384),
+                (elf32(address=4096), 16384),
+            ):
+                with (
+                    self.subTest(data=bytes(data[:16]), page_size=page_size),
+                    self.assertRaises(ValueError),
+                ):
+                    apk_file(path, data, name=LIBRARY_V7A)
+                    checker.native_libraries(path, page_size, True)
+            apk_file(path, elf32(), name=LIBRARY)
+            with self.assertRaisesRegex(ValueError, "not a valid"):
+                checker.native_libraries(path, 4096, True)
+
+    def test_armeabi_v7a_candidate_needs_a_device_that_runs_it(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "native.apk"
+            apk_file(path, elf32(alignment=4096), name=LIBRARY_V7A)
+            candidate = checker.Apk(
+                "com.facebook.orca",
+                348023591,
+                "590.0.0.61.199",
+                frozenset(),
+                frozenset(),
+            )
+            args = argparse.Namespace(
+                apk=path, stock_apk=None, build_tools=Path("tools")
+            )
+            with (
+                patch.object(
+                    checker, "run", side_effect=["arm64-v8a", "4096", MANIFEST]
+                ),
+                self.assertRaisesRegex(ValueError, "cannot run this armeabi-v7a APK"),
+            ):
+                checker.check_native(args, candidate, 28, ["adb"])
+            output = io.StringIO()
+            with (
+                patch.object(
+                    checker,
+                    "run",
+                    side_effect=["armeabi-v7a,armeabi", "4096", MANIFEST],
+                ),
+                redirect_stdout(output),
+            ):
+                checker.check_native(args, candidate, 28, ["adb"])
+            self.assertIn("Native APK ABI: armeabi-v7a", output.getvalue())
 
     def test_direct_mapping_requires_uncompressed_aligned_zip_data(self):
         with tempfile.TemporaryDirectory() as root:

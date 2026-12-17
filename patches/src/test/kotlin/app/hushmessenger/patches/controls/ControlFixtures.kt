@@ -273,6 +273,8 @@ internal fun peopleTabMethod(
     pair: String = "LX/030;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/030;",
     setRegister: String = "v1",
     flags: Int = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
+    // 590's armv7 builds call the pair onto the flow through its interface instead of a static (flow, pair) helper.
+    interfaceSet: Boolean = false,
 ) = fixtureMethod(PEOPLE_TAB_HOOK, """
     iget-object v1, v3, $state
     iget-object v2, v3, $list
@@ -281,10 +283,10 @@ internal fun peopleTabMethod(
     move-result-object v0
     invoke-static {v2}, LX/ZGV;->A10(Ljava/lang/Object;)V
     invoke-static {v0}, LX/ZGV;->A11(Ljava/lang/Object;)V
-    iget-object v1, v1, LX/QIc;->A0C:LX/Bwq;
+    ${if (interfaceSet) "iget-object v1, v1, LX/QIc;->A0C:LX/Du1;" else "iget-object v1, v1, LX/QIc;->A0C:LX/Bwq;"}
     invoke-static {v2, v0}, $pair
     move-result-object v0
-    invoke-static {$setRegister, v0}, LX/BiH;->A1X(Ljava/lang/Object;Ljava/lang/Object;)V
+    ${if (interfaceSet) "invoke-interface {$setRegister, v0}, LX/Du1;->GTr(Ljava/lang/Object;)V" else "invoke-static {$setRegister, v0}, LX/BiH;->A1X(Ljava/lang/Object;Ljava/lang/Object;)V"}
     return-void
 """.trimIndent(), registers = 4, flags = flags)
 

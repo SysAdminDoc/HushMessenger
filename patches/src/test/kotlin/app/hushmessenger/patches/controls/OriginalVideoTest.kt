@@ -129,6 +129,24 @@ class OriginalVideoTest {
         assertPassthroughHook(before, target, method.code(), site, "configured margin at $site", Opcode.IF_LTZ)
     }
 
+    @Test fun theArmv7MovedSizeAsksTheSwitchAndKeepsEveryStockInstruction() {
+        // 590's armv7 builds read the size into v2 and move its pair into the compare's size register v13.
+        val body = CONFIGURED_MARGIN_BODY.replace(
+            "iget-wide v13, v0, LX/YCo;->A09:J",
+            "iget-wide v2, v0, LX/YCo;->A09:J\n    move-wide v13, v2",
+        )
+        assertTrue(body != CONFIGURED_MARGIN_BODY, "the moved-size body actually differs")
+        val site = 14
+        val found = mirroredControls(listOf(fixtureClass(MEDIA_TRANSCODER,
+            listOf(fixtureMethod(VIDEO_TRANSCODE, body, registers = 24)))))
+        validateControls(found, setOf(ORIGINAL_VIDEO))
+        val method = found.getValue(ORIGINAL_VIDEO).single() as MutableMethod
+        val before = method.code()
+        val target = before.branchTarget(site + 1)
+        injectControl(ORIGINAL_VIDEO, mapOf(ORIGINAL_VIDEO to listOf(method)))
+        assertPassthroughHook(before, target, method.code(), site, "moved size at $site", Opcode.IF_LTZ)
+    }
+
     @Test fun everySupportedBuildHooksItsOneVideoSizeCheck() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")

@@ -25,12 +25,17 @@ internal const val GENERATE_AI_LABEL = 0x7f14054c
 internal const val GENERATE_MENU_LABEL = 0x7f141cad
 /** "Generate" in 590's 348023504 string pack, three resources past the other builds' (589's armv7 pack was two past). */
 internal const val GENERATE_MENU_LABEL_504 = 0x7f141cb0
+/** "Generate" in 590's armv7 string packs, two resources past the arm64 builds' (589's armv7 pack was likewise two past). */
+internal const val GENERATE_MENU_LABEL_V7 = 0x7f141caf
+/** "Generate" in 348023501's armv7 string pack, three resources past the other armv7 builds', as 348023504's is on arm64. */
+internal const val GENERATE_MENU_LABEL_V7_501 = 0x7f141cb2
 /**
- * The viewer's onCreateDialog override, A1Z in 590 (589 named it A1O, 588 A1N on arm64 and A1L on armv7, 587 A1L,
- * 586 A1K). Older releases used other names for this body, so the name is what keeps their viewers out.
+ * The viewer's onCreateDialog override, A1Z in 590's arm64 builds and A1U in its armv7 ones (348023570's armv7
+ * build names it A1T; 589 named it A1O, 588 A1N on arm64 and A1L on armv7, 587 A1L, 586 A1K). Older releases
+ * used other names for this body, so the name is what keeps their viewers out.
  */
 internal const val EPHEMERAL_DIALOG = "A1Z"
-internal val EPHEMERAL_DIALOGS = setOf(EPHEMERAL_DIALOG)
+internal val EPHEMERAL_DIALOGS = setOf(EPHEMERAL_DIALOG, "A1U", "A1T")
 /** The Quicksnap viewer's onCreateView frame in 590 and 589 (588's arm64 builds had 39, its armv7 ones 40). */
 internal const val QUICKSNAP_REGISTERS = 40
 internal val QUICKSNAP_FRAMES = setOf(QUICKSNAP_REGISTERS)
@@ -262,8 +267,13 @@ internal val aiCellShapes = listOf(
     AiCellShape(GENERATE_AI_LABEL, AI_CELL_SOURCES, AI_CELL_SIZE, GENERATE_MENU_LABEL, AI_MENU_SOURCES),
     // 590's 348023504: its own Generate label, the same render.
     AiCellShape(GENERATE_AI_LABEL, AI_CELL_SOURCES, AI_CELL_SIZE, GENERATE_MENU_LABEL_504, AI_MENU_SOURCES),
+    // 590's armv7 builds: the Generate label two resources on, and a render one instruction longer.
+    AiCellShape(GENERATE_AI_LABEL, AI_CELL_SOURCES, AI_CELL_SIZE_V7, GENERATE_MENU_LABEL_V7, AI_MENU_SOURCES),
+    // 348023501: its own Generate label three resources past the other armv7 builds', the same render.
+    AiCellShape(GENERATE_AI_LABEL, AI_CELL_SOURCES, AI_CELL_SIZE_V7, GENERATE_MENU_LABEL_V7_501, AI_MENU_SOURCES),
 )
 /** 590's cell render: 124 instructions in 33 registers (589's had 107 in 24). */
+internal const val AI_CELL_SIZE_V7 = 125
 internal const val AI_CELL_SIZE = 124
 internal const val AI_CELL_REGISTERS = 33
 /**
