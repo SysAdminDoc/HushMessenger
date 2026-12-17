@@ -4,8 +4,10 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -66,6 +68,7 @@ class ControlDiscoveryTest {
                         return v0
                     """.trimIndent()
                     "ai_fab" -> "const-string v0, \"AiFabComponent\"\nconst/4 v0, 0x0\nreturn-object v0"
+                    "muse_fab" -> "const/4 v0, 0x0\nreturn-object v0"
                     "subtabs", "typing" -> "return-void"
                     "allow_screenshot" -> if (id.contains("(Landroid/view/Window;)")) SECURE_WINDOW_BODY else "return-void"
                     "keep_unsent" -> "const-string v0, \"com.facebook.stella.ipc.messenger.ACTION_REVOKE_MESSAGE\"\nreturn-void"
@@ -126,7 +129,9 @@ class ControlDiscoveryTest {
                 else -> emptyList()
             }
             fixtureClass(type, grouped + extra, originals[type],
-                if (type == "LX/8xp;") listOf(SCREEN_CAPTURE_CALLBACK) else emptyList())
+                if (type == "LX/8xp;") listOf(SCREEN_CAPTURE_CALLBACK) else emptyList(),
+                extraFields = if (type == "LX/NnR;") listOf(ImmutableField(type, "A02",
+                    "Lcom/facebook/messaging/hatchkit/MuseInboxFabPreload;", AccessFlags.PUBLIC.value, null, null, null)) else emptyList())
         } + listOf(fixtureClass(IMMUTABLE_LIST, listOf(
             fixtureMethod("$IMMUTABLE_LIST->copyOf(Ljava/util/Collection;)$IMMUTABLE_LIST",
                 "const/4 v0, 0x0\nreturn-object v0", flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value),
@@ -391,6 +396,24 @@ class ControlDiscoveryTest {
         injectControl("meta_ai", mapOf(AI_MUSE_TAB to listOf(gate)))
         val first = gate.implementation!!.instructions.first() as ReferenceInstruction
         assertEquals("$SETTINGS->hideMetaAiTab()Z", first.reference.toString())
+    }
+
+    // Messenger 590 adds a separate Muse inbox FAB (LX/NnR), identified by its MuseInboxFabPreload field. Hide Meta AI
+    // returns null from its render, the way it does for the older Meta AI FAB.
+    @Test fun hideMetaAiTakesTheMuseInboxFabToo() {
+        val fixture = completeFixture()
+        val found = mirroredControls(fixture)
+        assertEquals(listOf("LX/NnR;->render(LX/2SX;)LX/1HR;"), found.getValue("muse_fab").map { it.hookId() })
+        validateControls(found, setOf("muse_fab"))
+        assertTrue("muse_fab" in controlHooks.getValue("meta_ai"))
+        val method = fixtureMethod("LX/NnR;->render(LX/2SX;)LX/1HR;", "const/4 v0, 0x0\nreturn-object v0")
+        injectControl("meta_ai", mapOf("muse_fab" to listOf(method)))
+        val instructions = method.implementation!!.instructions.toList()
+        assertEquals("$SETTINGS->hideMetaAi()Z", (instructions[0] as ReferenceInstruction).reference.toString())
+        assertTrue(instructions.any { it.opcode == Opcode.RETURN_OBJECT })
+        // The preload field is what sets the Muse component apart from any other render method of the same shape.
+        val withoutField = fixture.map { if (it.type == "LX/NnR;") fixtureClass("LX/NnR;", it.methods.toList()) else it }
+        assertTrue(mirroredControls(withoutField).getValue("muse_fab").isEmpty())
     }
 
     // Messenger's Menu tab gives Meta's subscriptions (Facebook Plus, Meta Verified, Meta One) a section of their own next to

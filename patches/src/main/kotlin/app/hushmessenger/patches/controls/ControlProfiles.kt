@@ -280,6 +280,7 @@ internal val PROFILE_348023504 = ControlProfile(
             "LX/11Z;->A0M(Ljava/lang/String;)V",
             "LX/11Z;->A0Q(LX/142;LX/13b;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;[BIJ)LX/0pX;",
         ),
+        "muse_fab" to setOf("LX/NnR;->render(LX/2SX;)LX/1HR;"),
         "nearby_scans" to setOf(
             "LX/1lb;->A03(Z)Ljava/util/ArrayList;",
             "Lcom/facebook/location/foreground/ForegroundLocationFrameworkController;->A08(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/location/foreground/ForegroundLocationFrameworkController;J)V",

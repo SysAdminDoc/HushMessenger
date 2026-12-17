@@ -247,6 +247,7 @@ hook moments LX/WCP;->A05()Z
 hook moments LX/YI2;->A05()Z
 hook mqtt_telemetry LX/11Z;->A0M(Ljava/lang/String;)V
 hook mqtt_telemetry LX/11Z;->A0Q(LX/142;LX/13b;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;[BIJ)LX/0pX;
+hook muse_fab LX/NnR;->render(LX/2SX;)LX/1HR;
 hook nearby_scans LX/1lb;->A03(Z)Ljava/util/ArrayList;
 hook nearby_scans Lcom/facebook/location/foreground/ForegroundLocationFrameworkController;->A08(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/location/foreground/ForegroundLocationFrameworkController;J)V
 hook open_chat_sound LX/9Jr;->A03(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;ZZ)Z

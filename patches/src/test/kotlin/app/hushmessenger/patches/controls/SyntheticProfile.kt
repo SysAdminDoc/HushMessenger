@@ -27,6 +27,7 @@ internal val syntheticHooks: Map<String, Set<String>> = mapOf(
     FACEBOOK_PROFILE_HEADER to setOf(SYNTHETIC_PROFILE_HEADER),
     "ai_menu" to setOf("LX/HFe;->A00()Z", "LX/HFe;->A01()Z", "LX/Jiu;->A00()Z", "LX/Jiu;->A01()Z"),
     "ai_fab" to setOf("LX/6k8;->render(LX/2MZ;)LX/1GG;"),
+    "muse_fab" to setOf("LX/NnR;->render(LX/2SX;)LX/1HR;"),
     "ai_sticker_cell" to setOf("LX/GTb;->render(LX/2ND;)LX/1J7;"),
     "ai_sticker_grid" to setOf("LX/CZ2;->render(LX/2ED;)LX/1IG;"),
     "subtabs" to setOf("LX/2UL;->run()V"),
