@@ -1145,7 +1145,7 @@ final class Menus {
         return selection.size() == 1 ? selection : List.of();
     }
 
-    static final long PINNED_CHAT_LIMIT_CONFIG = 0x82058200020f2bL;
+    static final long PINNED_CHAT_LIMIT_CONFIG = 0x82057b00020f23L;
 
     /**
      * pinned_chats: every method that reads the pinned chat limit's config id, which 586 reads in place. Each one

@@ -100,7 +100,7 @@ private const val FOLDER_MAP_LOOKUP = "LX/001;->A0W(Ljava/util/Map;I)Ljava/lang/
  * 590's way to the folder while the server switch (MobileConfig 0x20810a2c016a444e) is on: the chat's system folder id,
  * through the folder enum's own map, whose answer falls into the compares.
  */
-private const val FOLDER_BY_ID = "iget-object v3, p0, $THREAD_LEVEL_RESULT->A04:Ljava/lang/Object;\nconst-wide v0, 0x20810a2c016a444eL\n" +
+private const val FOLDER_BY_ID = "iget-object v3, p0, $THREAD_LEVEL_RESULT->A04:Ljava/lang/Object;\nconst-wide v0, 0x20810a17016a4482L\n" +
     "invoke-static {v3, v0, v1}, Lcom/facebook/mobileconfig/factory/MobileConfigUnsafeContext;->A09(Ljava/lang/Object;J)Z\n" +
     "move-result v0\nif-eqz v0, :read\niget-wide v0, p0, $THREAD_LEVEL_RESULT->A03:J\nlong-to-int v3, v0\n" +
     "sget-object v0, $FOLDER->A03:Ljava/util/Map;\ninvoke-static {v0, v3}, $FOLDER_MAP_LOOKUP\nmove-result-object v5\n"

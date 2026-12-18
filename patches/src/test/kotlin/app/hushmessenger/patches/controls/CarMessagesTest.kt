@@ -81,7 +81,7 @@ private const val FLAG_HELPER = "LX/18A;->A1Z(Ljava/lang/Object;J)Z"
  */
 private val GATE_BODY = """
     iget-object v1, p0, $CAR_GATE_OWNER->A00:Ljava/lang/Object;
-    const-wide v2, 0x00810269000117ffL
+    const-wide v2, 0x0081026700011820L
     invoke-static {v1, v2, v3}, $FLAG_HELPER
     move-result v1
     if-eqz v1, :no_car
@@ -95,7 +95,7 @@ private val GATE_BODY = """
 /** 586 cast the config and asked it directly instead of going through the static helper. */
 private val CAST_GATE_BODY = """
     iget-object v1, p0, $CAR_GATE_OWNER->A00:Ljava/lang/Object;
-    const-wide v2, 0x00810269000117ffL
+    const-wide v2, 0x0081026700011820L
     check-cast v1, $CONFIG
     invoke-interface {v1, v2, v3}, $CONFIG->B1R(J)Z
     move-result v1
@@ -211,7 +211,7 @@ class CarMessagesTest {
 
     @Test fun lookalikeFlagChecksAreNotTheGate() {
         val cases = mapOf(
-            "another flag" to GATE_BODY.replace("0x00810269000117ffL", "0x0081027700011859L"),
+            "another flag" to GATE_BODY.replace("0x0081026700011820L", "0x0081027700011859L"),
             "the id in other registers" to GATE_BODY.replace("invoke-static {v1, v2, v3}", "invoke-static {v1, v3, v4}"),
             "a helper of another signature" to GATE_BODY.replace(FLAG_HELPER, "LX/18A;->A1Z(LX/Other;J)Z"),
             "an instance helper" to GATE_BODY.replace("invoke-static {v1, v2, v3}", "invoke-virtual {v1, v2, v3}"),
@@ -255,7 +255,7 @@ class CarMessagesTest {
 
     @Test fun anUnusableGateRefusesTheSwitchBeforeAnyEdit() {
         val cases = mapOf(
-            "another flag" to gate(GATE_BODY.replace("0x00810269000117ffL", "0x0081027700011859L")),
+            "another flag" to gate(GATE_BODY.replace("0x0081026700011820L", "0x0081027700011859L")),
             "the extender" to extend(),
         )
         for ((case, bad) in cases) {

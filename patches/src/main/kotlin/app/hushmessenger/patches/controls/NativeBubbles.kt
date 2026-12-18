@@ -27,8 +27,8 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 internal const val BUBBLE_SESSION = "Lcom/facebook/auth/usersession/FbUserSession;"
-/** The specifier of the bubble rollout read as 590 numbers it (589 read 36311955622989941, 588 36311959917957240). Each release renumbers it, and no other is accepted. */
-internal const val BUBBLE_ROLLOUT = 36311955622989878L
+/** The specifier of the bubble rollout read as 591 numbers it (590 read 36311955622989878). Each release renumbers it, and no other is accepted. */
+internal const val BUBBLE_ROLLOUT = 36311951328022613L
 internal const val BUBBLE_ACTIVITY = "com.facebook.messaging.msys.thread.bubbles.activity.StaxThreadViewBubblesActivity"
 internal const val NATIVE_BUBBLE_ROUTES = "$HOST_SCREENS->nativeBubbleRoutes()Z"
 internal const val NATIVE_BUBBLE_METADATA = "hush.native_bubble_routes"

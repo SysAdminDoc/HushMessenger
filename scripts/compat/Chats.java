@@ -577,9 +577,9 @@ final class Chats {
     }
 
     static final String CHAT_PREVIEW_FRAGMENT = "Lcom/facebook/messaging/threadlist/threaditemmenu/preview/InboxThreadPreviewDialogFragment;";
-    static final long CHAT_PREVIEW_FLAG = 0x101053100004676L;
-    static final long CHAT_PREVIEW_ENCRYPTED_FLAG = 0x101055c000049b1L;
-    static final Set<Long> CHAT_PREVIEW_COLD_FLAGS = Set.of(0x2101053100044679L, 0x210105310008467cL);
+    static final long CHAT_PREVIEW_FLAG = 0x101052d000046f9L;
+    static final long CHAT_PREVIEW_ENCRYPTED_FLAG = 0x101055800004a84L;
+    static final Set<Long> CHAT_PREVIEW_COLD_FLAGS = Set.of(0x2101052d000446fcL, 0x2101052d000846ffL);
 
     static boolean buildsChatPreview(Method method) {
         for (var i : instructions(method))
@@ -757,8 +757,8 @@ final class Chats {
         return encrypted > 0 ? found : List.of();
     }
 
-    static final long CHAT_BAR_MENU_FLAG = 0x10104d4000742b1L;
-    static final long CHAT_BAR_GALLERY_FLAG = 0x10104d4000f42b2L;
+    static final long CHAT_BAR_MENU_FLAG = 0x10104d00007431eL;
+    static final long CHAT_BAR_GALLERY_FLAG = 0x10104d0000f431fL;
     static final long CHAT_BAR_VOICE_FLAG = 0x10104d4001442b5L;
     static final Set<Long> CHAT_BAR_MENU_FLAGS = Set.of(CHAT_BAR_MENU_FLAG, CHAT_BAR_GALLERY_FLAG, CHAT_BAR_VOICE_FLAG);
     static final Set<String> CHAT_BAR_MENU_NOTICES = Set.of("upload_video_interstitial", "upload_audio_interstitial");
@@ -838,7 +838,7 @@ final class Chats {
         return List.of();
     }
 
-    static final long INBOX_TYPING_FLAG = 0x010100ea0000137fL;
+    static final long INBOX_TYPING_FLAG = 0x010100ea00001383L;
     static final String INBOX_TYPING_CONFIG = "Lcom/facebook/mobileconfig/factory/MobileConfigUnsafeContext;";
 
     /** Where one method loads the inbox-typing flag. */
@@ -989,7 +989,7 @@ final class Chats {
     }
 
     static final String FB_FRAGMENT_ACTIVITY = "Lcom/facebook/base/activity/FbFragmentActivity;";
-    static final long LANDSCAPE_FLAG = 0x8105d400002b85L;
+    static final long LANDSCAPE_FLAG = 0x8105cd00002ba1L;
     static final String MEDIA_ORIENTATION_OPTION = "allowOrientationChanges";
 
     /**

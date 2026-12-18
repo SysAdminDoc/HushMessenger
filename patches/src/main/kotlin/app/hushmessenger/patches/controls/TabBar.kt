@@ -36,14 +36,14 @@ private const val TAB_BAR_FLAGS = "Lcom/facebook/mobileconfig/factory/MobileConf
 /** The flag the builder reads before it sets up the floating pill, as 589 numbers it (588 read 0x010105590001470e). */
 internal const val FLOATING_TAB_BAR_FLAG = 0x0101055400014977L
 
-/** The flag the Chats page reads for its scroll-away answer, as 589 numbers it (588 read 0x01010390000333f8). */
-internal const val CHATS_SCROLL_AWAY_FLAG = 0x0101038a0003344cL
+/** The flag the Chats page reads for its scroll-away answer, as 591 numbers it (590 read 0x101038a0003344c). */
+internal const val CHATS_SCROLL_AWAY_FLAG = 0x0101038800033443L
 
 /**
- * The flag the Chats page reads when the bar's frame asks whether a scroll may move the bar at all, as 589 numbers it (588 read 0x01010390000033f7).
+ * The flag the Chats page reads when the bar's frame asks whether a scroll may move the bar at all, as 591 numbers it (590 read 0x101038a0000344b).
  * The scroll-away answer only sets how far the bar can go, so without this one the bar never starts sliding.
  */
-internal const val CHATS_SLIDE_FLAG = 0x0101038a0000344bL
+internal const val CHATS_SLIDE_FLAG = 0x0101038800003442L
 
 private val CHATS_PAGE_FLAGS = setOf(CHATS_SCROLL_AWAY_FLAG, CHATS_SLIDE_FLAG)
 

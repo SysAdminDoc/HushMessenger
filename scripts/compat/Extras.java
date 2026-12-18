@@ -253,7 +253,7 @@ final class Extras {
         return List.of(method);
     }
 
-    static final long CAR_EXTENSION_FLAG = 0x00810269000117ffL;
+    static final long CAR_EXTENSION_FLAG = 0x0081026700011820L;
     static final String CAR_EXTENSION_STEP = "add_android_auto_extension";
 
     /**
@@ -472,7 +472,7 @@ final class Extras {
     }
 
     static final String GAMES_CALL_MODEL = "Lcom/facebook/rsys/call/gen/CallModel;";
-    static final Set<Long> GAMES_FLAGS = Set.of(0x8101ed0001147bL, 0x8101ed000c147cL);
+    static final Set<Long> GAMES_FLAGS = Set.of(0x8101eb0001149cL, 0x8101eb000c149dL);
 
     /**
      * HideCallGames.kt's callGamesGate: an instance method with no parameters answering Z that reads CallModel's

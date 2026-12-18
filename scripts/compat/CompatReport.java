@@ -75,14 +75,14 @@ public class CompatReport {
         + "PeopleTabPYMKHandler$loadMoreSuggestions$$inlined$CoroutineExceptionHandler$1;";
     static final String PEOPLE_JEWEL_KEY = "pymk_jewel_section_hidden";
     static final String STORY_CARD_DATE_KEY = "last_date_creation_card_shown";
-    // The Notifications tab's server flag ID as 589 numbers it (588 read 72344141371096311). Meta renumbers it with each release.
-    static final long PEOPLE_SERVER_FLAG = 72344098421423677L;
-    // The redesigned emoji drawer's server flag as 590 numbers it (589 read 36320262089686814). Meta renumbers it with each release.
-    static final long EMOJI_DRAWER_FLAG = 36320227729948363L;
+    // The Notifications tab's server flag ID as 591 numbers it (590 read 72344098421423677). Meta renumbers it with each release.
+    static final long PEOPLE_SERVER_FLAG = 72344081241554544L;
+    // The redesigned emoji drawer's server flag as 591 numbers it (590 read 36320227729948363). Meta renumbers it with each release.
+    static final long EMOJI_DRAWER_FLAG = 36320167600406259L;
     // The drawer renderer throws this when the redesign can't draw, which ties the flag to the emoji drawer
     static final String EMOJI_DRAWER_ANCHOR = "Cannot render redesigned drawer with search icon ";
-    // The server test that swaps the chat list's search bar for a top bar icon, as 589 numbers it (588 read 0x810ae70000471b). Meta renumbers it with each release.
-    static final long SEARCH_ICON_FLAG = 0x810ace00004773L;
+    // The server test that swaps the chat list's search bar for a top bar icon, as 591 numbers it (590 read 0x810ace00004773). Meta renumbers it with each release.
+    static final long SEARCH_ICON_FLAG = 0x810ab9000047c1L;
     // Only the method that builds the top bar's search icon names this class, which ties the flag to the search bar
     static final String SEARCH_ICON_ANCHOR = "com.facebook.messaging.search.plugins.toolbarbutton.searchbutton.InboxSearchToolbarButtonImplementation";
     // Controls whose hook count follows how Redex inlined one flag read, so it differs between releases and between

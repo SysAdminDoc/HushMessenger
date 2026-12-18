@@ -1122,8 +1122,8 @@ internal fun ClassDef.isCqlRowWrapper(): Boolean =
 internal fun ClassDef.hasMessageIdGetter(): Boolean = messageIdGetterName.isNotEmpty() &&
     methods.any { it.name == messageIdGetterName && it.returnType == "Ljava/lang/String;" && it.parameterTypes == listOf("I") }
 
-/** The Notifications tab's server flag ID as 589 and 590 number it (588 read 72344141371096311). Meta may renumber it with a release. */
-private const val PEOPLE_SERVER_FLAG = 72344098421423677L
+/** The Notifications tab's server flag ID as 591 numbers it (590 read 72344098421423677). Meta may renumber it with a release. */
+private const val PEOPLE_SERVER_FLAG = 72344081241554544L
 
 /**
  * Where the Notifications tab loads its server flag: the method's only constant with that value, at 17, after the

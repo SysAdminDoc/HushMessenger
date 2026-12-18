@@ -37,8 +37,8 @@ internal fun MutableMethod.injectChatBarPlus() {
  * same on every 589 build.
  */
 internal const val CHAT_BAR_PLUS_MENU = "chat_bar_plus_menu"
-internal const val CHAT_BAR_MENU_FLAG = 0x10104d4000742b1L
-internal const val CHAT_BAR_GALLERY_FLAG = 0x10104d4000f42b2L
+internal const val CHAT_BAR_MENU_FLAG = 0x10104d00007431eL
+internal const val CHAT_BAR_GALLERY_FLAG = 0x10104d0000f431fL
 internal const val CHAT_BAR_VOICE_FLAG = 0x10104d4001442b5L
 internal const val CHAT_BAR_PLUS_MENU_CALL = "Lapp/hushmessenger/extension/ChatBarPlus;->menuFlag(I)Z"
 

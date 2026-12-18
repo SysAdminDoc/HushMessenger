@@ -95,7 +95,7 @@ throw v0
 :ready
 invoke-static {}, LX/2wm;->A05()LX/4vN;
 move-result-object v2
-const-wide v0, 0x0101038a0003344cL
+const-wide v0, 0x0101038800033443L
 invoke-static {v2, v0, v1}, LX/17k;->A1X(Ljava/lang/Object;J)Z
 move-result v0
 return v0"""
@@ -147,7 +147,7 @@ goto :frame"""
 /** The Chats page as 587 writes it: the flag read through a cast to the config interface. */
 private const val CHATS_587_BODY = """invoke-static {}, LX/2wm;->A05()LX/4vN;
 move-result-object v2
-const-wide v0, 0x0101038a0003344cL
+const-wide v0, 0x0101038800033443L
 check-cast v2, $CONFIG
 invoke-interface {v2, v0, v1}, $CONFIG->B3T(J)Z
 move-result v0
@@ -167,7 +167,7 @@ iget-boolean v0, v3, $CHATS_PAGE->A01:Z
 if-nez v0, :done
 invoke-static {}, LX/2wm;->A05()LX/4vN;
 move-result-object v2
-const-wide v0, 0x0101038a0000344bL
+const-wide v0, 0x0101038800003442L
 check-cast v2, $CONFIG
 invoke-interface {v2, v0, v1}, $CONFIG->B3T(J)Z
 move-result v2
@@ -527,7 +527,7 @@ class TabBarTest {
         fun body(vararg swaps: Pair<String, String>) = tabBarFixture(page = chatsPage(edited(CHATS_BODY, *swaps)))
         val read = "invoke-static {v2, v0, v1}, LX/17k;->A1X(Ljava/lang/Object;J)Z"
         val cases = mapOf(
-            "another page's flag" to body("0x0101038a0003344cL" to "0x0101039000033353L"),
+            "another page's flag" to body("0x0101038800033443L" to "0x0101039000033353L"),
             "the flag read through an interface" to body(read to "invoke-interface {v2, v0, v1}, $CONFIG->B1S(J)Z"),
             "the flag read with something else" to body(read to "invoke-static {v2, v0, v1}, LX/17k;->A1X(Ljava/lang/String;J)Z"),
             "something between the answer and the return" to body("move-result v0\nreturn v0" to "move-result v0\nconst/4 v0, 0x1\nreturn v0"),
@@ -615,7 +615,7 @@ class TabBarTest {
             Triple("the Chats page as the overlay", TAB_BAR_OVERLAY, chatsPage()),
             Triple("a builder with its overlay check chained", TAB_BAR_OVERLAY, builder(edited(BUILDER_BODY, "if-nez v10, :overlay" to "if-nez v0, :overlay"))),
             Triple("the builder as the Chats page", TAB_BAR_SCROLL_AWAY, builder()),
-            Triple("a page reading another flag", TAB_BAR_SCROLL_AWAY, chatsPage(edited(CHATS_BODY, "0x0101038a0003344cL" to "0x0101039000033353L"))),
+            Triple("a page reading another flag", TAB_BAR_SCROLL_AWAY, chatsPage(edited(CHATS_BODY, "0x0101038800033443L" to "0x0101039000033353L"))),
             Triple("a slide answer with an early yes", TAB_BAR_SCROLL_AWAY, chatsSlide(edited(SLIDE_BODY, "const/4 v2, 0x0" to "const/4 v2, 0x1"))),
             Triple("a frame check with its if-eqz flipped", TAB_BAR_SCROLL_AWAY,
                 slideStart(edited(SLIDE_START_BODY, "move-result v0\nif-eqz v0, :done" to "move-result v0\nif-nez v0, :done"))),

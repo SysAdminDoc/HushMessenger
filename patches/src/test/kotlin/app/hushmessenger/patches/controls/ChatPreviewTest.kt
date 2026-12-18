@@ -32,7 +32,7 @@ private const val GATE = "LX/Cpg;->A00()Z"
 private const val PREVIEW_READ = "invoke-static {v4, v2, v3}, LX/18A;->A1Z(Ljava/lang/Object;J)Z"
 private const val ENCRYPTED_READ = "invoke-static {v0, v4, v2, v3}, LX/18A;->A1X(LX/30w;Ljava/lang/Object;J)Z"
 private const val WARM = "LX/Cpf;->A00()Z"
-private const val COLD_FLAG = 0x210105310008467cL
+private const val COLD_FLAG = 0x2101052d000846ffL
 private const val COLD_READ = "invoke-static {v4, v2, v3}, LX/18A;->A1Y(Ljava/lang/Object;J)Z"
 private const val READY = "LX/Cpd;->A00()Z"
 private const val ADOPT_READ = "invoke-static {v0, v4, v2, v3}, LX/18A;->A1W(LX/30w;Ljava/lang/Object;J)Z"
@@ -351,7 +351,7 @@ class ChatPreviewTest {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        val coldFlags = setOf(0x2101053100044679L, 0x210105310008467cL)
+        val coldFlags = setOf(0x2101052d000446fcL, 0x2101052d000846ffL)
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)

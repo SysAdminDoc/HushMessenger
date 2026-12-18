@@ -57,9 +57,9 @@ final class Looks {
 
     // 589's numbering (588 read 0x010105590001470e, 0x01010390000333f8 and 0x01010390000033f7).
     static final long FLOATING_TAB_BAR_FLAG = 0x0101055400014977L;
-    static final long CHATS_SCROLL_AWAY_FLAG = 0x0101038a0003344cL;
+    static final long CHATS_SCROLL_AWAY_FLAG = 0x0101038800033443L;
     // The Chats page's slide answer, which the bar's frame asks before a scroll may move the bar at all.
-    static final long CHATS_SLIDE_FLAG = 0x0101038a0000344bL;
+    static final long CHATS_SLIDE_FLAG = 0x0101038800003442L;
     static final String FUNCTION0 = "Lkotlin/jvm/functions/Function0;";
     static final List<String> TAB_BAR_BUILDER_PARAMETERS =
         List.of("Landroid/content/Context;", "Lcom/facebook/auth/usersession/FbUserSession;", "Z");

@@ -703,8 +703,8 @@ final class Tabs {
     /** 589's numbering of the @ list row flags. Meta renumbers them with each release. Mirrors AiMentionRows.kt. */
     record AiRowFlags(Set<Long> row, Set<Long> chat, long shared, long encrypted, long imagine, long imagineYourself) {}
     static final AiRowFlags AI_ROW_FLAGS =
-        new AiRowFlags(Set.of(0x8105f2011b2d0eL, 0x8105f201042d08L), Set.of(0x8105f2011b2d0eL, 0x8105f200042cc6L),
-            0x8105f2011b2d0eL, 0x8105f200052cc7L, 0x8105f200402cd6L, 0x8105f200f92d04L);
+        new AiRowFlags(Set.of(0x8105eb011b2d2dL, 0x8105eb01042d27L), Set.of(0x8105eb011b2d2dL, 0x8105eb00042ce5L),
+            0x8105eb011b2d2dL, 0x8105eb00052ce6L, 0x8105eb00402cf5L, 0x8105eb00f92d23L);
     static final String CAPABILITIES = "Lcom/facebook/xapp/messaging/capability/vector/Capabilities;";
     static final String FB_SESSION_TYPE = "Lcom/facebook/auth/usersession/FbUserSession;";
 
@@ -946,7 +946,7 @@ final class Tabs {
     }
 
     /** The server flag that gives an account the Menu tab instead of the side menu. Mirrors MenuTab.kt. */
-    static final long MENU_TAB_FLAG = 0x101010d000015ecL;
+    static final long MENU_TAB_FLAG = 0x101010d000015f1L;
 
     static boolean readsMenuTabFlag(Instruction i) {
         return i.getOpcode() == Opcode.CONST_WIDE && ((WideLiteralInstruction) i).getWideLiteral() == MENU_TAB_FLAG;
