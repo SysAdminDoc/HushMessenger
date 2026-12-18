@@ -806,13 +806,6 @@ final class Controls {
         for (var candidate : jewelCandidates) {
             if (read != null && candidate.getValue().contains(read.getter())) found.get("people_jewel").add(candidate.getKey());
         }
-        // The patches refuse these hooks without a free local register, mostly for the scratch v0 their edits write.
-        for (var key : NEEDS_A_LOCAL) {
-            var methods = found.get(key);
-            // ad_events' visibility callback reuses its event register, so only the static entry event needs a local.
-            if (methods != null && methods.stream().anyMatch(m -> !hasLocal(m) &&
-                (!"ad_events".equals(key) || AccessFlags.STATIC.isSet(m.getAccessFlags())))) methods.clear();
-        }
         var profileMenus = profileMenuItems(classes);
         found.get("profile_menu_items").addAll(profileMenus);
         found.get("remove_contact").addAll(removeContact(classes));
@@ -826,6 +819,14 @@ final class Controls {
         found.get("hide_call_games").addAll(callGames(classes));
         found.get("bubble_keyboard").addAll(bubbleKeyboard(classes));
         for (var selectAll : selectAllChats(classes).entrySet()) found.get(selectAll.getKey()).addAll(selectAll.getValue());
+        // The patches refuse these hooks without a free local register, mostly for the scratch v0 their edits write. Last,
+        // so every finder above is filtered: remove_contact's used to be added after this ran and was never checked.
+        for (var key : NEEDS_A_LOCAL) {
+            var methods = found.get(key);
+            // ad_events' visibility callback reuses its event register, so only the static entry event needs a local.
+            if (methods != null && methods.stream().anyMatch(m -> !hasLocal(m) &&
+                (!"ad_events".equals(key) || AccessFlags.STATIC.isSet(m.getAccessFlags())))) methods.clear();
+        }
         return found;
     }
 
