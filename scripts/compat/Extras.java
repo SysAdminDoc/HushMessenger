@@ -99,7 +99,15 @@ final class Extras {
         else return -1;
         if (code.get(logged + 2).getOpcode() != Opcode.MOVE_RESULT_OBJECT || code.get(logged + 3).getOpcode() != Opcode.NEW_INSTANCE) return -1;
         int result = register(code.get(logged + 2)), pair = register(code.get(logged + 3));
-        var made = code.get(logged + 4);
+        // 591 copies the new pair into a low register before it calls the pair's constructor.
+        var copy = code.get(logged + 4);
+        boolean copied = Set.of(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16).contains(copy.getOpcode()) &&
+            ((TwoRegisterInstruction) copy).getRegisterB() == pair;
+        if (copied) {
+            if (logged + 5 >= code.size()) return -1;
+            pair = register(copy);
+        }
+        var made = code.get(logged + (copied ? 5 : 4));
         if (made.getOpcode() != Opcode.INVOKE_DIRECT || !(ref(code.get(logged + 3)) + "-><init>(Ljava/lang/Object;Ljava/lang/Object;)V").equals(ref(made))) return -1;
         var args = (FiveRegisterInstruction) made;
         return args.getRegisterCount() == 3 && args.getRegisterC() == pair && args.getRegisterD() == name && args.getRegisterE() == result ? flag : -1;
@@ -371,7 +379,7 @@ final class Extras {
         if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) || !"Z".equals(method.getReturnType())
             || !params(method).equals(List.of(LOCAL_THREAD_SUMMARY))) return false;
         var code = instructions(method);
-        int comparisons = 0;
+        int comparisons = 0, keyReads = 0;
         boolean maximum = false;
         var times = new LinkedHashSet<String>();
         for (var instruction : code) {
@@ -381,8 +389,11 @@ final class Extras {
                 && ri.getReference() instanceof FieldReference field
                 && LOCAL_THREAD_SUMMARY.equals(field.getDefiningClass()) && "J".equals(field.getType()))
                 times.add(field.getName());
+            // 591 also compares the chat key's own id for one kind of chat.
+            if (instruction.getOpcode() == Opcode.IGET_WIDE && instruction instanceof ReferenceInstruction ri
+                && ri.getReference() instanceof FieldReference field && LOCAL_THREAD_KEY.equals(field.getDefiningClass())) keyReads++;
         }
-        return comparisons == 3 && maximum && times.size() == 5;
+        return comparisons == 3 + keyReads && maximum && times.size() == 5;
     }
 
     /**
