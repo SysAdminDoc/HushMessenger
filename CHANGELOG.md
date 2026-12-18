@@ -14,6 +14,8 @@
 - For developers, the release script now takes the fixture folder, Desktop jar and its other settings from the saved user values even when the shell that started it still holds older ones. The first 0.33.0 gate ran every native test against the 588 fixtures because of that.
 - For developers, `scripts/new_control.py` reads the target from the test totals, so its last steps name `fixtures/590` and `HOOKS_590` instead of a retired 589 folder and constant.
 - For developers, each unit test run now empties its temporary folder first. The test JVMs left unpacked class files there on every run, and Morphe's settings plugin walks that folder before every build, so builds took longer to start the more piled up.
+- **Tooling:** `scripts/check_release.py --metadata-only` checks the README, the bug form, the source index and the release notes without a signed bundle, and the release script's dry run and preflight stage run it. Text that doesn't fit the release now stops it before the 43-minute gate. v0.28.0, v0.32.0 and v0.33.0 each failed one of these checks after the gate and had to run it again.
+- **Tooling:** The release script puts `patches-list.json` back too when prepare fails, and it only downloads the served source index's bundle when the link is this release's own asset. Its temporary downloads are removed even when a check fails, `-Abandon` works without a release state folder, and a build stage missing its tools names the Morphe Desktop version the pinned patcher needs instead of 1.20.0.
 
 ## 0.33.0 (2026-12-12)
 
