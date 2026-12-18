@@ -147,8 +147,12 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
-internal fun findControls(classes: Iterable<ClassDef>, community: CommunityInboxContract? = findCommunityInbox(classes)): Map<String, List<Method>> =
-    withSharedWalk(classes, sharedChecks()) { findControlsIn(classes, community) }
+internal fun findControls(classes: Iterable<ClassDef>, community: CommunityInboxContract? = findCommunityInbox(classes)): Map<String, List<Method>> {
+    // The walk runs every shared check as it starts, so this build's string tables are in place first: a check that read
+    // them would otherwise see the last run's. The message getters stay inside, since naming them asks a shared check.
+    activeStringTables = redexStringTables(classes)
+    return withSharedWalk(classes, sharedChecks()) { findControlsIn(classes, community) }
+}
 
 private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInboxContract?): Map<String, List<Method>> {
     // Every build lists the base profile's controls (ControlProfileTest), so these keys are the active build's too. Only
@@ -162,8 +166,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
         .filter { it.name == "<init>" }.mapNotNull { it.parameterTypes.lastOrNull()?.toString() }.toSet()
     val storyCardKeys = findStoryCardKeys(classes)
     resolveMessageGetterNames(classes)
-    val stringTables = redexStringTables(classes)
-    activeStringTables = stringTables
+    val stringTables = activeStringTables
     val scan = ControlScan(found, peopleJewelKeys, peopleTabHandlers, storyCardKeys, stringTables)
     for (cls in classes) {
         val original = cls.fields.firstOrNull { it.name == "__redex_internal_original_name" }

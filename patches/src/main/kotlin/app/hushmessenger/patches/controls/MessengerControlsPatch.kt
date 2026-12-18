@@ -115,35 +115,57 @@ internal val settingsExtension = patch(description = "Load HushMessenger runtime
         resolveLogoutRoute(classes, mutableClassDefBy(HOST_SCREENS).methods.singleOrNull { it.hookId() == LOGOUT_ROUTE })
         resolveAiUserRoute(classes, mutableClassDefBy(HOST_SCREENS).methods.singleOrNull { it.hookId() == AI_USER_ROUTE })
     }
-    finalize {
-        discoveredControls = emptyMap()
-        bundledControls.clear()
-        activeProfile = BASE_PROFILE
-        nativeBubbleActivityVerified = false
-        nativeBubbleRoutesVerified = false
-        communityInboxContract = null
-        logoLongPressSites = emptyList()
-        menuTitleLongPressSites = emptyList()
-        messageLogContract = null
-        quietChatContract = null
-        readReceiptThreadFields = emptyMap()
-        markReadRecipe = null
-        messageLogButtonRecipe = null
-        pinnedBarRecipe = null
-        saveVoiceMenuRecipe = null
-        removeContactRecipe = null
-        unsendMoreRecipe = null
-        selectAllRecipe = null
-        autoReplyPictureRecipe = null
-        scheduledSendRecipe = null
-        galleryRoute = null
-        galleryChatRoute = null
-        pasteRoute = null
-        pinLimitGetters = emptySet()
-        metaAiFlagGetters = emptySet()
-        monospaceMakers = emptySet()
-        aiStickerCells = emptyList()
-    }
+    finalize { resetDiscovery() }
+}
+
+/**
+ * What discovery found for one patch run, back to empty once the run is over, so the next run starts clean and a
+ * patcher that stays loaded (Manager) doesn't keep this build's string tables and recipes alive after it's done.
+ */
+internal fun resetDiscovery() {
+    discoveredControls = emptyMap()
+    bundledControls.clear()
+    activeProfile = BASE_PROFILE
+    nativeBubbleActivityVerified = false
+    nativeBubbleRoutesVerified = false
+    communityInboxContract = null
+    logoLongPressSites = emptyList()
+    menuTitleLongPressSites = emptyList()
+    messageLogContract = null
+    quietChatContract = null
+    readReceiptThreadFields = emptyMap()
+    markReadRecipe = null
+    messageLogButtonRecipe = null
+    pinnedBarRecipe = null
+    saveVoiceMenuRecipe = null
+    removeContactRecipe = null
+    unsendMoreRecipe = null
+    selectAllRecipe = null
+    autoReplyPictureRecipe = null
+    scheduledSendRecipe = null
+    galleryRoute = null
+    galleryChatRoute = null
+    pasteRoute = null
+    pinLimitGetters = emptySet()
+    metaAiFlagGetters = emptySet()
+    monospaceMakers = emptySet()
+    fontKeyMakers = emptySet()
+    aiStickerCells = emptyList()
+    activeStringTables = emptyMap()
+    viewOnceGate = null
+    vitoCircleField = ""
+    tileShapeSetter = ""
+    shareStoryRow = ""
+    screenshotViewerRefusal = null
+    messageTextGetterName = ""
+    messageIdGetterName = ""
+    messageIsUnsentGetterName = ""
+    messageOtidGetterName = ""
+    messageTimestampGetterName = ""
+    messageSenderGetterName = ""
+    messageContentTypeGetterName = ""
+    messageContentSubtypeGetterName = ""
+    messageRowInterface = ""
 }
 
 internal fun Document.requireFeatureAbsent(key: String): Element {
@@ -740,19 +762,21 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                     "Auto reply: this Messenger's media send doesn't match the tested build, so replies go out as text only")
             } else {
                 injectControl(key, methods)
-                inboxRoute?.let { (route, stub) -> stub.writeInboxRefreshRoute(route) }
-                pinRoute?.let { (route, stub) -> stub.writePinnedChatRoute(route) }
-                hiddenRoute?.let { (route, stub) -> stub.writeHiddenChatRoute(route) }
-                swipeRoute?.let { (route, stub) -> stub.writeTabSwipeRoute(route) }
-                emojiFontHolder?.let { init ->
-                    mutableClassDefBy(init.substringBefore("->")).methods.single { it.hookId() == init }.injectEmojiFontHolder()
-                }
-                likeSnippet?.let { init ->
-                    mutableClassDefBy(init.substringBefore("->")).methods.single { it.hookId() == init }.injectLikeSnippet()
-                }
-                if (emojiFontHolder != null && likeSnippet == null) java.util.logging.Logger.getLogger("").warning(
-                    "Use system emoji: this Messenger builds its chat list snippet differently, so a Like there can still show as a box until Messenger's emoji font loads")
             }
+            // Whatever branch a control took, the routes its hooks feed go to the extension. Keep a message log shares
+            // Hide chosen chats' hooks but takes a branch of its own, and alone it used to leave the hidden chat route empty.
+            inboxRoute?.let { (route, stub) -> stub.writeInboxRefreshRoute(route) }
+            pinRoute?.let { (route, stub) -> stub.writePinnedChatRoute(route) }
+            hiddenRoute?.let { (route, stub) -> stub.writeHiddenChatRoute(route) }
+            swipeRoute?.let { (route, stub) -> stub.writeTabSwipeRoute(route) }
+            emojiFontHolder?.let { init ->
+                mutableClassDefBy(init.substringBefore("->")).methods.single { it.hookId() == init }.injectEmojiFontHolder()
+            }
+            likeSnippet?.let { init ->
+                mutableClassDefBy(init.substringBefore("->")).methods.single { it.hookId() == init }.injectLikeSnippet()
+            }
+            if (emojiFontHolder != null && likeSnippet == null) java.util.logging.Logger.getLogger("").warning(
+                "Use system emoji: this Messenger builds its chat list snippet differently, so a Like there can still show as a box until Messenger's emoji font loads")
             for ((old, new) in scheduledSends) scheduledHost!!.replaceDirectMethod(old, new)
             if (scheduledHost != null && scheduledSends.isEmpty()) java.util.logging.Logger.getLogger("").warning(
                 "Scheduled messages: this Messenger's notification reply doesn't match the tested build, so the switch shows as unavailable in HushMessenger settings")

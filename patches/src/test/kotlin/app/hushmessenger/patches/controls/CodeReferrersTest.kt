@@ -56,11 +56,27 @@ class CodeReferrersTest {
             if (asked++ == 0) throw IllegalStateException("walk")
             loadsString("hush")()
         }
-        val found = withSharedWalk(classes, listOf(throws, unmade)) { throws.methods(classes) to unmade.methods(classes) }
+        // Each fallback is said once in the patch log, with what threw, rather than passed over in silence.
+        val said = mutableListOf<String>()
+        val listener = object : java.util.logging.Handler() {
+            override fun publish(record: java.util.logging.LogRecord) { said.add(record.message) }
+            override fun flush() = Unit
+            override fun close() = Unit
+        }
+        val root = java.util.logging.Logger.getLogger("")
+        root.addHandler(listener)
+        val found = try {
+            withSharedWalk(classes, listOf(throws, unmade)) { throws.methods(classes) to unmade.methods(classes) }
+        } finally {
+            root.removeHandler(listener)
+        }
         assertEquals(listOf("LX/Ref4;->d()V"), found.first.map { it.toString() })
         assertEquals(listOf("LX/Ref4;->d()V"), found.second.map { it.toString() })
         assertEquals(2, made)
         assertEquals(2, asked)
+        val fallbacks = said.filter { "walks the app on its own" in it }
+        assertEquals(2, fallbacks.size, "$said")
+        assertTrue(fallbacks.any { "NoSuchMethodError" in it } && fallbacks.any { "IllegalStateException" in it }, "$fallbacks")
     }
 
     // Only the thread running the walk is answered from it; any other thread, and the same one afterwards, walks itself.

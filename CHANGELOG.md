@@ -11,6 +11,7 @@
 - A photo picked in the phone's gallery, a video a camera app keeps in its own gallery and the choices file are only taken from another app now. A file path, or one of HushMessenger's own files, is turned down. Each photo or video the phone's camera takes also gets a random file name.
 - Read a file stops as soon as a backup unpacks past its size limit, counting the parts this version doesn't use too. A restored auto reply picture is saved again as a fresh copy of the picture alone, the way picking it does.
 - Save to a file builds its zip in Messenger's cache instead of holding all of it in memory. The file it writes is the same as before.
+- `Keep a message log` patched in without Hide chosen chats, Scheduled messages or Special contacts now puts its row in the menu you get when you press and hold a chat. That row needs details about the chat list that only those other controls handed over.
 
 ### Checks
 
@@ -21,6 +22,7 @@
 - For developers, the release script now takes the fixture folder, Desktop jar and its other settings from the saved user values even when the shell that started it still holds older ones. The first 0.33.0 gate ran every native test against the 588 fixtures because of that.
 - For developers, `scripts/new_control.py` reads the target from the test totals, so its last steps name `fixtures/590` and `HOOKS_590` instead of a retired 589 folder and constant.
 - **Tooling:** Hooks no longer accept a Messenger build where a long or double lands on top of a register they rely on. A long fills two registers, and eleven of the checks (and their copies in the Java compat report) only looked at the first one, so a changed build could have slipped past them. Those checks now share one register helper in `BytecodeAnalysis.kt`.
+- **Tooling:** A patch run no longer keeps the build's string tables, message getters and other findings once it's over, so a patcher that stays loaded starts the next run clean and frees that memory. A shared check that throws and falls back to its own walk now says so in the patch log.
 - For developers, each unit test run now empties its temporary folder first. The test JVMs left unpacked class files there on every run, and Morphe's settings plugin walks that folder before every build, so builds took longer to start the more piled up.
 - **Tooling:** `scripts/check_release.py --metadata-only` checks the README, the bug form, the source index and the release notes without a signed bundle, and the release script's dry run and preflight stage run it. Text that doesn't fit the release now stops it before the 43-minute gate. v0.28.0, v0.32.0 and v0.33.0 each failed one of these checks after the gate and had to run it again.
 - **Tooling:** The release script puts `patches-list.json` back too when prepare fails, and it only downloads the served source index's bundle when the link is this release's own asset. Its temporary downloads are removed even when a check fails, `-Abandon` works without a release state folder, and a build stage missing its tools names the Morphe Desktop version the pinned patcher needs instead of 1.20.0.
