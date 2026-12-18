@@ -9,6 +9,8 @@
 - Playing a video link in the chat no longer empties the cookies and saved page data that every web page in Messenger shares, which could sign you out of pages Messenger opens in its own browser. Closing the player now ends only the cookies it added, and deletes only YouTube's and TikTok's saved page data.
 - A link inside the video player opens only if it's a web address, and only in apps that take links from a browser. The YouTube player also talks to nothing but YouTube's own frame now.
 - A photo picked in the phone's gallery, a video a camera app keeps in its own gallery and the choices file are only taken from another app now. A file path, or one of HushMessenger's own files, is turned down. Each photo or video the phone's camera takes also gets a random file name.
+- Read a file stops as soon as a backup unpacks past its size limit, counting the parts this version doesn't use too. A restored auto reply picture is saved again as a fresh copy of the picture alone, the way picking it does.
+- Save to a file builds its zip in Messenger's cache instead of holding all of it in memory. The file it writes is the same as before.
 
 ### Checks
 

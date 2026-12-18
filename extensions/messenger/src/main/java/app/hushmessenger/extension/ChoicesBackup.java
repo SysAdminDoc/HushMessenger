@@ -579,6 +579,7 @@ final class ChoicesBackup {
         @Override public void run() {
             Map<String, Object> choices = null;
             boolean success = false;
+            java.io.File zipFile = null;
             try {
                 if (canceled) return;
                 String authority = uri.getAuthority();
@@ -612,12 +613,13 @@ final class ChoicesBackup {
                         }
                     }
                 }
-                // Made whole before "wt" empties the file, so a zip too big to read back never replaces a good one.
+                // Made whole before "wt" empties the file, so a zip too big to read back never replaces a good one. A zip
+                // is made in the cache folder rather than in memory.
                 byte[] saving = null;
                 if (request == SAVE_CHOICES) {
                     try {
-                        saving = zipped ? ChoiceFiles.zip(context, export, Settings.preferences, installed)
-                            : export.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                        if (zipped) zipFile = ChoiceFiles.zip(context, export, Settings.preferences, installed);
+                        else saving = export.getBytes(java.nio.charset.StandardCharsets.UTF_8);
                     } catch (ChoiceCodec.TooLarge oversized) { tooLarge = true; throw oversized; }
                     if (canceled) return;
                 }
@@ -627,13 +629,14 @@ final class ChoicesBackup {
                     asset = opened;
                     if (canceled) return;
                     if (request == SAVE_CHOICES) {
-                        byte[] bytes = saving;
-                        if (opened.getDeclaredLength() >= 0 && opened.getDeclaredLength() < bytes.length)
+                        long length = zipFile != null ? zipFile.length() : saving.length;
+                        if (opened.getDeclaredLength() >= 0 && opened.getDeclaredLength() < length)
                             throw new java.io.IOException("Choices document slice is too small");
                         try (java.io.OutputStream output = opened.createOutputStream()) {
                             stream = output;
                             if (canceled) return;
-                            output.write(bytes);
+                            if (zipFile != null) java.nio.file.Files.copy(zipFile.toPath(), output);
+                            else output.write(saving);
                         }
                     } else {
                         boolean pipe = false;
@@ -680,6 +683,8 @@ final class ChoicesBackup {
             } finally {
                 asset = null;
                 stream = null;
+                if (zipFile != null && !zipFile.delete() && zipFile.exists())
+                    android.util.Log.w("HushMessenger", "A saved choices zip stayed in the cache");
                 handler.removeCallbacks(deadline);
                 boolean completed = success;
                 Map<String, Object> result = choices;
