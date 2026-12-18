@@ -23,6 +23,7 @@
 - **Tooling:** `scripts/check_install.py` checks a 32-bit (armeabi-v7a) Messenger build too. It refused any APK without arm64 libraries, though Messenger 584 to 588 had armv7 builds the patches took and a later version may again. The phone has to list the APK's ABI, and an APK mixing ABIs or holding a library of the wrong kind is still refused.
 - **Tooling:** GitHub Actions runs the patch and extension unit tests, the extension's lint, an unsigned bundle build with the catalog check, and the script tests on every push to main and every pull request. The tests that replay on stock Messenger APKs skip there, and nothing gets signed, uploaded or released.
 - **Tooling:** A build doesn't need a GitHub token any more. Everything pinned comes from the Plugin Portal, Maven Central, Google or JitPack, so `settings.gradle.kts` drops the GitHub Packages repository, and the Linux aapt2 checksum is recorded for the CI runner.
+- **Tooling:** `:patches:buildAndroid` writes the bundle beside itself and moves it into place, so a build stopped partway never leaves half an `.mpp`. Whether a signing key is set (never the key itself) and `morphe-signing.pub` are inputs of the task now, and the catalog and frozen-bundle checks no longer create the jar task or resolve the test classpath while Gradle configures them.
 
 ## 0.33.0 (2026-12-12)
 
