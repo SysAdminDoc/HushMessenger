@@ -16,6 +16,7 @@
 - For developers, each unit test run now empties its temporary folder first. The test JVMs left unpacked class files there on every run, and Morphe's settings plugin walks that folder before every build, so builds took longer to start the more piled up.
 - **Tooling:** `scripts/check_release.py --metadata-only` checks the README, the bug form, the source index and the release notes without a signed bundle, and the release script's dry run and preflight stage run it. Text that doesn't fit the release now stops it before the 43-minute gate. v0.28.0, v0.32.0 and v0.33.0 each failed one of these checks after the gate and had to run it again.
 - **Tooling:** The release script puts `patches-list.json` back too when prepare fails, and it only downloads the served source index's bundle when the link is this release's own asset. Its temporary downloads are removed even when a check fails, `-Abandon` works without a release state folder, and a build stage missing its tools names the Morphe Desktop version the pinned patcher needs instead of 1.20.0.
+- **Tooling:** `scripts/new_control.py` stopped with "no heading count" for any section `SettingsNavigationTest` lists, since the headings show `0/15` (on, then total) now. It reads that count, adds rows to every translation table in `src/main/l10n` instead of a fixed list, and still finds `EXPERIMENTAL` when the set is wrapped over several lines.
 
 ## 0.33.0 (2026-12-12)
 
