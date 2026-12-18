@@ -399,6 +399,17 @@ final class Controls {
                     if (hasReturnObject) found.get("ai_fab").add(method);
                 }
 
+                // muse_fab: 590's Muse inbox FAB component (LX/NnR), identified by its MuseInboxFabPreload field.
+                if ("render".equals(method.getName()) && "LX/1HR;".equals(method.getReturnType()) &&
+                    paramTypes.equals(List.of("LX/2SX;"))) {
+                    for (var f : cls.getFields()) {
+                        if ("Lcom/facebook/messaging/hatchkit/MuseInboxFabPreload;".equals(f.getType())) {
+                            found.get("muse_fab").add(method);
+                            break;
+                        }
+                    }
+                }
+
                 // redex-named run()V methods
                 if ("run".equals(method.getName()) && "V".equals(method.getReturnType()) &&
                     paramTypes.isEmpty() && original != null) {
