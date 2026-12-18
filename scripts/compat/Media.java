@@ -2750,6 +2750,36 @@ final class Media {
             instructions(m).stream().anyMatch(i -> i.getOpcode() == Opcode.CONST_CLASS && builder.equals(ref(i)));
     }
 
+    /**
+     * CustomFont.kt isFontRobotoEntry: 591's per-weight instance ()Typeface getter whose one typeface call is
+     * create(String, int) on a "sans-serif" name, returned as is at its one return.
+     */
+    static boolean robotoEntry(Method m) {
+        if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || !TYPEFACE.equals(m.getReturnType()) || !m.getParameterTypes().isEmpty() ||
+            m.getImplementation() == null) return false;
+        var code = instructions(m);
+        int at = -1;
+        for (int i = 0; i < code.size(); i++)
+            if (code.get(i) instanceof ReferenceInstruction r && r.getReference() instanceof MethodReference mr && TYPEFACE.equals(mr.getReturnType())) {
+                if (at >= 0) return false;
+                at = i;
+            }
+        if (at < 0 || !(TYPEFACE + "->create(Ljava/lang/String;I)" + TYPEFACE).equals(ref(code.get(at))) ||
+            code.get(at).getOpcode() != Opcode.INVOKE_STATIC || at + 1 >= code.size() || code.get(at + 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT) return false;
+        int name = ((FiveRegisterInstruction) code.get(at)).getRegisterC();
+        var named = new ArrayList<Instruction>();
+        for (int i = 0; i < at; i++) if (writes(code.get(i), name)) named.add(code.get(i));
+        if (named.size() != 1 || !(named.get(0) instanceof ReferenceInstruction r) || !(r.getReference() instanceof StringReference s) ||
+            !s.getString().startsWith("sans-serif")) return false;
+        int result = ((OneRegisterInstruction) code.get(at + 1)).getRegisterA();
+        int returns = 0;
+        for (int i = 0; i < code.size(); i++) {
+            if (code.get(i).getOpcode() == Opcode.RETURN_OBJECT && (returns++ > 0 || ((OneRegisterInstruction) code.get(i)).getRegisterA() != result)) return false;
+            if (i > at + 1 && writes(code.get(i), result)) return false;
+        }
+        return returns == 1;
+    }
+
     static List<String> fontParameters(Method m) {
         return m.getParameterTypes().stream().map(Object::toString).toList();
     }
@@ -2770,11 +2800,18 @@ final class Media {
         for (var anchor : List.of(FONT_LAYOUT_ANCHOR, FONT_REPOSITORY_ANCHOR, FONT_ROBOTO_ANCHOR)) holders.put(anchor, new LinkedHashSet<>());
         var byName = new ArrayList<Method>();
         var inputs = new ArrayList<Method>();
+        var entries = new ArrayList<Method>();
+        var entryClasses = new LinkedHashMap<String, String>();
+        boolean entryTwice = false;
         for (var cls : classes) for (var m : cls.getMethods()) {
             if (m.getImplementation() == null) continue;
             for (var i : m.getImplementation().getInstructions())
                 if (i instanceof ReferenceInstruction r && r.getReference() instanceof StringReference sr && holders.containsKey(sr.getString()))
                     holders.get(sr.getString()).add(m);
+            if (robotoEntry(m)) {
+                entries.add(m);
+                if (entryClasses.put(cls.getType(), cls.getSuperclass()) != null) entryTwice = true;
+            }
             if (!AccessFlags.STATIC.isSet(m.getAccessFlags())) continue;
             var params = fontParameters(m);
             if (TYPEFACE.equals(m.getReturnType()) && params.equals(List.of("Landroid/content/Context;", "Ljava/lang/String;", "I"))) {
@@ -2802,7 +2839,16 @@ final class Media {
             TYPEFACE.equals(m.getReturnType()) && (fontParameters(m).equals(List.of("Landroid/content/Context;", "Ljava/lang/Integer;")) ||
             // 590 dropped the builder's unused Context.
             fontParameters(m).equals(List.of("Ljava/lang/Integer;")))).toList();
-        if (builders.size() == 1) {
+        if (!entries.isEmpty()) {
+            // 591's per-weight entries (CustomFont.kt robotoEntries): one each on an enum and its direct subclasses, and
+            // only when no builder holds the log string.
+            var bases = new HashSet<String>();
+            entryClasses.forEach((type, parent) -> bases.add("Ljava/lang/Enum;".equals(parent) ? type : parent));
+            String base = bases.size() == 1 ? bases.iterator().next() : null;
+            String baseSuper = base == null ? null : entryClasses.containsKey(base) ? entryClasses.get(base) :
+                classes.stream().filter(c -> c.getType().equals(base)).map(ClassDef::getSuperclass).findFirst().orElse(null);
+            if (holders.get(FONT_ROBOTO_ANCHOR).isEmpty() && !entryTwice && "Ljava/lang/Enum;".equals(baseSuper)) robotos.addAll(entries);
+        } else if (builders.size() == 1) {
             var builder = builders.get(0);
             robotos.add(builder);
             for (var m : holders.get(FONT_ROBOTO_ANCHOR)) if (m != builder) {
