@@ -257,9 +257,10 @@ final class Extras {
     static final String CAR_EXTENSION_STEP = "add_android_auto_extension";
 
     /**
-     * car_extension_gate: the app's only method logging add_android_auto_extension, where const-wide the flag's id,
-     * check-cast, an invoke-interface (J)Z MobileConfig getter, move-result and an if-eqz on that result lead straight into
-     * the step, and nothing jumps to the branch. Mirrors carExtensionGate in CarMessages.kt.
+     * car_extension_gate: the app's only method logging add_android_auto_extension, where the flag's one const-wide, a
+     * static (Object, long)Z helper or a check-cast and an invoke-interface (J)Z MobileConfig getter, move-result and an
+     * if-eqz forward on that result come ahead of the step (591 asks for a car in between), and nothing jumps to the
+     * branch. Mirrors carExtensionGate in CarMessages.kt.
      */
     static List<Method> carExtensionGate(List<ClassDef> classes) {
         var steps = new ArrayList<Method>();
@@ -270,21 +271,27 @@ final class Extras {
         var method = steps.get(0);
         var code = instructions(method);
         var at = new ArrayList<Integer>();
-        for (int i = 0; i < code.size(); i++) if (CAR_EXTENSION_STEP.equals(text(code.get(i)))) at.add(i);
-        if (at.size() != 1 || at.get(0) < 5) return List.of();
-        int step = at.get(0);
-        var branch = code.get(step - 1); var result = code.get(step - 2); var read = code.get(step - 3);
+        var ids = new ArrayList<Integer>();
+        for (int i = 0; i < code.size(); i++) {
+            if (CAR_EXTENSION_STEP.equals(text(code.get(i)))) at.add(i);
+            if (code.get(i).getOpcode() == Opcode.CONST_WIDE && ((WideLiteralInstruction) code.get(i)).getWideLiteral() == CAR_EXTENSION_FLAG) ids.add(i);
+        }
+        if (at.size() != 1 || ids.size() != 1) return List.of();
+        int step = at.get(0), id = ids.get(0);
+        // 587 reads the flag through a static (Object, long)Z helper right after the id; 586 cast the config and called its getter.
+        boolean config = id + 1 < code.size() && code.get(id + 1).getOpcode() == Opcode.CHECK_CAST;
+        int readAt = config ? id + 2 : id + 1;
+        if (readAt + 2 >= code.size()) return List.of();
+        var read = code.get(readAt); var result = code.get(readAt + 1); var branch = code.get(readAt + 2);
         if (branch.getOpcode() != Opcode.IF_EQZ || result.getOpcode() != Opcode.MOVE_RESULT || register(branch) != register(result)) return List.of();
         if (!(read instanceof FiveRegisterInstruction call) || call.getRegisterCount() != 3 ||
             !(((ReferenceInstruction) read).getReference() instanceof MethodReference getter) || !"Z".equals(getter.getReturnType())) return List.of();
-        // 587 reads the flag through a static (Object, long)Z helper right after the id; 586 cast the config and called its getter.
-        boolean helper = read.getOpcode() == Opcode.INVOKE_STATIC && refParams(getter).equals(List.of("Ljava/lang/Object;", "J"));
-        boolean config = read.getOpcode() == Opcode.INVOKE_INTERFACE && "Lcom/facebook/mobileconfig/factory/MobileConfigUnsafeContext;".equals(getter.getDefiningClass()) &&
-            refParams(getter).equals(List.of("J")) && code.get(step - 4).getOpcode() == Opcode.CHECK_CAST;
-        if (!helper && !config) return List.of();
-        var id = code.get(helper ? step - 4 : step - 5);
-        if (id.getOpcode() != Opcode.CONST_WIDE || ((WideLiteralInstruction) id).getWideLiteral() != CAR_EXTENSION_FLAG || register(id) != call.getRegisterD()) return List.of();
-        if (mediaTargets(method).contains(step - 1) || register(result) > 0xff) return List.of();
+        boolean form = config
+            ? read.getOpcode() == Opcode.INVOKE_INTERFACE && "Lcom/facebook/mobileconfig/factory/MobileConfigUnsafeContext;".equals(getter.getDefiningClass()) && refParams(getter).equals(List.of("J"))
+            : read.getOpcode() == Opcode.INVOKE_STATIC && refParams(getter).equals(List.of("Ljava/lang/Object;", "J"));
+        if (!form || register(code.get(id)) != call.getRegisterD()) return List.of();
+        int gate = readAt + 2;
+        if (step <= gate || mediaTarget(code, gate) <= gate || mediaTargets(method).contains(gate) || register(result) > 0xff) return List.of();
         return List.of(method);
     }
 

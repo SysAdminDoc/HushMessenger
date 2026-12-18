@@ -107,6 +107,22 @@ private val CAST_GATE_BODY = """
     return-void
 """.trimIndent()
 
+/** 591 asks whether a car is connected between the flag's branch and the step, and skips the step without one. */
+private val CAR_CHECK_GATE_BODY = """
+    iget-object v1, p0, $CAR_GATE_OWNER->A00:Ljava/lang/Object;
+    const-wide v2, 0x0081026700011820L
+    invoke-static {v1, v2, v3}, $FLAG_HELPER
+    move-result v1
+    if-eqz v1, :no_car
+    iget-boolean v1, p0, $CAR_GATE_OWNER->A01:Z
+    if-eqz v1, :no_car
+    const-string v2, "$CAR_EXTENSION_STEP"
+    new-instance v1, $CAR_EXTENDER
+    invoke-direct {v1}, $CAR_EXTENDER-><init>()V
+    :no_car
+    return-void
+""".trimIndent()
+
 private fun gate(body: String = GATE_BODY, id: String = SYNTHETIC_CAR_GATE): MutableMethod = fixtureMethod(id, body, registers = 6)
 
 internal fun carMessagesFixture(extendMethod: MutableMethod = extend(), gateMethod: MutableMethod = gate()): List<MutableClass> =
@@ -180,6 +196,7 @@ class CarMessagesTest {
     @Test fun theGateIsTheOneFlagCheckInFrontOfTheCarExtender() {
         assertEquals(listOf(SYNTHETIC_CAR_GATE), foundGate(carMessagesFixture()))
         assertEquals(listOf(SYNTHETIC_CAR_GATE), foundGate(carMessagesFixture(gateMethod = gate(CAST_GATE_BODY))), "586's cast read")
+        assertEquals(listOf(SYNTHETIC_CAR_GATE), foundGate(carMessagesFixture(gateMethod = gate(CAR_CHECK_GATE_BODY))), "591's car check")
         validateControls(mirroredControls(carMessagesFixture()), setOf(CAR_MESSAGES, CAR_EXTENSION_GATE))
         assertEquals(setOf(SYNTHETIC_CAR_GATE), SYNTHETIC_PROFILE.hooks.getValue(CAR_EXTENSION_GATE))
         assertEquals(setOf("LX/9Jv;->A00(Landroid/graphics/Bitmap;)V"),
@@ -224,6 +241,10 @@ class CarMessagesTest {
             "a jump straight to the branch" to GATE_BODY.replace("iget-object v1, p0", "if-nez p1, :check\niget-object v1, p0")
                 .replace("if-eqz v1, :no_car", ":check\nif-eqz v1, :no_car"),
             "the step logged twice" to GATE_BODY.replace("return-void", "const-string v2, \"$CAR_EXTENSION_STEP\"\nreturn-void"),
+            "the step ahead of the flag's branch" to GATE_BODY.replace("const-string v2, \"$CAR_EXTENSION_STEP\"\n", "")
+                .replace("iget-object v1, p0", "const-string v2, \"$CAR_EXTENSION_STEP\"\niget-object v1, p0"),
+            "the flag read twice" to CAR_CHECK_GATE_BODY.replace("iget-boolean v1, p0, $CAR_GATE_OWNER->A01:Z",
+                "const-wide v2, 0x0081026700011820L\ninvoke-static {v1, v2, v3}, $FLAG_HELPER\nmove-result v1"),
         )
         for ((case, body) in cases) {
             val classes = carMessagesFixture(gateMethod = gate(body))
