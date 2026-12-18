@@ -21,6 +21,8 @@
 - **Tooling:** `scripts/phone.ps1` refuses a shell line that names `input` alongside `;`, `&`, `|`, a backtick, `$(` or a line break, since `echo; input tap ...` got a tap past the check for what's in front. Leases are written whole and moved into place, so another reader never sees half of one, and the pulled screen dump is deleted once it's read.
 - **Tooling:** `scripts/bundle_signature.py generate` writes the private key readable by its owner alone (mode 600, and on Windows an access list with only the current user), and signing multiplies by the secret scalar with a fixed-length ladder instead of one whose steps follow its bits. Signatures come out byte for byte the same.
 - **Tooling:** `scripts/check_install.py` checks a 32-bit (armeabi-v7a) Messenger build too. It refused any APK without arm64 libraries, though Messenger 584 to 588 had armv7 builds the patches took and a later version may again. The phone has to list the APK's ABI, and an APK mixing ABIs or holding a library of the wrong kind is still refused.
+- **Tooling:** GitHub Actions runs the patch and extension unit tests, the extension's lint, an unsigned bundle build with the catalog check, and the script tests on every push to main and every pull request. The tests that replay on stock Messenger APKs skip there, and nothing gets signed, uploaded or released.
+- **Tooling:** A build doesn't need a GitHub token any more. Everything pinned comes from the Plugin Portal, Maven Central, Google or JitPack, so `settings.gradle.kts` drops the GitHub Packages repository, and the Linux aapt2 checksum is recorded for the CI runner.
 
 ## 0.33.0 (2026-12-12)
 
