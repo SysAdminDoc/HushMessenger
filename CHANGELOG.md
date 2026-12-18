@@ -18,6 +18,7 @@
 - **Tooling:** The release script puts `patches-list.json` back too when prepare fails, and it only downloads the served source index's bundle when the link is this release's own asset. Its temporary downloads are removed even when a check fails, `-Abandon` works without a release state folder, and a build stage missing its tools names the Morphe Desktop version the pinned patcher needs instead of 1.20.0.
 - **Tooling:** `scripts/new_control.py` stopped with "no heading count" for any section `SettingsNavigationTest` lists, since the headings show `0/15` (on, then total) now. It reads that count, adds rows to every translation table in `src/main/l10n` instead of a fixed list, and still finds `EXPERIMENTAL` when the set is wrapped over several lines.
 - **Tooling:** The release walk takes `-AndroidUser` (or a `users` entry for the device on the walk list) and passes it to every install, `am`, `pm` and `appops` call, so a phone that keeps Messenger only in a work profile gets that copy walked, installed and put back. Grants are read from that user's block of `dumpsys package`. `-Package` only takes an Android package name, and each link goes to the phone's shell quoted.
+- **Tooling:** `scripts/phone.ps1` refuses a shell line that names `input` alongside `;`, `&`, `|`, a backtick, `$(` or a line break, since `echo; input tap ...` got a tap past the check for what's in front. Leases are written whole and moved into place, so another reader never sees half of one, and the pulled screen dump is deleted once it's read.
 
 ## 0.33.0 (2026-12-12)
 
