@@ -137,7 +137,7 @@ final class Media {
     }
 
     static boolean captionWrites(Instruction i, int reg) {
-        return i.getOpcode().setsRegister() && i instanceof OneRegisterInstruction o && o.getRegisterA() == reg;
+        return writes(i, reg);
     }
 
     /** The last instruction in front of before, after after, that writes reg. */
@@ -717,7 +717,7 @@ final class Media {
     }
 
     static boolean mediaWrites(Instruction i, int r) {
-        return i.getOpcode().setsRegister() && (register(i) == r || (i.getOpcode().name().contains("WIDE") && register(i) + 1 == r));
+        return writes(i, r);
     }
     static boolean mediaOp(List<Instruction> c, int at, Opcode op) { return at < c.size() && c.get(at).getOpcode() == op; }
     static boolean mediaCall(List<Instruction> c, int at, String id, Integer... args) {

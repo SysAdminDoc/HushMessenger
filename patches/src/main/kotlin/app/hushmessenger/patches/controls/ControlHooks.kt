@@ -27,7 +27,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference as DexMethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -1066,30 +1065,6 @@ internal fun List<Instruction>.branchTarget(index: Int): Int {
     return -1
 }
 
-/**
- * Instruction indexes a branch, a switch case or a catch handler can land on. With [branches] false, only the switch
- * cases and catch handlers, for a check that already counts the plain branches itself.
- */
-internal fun Method.jumpTargets(branches: Boolean = true): Set<Int> {
-    val code = implementation!!.instructions.toList()
-    val addresses = IntArray(code.size + 1)
-    for (i in code.indices) addresses[i + 1] = addresses[i] + code[i].codeUnits
-    val indexAt = code.indices.associateBy { addresses[it] }
-    val targets = mutableSetOf<Int>()
-    code.forEachIndexed { i, instruction ->
-        if (instruction !is OffsetInstruction) return@forEachIndexed
-        val landing = addresses[i] + instruction.codeOffset
-        if (instruction.opcode == Opcode.PACKED_SWITCH || instruction.opcode == Opcode.SPARSE_SWITCH) {
-            // Case offsets count from the switch instruction, not from its payload.
-            (indexAt[landing]?.let(code::get) as? SwitchPayload)?.switchElements
-                ?.forEach { case -> indexAt[addresses[i] + case.offset]?.let(targets::add) }
-        } else if (branches) indexAt[landing]?.let(targets::add)
-    }
-    implementation!!.tryBlocks.forEach { block ->
-        block.exceptionHandlers.forEach { handler -> indexAt[handler.handlerCodeAddress]?.let(targets::add) }
-    }
-    return targets
-}
 
 /** The register that holds parameter p[n], counting `this` as p0 on an instance method. */
 internal fun Method.parameterRegister(n: Int): Int {
@@ -1218,7 +1193,7 @@ internal fun MutableMethod.validatePeopleTab(): PeopleTabPublish {
     val handler = implementation!!.registerCount - 1
     val n = code.size
     fun field(i: Int?) = ((i?.let { code[it] } as? ReferenceInstruction)?.reference as? FieldReference)
-    fun lastWrite(reg: Int, before: Int) = (before - 1 downTo 0).firstOrNull { (code[it] as? OneRegisterInstruction)?.registerA == reg }
+    fun lastWrite(reg: Int, before: Int) = (before - 1 downTo 0).firstOrNull { code[it].writesRegister(reg) }
     fun loadsFromHandler(i: Int?) = i != null && code[i].opcode == Opcode.IGET_OBJECT && (code[i] as TwoRegisterInstruction).registerB == handler &&
         field(i)?.definingClass == definingClass
     val set = code.getOrNull(n - 2) as? FiveRegisterInstruction
@@ -1524,8 +1499,9 @@ private fun Method.rowRegisterAt(marker: Int, folderItemType: String): Int? {
         if (instruction is TwoRegisterInstruction && instruction.opcode in ROW_MOVES) {
             if (instruction.registerB in aliases) aliases.add(instruction.registerA)
             else aliases.remove(instruction.registerA)
-        } else if (instruction is OneRegisterInstruction && instruction.opcode.setsRegister()) {
-            aliases.remove(instruction.registerA)
+        } else {
+            // A wide write takes the register after its own too.
+            aliases.removeAll(instruction.writtenRegisters().toSet())
         }
     }
     return aliases.singleOrNull()?.takeIf { it < implementation!!.registerCount }

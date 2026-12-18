@@ -8,6 +8,7 @@ import app.hushmessenger.patches.MessengerTarget
 import app.hushmessenger.patches.controls.hookId
 import app.hushmessenger.patches.controls.jumpTargets
 import app.hushmessenger.patches.controls.settingsExtension
+import app.hushmessenger.patches.controls.writesRegister
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -248,9 +249,7 @@ internal fun MutableMethod.linkLaunchSites(app: String): List<LinkLaunchSite> {
             refuse("launches an intent other than the one it built from the link")
         }
         // The catch block after the return reuses the register for its log message, which can't reach the launch.
-        val rewrites = (build + 2 until index).count { i ->
-            code[i].opcode.setsRegister() && (code[i] as? OneRegisterInstruction)?.registerA == site.intent
-        }
+        val rewrites = (build + 2 until index).count { i -> code[i].writesRegister(site.intent) }
         if (rewrites != 0) refuse("writes its intent's register again before its launch")
         if (backJumps(code, index)) refuse("jumps back to its launch from after it")
         site

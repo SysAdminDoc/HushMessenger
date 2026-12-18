@@ -613,13 +613,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 val built = listOf(stub(MARK_READ_BUILD).let { it to markReadSocketBuilder(it, recipe) },
                     stub(MARK_READ_BUTTON_BUILD).let { it to markReadBuilder(it, recipe) })
                 injectControl(key, methods)
-                // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
-                for ((old, new) in built) {
-                    host.methods.remove(old)
-                    host.directMethods.remove(old)
-                    host.methods.add(new)
-                    host.directMethods.add(new)
-                }
+                for ((old, new) in built) host.replaceDirectMethod(old, new)
             } else if (key == MESSAGE_LOG || key == HIDE_NEW_MESSAGE) {
                 val recipe = messageLogButtonRecipe ?: throw PatchException("Messenger controls: the Chats tab's button recipe is missing")
                 val host = mutableClassDefBy(MESSAGE_LOG_BUTTON_CLASS)
@@ -631,13 +625,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 val built = listOfNotNull(if (key == MESSAGE_LOG) stub(MESSAGE_LOG_BUTTON_BUILD).let { it to messageLogButtonBuilder(it, recipe) } else null,
                     if (idReader.isMessageLogIdReader(recipe)) null else idReader to messageLogButtonIdReader(idReader, recipe))
                 injectControl(key, methods)
-                // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
-                for ((old, new) in built) {
-                    host.methods.remove(old)
-                    host.directMethods.remove(old)
-                    host.methods.add(new)
-                    host.directMethods.add(new)
-                }
+                for ((old, new) in built) host.replaceDirectMethod(old, new)
             } else if (key == SAVE_VOICE_MENU) {
                 val recipe = saveVoiceMenuRecipe ?: throw PatchException("Messenger controls: the voice message Save row's recipe is missing")
                 val host = mutableClassDefBy(SAVE_VOICE_MENU_HOST)
@@ -648,14 +636,14 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                     stub to saveVoiceMenuBuilder(stub, recipe)
                 }
                 injectControl(key, methods)
-                for ((old, new) in built) { host.methods.remove(old); host.directMethods.remove(old); host.methods.add(new); host.directMethods.add(new) }
+                for ((old, new) in built) host.replaceDirectMethod(old, new)
             } else if (key == PINNED_BAR) {
                 val recipe = pinnedBarRecipe ?: throw PatchException("Messenger controls: the pinned messages list's recipe is missing")
                 val host = mutableClassDefBy(PINNED_BAR_HOST)
                 // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
                 val built = pinnedBarBuilders(recipe) { id -> host.methods.singleOrNull { it.hookId() == id } }
                 injectControl(key, methods)
-                for ((old, new) in built) { host.methods.remove(old); host.directMethods.remove(old); host.methods.add(new); host.directMethods.add(new) }
+                for ((old, new) in built) host.replaceDirectMethod(old, new)
             } else if (key == REMOVE_CONTACT) {
                 val recipe = removeContactRecipe ?: throw PatchException("Messenger controls: the Remove contact row's recipe is missing")
                 val host = mutableClassDefBy(REMOVE_CONTACT_HOST)
@@ -664,14 +652,14 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
                 val built = removeContactBuilder(stub, recipe)
                 injectControl(key, methods)
-                host.methods.remove(stub); host.directMethods.remove(stub); host.methods.add(built); host.directMethods.add(built)
+                host.replaceDirectMethod(stub, built)
             } else if (key == UNSEND_MORE) {
                 val recipe = unsendMoreRecipe ?: throw PatchException("Messenger controls: the Unsend several messages recipe is missing")
                 val host = mutableClassDefBy(UNSEND_MORE_HOST)
                 // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
                 val built = unsendMoreBuilders(recipe) { id -> host.methods.singleOrNull { it.hookId() == id } }
                 injectControl(key, methods)
-                for ((old, new) in built) { host.methods.remove(old); host.directMethods.remove(old); host.methods.add(new); host.directMethods.add(new) }
+                for ((old, new) in built) host.replaceDirectMethod(old, new)
             } else if (key == "keep_unsent" || key == HIDDEN_WORDS) {
                 // Built before the first edit, so a row class without the helper's getters stops the patch with Messenger
                 // untouched. Only encrypted chats' CQL rows take the helper, and both controls that read a row's text
@@ -734,11 +722,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 val check = searchIconCheck(readers) { classDefByOrNull(it) }
                 val built = searchIconReader(stub, check)
                 injectControl(key, methods)
-                // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
-                host.methods.remove(stub)
-                host.directMethods.remove(stub)
-                host.methods.add(built)
-                host.directMethods.add(built)
+                host.replaceDirectMethod(stub, built)
             } else if (key == AUTO_REPLY) {
                 val recipe = autoReplyPictureRecipe
                 val host = mutableClassDefBy(SETTINGS)
@@ -750,13 +734,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                     stub(AUTO_REPLY_SEND_MESSAGE).let { it to autoReplySendBuilder(it, recipe) },
                     stub(AUTO_REPLY_PICTURES).let { it to autoReplyPicturesFlag(it) })
                 injectControl(key, methods)
-                // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
-                for ((old, new) in built) {
-                    host.methods.remove(old)
-                    host.directMethods.remove(old)
-                    host.methods.add(new)
-                    host.directMethods.add(new)
-                }
+                for ((old, new) in built) host.replaceDirectMethod(old, new)
                 // The settings then leave out the picture choice, and the patcher log says why.
                 if (recipe == null) java.util.logging.Logger.getLogger("").warning(
                     "Auto reply: this Messenger's media send doesn't match the tested build, so replies go out as text only")
@@ -775,13 +753,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 if (emojiFontHolder != null && likeSnippet == null) java.util.logging.Logger.getLogger("").warning(
                     "Use system emoji: this Messenger builds its chat list snippet differently, so a Like there can still show as a box until Messenger's emoji font loads")
             }
-            // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
-            for ((old, new) in scheduledSends) {
-                scheduledHost!!.methods.remove(old)
-                scheduledHost.directMethods.remove(old)
-                scheduledHost.methods.add(new)
-                scheduledHost.directMethods.add(new)
-            }
+            for ((old, new) in scheduledSends) scheduledHost!!.replaceDirectMethod(old, new)
             if (scheduledHost != null && scheduledSends.isEmpty()) java.util.logging.Logger.getLogger("").warning(
                 "Scheduled messages: this Messenger's notification reply doesn't match the tested build, so the switch shows as unavailable in HushMessenger settings")
             recordControl(key)

@@ -197,7 +197,7 @@ private fun Method.menuTapSite(): MenuTapSite? {
     val scratch = (code[start] as? OneRegisterInstruction)?.registerA ?: return null
     val first = implementation!!.registerCount - 3
     if (first < 0 || scratch >= first || scratch > 15) return null
-    val written = code.take(start).any { it.opcode.setsRegister() && it is OneRegisterInstruction && it.registerA in first..first + 2 }
+    val written = code.take(start).any { insn -> (first..first + 2).any { insn.writesRegister(it) } }
     if (written) return null
     val read = (start until code.size).firstOrNull {
         code[it].opcode == Opcode.IGET_OBJECT && code[it].menuField()?.definingClass == definingClass
