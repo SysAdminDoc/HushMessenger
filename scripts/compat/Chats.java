@@ -759,9 +759,10 @@ final class Chats {
 
     static final long CHAT_BAR_MENU_FLAG = 0x10104d00007431eL;
     static final long CHAT_BAR_GALLERY_FLAG = 0x10104d0000f431fL;
-    static final long CHAT_BAR_VOICE_FLAG = 0x10104d4001442b5L;
-    static final Set<Long> CHAT_BAR_MENU_FLAGS = Set.of(CHAT_BAR_MENU_FLAG, CHAT_BAR_GALLERY_FLAG, CHAT_BAR_VOICE_FLAG);
-    static final Set<String> CHAT_BAR_MENU_NOTICES = Set.of("upload_video_interstitial", "upload_audio_interstitial");
+    static final Set<Long> CHAT_BAR_MENU_FLAGS = Set.of(CHAT_BAR_MENU_FLAG, CHAT_BAR_GALLERY_FLAG);
+    // The menu's Camera row's upload notice, and the Voice row's, which 591 dropped with the mic's flag.
+    static final String CHAT_BAR_CAMERA_NOTICE = "upload_video_interstitial";
+    static final String CHAT_BAR_VOICE_NOTICE = "upload_audio_interstitial";
 
     static boolean readsChatBarMenuFlag(Method method) {
         for (var i : instructions(method))
@@ -800,17 +801,18 @@ final class Chats {
         return flags.isEmpty() ? null : flags;
     }
 
-    static boolean loadsEveryChatBarNotice(Method method) {
+    static Set<String> chatBarNotices(Method method) {
         var strings = new HashSet<String>();
         for (var i : instructions(method))
             if (i instanceof ReferenceInstruction r && r.getReference() instanceof StringReference s) strings.add(s.getString());
-        return strings.containsAll(CHAT_BAR_MENU_NOTICES);
+        return strings;
     }
 
     /**
-     * chat_bar_plus_menu: every method that reads the test's, the gallery's or the mic's flag, when every read passes
-     * chatBarMenuReads, the one reader that loads both upload notices reads the gallery and mic flags once each and never
-     * the test's, and the test's flag is read once, alone, in a method that reader calls. Mirrors ChatBarPlus.kt.
+     * chat_bar_plus_menu: every method that reads the test's or the gallery's flag, when every read passes
+     * chatBarMenuReads, the one reader that loads the Camera row's notice reads the gallery's flag once, never the test's,
+     * and has no Voice row, and each method that reads the test's flag reads it once and nothing else, the builder
+     * calling one of them. Mirrors ChatBarPlus.kt.
      */
     static List<Method> chatBarPlusMenu(List<ClassDef> classes) {
         var readers = new ArrayList<Method>();
@@ -823,18 +825,21 @@ final class Chats {
             if (flags == null) return List.of();
             reads.add(flags);
         }
-        int builder = -1, test = -1;
+        int builder = -1;
+        var testIds = new HashSet<String>();
         for (int i = 0; i < readers.size(); i++) {
-            if (loadsEveryChatBarNotice(readers.get(i))) { if (builder >= 0) return List.of(); builder = i; }
-            if (reads.get(i).contains(CHAT_BAR_MENU_FLAG)) { if (test >= 0) return List.of(); test = i; }
+            if (chatBarNotices(readers.get(i)).contains(CHAT_BAR_CAMERA_NOTICE)) { if (builder >= 0) return List.of(); builder = i; }
+            if (reads.get(i).contains(CHAT_BAR_MENU_FLAG)) {
+                if (!reads.get(i).equals(List.of(CHAT_BAR_MENU_FLAG))) return List.of();
+                testIds.add(hookId(readers.get(i)));
+            }
         }
-        if (builder < 0 || test < 0) return List.of();
+        if (builder < 0 || testIds.isEmpty()) return List.of();
         var built = reads.get(builder);
-        if (Collections.frequency(built, CHAT_BAR_GALLERY_FLAG) != 1 || Collections.frequency(built, CHAT_BAR_VOICE_FLAG) != 1 ||
-            built.contains(CHAT_BAR_MENU_FLAG) || !reads.get(test).equals(List.of(CHAT_BAR_MENU_FLAG))) return List.of();
-        String testId = hookId(readers.get(test));
+        if (Collections.frequency(built, CHAT_BAR_GALLERY_FLAG) != 1 || built.contains(CHAT_BAR_MENU_FLAG) ||
+            chatBarNotices(readers.get(builder)).contains(CHAT_BAR_VOICE_NOTICE)) return List.of();
         for (var i : instructions(readers.get(builder)))
-            if (i instanceof ReferenceInstruction r && r.getReference().toString().equals(testId)) return readers;
+            if (i instanceof ReferenceInstruction r && testIds.contains(r.getReference().toString())) return readers;
         return List.of();
     }
 
