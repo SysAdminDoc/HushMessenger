@@ -19,6 +19,7 @@
 - **Tooling:** `scripts/new_control.py` stopped with "no heading count" for any section `SettingsNavigationTest` lists, since the headings show `0/15` (on, then total) now. It reads that count, adds rows to every translation table in `src/main/l10n` instead of a fixed list, and still finds `EXPERIMENTAL` when the set is wrapped over several lines.
 - **Tooling:** The release walk takes `-AndroidUser` (or a `users` entry for the device on the walk list) and passes it to every install, `am`, `pm` and `appops` call, so a phone that keeps Messenger only in a work profile gets that copy walked, installed and put back. Grants are read from that user's block of `dumpsys package`. `-Package` only takes an Android package name, and each link goes to the phone's shell quoted.
 - **Tooling:** `scripts/phone.ps1` refuses a shell line that names `input` alongside `;`, `&`, `|`, a backtick, `$(` or a line break, since `echo; input tap ...` got a tap past the check for what's in front. Leases are written whole and moved into place, so another reader never sees half of one, and the pulled screen dump is deleted once it's read.
+- **Tooling:** `scripts/bundle_signature.py generate` writes the private key readable by its owner alone (mode 600, and on Windows an access list with only the current user), and signing multiplies by the secret scalar with a fixed-length ladder instead of one whose steps follow its bits. Signatures come out byte for byte the same.
 
 ## 0.33.0 (2026-12-12)
 
