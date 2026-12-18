@@ -583,12 +583,9 @@ final class ChoicesBackup {
                 if (canceled) return;
                 String authority = uri.getAuthority();
                 if (authority == null || authority.isEmpty()) throw new SecurityException("Choices document has no provider");
+                if (!OutsideContent.fromAnotherApp(context, uri)) throw new SecurityException("Choices document isn't another app's");
                 // ContentResolver strips Android's userId@ prefix before resolving a provider.
                 authority = authority.substring(authority.lastIndexOf('@') + 1);
-                android.content.pm.ProviderInfo provider = context.getPackageManager().resolveContentProvider(authority, 0);
-                if (provider != null && (context.getPackageName().equals(provider.packageName) ||
-                        (provider.applicationInfo != null && provider.applicationInfo.uid == android.os.Process.myUid())))
-                    throw new SecurityException("Choices document belongs to this app");
                 if (request == SAVE_CHOICES) {
                     android.net.Uri media = "media".equals(authority) ? uri : null;
                     boolean mediaDocument = "com.android.providers.media.documents".equals(authority);
