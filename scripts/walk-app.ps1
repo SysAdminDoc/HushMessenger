@@ -29,7 +29,7 @@
     its launcher activity, and the chat by -Thread, the user id of a chat on the signed-in account. The chat goes first: opening it by its
     link gets past the "Restore your Facebook chats" prompt Messenger shows after an update. A prompt
     in front of a later screen is never tapped either. It gets stepped around the same way: the chat
-    link, then the step opened again (the inbox by reordering its launcher activity to the front). The settings pages open through SettingsActivity with the page extra the restart button uses.
+    link, then the step opened again (the inbox by reordering its launcher activity to the front). The settings pages open through SettingsEntry, which hands SettingsActivity the page extra the restart button uses.
 
     Device safety: the walk takes an exclusive serial lease in the shared lease folder and gives it
     back when it's done. It stops on a lock screen instead of unlocking, wakes the screen with
@@ -115,7 +115,8 @@ class WalkBusyException : Exception { WalkBusyException([string]$Message) : base
 # The Messenger screens that open by link: its own settings (where the HushMessenger row sits) and its
 # story and contact settings. The inbox opens through its launcher activity, the chat by -Thread.
 $WalkDefaultScreens = [string[]]@($WalkSteps | Where-Object { $_.Kind -ceq 'link' } | ForEach-Object { $_.Link })
-$WalkSettingsActivity = 'app.hushmessenger.extension.SettingsActivity'
+# SettingsActivity isn't exported, so adb opens it through the entry other apps use, which passes on the two extras below.
+$WalkSettingsEntry = 'app.hushmessenger.extension.SettingsEntry'
 $WalkPageExtra = 'app.hushmessenger.page'
 # SettingsActivity.OPEN_EXTRA: settings sections start closed, so a sheet step opens the one holding its button.
 $WalkSectionExtra = 'app.hushmessenger.open'
@@ -903,7 +904,7 @@ function Invoke-WalkApp {
             return $false
         }
         function Start-WalkSettings([string]$Page, [string]$Section = '') {
-            $start = @('shell', 'am', 'start') + $asUser + @('-W', '--activity-clear-task', '-n', "$Package/$WalkSettingsActivity", '--es', $WalkPageExtra, $Page)
+            $start = @('shell', 'am', 'start') + $asUser + @('-W', '--activity-clear-task', '-n', "$Package/$WalkSettingsEntry", '--es', $WalkPageExtra, $Page)
             if ($Section) { $start += @('--es', $WalkSectionExtra, $Section) }
             return Invoke-WalkAdb $start
         }
