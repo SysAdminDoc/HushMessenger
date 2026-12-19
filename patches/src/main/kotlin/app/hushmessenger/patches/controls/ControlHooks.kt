@@ -40,6 +40,8 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 internal const val SETTINGS = "Lapp/hushmessenger/extension/Settings;"
 internal const val IMMUTABLE_LIST = "Lcom/google/common/collect/ImmutableList;"
 private const val PEOPLE_JEWEL_KEY = "pymk_jewel_section_hidden"
+/** The preload field on Messenger 590's Muse inbox FAB component (LX/NnR), which identifies its render method. */
+private const val MUSE_INBOX_FAB_PRELOAD = "Lcom/facebook/messaging/hatchkit/MuseInboxFabPreload;"
 /**
  * The People tab's load-more error handler keeps the obfuscated suggestion handler it reports for, the last thing its
  * constructor takes (589 and 590; 590 moved the fetch coroutine out of the handler's own class).
@@ -558,6 +560,12 @@ private class ControlScan(
                 it == "com.facebook.messaging.navigation.plugins.aihomefolder.folderitem.AiHomeFolderItem"
         }) add("ai_menu")
         if (refs.any { aiFab.matches(it) } && instructions.any { it.opcode == Opcode.RETURN_OBJECT }) add("ai_fab")
+        // 590's Muse inbox FAB is a separate Litho component from the Meta AI FAB above (#371; found by csagataj2 in
+        // PR #402). Its render returns the whole FAB tree, and the component holds the preload state in a field of its
+        // own kept class. That field is the anchor, so the obfuscated component and context types can move.
+        if (method.name == "render" && params.size == 1 && ret.startsWith("L") &&
+            instructions.any { it.opcode == Opcode.RETURN_OBJECT } &&
+            cls.fields.any { it.type == MUSE_INBOX_FAB_PRELOAD }) add("muse_fab")
         if (method.name == "run" && ret == "V" && params.isEmpty()) {
             if (original == "InboxSubtabsItemSupplierImplementation\$onSubscribe\$1") add("subtabs")
             if (original == "ConversationTypingContext\$sendActiveStateRunnable\$1") add("typing")

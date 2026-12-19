@@ -4,6 +4,7 @@
 
 ### Changed and fixed
 
+- `Hide Meta AI` hides the round Muse button at the bottom right of the chat list too. Messenger 590 added it as a second AI button, apart from the Meta AI one the switch already hid. Found and patched by csagataj2 in pull request #402. Refs #371.
 - A cloned Messenger 590 installs again. Android stopped it with "Failed to install app", because 590 brought a screen whose task name starts with a colon and the clone put its own name in front of that. Names like that are left alone now, since Android already ties them to the clone. Refs #366, #374.
 - Only Messenger itself can open the message log or the Schedule a message sheet now. Settings opened from outside Messenger take a page and a section and nothing more, and only a section that really exists gets remembered as open. The app drawer icon, the shortcuts and the logo long press work as before.
 - Playing a video link in the chat no longer empties the cookies and saved page data that every web page in Messenger shares, which could sign you out of pages Messenger opens in its own browser. Closing the player now ends only the cookies it added, and deletes only YouTube's and TikTok's saved page data.

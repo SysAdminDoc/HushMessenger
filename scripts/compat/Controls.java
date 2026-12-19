@@ -399,6 +399,18 @@ final class Controls {
                     if (hasReturnObject) found.get("ai_fab").add(method);
                 }
 
+                // muse_fab: 590's Muse inbox FAB component, identified by its kept MuseInboxFabPreload field (#371,
+                // found by csagataj2 in PR #402). The obfuscated component and context types are left free to move.
+                if ("render".equals(method.getName()) && paramTypes.size() == 1 && method.getReturnType().startsWith("L") &&
+                    instructions.stream().anyMatch(i -> i.getOpcode() == Opcode.RETURN_OBJECT)) {
+                    for (var f : cls.getFields()) {
+                        if ("Lcom/facebook/messaging/hatchkit/MuseInboxFabPreload;".equals(f.getType())) {
+                            found.get("muse_fab").add(method);
+                            break;
+                        }
+                    }
+                }
+
                 // redex-named run()V methods
                 if ("run".equals(method.getName()) && "V".equals(method.getReturnType()) &&
                     paramTypes.isEmpty() && original != null) {
