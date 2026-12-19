@@ -77,12 +77,6 @@ private fun Instruction.fieldRef() = (this as? ReferenceInstruction)?.reference 
 
 private fun Instruction.string() = ((this as? ReferenceInstruction)?.reference as? StringReference)?.string
 
-private fun Instruction.writesRegister(register: Int): Boolean {
-    if (!opcode.setsRegister()) return false
-    val written = (this as? OneRegisterInstruction)?.registerA ?: return false
-    return written == register || (opcode.setsWideRegister() && written + 1 == register)
-}
-
 /**
  * Where the items read walks the chats its client filters gave back: the `iterator()` call on that list, the list's and
  * the iterator's registers, and the chat fields the loop reads from each one. The fields are the chat's key and people,
