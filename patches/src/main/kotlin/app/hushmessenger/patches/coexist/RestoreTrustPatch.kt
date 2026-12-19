@@ -16,6 +16,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -137,7 +138,8 @@ val restoreTrustPatch = patch(
         val packageInfo = packageInfoFields.single().name
 
         val signers = method.returnType
-        val constructor = mutableClassDefBy(signers).methods.singleOrNull {
+        // Only read, so the class isn't copied for editing.
+        val constructor = classDefBy(signers).methods.singleOrNull {
             it.name == "<init>" &&
                 it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/util/List;", "Z", "Z")
         }

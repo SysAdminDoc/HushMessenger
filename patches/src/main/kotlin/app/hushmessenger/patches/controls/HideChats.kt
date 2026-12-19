@@ -247,7 +247,7 @@ internal val menuItemsBuilders = methodCheck { _, method ->
 }
 
 internal fun findHiddenChats(classes: Iterable<ClassDef>): Map<String, List<Method>> {
-    val byType = classes.associateBy { it.type }
+    val byType = classes.classesByType()
     val menus = menuItemsBuilders.methods(classes).flatMap { method ->
         val code = method.implementation?.instructions?.toList().orEmpty()
         code.indices.mapNotNull { i -> code.menuBuiltAt(i) }

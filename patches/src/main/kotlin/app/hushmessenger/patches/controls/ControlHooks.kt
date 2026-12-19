@@ -161,7 +161,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     val found = BASE_PROFILE.hooks.keys.associateWith { mutableListOf<Method>() }
     community?.let { found.getValue(COMMUNITY_INBOX).add(it.render) }
     found.getValue("ai_sticker_cell").addAll(findAiStickerCells(classes))
-    found.getValue("ai_sticker_grid").addAll(findAiStickerGrids(classes))
+    found.getValue("ai_sticker_grid").addAll(findAiStickerGrids(classes, aiStickerCells))
     val peopleJewelKeys = findPeopleJewelKeys(classes)
     val peopleTabHandlers = classes.filter { it.type == PEOPLE_TAB_LOAD_MORE }.flatMap { it.methods }
         .filter { it.name == "<init>" }.mapNotNull { it.parameterTypes.lastOrNull()?.toString() }.toSet()
@@ -307,8 +307,10 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(CALL_RECORDING).addAll(findCallRecording(classes))
     found.getValue(HOME_HEADER).addAll(findHomeHeader(classes))
     found.getValue(TEXT_STYLE).addAll(findTextStyleField(classes))
-    found.getValue(MESSAGE_LOG).addAll(findMessageLogHook(classes))
-    found.getValue(AUTO_REPLY).addAll(findMessageLogHook(classes))
+    // Auto reply hooks the same constructor the message log does.
+    val newMessage = findMessageLogHook(classes)
+    found.getValue(MESSAGE_LOG).addAll(newMessage)
+    found.getValue(AUTO_REPLY).addAll(newMessage)
     found.getValue(UNSENT_RECALL).addAll(findUnsentRecall(classes))
     found.getValue(UNSENT_CLEAR).addAll(findUnsentClear(classes))
     found.getValue(MESSAGE_LOG_MEDIA).addAll(findMessageLogMedia(classes))

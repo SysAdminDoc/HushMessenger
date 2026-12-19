@@ -212,7 +212,7 @@ private fun List<Instruction>.namesThreadShortcut(byType: Map<String, ClassDef>)
 
 /** Discover only existing, connected host routes; these methods are inspected, never rewritten. */
 internal fun findNativeBubbleRoutes(classes: List<ClassDef>, gate: String): String? {
-    val byType = classes.associateBy { it.type }
+    val byType = classes.classesByType()
     val activity = byType["L${BUBBLE_ACTIVITY.replace('.', '/')};"] ?: return null
     if (activity.superclass != "Lcom/facebook/messaging/msys/thread/fragment/MsysThreadViewActivity;" ||
         activity.methods.none { it.name == "onPostResume" && it.bubbleCode().any { i -> i.bubbleRef() == gate } }) return null
@@ -521,7 +521,7 @@ private fun bubbleHolderField(shortcut: Method, s: BubbleValues, build: Int, tar
 
 private fun connectedBubbleValues(classes: List<ClassDef>, shortcut: Method, attachment: Method,
                                   conversation: Method, metadata: FieldReference): Boolean {
-    val byType = classes.associateBy { it.type }
+    val byType = classes.classesByType()
     fun target(ref: MethodReference?) = ref?.let { byType[it.definingClass]?.methods?.singleOrNull { m -> m.hookId() == it.toString() } }
     fun flow(m: Method) = BubbleValues(m)
     fun resultField(f: BubbleValues, at: Int, r: Int, type: String) =

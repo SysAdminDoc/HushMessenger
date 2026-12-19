@@ -58,6 +58,12 @@ internal class ClassCheck(newTest: () -> MethodTest) : WalkCheck(newTest) {
 internal fun codeReferrers(classes: Iterable<ClassDef>, methods: Collection<String> = emptyList(), types: Collection<String> = emptyList()): List<Pair<ClassDef, Method>> =
     sharedWalk?.referrers(classes, methods, types) ?: classes.flatMap { cls -> cls.methods.map { cls to it } }
 
+/**
+ * [classes] keyed by type the way `associateBy { it.type }` keys them, so of two classes with one type the last wins. In
+ * the walk, every finder asking about the walk's classes gets the one map the walk built the first time it was asked.
+ */
+internal fun Iterable<ClassDef>.classesByType(): Map<String, ClassDef> = sharedWalk?.byType(this) ?: associateBy { it.type }
+
 /** A test for the methods whose code loads [value], with its matcher made for one walk. */
 internal fun loadsString(value: String): () -> MethodTest = {
     val match = StringMatch(value)
@@ -182,6 +188,11 @@ private class SharedWalk(private val classes: Iterable<ClassDef>, checks: List<W
         }
         return found.takeIf { at == index.size }
     }
+
+    private var types: Map<String, ClassDef>? = null
+
+    fun byType(of: Iterable<ClassDef>): Map<String, ClassDef>? =
+        if (of !== classes) null else types ?: classes.associateBy { it.type }.also { types = it }
 
     private fun slot(check: WalkCheck, of: Iterable<ClassDef>): Int? =
         if (of !== classes) null else slots[check]?.takeUnless { broken[it] }

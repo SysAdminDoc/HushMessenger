@@ -112,7 +112,7 @@ private fun ClassDef.pasteResult(): Method? = methods.singleOrNull { method ->
 internal fun findPastePhoto(classes: Iterable<ClassDef>): List<Method> {
     pasteRoute = null
     val all = classes.toList()
-    val byType = all.associateBy { it.type }
+    val byType = classes.classesByType()
     val input = byType[TEXT_INPUT_VIEW] ?: return emptyList()
     val create = input.methods.singleOrNull { it.hookId() == "$TEXT_INPUT_VIEW->$INPUT_CONNECTION" } ?: return emptyList()
     val body = create.implementation ?: return emptyList()

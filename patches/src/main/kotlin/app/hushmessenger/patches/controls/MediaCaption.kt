@@ -727,7 +727,7 @@ internal fun Method.mediaCaptionChipSite(): String? {
 
 /** The handler in each plugin class that holds the composer's typed text. */
 internal fun findMediaCaptionChip(classes: Iterable<ClassDef>): List<Method> {
-    val byType = classes.associateBy { it.type }
+    val byType = classes.classesByType()
     return classes.filter { it.chipTextField { type -> byType[type] } != null }
         .flatMap { host -> host.methods.filter { it.mediaCaptionChipSite() != null } }
 }

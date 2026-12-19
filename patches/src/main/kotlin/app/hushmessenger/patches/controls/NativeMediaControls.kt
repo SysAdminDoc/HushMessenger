@@ -445,11 +445,10 @@ internal fun Method.aiStickerGrid(cell: AiCell): AiGrid? {
 }
 
 /**
- * The Suggested grid renders that skip the Generate items, found by the loop around the cell rather than by name. The
- * grid runs its own cell discovery, so it doesn't depend on the cell finder having run first.
+ * The Suggested grid renders that skip the Generate items, found by the loop around the cell rather than by name.
+ * findControls hands it the cells the cell finder just found; asked alone, the grid runs its own cell discovery.
  */
-internal fun findAiStickerGrids(classes: Iterable<ClassDef>): List<Method> {
-    val cells = discoverAiCells(classes).map { it.first }
+internal fun findAiStickerGrids(classes: Iterable<ClassDef>, cells: List<AiCell> = discoverAiCells(classes).map { it.first }): List<Method> {
     aiStickerCells = cells
     return classes.flatMap { it.methods }.filter { method -> cells.any { method.aiStickerGrid(it) != null } }
 }

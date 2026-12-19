@@ -93,7 +93,7 @@ internal fun resolveAutoReplyPictureRecipe(
     classes: Iterable<ClassDef>,
     tables: Map<String, Map<Int, String>> = activeStringTables,
 ): AutoReplyPictureRecipe? = try {
-    resolvePictureRecipe(classes.associateBy { it.type }, tables)
+    resolvePictureRecipe(classes.classesByType(), tables)
 } catch (_: PatchException) {
     // ReadFlow refuses a branch that lands between instructions.
     null

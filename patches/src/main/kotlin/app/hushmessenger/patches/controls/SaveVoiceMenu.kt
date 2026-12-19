@@ -280,7 +280,7 @@ private fun Method.sheetTapFirstParameter(): Int? {
  * reach it from the extension.
  */
 internal fun resolveSaveVoiceMenu(classes: Iterable<ClassDef>): SaveVoiceMenuRecipe? {
-    val byType = classes.associateBy { it.type }
+    val byType = classes.classesByType()
     fun isPublic(flags: Int) = AccessFlags.PUBLIC.isSet(flags)
     fun openClass(type: String) = byType[type]?.let { isPublic(it.accessFlags) } == true
     fun openField(field: FieldReference, write: Boolean = false) = byType[field.definingClass]?.takeIf { isPublic(it.accessFlags) }?.fields
