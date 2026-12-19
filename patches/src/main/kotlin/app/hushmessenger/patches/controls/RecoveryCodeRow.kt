@@ -33,9 +33,13 @@ private const val RECOVERY_ROW_ACTION = "Lkotlin/jvm/functions/Function0;"
 
 /**
  * The else titles of the page's two picked rows, "Create PIN" and "Generate 40-character code", in 590's string packs
- * (0x7f1417b4 and 0x7f1417b6 in 589). 348023504's pack numbers both three higher than the other builds'.
+ * (0x7f1417b4 and 0x7f1417b6 in 589). 348023504's pack numbers both three higher than the other arm64 builds', the
+ * armv7 builds' packs both two higher than the arm64 builds', and 348023501's both three higher than those.
  */
-private val RECOVERY_ROW_TITLES = setOf(0x7f1417c5 to 0x7f1417c7, 0x7f1417c8 to 0x7f1417ca)
+private val RECOVERY_ROW_TITLES = setOf(
+    0x7f1417c5 to 0x7f1417c7, 0x7f1417c8 to 0x7f1417ca,
+    0x7f1417c7 to 0x7f1417c9, 0x7f1417ca to 0x7f1417cc,
+)
 
 /**
  * One side of a picked row: its title and row code, the lookup that reads the title, the tap action built from the page

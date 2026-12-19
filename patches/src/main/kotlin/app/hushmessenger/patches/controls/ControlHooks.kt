@@ -1206,7 +1206,7 @@ internal fun MutableMethod.injectPeopleSection() {
 }
 
 /** The People tab handler's one publish: the state its first field holds, that state's flow, the pairing and the set. */
-internal data class PeopleTabPublish(val state: String, val flow: String, val pair: String, val set: String)
+internal data class PeopleTabPublish(val state: String, val flow: String, val pair: String, val set: String, val interfaceSet: Boolean)
 
 /**
  * Every People tab suggestion update (fetch result, removal, refresh, load more) ends here: the handler pairs its list
@@ -1227,9 +1227,14 @@ internal fun MutableMethod.validatePeopleTab(): PeopleTabPublish {
     val setCall = (set as? ReferenceInstruction)?.reference as? DexMethodReference
     val pairCall = (pair as? ReferenceInstruction)?.reference as? DexMethodReference
     val twoObjects = listOf("Ljava/lang/Object;", "Ljava/lang/Object;")
+    // The arm64 builds set the pair through a static (flow, pair) call; the armv7 ones call it on the flow itself.
+    val setStatic = set?.opcode == Opcode.INVOKE_STATIC && set.registerCount == 2 && setCall?.returnType == "V" &&
+        setCall.parameterTypes.map { it.toString() } == twoObjects
+    val setInterface = set?.opcode == Opcode.INVOKE_INTERFACE && set.registerCount == 2 && setCall?.returnType == "V" &&
+        setCall.parameterTypes.map { it.toString() } == listOf("Ljava/lang/Object;")
     val shapes = AccessFlags.STATIC.isSet(accessFlags) && returnType == "V" && parameterTypes.map { it.toString() } == listOf(definingClass) &&
         implementation!!.registerCount in 4..16 && code.lastOrNull()?.opcode == Opcode.RETURN_VOID && code.none { it is OffsetInstruction } &&
-        set?.opcode == Opcode.INVOKE_STATIC && set.registerCount == 2 && setCall?.returnType == "V" && setCall.parameterTypes.map { it.toString() } == twoObjects &&
+        (setStatic || setInterface) &&
         made?.opcode == Opcode.MOVE_RESULT_OBJECT && (made as OneRegisterInstruction).registerA == set.registerD &&
         pair?.opcode == Opcode.INVOKE_STATIC && pair.registerCount == 2 && pairCall != null && pairCall.returnType == pairCall.definingClass &&
         pairCall.parameterTypes.map { it.toString() } == twoObjects
@@ -1239,12 +1244,13 @@ internal fun MutableMethod.validatePeopleTab(): PeopleTabPublish {
     val state = field(stateAt)
     val list = pair?.let { lastWrite(it.registerC, n - 4) }
     val matches = shapes && loadsFromHandler(stateAt) && flow != null && flow.definingClass == state?.type &&
+        (!setInterface || setCall?.definingClass == flow.type) &&
         loadsFromHandler(list) && field(list)?.type == IMMUTABLE_LIST &&
         code.indices.any { loadsFromHandler(it) && field(it)?.type in setOf("Ljava/util/Map;", "Ljava/util/concurrent/ConcurrentHashMap;") }
     if (!matches) {
         throw PatchException("Messenger controls: the People tab suggestions no longer match the tested build")
     }
-    return PeopleTabPublish(state.toString(), flow.toString(), pairCall.toString(), setCall.toString())
+    return PeopleTabPublish(state.toString(), flow.toString(), pairCall.toString(), setCall.toString(), setInterface)
 }
 
 internal fun MutableMethod.injectPeopleTab() {
@@ -1264,7 +1270,7 @@ internal fun MutableMethod.injectPeopleTab() {
         move-result-object v0
         invoke-static {v2, v0}, ${publish.pair}
         move-result-object v0
-        invoke-static {v1, v0}, ${publish.set}
+        ${if (publish.interfaceSet) "invoke-interface {v1, v0}, ${publish.set}" else "invoke-static {v1, v0}, ${publish.set}"}
         return-void
     """.trimIndent(), ExternalLabel("stock_behavior", getInstruction(0)))
 }

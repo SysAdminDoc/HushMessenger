@@ -689,12 +689,16 @@ class CloneInstallPatchTest {
 
     @Test fun eachBuildFamilyHasItsOwnPinnedSites() {
         val families = MessengerTarget.VERSION_CODES.map { expectedCloneSitesFor(it.toString()) }.toSet()
-        // 590's four arm64 builds share one family.
-        assertEquals(1, families.size)
+        // 590's arm64 builds share one family and its armv7 builds another, 348023570's sites included.
+        assertEquals(2, families.size)
         assertTrue(families.all { it.size == 7 && it.count { id -> '@' in id } == 5 })
         assertEquals(setOf("LX/hx4;-><init>()V", "LX/4XA;$ATTACHMENT_CHECK", "LX/3Ih;->A00(Landroid/content/Intent;Landroid/content/Context;)V@1",
             "LX/50X;->A04(Landroid/os/Bundle;)LX/5Bn;@230", "LX/50X;->A04(Landroid/os/Bundle;)LX/5Bn;@326",
             "LX/G7N;->onClick(Landroid/view/View;)V@72", "LX/Ung;->onClick(Landroid/view/View;)V@69"), expectedCloneSitesFor("348023504"))
+        assertEquals(setOf("LX/IQW;-><init>()V", "LX/4WR;$ATTACHMENT_CHECK", "LX/3J2;->A00(Landroid/content/Intent;Landroid/content/Context;)V@1",
+            "LX/4zr;->A05(Landroid/os/Bundle;)LX/5As;@189", "LX/4zr;->A05(Landroid/os/Bundle;)LX/5As;@285",
+            "LX/IkQ;->onClick(Landroid/view/View;)V@201", "LX/Ikl;->onClick(Landroid/view/View;)V@63"), expectedCloneSitesFor("348023501"))
+        assertEquals(expectedCloneSitesFor("348023501"), expectedCloneSitesFor("348023570"))
         // 589's builds and an older release's are refused.
         assertFailsWith<PatchException> { expectedCloneSitesFor("347826075") }
         assertFailsWith<PatchException> { expectedCloneSitesFor("346611999") }

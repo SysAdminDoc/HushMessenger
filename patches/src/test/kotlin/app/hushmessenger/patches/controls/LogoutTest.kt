@@ -1,6 +1,8 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.MessengerTarget
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.SupportedAbi
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
@@ -50,6 +52,31 @@ private val LAUNCHER_BODY_590 = """
 private fun launcher590(body: String = LAUNCHER_BODY_590) =
     fixtureMethod(LAUNCHER_590, body, 5, AccessFlags.PUBLIC.value or AccessFlags.STATIC.value or AccessFlags.FINAL.value)
 
+/** 590's armv7 launcher (348023591's Om3.A00), cut down: the builder takes an options singleton, two null Strings
+ * and a flag, and the source rides on the intent as "logout_source" instead of a builder argument. */
+private const val LAUNCHER_V7 = "LX/Om3;->A00(Landroid/content/Context;)V"
+private val LAUNCHER_BODY_V7 = """
+    sget-object v1, LX/P9t;->A01:LX/P9t;
+    sget-object v0, LX/0PV;->A0N:Ljava/lang/Integer;
+    invoke-virtual {v1, v0}, LX/P9t;->A00(Ljava/lang/Integer;)V
+    const/4 v6, 0x0
+    const-string v5, "entry_point_logout"
+    const-string v2, "ACCOUNT_SWITCHER"
+    const/4 v8, 0x0
+    sget-object v4, LX/OVK;->A02:LX/OVK;
+    move-object v3, p0
+    move-object v7, v6
+    invoke-static/range {v3 .. v8}, $ACCOUNT_LOGIN_ACTIVITY->A0N(Landroid/content/Context;LX/OVK;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Landroid/content/Intent;
+    move-result-object v1
+    const-string v0, "logout_source"
+    invoke-virtual {v1, v0, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    invoke-static {p0, v1}, LX/11k;->A09(Landroid/content/Context;Landroid/content/Intent;)Z
+    return-void
+""".trimIndent()
+
+private fun launcherV7(body: String = LAUNCHER_BODY_V7) =
+    fixtureMethod(LAUNCHER_V7, body, 10, AccessFlags.PUBLIC.value or AccessFlags.STATIC.value or AccessFlags.FINAL.value)
+
 private fun launcher(body: String = LAUNCHER_BODY, id: String = LAUNCHER,
     flags: Int = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value or AccessFlags.FINAL.value) = fixtureMethod(id, body, 3, flags)
 
@@ -77,6 +104,20 @@ class LogoutTest {
         )) {
             assertTrue(body != LAUNCHER_BODY_590, case)
             assertNull(findLogoutRoute(listOf(fixtureClass("LX/XSI;", listOf(launcher590(body))))), case)
+        }
+    }
+
+    @Test fun theArmv7LauncherPutsItsSourceOnTheIntent() {
+        assertEquals(LAUNCHER_V7, findLogoutRoute(listOf(fixtureClass("LX/Om3;", listOf(launcherV7())))))
+        for ((case, body) in listOf(
+            "a String that isn't null" to LAUNCHER_BODY_V7.replace("move-object v7, v6", "const-string v7, \"SETTINGS\""),
+            "the flag on" to LAUNCHER_BODY_V7.replace("const/4 v8, 0x0", "const/4 v8, 0x1"),
+            "no source extra" to LAUNCHER_BODY_V7.replace(
+                "invoke-virtual {v1, v0, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\n", ""),
+            "another extra key" to LAUNCHER_BODY_V7.replace("\"logout_source\"", "\"source\""),
+        )) {
+            assertTrue(body != LAUNCHER_BODY_V7, case)
+            assertNull(findLogoutRoute(listOf(fixtureClass("LX/Om3;", listOf(launcherV7(body))))), case)
         }
     }
 
@@ -141,9 +182,13 @@ class LogoutTest {
             val built = launcher.implementation!!.instructions.mapNotNull { (it as? ReferenceInstruction)?.reference as? MethodReference }
                 .single { it.definingClass == ACCOUNT_LOGIN_ACTIVITY }
             // Redex names the login screen's intent builder differently from build to build, so its shape is what's pinned.
-            // 590 adds a third String and a flag.
-            val shape = listOf("Landroid/content/Context;", "Ljava/lang/String;", "Ljava/lang/String;") +
-                (if (code.startsWith("348")) listOf("Ljava/lang/String;", "Z") else emptyList())
+            // 590 adds a third String and a flag; its armv7 builds take an options singleton before the Strings instead.
+            val shape = if (MessengerTarget.ABIS[code.toInt()] == SupportedAbi.ARMEABI_V7A) {
+                listOf("Landroid/content/Context;", "LX/OVK;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Z")
+            } else {
+                listOf("Landroid/content/Context;", "Ljava/lang/String;", "Ljava/lang/String;") +
+                    (if (code.startsWith("348")) listOf("Ljava/lang/String;", "Z") else emptyList())
+            }
             assertEquals(shape, built.parameterTypes.map { it.toString() }, code)
             assertEquals("Landroid/content/Intent;", built.returnType, code)
             val defined = classes.single { it.type == ACCOUNT_LOGIN_ACTIVITY }.methods

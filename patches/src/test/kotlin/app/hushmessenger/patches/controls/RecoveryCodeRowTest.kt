@@ -32,6 +32,10 @@ private const val RC_MORE_OPTIONS = 0x7f141796
 private const val RC_GENERATE = 0x7f1417c7
 private const val RC_CREATE_PIN_504 = 0x7f1417c8
 private const val RC_GENERATE_504 = 0x7f1417ca
+private const val RC_CREATE_PIN_V7 = 0x7f1417c7
+private const val RC_GENERATE_V7 = 0x7f1417c9
+private const val RC_CREATE_PIN_501 = 0x7f1417ca
+private const val RC_GENERATE_501 = 0x7f1417cc
 private const val RC_GENERATE_CODE = 0x9
 private const val RC_HOOK_SIZE = 13
 
@@ -189,6 +193,26 @@ class RecoveryCodeRowTest {
         val code = method.rcCode()
         assertEquals(RC_GENERATE_504, code[at + 3].rcLiteral())
         assertEquals(0x95, code[at + 6].rcLiteral())
+    }
+
+    @Test fun theArmv7BuildsNumbersPickTheCodeRow() {
+        // 590's armv7 string packs number both titles two higher than the arm64 builds'.
+        val method = rcMethod(rcBody(createPin = RC_CREATE_PIN_V7, generate = RC_GENERATE_V7, generateCode = 0x97))
+        val at = firstAt(method.rcCode(), RC_MORE_OPTIONS)
+        hook(method)
+        val code = method.rcCode()
+        assertEquals(RC_GENERATE_V7, code[at + 3].rcLiteral())
+        assertEquals(0x97, code[at + 6].rcLiteral())
+    }
+
+    @Test fun the501BuildsNumbersPickTheCodeRow() {
+        // 348023501's string pack numbers both titles three higher than the other armv7 builds'.
+        val method = rcMethod(rcBody(createPin = RC_CREATE_PIN_501, generate = RC_GENERATE_501, generateCode = 0x99))
+        val at = firstAt(method.rcCode(), RC_MORE_OPTIONS)
+        hook(method)
+        val code = method.rcCode()
+        assertEquals(RC_GENERATE_501, code[at + 3].rcLiteral())
+        assertEquals(0x99, code[at + 6].rcLiteral())
     }
 
     @Test fun theHookUsesTheRegistersTheStockRowUses() {

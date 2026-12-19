@@ -34,12 +34,16 @@ class ControlProfileTest {
     @Test fun theVersionCodePicksTheProfile() {
         assertEquals(MessengerTarget.VERSION_CODES.toSet(), controlProfiles.keys)
         assertSame(PROFILE_348023504, BASE_PROFILE)
-        // 590's four arm64 builds share one mapping. 589's builds are no longer supported, so they get the base profile,
-        // whose exact hooks then refuse them.
+        // 590's arm64 builds share one mapping, its armv7 builds another, and 348023570's armv7 build a third.
+        // 589's builds are no longer supported, so they get the base profile, whose exact hooks then refuse them.
         for (code in listOf("348023504", "348023523", "348023594", "348023597", "347826075", "347826086", null)) {
             assertSame(BASE_PROFILE, controlProfileFor(code))
         }
-        assertEquals(1, controlProfiles.values.distinct().size)
+        for (code in listOf("348023501", "348023591", "348023603", "348109934")) {
+            assertSame(PROFILE_348023501, controlProfileFor(code))
+        }
+        assertSame(PROFILE_348023570, controlProfileFor("348023570"))
+        assertEquals(3, controlProfiles.values.distinct().size)
         val profiles = controlProfiles + (348000001 to SYNTHETIC_PROFILE)
         assertSame(SYNTHETIC_PROFILE, controlProfileFor("348000001", profiles))
         assertSame(BASE_PROFILE, controlProfileFor("348023504", profiles))

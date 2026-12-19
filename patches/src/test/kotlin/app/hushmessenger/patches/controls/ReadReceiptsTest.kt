@@ -193,6 +193,21 @@ class ReadReceiptsTest {
         assertStockCode(before, c, setOf(n + 4, d + 2, d + 3), "send dispatcher")
     }
 
+    @Test fun theArmv7DispatcherIsRecordedAtItsDispatch() {
+        // 590's armv7 dispatcher: the same 39-register frame and piece positions, 442 instructions, dispatch at 268.
+        val shape = REPLY_READ_SHAPE_V7
+        val method = send(shape = shape)
+        assertEquals(setOf(SYNTHETIC_SEND_EVENT),
+            mirroredControls(listOf(fixtureClass("LX/Send;", listOf(method)))).getValue(REPLY_READ).map { it.hookId() }.toSet())
+        val seam = method.validateReplyRead()
+        assertEquals(shape.dispatch, seam.dispatch)
+        val before = method.code()
+        method.injectReplyRead()
+        val c = method.code()
+        assertEquals(DISPATCH, (c[shape.dispatch + 1] as ReferenceInstruction).reference.toString())
+        assertStockCode(before, c, setOf(shape.nullThread + 4, shape.dispatch + 2, shape.dispatch + 3), "armv7 send dispatcher")
+    }
+
     /**
      * 589's dispatcher was 537 instructions in a 42-register frame and 587's 398 in 36 (587 staged the account over its
      * thread, v12, just before the dispatch). Neither is patched, and nor is 590's body with its provider used again.

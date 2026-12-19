@@ -36,6 +36,7 @@ internal val aiCells = listOf(
     AiCell("LX/Nwn;", "LX/1Kb;", "LX/2SX;", "LX/1HR;"),
     AiCell("LX/GTb;", "LX/1Nx;", "LX/2ND;", "LX/1J7;"),
     AiCell("LX/Nw5;", "LX/1Kc;", "LX/2SY;", "LX/1HS;", menu = GENERATE_MENU_LABEL_504),
+    AiCell("LX/U66;", "LX/1L3;", "LX/2Sz;", "LX/1Ht;", menu = GENERATE_MENU_LABEL_V7, size = AI_CELL_SIZE_V7),
 )
 
 /**
@@ -371,10 +372,17 @@ class NativeMediaControlsTest {
         assertFailsWith<PatchException> { screenshotViewerFixture(resume, resumeTail = 24).screenshotViewerSites() }
         val mask = screenshotViewerFixture(resume).apply { replaceInstruction(10, "const/16 v1, 0x80") }
         assertFailsWith<PatchException> { mask.screenshotViewerSites() }
-        // 590 names it A1Z in every build.
+        // 590 names it A1Z on arm64 and A1U on armv7; the body is the same.
         val dialog = screenshotViewerFixture("$EPHEMERAL_VIEWER->$EPHEMERAL_DIALOG(Landroid/os/Bundle;)Landroid/app/Dialog;")
         assertEquals(listOf(9), dialog.screenshotViewerSites())
         assertEquals(listOf(9), CompatMirror.screenshotViewerSites(dialog))
+        val dialogV7 = screenshotViewerFixture("$EPHEMERAL_VIEWER->A1U(Landroid/os/Bundle;)Landroid/app/Dialog;")
+        assertEquals(listOf(9), dialogV7.screenshotViewerSites())
+        assertEquals(listOf(9), CompatMirror.screenshotViewerSites(dialogV7))
+        // 348023570's armv7 build names the same override A1T.
+        val dialog570 = screenshotViewerFixture("$EPHEMERAL_VIEWER->A1T(Landroid/os/Bundle;)Landroid/app/Dialog;")
+        assertEquals(listOf(9), dialog570.screenshotViewerSites())
+        assertEquals(listOf(9), CompatMirror.screenshotViewerSites(dialog570))
         // 589's A1O, 588's A1N and A1L, 587's A1M, 586's A1K, 585's A1J and A1H, 584's A1I, 583's A1F and 582's A1D
         // overrides, same body, are refused.
         for (old in listOf("A1O", "A1N", "A1L", "A1M", "A1K", "A1J", "A1H", "A1I", "A1F", "A1D")) {
@@ -460,7 +468,7 @@ class NativeMediaControlsTest {
             assertTrue(findAiStickerCells(aiStickerCellFixture(cell.render, menu = 0x7f14128f)).isEmpty())
             // 589's render, 107 instructions in 24 registers, is no 590 build's with either Generate label, nor is a
             // render an instruction or a register off.
-            for (menu in listOf(GENERATE_MENU_LABEL, GENERATE_MENU_LABEL_504))
+            for (menu in listOf(GENERATE_MENU_LABEL, GENERATE_MENU_LABEL_504, GENERATE_MENU_LABEL_V7, GENERATE_MENU_LABEL_V7_501))
                 assertTrue(findAiStickerCells(aiStickerCellFixture(cell.render, size = 107, registers = 24, menu = menu)).isEmpty(), menu.toString(16))
             for (size in listOf(cell.size - 1, cell.size + 1))
                 assertTrue(findAiStickerCells(aiStickerCellFixture(cell.render, size = size)).isEmpty(), "${cell.type} $size")
@@ -469,9 +477,25 @@ class NativeMediaControlsTest {
         }
         // 590's cell offers its AI label from four renders and its Generate menu label from one, in every build.
         // 348023504's Generate label sits three resources on; its render is the same 124 instructions in 33 registers.
-        val shapes = listOf(listOf(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL, 1, 33), listOf(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL_504, 1, 33))
+        // The armv7 builds' label sits two resources on from the arm64 builds', and their render is 125 instructions.
+        // 348023501's label sits three resources on from the other armv7 builds', on the same render.
+        val shapes = listOf(listOf(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL, 1, 33), listOf(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL_504, 1, 33), listOf(GENERATE_AI_LABEL, 4, 125, GENERATE_MENU_LABEL_V7, 1, 33), listOf(GENERATE_AI_LABEL, 4, 125, GENERATE_MENU_LABEL_V7_501, 1, 33))
         assertEquals(shapes, aiCellShapes.map { listOf(it.label, it.sources, it.size, it.menu, it.menuSources, it.registers) })
-        assertEquals(shapes, aiCells.map { listOf(it.label, it.sources, it.size, it.menu, it.menuSources, it.registers) }.distinct())
+        // 348023501's cell shares the armv7 cell's render id, so the fixtures carry it by its menu label instead (below).
+        assertEquals(shapes.dropLast(1), aiCells.map { listOf(it.label, it.sources, it.size, it.menu, it.menuSources, it.registers) }.distinct())
+    }
+
+    @Test fun the501CellIsFoundByItsShapeUnderItsOwnNames() {
+        // 348023501's cell: the armv7 render under its own names, its Generate label three resources on.
+        val cell = aiCells.single { it.menu == GENERATE_MENU_LABEL_V7 }
+        val fixture = aiStickerCellFixture(cell.render, menu = GENERATE_MENU_LABEL_V7_501)
+        assertEquals(listOf(cell.render), findAiStickerCells(fixture).map { it.hookId() })
+        assertEquals(GENERATE_MENU_LABEL_V7_501, aiStickerCells.single().menu)
+        val base = SYNTHETIC_PROFILE
+        activeProfile = ControlProfile(base.hooks + ("ai_sticker_cell" to setOf(cell.render)), base.pluginSentinel, base.preferenceGetter,
+            base.peopleKey, base.peopleFlagCheck, base.subtabsSupplier, base.browserPreferenceKey, base.browserPreferenceIndex,
+            base.bubbleCapabilityGetter, base.bubbleRolloutGetter, base.nativeBubbleRoutes, base.nativeCommunityInbox)
+        validateControls(mirroredControls(aiStickerCellFixture(cell.render, menu = GENERATE_MENU_LABEL_V7_501)), setOf("ai_sticker_cell"))
     }
 
     @Test fun theCellWithTheOtherGenerateLabelIsFoundByItsShapeUnderItsOwnNames() {

@@ -440,7 +440,8 @@ class MediaCaptionChipTest {
             val sendHelper = mediaCaptionChipSendHelper(batch.definingClass, site)
             assertEquals(site.post, sendHelper.code().single { it.called()?.endsWith("($bus$COMPOSER_EVENT)V") == true }.called(), code)
         }
-        // The 503 and 497 families each resolve to their own pair.
-        assertEquals(controlProfiles.values.toSet().size, families.size)
+        // The arm64 builds resolve to one pair and the armv7 builds to another (348023570's chip hooks are the
+        // armv7 family's, so its profile doesn't add a third pair).
+        assertEquals(2, families.size)
     }
 }

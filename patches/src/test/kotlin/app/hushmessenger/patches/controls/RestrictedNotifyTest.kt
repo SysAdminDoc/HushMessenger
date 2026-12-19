@@ -34,7 +34,11 @@ private const val NOTIFY_SETTING = "Lcom/facebook/messaging/model/threads/Notifi
 private const val FOLDER_READ = "iget-object v5, v2, $THREAD_SUMMARY->A10:$FOLDER"
 
 /** The folder enum's type in each stock build. */
-private val NATIVE_FOLDERS = mapOf(PROFILE_348023504 to "LX/1EX;")
+private val NATIVE_FOLDERS = mapOf(
+    PROFILE_348023504 to "LX/1EX;",
+    PROFILE_348023501 to "LX/1Ez;",
+    PROFILE_348023570 to "LX/1Ez;",
+)
 
 /**
  * The thread check cut down from 586: a chat or sender it can't load fails it, Other, Spam and Restricted end it, a
@@ -324,7 +328,10 @@ class RestrictedNotifyTest {
             // 590 takes the folder from LX/1EX;->A03's map while a server switch is on, and off the summary when it's off. The
             // guard goes where both meet: the map's answer falls into it and the summary read's goto lands on it.
             assertTrue(site.joined, code)
-            assertEquals(FOLDER_MAP_LOOKUP, (before[site.index - 2] as ReferenceInstruction).reference.toString(), code)
+            // Arm64 looks the folder up through LX/001's boxed-key helper; armv7 calls Map.get itself.
+            assertEquals(if (activeProfile === BASE_PROFILE) FOLDER_MAP_LOOKUP
+                else "Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+                (before[site.index - 2] as ReferenceInstruction).reference.toString(), code)
             assertEquals(Opcode.MOVE_RESULT_OBJECT, before[site.index - 1].opcode, code)
             val back = before.indices.single { before.branchTarget(it) == site.index }
             assertEquals(Opcode.IGET_OBJECT, before[back - 1].opcode, code)

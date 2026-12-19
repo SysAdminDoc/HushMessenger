@@ -60,6 +60,9 @@ private fun drawerMapping(refreshOwner: String) = when (refreshOwner) {
     // 590's four arm64 builds take the Settings icon from Wpi.A00, which returns its own class again.
     "LX/AFl;" -> DrawerFixtureMapping("LX/Bam;", "Bxt", "LX/Xsf;", "LX/Xsg;", "LX/TyK;", "LX/XBm;", "LX/Wpi;", "LX/1n0;", "LX/0PP;",
         qrRow = true)
+    // 590's armv7 builds take the Settings icon from RCe.A00, which returns its own class again (348023570's included).
+    "LX/AFZ;" -> DrawerFixtureMapping("LX/BYQ;", "Bxs", "LX/S4V;", "LX/S4W;", "LX/RPN;", "LX/RTc;", "LX/RCe;", "LX/1nS;", "LX/0PV;",
+        qrRow = true)
     else -> error("Unrecorded drawer mapping: $refreshOwner")
 }
 

@@ -782,7 +782,8 @@ final class Extras {
     private record RecoveryArm(int title, String label, int owner, int text, int action, int self) { }
 
     private static final Set<List<Integer>> RECOVERY_ROW_TITLES =
-        Set.of(List.of(0x7f1417c5, 0x7f1417c7), List.of(0x7f1417c8, 0x7f1417ca));
+        Set.of(List.of(0x7f1417c5, 0x7f1417c7), List.of(0x7f1417c8, 0x7f1417ca),
+            List.of(0x7f1417c7, 0x7f1417c9), List.of(0x7f1417ca, 0x7f1417cc));
 
     private static List<Integer> recoveryArguments(Instruction i) {
         if (!(i instanceof FiveRegisterInstruction call)) return null;
@@ -874,9 +875,10 @@ final class Extras {
         return found.size() == 1 ? found : List.of();
     }
 
-    /** Manage, Turn off and Delete secure storage titles; 348023504's three higher. Mirrors SECURE_STORAGE_TITLES. */
+    /** Manage, Turn off and Delete secure storage titles; 348023504's three higher, the armv7 builds' two, 348023501's three past those. Mirrors SECURE_STORAGE_TITLES. */
     private static final Set<List<Integer>> SECURE_STORAGE_TITLES =
-        Set.of(List.of(0x7f1417b2, 0x7f1417cf, 0x7f1417a3), List.of(0x7f1417b5, 0x7f1417d2, 0x7f1417a6));
+        Set.of(List.of(0x7f1417b2, 0x7f1417cf, 0x7f1417a3), List.of(0x7f1417b5, 0x7f1417d2, 0x7f1417a6),
+            List.of(0x7f1417b4, 0x7f1417d1, 0x7f1417a5), List.of(0x7f1417b7, 0x7f1417d4, 0x7f1417a8));
 
     private static boolean isGoto(Instruction i) {
         return i.getOpcode() == Opcode.GOTO || i.getOpcode() == Opcode.GOTO_16 || i.getOpcode() == Opcode.GOTO_32;

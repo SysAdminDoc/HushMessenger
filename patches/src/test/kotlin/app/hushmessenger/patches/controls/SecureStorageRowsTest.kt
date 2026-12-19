@@ -26,6 +26,12 @@ private const val SS_DELETE = 0x7f1417a3
 private const val SS_MANAGE_504 = 0x7f1417b5
 private const val SS_TURN_OFF_504 = 0x7f1417d2
 private const val SS_DELETE_504 = 0x7f1417a6
+private const val SS_MANAGE_V7 = 0x7f1417b4
+private const val SS_TURN_OFF_V7 = 0x7f1417d1
+private const val SS_DELETE_V7 = 0x7f1417a5
+private const val SS_MANAGE_501 = 0x7f1417b7
+private const val SS_TURN_OFF_501 = 0x7f1417d4
+private const val SS_DELETE_501 = 0x7f1417a8
 
 internal const val SYNTHETIC_SECURE_STORAGE_ROWS = "$SS_HOST->render(LX/2SX;)LX/1HR;"
 
@@ -141,6 +147,22 @@ class SecureStorageRowsTest {
     @Test fun the504BuildsNumbersAreTaken() {
         // 348023504's string pack numbers all three titles three higher than the other 590 builds'.
         assertNotNull(ssMethod(ssBody(SS_MANAGE_504, SS_TURN_OFF_504, SS_DELETE_504)).secureStorageSite())
+    }
+
+    @Test fun theArmv7BuildsNumbersAreTaken() {
+        // 590's armv7 string packs number all three titles two higher than the arm64 builds'.
+        val method = ssMethod(ssBody(SS_MANAGE_V7, SS_TURN_OFF_V7, SS_DELETE_V7))
+        assertNotNull(method.secureStorageSite())
+        assertEquals(setOf(SYNTHETIC_SECURE_STORAGE_ROWS),
+            mirroredControls(listOf(fixtureClass(SS_HOST, listOf(method)))).getValue(SECURE_STORAGE_ROWS).map { it.hookId() }.toSet())
+    }
+
+    @Test fun the501BuildsNumbersAreTaken() {
+        // 348023501's string pack numbers all three titles three higher than the other armv7 builds'.
+        val method = ssMethod(ssBody(SS_MANAGE_501, SS_TURN_OFF_501, SS_DELETE_501))
+        assertNotNull(method.secureStorageSite())
+        assertEquals(setOf(SYNTHETIC_SECURE_STORAGE_ROWS),
+            mirroredControls(listOf(fixtureClass(SS_HOST, listOf(method)))).getValue(SECURE_STORAGE_ROWS).map { it.hookId() }.toSet())
     }
 
     @Test fun onlyTheShapeOfThisPageIsTaken() {

@@ -26,6 +26,8 @@ private const val MANAGER_V2 = "Lcom/facebook/presence/PresenceManagerV2;"
 internal const val SPECIAL_PRESENCE_INIT =
     "$PRESENCE_ITEM-><init>(${USER_KEY}Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;IJZ)V"
 internal const val SPECIAL_DEFAULT_TYPING = "$DEFAULT_MANAGER->A0G(Landroid/content/Intent;$DEFAULT_MANAGER)V"
+/** The default typing handler under the name 590's armv7 builds keep it (A0G on arm64). */
+internal const val SPECIAL_DEFAULT_TYPING_V7 = "$DEFAULT_MANAGER->A0F(Landroid/content/Intent;$DEFAULT_MANAGER)V"
 internal const val SPECIAL_V2_TYPING = "$MANAGER_V2->A0B(Landroid/content/Intent;$MANAGER_V2)V"
 
 /** PresenceItem's constructor as 587 has it: ten registers, no locals, each parameter stored, then the one return. */
@@ -83,7 +85,10 @@ class SpecialContactsTest {
         assertEquals(ids, found(fixture()).map { it.hookId() }.toSet())
         validateControls(mirroredControls(fixture()), setOf(SPECIAL_CONTACTS))
         assertEquals(ids, SYNTHETIC_PROFILE.hooks.getValue(SPECIAL_CONTACTS))
-        for ((code, profile) in controlProfiles) assertEquals(ids, profile.hooks.getValue(SPECIAL_CONTACTS), "$code")
+        for ((code, profile) in controlProfiles) {
+            val typing = if (profile === BASE_PROFILE) SPECIAL_DEFAULT_TYPING else SPECIAL_DEFAULT_TYPING_V7
+            assertEquals(setOf(SPECIAL_PRESENCE_INIT, typing, SPECIAL_V2_TYPING), profile.hooks.getValue(SPECIAL_CONTACTS), "$code")
+        }
     }
 
     // Messenger runs one manager or the other depending on its config, so one handler is enough to find.

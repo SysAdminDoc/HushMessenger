@@ -28,7 +28,11 @@ private const val ROW = "LX/91d;"
 private const val PICTURE = "LX/KNi;"
 
 /** The row's picture type in each stock build, the same one-method interface under each build's own name. */
-private val NATIVE_PICTURES = mapOf(PROFILE_348023504 to "LX/YzC;")
+private val NATIVE_PICTURES = mapOf(
+    PROFILE_348023504 to "LX/YzC;",
+    PROFILE_348023501 to "LX/DoX;",
+    PROFILE_348023570 to "LX/DoX;",
+)
 private const val TILE = "LX/91c;"
 private const val LOOKUP = "LX/NNP;->A0j(LX/1xr;Ljava/lang/String;)$USER_MODEL"
 private const val TILE_PARAMS = "LX/1xl;->A0f($USER_MODEL)LX/VuA;"
