@@ -35,7 +35,7 @@ jobs:
         # Every dependency resolves from the Plugin Portal, Maven Central, Google and JitPack, so no token is passed.
         # MORPHE_SIGNING_KEY is never set here, so buildAndroid leaves the bundle unsigned.
         run: >-
-          ./gradlew --continue
+          ./gradlew --continue --max-workers=2 --stacktrace
           :patches:test
           :extensions:messenger:testDebugUnitTest
           :extensions:messenger:lintRelease
