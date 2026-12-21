@@ -4,6 +4,7 @@
 
 ### Changed and fixed
 
+- Fixed several runtime edge cases in the settings and media helpers: call recording pause timing now updates atomically and unregisters prior notification receivers before re-registering; `SettingsActivity.rowIcon` now derives every sub-switch icon from `Settings.SUB_SWITCHES`; `ChoiceCodec.clean` validates bounds and allowed choices across all backed-up keys; `MaterialYouTheme.bind` caps repeated host failures instead of retrying on every layout pass; `MessageLogAttachment` checks 64-bit content lengths and enforces HTTPS-only bounded redirects; and `UpdateCheck` disconnects off the UI thread and guards detached release buttons.
 - The patches are built with Morphe patcher 2.9.1 now, the one that comes with Morphe Manager 2.12.0 and Morphe Desktop 2.8.0. It fixes shared patch dependency resolution across all controls and updates ARSCLib (`07bc67108b`) for faster resource indexing and safe parallel reads.
 - `Hide Meta AI` hides the round Muse button at the bottom right of the chat list too. Messenger 590 added it as a second AI button, apart from the Meta AI one the switch already hid. Found and patched by csagataj2 in pull request #402. Refs #371.
 - A cloned Messenger 590 installs again. Android stopped it with "Failed to install app", because 590 brought a screen whose task name starts with a colon and the clone put its own name in front of that. Names like that are left alone now, since Android already ties them to the clone. Refs #366, #374.
