@@ -302,6 +302,7 @@ internal val PROFILE_348023504 = ControlProfile(
             "LX/1sN;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V",
             "LX/PEu;->FUS(Landroid/view/View;LX/0TX;)LX/0TX;",
         ),
+        "paste_photo_keyboard" to setOf("LX/AML;->onCommitContent(Landroidx/core/view/inputmethod/InputContentInfoCompat;ILandroid/os/Bundle;)Z"),
         "people" to setOf("LX/29Q;->A0B()Z", "LX/2dQ;->A05()Z"),
         "people_inbox_refresh" to setOf("Lcom/facebook/messaging/msys/threadlist/plugins/core/itemsupplier/ThreadListItemSupplierImplementation;->A0H()Lcom/google/common/collect/ImmutableList;"),
         "people_jewel" to setOf("LX/QIu;->A02(LX/RyZ;LX/QIu;)Z"),

@@ -261,6 +261,7 @@ hook passkey_login LX/f5J;->isAvailableOnDevice()Z
 hook passkey_login Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;->isAvailableOnDevice()Z
 hook paste_photo LX/1sN;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook paste_photo LX/PEu;->FUS(Landroid/view/View;LX/0TX;)LX/0TX;
+hook paste_photo_keyboard LX/AML;->onCommitContent(Landroidx/core/view/inputmethod/InputContentInfoCompat;ILandroid/os/Bundle;)Z
 hook people LX/29Q;->A0B()Z
 hook people LX/2dQ;->A05()Z
 hook people_inbox_refresh Lcom/facebook/messaging/msys/threadlist/plugins/core/itemsupplier/ThreadListItemSupplierImplementation;->A0H()Lcom/google/common/collect/ImmutableList;

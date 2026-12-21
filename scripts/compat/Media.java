@@ -1971,6 +1971,42 @@ final class Media {
         return List.of(listeners.get(0), view);
     }
 
+    static final String COMMIT_LISTENER = "Landroidx/core/view/inputmethod/InputConnectionCompat$OnCommitContentListener;";
+    static final String COMMIT_INFO = "Landroidx/core/view/inputmethod/InputContentInfoCompat;";
+    static final String STICKER_MAKER_EVENT = "Lcom/facebook/xapp/messaging/composer/sticker/maker/event/StickerMakerMaybeConvertAndSendEvent;";
+    static final String COMMIT_CONTENT_EVENT = "Lcom/facebook/xapp/messaging/composer/inputconnection/event/CommitContentComposerEvent;";
+
+    /**
+     * paste_photo_keyboard: the msys composer's OnCommitContentListener whose onCommitContent creates
+     * StickerMakerMaybeConvertAndSendEvent or CommitContentComposerEvent and leaves v0 free at entry.
+     * Mirrors findPastePhotoKeyboard in PastePhoto.kt.
+     */
+    static List<Method> pastePhotoKeyboardHooks(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            boolean listens = false;
+            for (var iface : cls.getInterfaces()) if (COMMIT_LISTENER.equals(iface.toString())) { listens = true; break; }
+            if (!listens) continue;
+            for (var m : cls.getMethods()) {
+                if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || !"onCommitContent".equals(m.getName()) || !"Z".equals(m.getReturnType())) continue;
+                var params = new ArrayList<String>();
+                for (var p : m.getParameterTypes()) params.add(p.toString());
+                if (!params.equals(List.of(COMMIT_INFO, "I", "Landroid/os/Bundle;")) || m.getImplementation() == null) continue;
+                var code = instructions(m);
+                boolean posts = false;
+                for (var i : code) {
+                    if (i.getOpcode() == Opcode.NEW_INSTANCE) {
+                        var t = typeOf(i);
+                        if (STICKER_MAKER_EVENT.equals(t) || COMMIT_CONTENT_EVENT.equals(t)) { posts = true; break; }
+                    }
+                }
+                if (!posts || mediaTargets(m).contains(0)) continue;
+                if (parameterRegister(m, 0) >= 1 && parameterRegister(m, 2) <= 15 && pasteReach(code, 0) != null && pasteFree(code, 0, 0)) found.add(m);
+            }
+        }
+        return found;
+    }
+
     static final String PRESENCE_ITEM = "Lcom/facebook/presence/model/PresenceItem;";
     static final Set<String> PRESENCE_MANAGERS = Set.of("Lcom/facebook/presence/DefaultPresenceManager;", "Lcom/facebook/presence/PresenceManagerV2;");
     static final List<String> PRESENCE_ITEM_PARAMS = List.of("Lcom/facebook/user/model/UserKey;", "Ljava/lang/Long;", "Ljava/lang/Long;", "Ljava/lang/String;",

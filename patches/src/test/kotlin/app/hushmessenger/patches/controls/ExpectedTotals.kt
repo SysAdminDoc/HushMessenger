@@ -30,7 +30,7 @@ internal object ExpectedTotals {
      * Messenger's queued lookup of an encrypted chat's new media (#70), and the Message storage page's render method a
      * second time, for the flag that hides Turn off and Delete secure storage (#197).
      */
-    const val HOOKS_590 = 380
+    const val HOOKS_590 = 381
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 348
+    const val DISCOVERY_FIXTURE_HOOKS = 349
 }

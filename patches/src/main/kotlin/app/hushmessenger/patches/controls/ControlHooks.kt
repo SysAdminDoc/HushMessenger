@@ -350,6 +350,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(GALLERY_TEMP_FILE).addAll(findGalleryTempFile(classes))
     found.getValue(GALLERY_TO_CHAT).addAll(findGalleryToChat(classes))
     found.getValue(PASTE_PHOTO).addAll(findPastePhoto(classes))
+    found.getValue(PASTE_PHOTO_KEYBOARD).addAll(findPastePhotoKeyboard(classes))
     for ((hook, methods) in findCustomFont(classes)) found.getValue(hook).addAll(methods)
     found.getValue(REFRESH_RATE).addAll(findRefreshRate(classes))
     found.getValue(STORY_ROW_SIZE).addAll(findStoryRowSize(classes))
