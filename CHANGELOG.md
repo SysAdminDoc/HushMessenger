@@ -4,6 +4,8 @@
 
 ### Changed and fixed
 
+- `Blur behind menus` and `Floating message menu` now keep non-clickable Messenger 590 text, link, and forwarded message bubbles sharp above the blur instead of lifting only the tiny sender avatar or forward icon beside them; `Translucent chat bars` also fades spanning opaque theme children inside chat bars and blurs themed wallpaper siblings cleanly. Refs #407, #403, #364.
+- `Jump to the first message or a date` no longer opens the date picker when tapping non-clickable Messenger 590 text message rows, holding a message, or tapping while a message menu is open. Refs #381.
 - Fixed several runtime edge cases in the settings and media helpers: call recording pause timing now updates atomically and unregisters prior notification receivers before re-registering; `SettingsActivity.rowIcon` now derives every sub-switch icon from `Settings.SUB_SWITCHES`; `ChoiceCodec.clean` validates bounds and allowed choices across all backed-up keys; `MaterialYouTheme.bind` caps repeated host failures instead of retrying on every layout pass; `MessageLogAttachment` checks 64-bit content lengths and enforces HTTPS-only bounded redirects; and `UpdateCheck` disconnects off the UI thread and guards detached release buttons.
 - The patches are built with Morphe patcher 2.9.1 now, the one that comes with Morphe Manager 2.12.0 and Morphe Desktop 2.8.0. It fixes shared patch dependency resolution across all controls and updates ARSCLib (`07bc67108b`) for faster resource indexing and safe parallel reads.
 - `Hide Meta AI` hides the round Muse button at the bottom right of the chat list too. Messenger 590 added it as a second AI button, apart from the Meta AI one the switch already hid. Found and patched by csagataj2 in pull request #402. Refs #371.
