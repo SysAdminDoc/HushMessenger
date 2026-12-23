@@ -1048,10 +1048,10 @@ final class Media {
 
     static final String COMPOSER_EVENT = "Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;";
 
-    /** The older handler given the event's class name, or the composer plugin given the event. Mirrors galleryHandlerKind. */
+    /** The older handler given the composer, the event and its class name, or the composer plugin given the event. Mirrors galleryHandlerKind. */
     static String galleryHandlerKind(Method m) {
         var params = m.getParameterTypes().stream().map(Object::toString).toList();
-        if (params.size() == 2 && "Ljava/lang/String;".equals(params.get(1))) return "by name";
+        if (params.size() == 3 && "Ljava/lang/String;".equals(params.get(2))) return "by name";
         if (params.size() == 4 && COMPOSER_EVENT.equals(params.get(3))) return "plugin";
         return null;
     }
