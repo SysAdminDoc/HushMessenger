@@ -3,9 +3,7 @@ package app.hushmessenger.patches.controls
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -24,6 +22,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 internal const val SYNTHETIC_SHARE_COPY = "LX/KLZ;->call()Ljava/lang/Object;"
 
@@ -151,7 +151,7 @@ class XheAudioTest {
         assertSourceHook(before, worker.code(), 21, "fixture")
     }
 
-    @Test fun aWorkerThatMovedItsSourceStopsBeforeAnyEdit() {
+    @Tag("native") @Test fun aWorkerThatMovedItsSourceStopsBeforeAnyEdit() {
         val moved = mapOf(
             "overwrites the source first" to TRANSCODE_SOURCE_BODY.replace("move-object/from16 v20, v21", "const/16 v21, 0x0"),
             "loops back to the start" to ":top\n$TRANSCODE_SOURCE_BODY".replace("return-void", "goto :top"),
@@ -173,7 +173,7 @@ class XheAudioTest {
         assertEquals(before, lost.code())
     }
 
-    @Test fun everySupportedBuildHooksItsOneShareCopy() {
+    @Tag("native") @Test fun everySupportedBuildHooksItsOneShareCopy() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -181,8 +181,7 @@ class XheAudioTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val copies = findXheAudio(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val copies = findXheAudio(StockFixtureCache.classes(apk))
             assertEquals(activeProfile.hooks.getValue(XHE_AUDIO), copies.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(XHE_AUDIO to copies), setOf(XHE_AUDIO))
             val method = MutableMethod(copies.single())
@@ -192,7 +191,7 @@ class XheAudioTest {
             assertCopyHook(before, method.code(), site, code)
 
             // The transcoder worker's first String is the source it parses into a Uri, so the helper hands it over first.
-            val worker = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }.single { it.type == MEDIA_TRANSCODER }
+            val worker = StockFixtureCache.classesByType(apk).getValue(MEDIA_TRANSCODER)
                 .methods.single { it.hookId() == VIDEO_TRANSCODE }
             assertEquals(activeProfile.hooks.getValue(XHE_TRANSCODE), setOf(worker.hookId()), code)
             assertTrue(worker.parsesTranscodeSource(), "$code parses its source")

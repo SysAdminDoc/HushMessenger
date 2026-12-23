@@ -9,8 +9,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.MethodImplementation
@@ -24,6 +22,8 @@ import java.nio.file.Path
 import java.security.MessageDigest
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.*
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 
 /**
@@ -787,7 +787,7 @@ class NativeMediaControlsTest {
         validateControls(mirroredControls(aiStickerCellFixture(grid = true)), setOf("ai_sticker_grid"))
     }
 
-    @Test fun exactStockGridSkipsOnlyItsGenerateMenuBranch() {
+    @Tag("native") @Test fun exactStockGridSkipsOnlyItsGenerateMenuBranch() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -795,14 +795,13 @@ class NativeMediaControlsTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val grids = findAiStickerGrids(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val grids = findAiStickerGrids(StockFixtureCache.classes(apk))
             assertEquals(activeProfile.hooks.getValue("ai_sticker_grid"), grids.map { it.hookId() }.toSet(), code)
             assertGridInjected(MutableMethod(grids.single()), code, 1)
         }
     }
 
-    @Test fun exactStockInputsKeepEveryLifecycleInstructionAndNativeCellBody() {
+    @Tag("native") @Test fun exactStockInputsKeepEveryLifecycleInstructionAndNativeCellBody() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -815,8 +814,7 @@ class NativeMediaControlsTest {
             val digest = MessageDigest.getInstance("SHA-256")
             Files.newInputStream(apk).use { input -> val buffer = ByteArray(1024 * 1024); while (true) { val n = input.read(buffer); if (n < 0) break; digest.update(buffer, 0, n) } }
             assertEquals(expectedHash, digest.digest().joinToString("") { "%02x".format(it) })
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val classes = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+            val classes = StockFixtureCache.classes(apk)
             val discovered = mirroredControls(classes)
             validateControls(discovered, setOf("ai_sticker_cell", "screenshot_viewers", EMOJI_DRAWER, ANALYTICS_UPLOADS, MESSAGE_LOG))
             // The emoji drawer rides on the same discovery: every flag read takes the helper and nothing else moves.

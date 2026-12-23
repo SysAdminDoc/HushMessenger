@@ -4,9 +4,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -19,6 +17,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val CONFIG = "Lcom/facebook/mobileconfig/factory/MobileConfigUnsafeContext;"
 private const val THREAD_KEY = "Lcom/facebook/messaging/model/threadkey/ThreadKey;"
@@ -256,7 +256,7 @@ class ChatBarPlusMenuTest {
         }
     }
 
-    @Test fun everySupportedBuildPassesEveryFlagReadThroughTheSwitch() {
+    @Tag("native") @Test fun everySupportedBuildPassesEveryFlagReadThroughTheSwitch() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -264,8 +264,7 @@ class ChatBarPlusMenuTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val hooks = findChatBarPlusMenu(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val hooks = findChatBarPlusMenu(StockFixtureCache.classes(apk))
             assertEquals(activeProfile.hooks.getValue(CHAT_BAR_PLUS_MENU), hooks.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(CHAT_BAR_PLUS_MENU to hooks), setOf(CHAT_BAR_PLUS_MENU))
             // The test's flag once, in the check, and the gallery's and the mic's wherever the bar and the menu read them.

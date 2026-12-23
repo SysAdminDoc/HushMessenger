@@ -4,9 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -26,6 +24,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val ROW_CHECKS = "LX/1yQ;"
 private const val ROW_PARAMS = "$FB_USER_SESSION$THREAD_KEY_TYPE$CAPABILITIES"
@@ -299,7 +299,7 @@ class AiMentionRowsTest {
     }
 
     /** Every supported build hooks its row checks, or in 588 four checks and the renders the fifth was inlined into. */
-    @Test fun everySupportedBuildHooksItsFiveRowChecks() {
+    @Tag("native") @Test fun everySupportedBuildHooksItsFiveRowChecks() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -307,8 +307,7 @@ class AiMentionRowsTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val checks = findAiMentionRows(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val checks = findAiMentionRows(StockFixtureCache.classes(apk))
             assertEquals(activeProfile.hooks.getValue(AI_MENTION_ROWS), checks.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(AI_MENTION_ROWS to checks), setOf(AI_MENTION_ROWS))
             for (check in checks) {

@@ -21,6 +21,8 @@ import java.security.MessageDigest
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.*
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 class CommunityInboxTest {
     @AfterEach fun reset() { activeProfile = SYNTHETIC_PROFILE }
@@ -582,7 +584,7 @@ class CommunityInboxTest {
             assertFalse(main(cb, ordinaryScope))
     }
 
-    @Test fun allExactStockInputsKeepTheSnapshotHeaderCallbacksAndNativeRoutes() {
+    @Tag("native") @Test fun allExactStockInputsKeepTheSnapshotHeaderCallbacksAndNativeRoutes() {
         val folder = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(folder != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(folder!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -595,8 +597,7 @@ class CommunityInboxTest {
             val digest = MessageDigest.getInstance("SHA-256")
             Files.newInputStream(apk).use { input -> val buffer = ByteArray(1024 * 1024); while (true) { val n = input.read(buffer); if (n < 0) break; digest.update(buffer, 0, n) } }
             assertEquals(expectedHash, digest.digest().joinToString("") { "%02x".format(it) })
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val classes = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+            val classes = StockFixtureCache.classes(apk)
             val contract = assertNotNull(findCommunityInbox(classes), apk.fileName.toString())
             assertEquals(activeProfile.nativeCommunityInbox, contract.identity)
             val render = MutableMethod(contract.render)

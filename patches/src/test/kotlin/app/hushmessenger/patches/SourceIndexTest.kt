@@ -12,6 +12,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Assumptions.assumeTrue
+import org.junit.jupiter.api.Tag
 
 class SourceIndexTest {
     @Test
@@ -38,6 +39,7 @@ class SourceIndexTest {
         assertNull(MessengerTarget.exactCodes(listOf(1, 4), abis))
     }
 
+    @Tag("native")
     @Test
     fun eachDeclaredAbiIsTheOneItsFixtureShipsCodeFor() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")

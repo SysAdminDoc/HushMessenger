@@ -2,9 +2,7 @@ package app.hushmessenger.patches.controls
 
 import app.morphe.patcher.patch.PatchException
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -16,6 +14,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 /** Messenger 584.1's account switcher Log out (346816973's KEQ.A00), the shape every supported build has. */
 private const val LAUNCHER = "LX/KEQ;->A00(Landroid/content/Context;)V"
@@ -127,15 +127,14 @@ class LogoutTest {
         assertFailsWith<PatchException> { resolveLogoutRoute(listOf(fixtureClass("LX/KEQ;", listOf(launcher()))), null) }
     }
 
-    @Test fun everySupportedBuildHasMessengersOwnLogOut() {
+    @Tag("native") @Test fun everySupportedBuildHasMessengersOwnLogOut() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
         assertEquals(controlProfiles.size, apks.size)
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val classes = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+            val classes = StockFixtureCache.classes(apk)
             val route = findLogoutRoute(classes)
             val launcher = classes.flatMap { it.methods }.single { it.hookId() == route }
             val built = launcher.implementation!!.instructions.mapNotNull { (it as? ReferenceInstruction)?.reference as? MethodReference }

@@ -4,9 +4,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -25,6 +23,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val MRL_HOST = "LX/MarkThreads;"
 private const val MRL_CALLS = "LX/MarkCalls;"
@@ -284,15 +284,14 @@ class MarkReadLocallyTest {
         }
     }
 
-    @Test fun everySupportedBuildsHandlerTakesBothHooks() {
+    @Tag("native") @Test fun everySupportedBuildsHandlerTakesBothHooks() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
         assertEquals(controlProfiles.size, apks.size)
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val handlers = findMarkReadLocally(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val handlers = findMarkReadLocally(StockFixtureCache.classes(apk))
             assertEquals(1, handlers.size, code)
             assertEquals(controlProfiles.getValue(code.toInt()).hooks.getValue(MARK_READ_LOCALLY), setOf(handlers.single().hookId()), code)
             val method = MutableMethod(handlers.single())

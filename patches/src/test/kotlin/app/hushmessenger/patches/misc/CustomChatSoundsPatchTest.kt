@@ -12,6 +12,7 @@ import java.util.zip.ZipFile
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
 import kotlin.test.*
+import org.junit.jupiter.api.Tag
 
 class CustomChatSoundsPatchTest {
     @TempDir lateinit var dir: File
@@ -97,7 +98,7 @@ class CustomChatSoundsPatchTest {
     }
 
     /** Every supported stock APK carries each sound once, stored uncompressed so Android can play it from the APK. */
-    @Test fun everyStockBuildHasExactlyOneStoredCopyOfEachSound() {
+    @Tag("native") @Test fun everyStockBuildHasExactlyOneStoredCopyOfEachSound() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }

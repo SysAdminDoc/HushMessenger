@@ -4,9 +4,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.Method
@@ -29,6 +27,8 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val SOCKET = "LX/PTu;"
 private const val SEARCH_SOCKET = "LX/PTt;"
@@ -578,7 +578,7 @@ class RemoveContactTest {
         assertNull(removeContactRecipe, "A build it can't read leaves no recipe behind from an earlier one")
     }
 
-    @Test fun everySupportedBuildHooksEachContactMenuAndReadsItsRemoval() {
+    @Tag("native") @Test fun everySupportedBuildHooksEachContactMenuAndReadsItsRemoval() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -586,8 +586,7 @@ class RemoveContactTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val classes = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+            val classes = StockFixtureCache.classes(apk)
             val sites = findRemoveContact(classes)
             assertEquals(activeProfile.hooks.getValue(REMOVE_CONTACT), sites.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(REMOVE_CONTACT to sites), setOf(REMOVE_CONTACT))

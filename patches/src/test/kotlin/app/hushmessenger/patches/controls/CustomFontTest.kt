@@ -4,9 +4,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -22,6 +20,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val TYPEFACE = "Landroid/graphics/Typeface;"
 private const val COLORS = "Landroid/content/res/ColorStateList;"
@@ -507,7 +507,7 @@ class CustomFontTest {
         assertFalse(found.getValue(FONT_REPOSITORY).isEmpty())
     }
 
-    @Test fun everySupportedBuildHasSevenFontHooksAndEachHooksCleanly() {
+    @Tag("native") @Test fun everySupportedBuildHasSevenFontHooksAndEachHooksCleanly() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -515,8 +515,7 @@ class CustomFontTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val found = findCustomFont(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val found = findCustomFont(StockFixtureCache.classes(apk))
             validateControls(found, CUSTOM_FONT_HOOKS.toSet())
             // The layout, the repository, the Roboto builder, the by-name lookup and three text inputs. Family B adds two
             // instance copies of the builder.

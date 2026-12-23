@@ -2,9 +2,7 @@ package app.hushmessenger.patches.controls
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -19,6 +17,8 @@ import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val WATCHER = "LX/7TX;->A8Y(Landroid/text/Editable;Z)V"
 private const val LOOKUP = "const/16 v0, 0x289\ninvoke-static {v0}, LX/46q;->A00(I)Ljava/lang/String;\nmove-result-object v0"
@@ -150,7 +150,7 @@ class EmojiSearchTest {
         }
     }
 
-    @Test fun everySupportedBuildHooksItsOneTextWatcher() {
+    @Tag("native") @Test fun everySupportedBuildHooksItsOneTextWatcher() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -158,8 +158,7 @@ class EmojiSearchTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val watchers = findEmojiSearch(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val watchers = findEmojiSearch(StockFixtureCache.classes(apk))
             assertEquals(activeProfile.hooks.getValue(EMOJI_SEARCH), watchers.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(EMOJI_SEARCH to watchers), setOf(EMOJI_SEARCH))
             val method = MutableMethod(watchers.single())

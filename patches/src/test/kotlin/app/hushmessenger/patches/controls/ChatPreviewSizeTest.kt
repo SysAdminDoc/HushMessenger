@@ -3,9 +3,7 @@ package app.hushmessenger.patches.controls
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -21,6 +19,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 internal const val SYNTHETIC_CHAT_PREVIEW_SIZE =
     "$CHAT_PREVIEW_FRAGMENT->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;"
@@ -201,7 +201,7 @@ class ChatPreviewSizeTest {
         }
     }
 
-    @Test fun everySupportedBuildSizesTheChatAndHandsOverItsLayer() {
+    @Tag("native") @Test fun everySupportedBuildSizesTheChatAndHandsOverItsLayer() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -209,8 +209,7 @@ class ChatPreviewSizeTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val hooks = findChatPreviewSize(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val hooks = findChatPreviewSize(StockFixtureCache.classes(apk))
             assertEquals(activeProfile.hooks.getValue(CHAT_PREVIEW_SIZE), hooks.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(CHAT_PREVIEW_SIZE to hooks), setOf(CHAT_PREVIEW_SIZE))
             val method = MutableMethod(hooks.single())

@@ -2,9 +2,7 @@ package app.hushmessenger.patches.controls
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -26,6 +24,8 @@ import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 internal const val SYNTHETIC_TAB_ICONS = "LX/1sR;->A01(LX/1sR;)Lcom/google/common/collect/ImmutableList;"
 private const val TAB_HOLDER = "LX/1si;"
@@ -262,7 +262,7 @@ class TabIconsTest {
         assertEquals(before, method.body().map { it.opcode })
     }
 
-    @Test fun everySupportedBuildSendsItsTabIconsThroughTheExtension() {
+    @Tag("native") @Test fun everySupportedBuildSendsItsTabIconsThroughTheExtension() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -270,8 +270,7 @@ class TabIconsTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val classes = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+            val classes = StockFixtureCache.classes(apk)
             val builders = findTabIcons(classes)
             assertEquals(activeProfile.hooks.getValue(TAB_ICONS), builders.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(TAB_ICONS to builders), setOf(TAB_ICONS))

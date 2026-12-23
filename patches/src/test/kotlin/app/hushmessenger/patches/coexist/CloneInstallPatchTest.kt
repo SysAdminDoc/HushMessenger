@@ -28,9 +28,7 @@ import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -56,6 +54,8 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val COPY = "com.example.copy"
 private const val LAUNCHER = """<intent-filter><action android:name="android.intent.action.MAIN"/>
@@ -755,7 +755,7 @@ class CloneInstallPatchTest {
         }
     }
 
-    @Test fun everyStockBuildHasItsBackupLookupAttachmentCheckAndIntentsToItself() {
+    @Tag("native") @Test fun everyStockBuildHasItsBackupLookupAttachmentCheckAndIntentsToItself() {
         val apks = stockApks()
         val families = mutableSetOf<Set<String>>()
         // The longer method can widen a goto or drop the padding before a switch table, so compare what each
@@ -764,8 +764,7 @@ class CloneInstallPatchTest {
             filter { it.opcode != Opcode.NOP }.map { it.opcode.name.substringBefore('/') }
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val classes: List<ClassDef> = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+            val classes: List<ClassDef> = StockFixtureCache.classes(apk)
             val expected = expectedCloneSitesFor(code)
             val pools = ownNamePoolKeys(classes)
             // Every 589 build keeps Messenger's name under one string pool key. Its inbox click reads it there, and so
@@ -813,7 +812,7 @@ class CloneInstallPatchTest {
         }
     }
 
-    @Test fun everyStockManifestMovesWholeUnderTheDefaultClonePackage() {
+    @Tag("native") @Test fun everyStockManifestMovesWholeUnderTheDefaultClonePackage() {
         for (apk in stockApks()) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             val manifest = lifecycleManifest(apk.toFile())
@@ -902,14 +901,13 @@ class CloneInstallPatchTest {
         assertEquals(before, methods.map { it.code() })
     }
 
-    @Test fun everyStockBuildKeepsWorkingUnderAnotherPatchsName() {
+    @Tag("native") @Test fun everyStockBuildKeepsWorkingUnderAnotherPatchsName() {
         // opcode-name-ok: the mnemonic without its suffix, since a longer method can widen a goto or drop padding.
         fun List<com.android.tools.smali.dexlib2.iface.instruction.Instruction>.shape() =
             filter { it.opcode != Opcode.NOP }.map { it.opcode.name.substringBefore('/') } // opcode-name-ok
         for (apk in stockApks()) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val classes: List<ClassDef> = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+            val classes: List<ClassDef> = StockFixtureCache.classes(apk)
             val pools = ownNamePoolKeys(classes)
             fun method(id: String) =
                 MutableMethod(classes.single { it.type == id.substringBefore("->") }.methods.single { it.hookId() == id })

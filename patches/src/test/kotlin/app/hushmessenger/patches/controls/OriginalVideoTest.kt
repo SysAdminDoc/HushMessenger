@@ -1,9 +1,7 @@
 package app.hushmessenger.patches.controls
 
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -20,6 +18,8 @@ import app.morphe.patcher.patch.PatchException
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 /** 584's size check before a re-encode, with the same registers every supported build uses. */
 internal val VIDEO_TRANSCODE_BODY = """
@@ -129,7 +129,7 @@ class OriginalVideoTest {
         assertPassthroughHook(before, target, method.code(), site, "configured margin at $site", Opcode.IF_LTZ)
     }
 
-    @Test fun everySupportedBuildHooksItsOneVideoSizeCheck() {
+    @Tag("native") @Test fun everySupportedBuildHooksItsOneVideoSizeCheck() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -137,8 +137,7 @@ class OriginalVideoTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val transcoder = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }.single { it.type == MEDIA_TRANSCODER }
+            val transcoder = StockFixtureCache.classes(apk).single { it.type == MEDIA_TRANSCODER }
             val workers = transcoder.methods.filter { it.isVideoTranscode(it.strings()) }
             validateControls(mapOf(ORIGINAL_VIDEO to workers), setOf(ORIGINAL_VIDEO))
             val method = MutableMethod(workers.single())

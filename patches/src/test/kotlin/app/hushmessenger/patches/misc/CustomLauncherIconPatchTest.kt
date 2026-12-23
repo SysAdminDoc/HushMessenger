@@ -21,6 +21,7 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 import org.xml.sax.InputSource
 import kotlin.test.*
+import org.junit.jupiter.api.Tag
 
 class CustomLauncherIconPatchTest {
     @TempDir lateinit var dir: File
@@ -195,7 +196,7 @@ class CustomLauncherIconPatchTest {
     }
 
     /** Each supported build's app icon is one adaptive icon whose themed layer is a PNG, which a bitmap can draw. Density builds carry one size. */
-    @Test fun everyStockBuildHasOneAdaptiveAppIconWithAPngThemedLayer() {
+    @Tag("native") @Test fun everyStockBuildHasOneAdaptiveAppIconWithAPngThemedLayer() {
         for (apk in stockApks()) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             val icon = appResource(applicationIcon(lifecycleManifest(apk.toFile())))
@@ -214,7 +215,7 @@ class CustomLauncherIconPatchTest {
     }
 
     /** The real patcher on the first stock build: the decoded icon is restyled and the rebuilt resources carry it. */
-    @Test fun patchingAStockBuildRebuildsTheRestyledIcon() {
+    @Tag("native") @Test fun patchingAStockBuildRebuildsTheRestyledIcon() {
         val apk = stockApks().first().toFile()
         val option = customLauncherIconPatch.options.getValue(LAUNCHER_ICON_KEY)
         try {

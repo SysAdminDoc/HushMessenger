@@ -3,9 +3,7 @@ package app.hushmessenger.patches.controls
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -18,6 +16,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val ROWS = "LX/PwX;"
 
@@ -138,7 +138,7 @@ class BlockedListPicturesTest {
         assertEquals(badBefore, bad.code())
     }
 
-    @Test fun everySupportedBuildSwapsTheSamePicture() {
+    @Tag("native") @Test fun everySupportedBuildSwapsTheSamePicture() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -146,8 +146,7 @@ class BlockedListPicturesTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val hooks = findBlockedListPictures(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val hooks = findBlockedListPictures(StockFixtureCache.classes(apk))
             assertEquals(activeProfile.hooks.getValue(BLOCKED_LIST_PICTURES), hooks.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(BLOCKED_LIST_PICTURES to hooks), setOf(BLOCKED_LIST_PICTURES))
             val method = MutableMethod(hooks.single())

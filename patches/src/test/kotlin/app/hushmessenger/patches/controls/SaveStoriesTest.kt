@@ -5,7 +5,6 @@ import app.hushmessenger.patches.withPatcherContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
@@ -22,6 +21,8 @@ import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Files
 import java.nio.file.Path
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val FRAGMENT = "LX/HAs;"
 private const val MENU = "LX/Idm;"
@@ -309,7 +310,7 @@ class SaveStoriesTest {
             "invoke-static {v7}, LX/JXT;->A01(Landroid/content/Context;)$MENU", "invoke-virtual {v6}, $FRAGMENT->A1q()$MENU")).validateStorySave() }
     }
 
-    @Test fun everySupportedBuildGetsSaveFromItsOwnMenu() {
+    @Tag("native") @Test fun everySupportedBuildGetsSaveFromItsOwnMenu() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -318,8 +319,7 @@ class SaveStoriesTest {
             for (apk in apks) {
                 val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
                 activeProfile = controlProfileFor(code)
-                val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-                val classes = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes }
+                val classes = StockFixtureCache.classes(apk)
                 val discovered = mirroredControls(classes)
                 validateControls(discovered, setOf("save_stories"))
                 val original = discovered.getValue("save_stories").single()

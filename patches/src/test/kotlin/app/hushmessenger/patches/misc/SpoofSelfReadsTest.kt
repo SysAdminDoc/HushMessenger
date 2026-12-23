@@ -5,9 +5,7 @@ import app.hushmessenger.patches.controls.fixtureMethod
 import app.hushmessenger.patches.controls.hookId
 import app.morphe.patcher.patch.PatchException
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -21,6 +19,8 @@ import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 private const val VERSION_CHECK_LOG = "Android PackageManager returned version code"
 private const val JOB_CHECK_LOG = "Version Codes do not match!"
@@ -213,7 +213,7 @@ class SpoofSelfReadsTest {
     }
 
     /** Every supported stock build has its family's own reads, AppComponentManager's mismatch check among them. */
-    @Test fun everyStockBuildHasItsFamilysOwnVersionReads() {
+    @Tag("native") @Test fun everyStockBuildHasItsFamilysOwnVersionReads() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -221,8 +221,7 @@ class SpoofSelfReadsTest {
         // Every build's miscount is listed at once, with its readers, so one run shows what moved.
         val miscounts = mutableListOf<String>()
         for (apk in apks) {
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val methods = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes.flatMap { it.methods } }
+            val methods = StockFixtureCache.classes(apk).flatMap { it.methods }
             val expected = SELF_VERSION_READS
             val reads = findSelfVersionReads(methods)
             if (reads.values.sum() != expected) {

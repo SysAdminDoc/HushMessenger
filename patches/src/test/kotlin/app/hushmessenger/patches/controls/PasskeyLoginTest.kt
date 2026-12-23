@@ -4,9 +4,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -19,6 +17,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Tag
+import app.hushmessenger.patches.StockFixtureCache
 
 /** Play services' provider keeps its own name in every build, since the library loads a provider by the name it's given. */
 internal const val PLAY_SERVICES_PROVIDER = PASSKEY_PLAY_SERVICES
@@ -173,7 +173,7 @@ class PasskeyLoginTest {
         }
     }
 
-    @Test fun everySupportedBuildAnswersNoFromEveryProviderItCarries() {
+    @Tag("native") @Test fun everySupportedBuildAnswersNoFromEveryProviderItCarries() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
         val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
@@ -181,8 +181,7 @@ class PasskeyLoginTest {
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
-            val dex = DexFileFactory.loadDexContainer(apk.toFile(), Opcodes.forApi(35))
-            val hooks = findPasskeyLogin(dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes })
+            val hooks = findPasskeyLogin(StockFixtureCache.classes(apk))
             assertEquals(activeProfile.hooks.getValue(PASSKEY_LOGIN), hooks.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(PASSKEY_LOGIN to hooks), setOf(PASSKEY_LOGIN))
             assertEquals(2, hooks.size, code)
