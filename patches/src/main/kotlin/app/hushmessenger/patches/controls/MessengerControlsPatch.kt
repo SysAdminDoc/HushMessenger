@@ -376,7 +376,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             TAB_PEOPLE -> method.injectSwitch("$SETTINGS->hidePeopleTab()Z", "0x0")
             TAB_NOTIFICATIONS -> method.injectSwitch("$SETTINGS->hideNotificationsTab()Z", "0x0")
             "typing" -> method.injectSwitch("$SETTINGS->suppressTyping()Z", "0x0")
-            "bubbles" -> method.injectSwitch("$SETTINGS->enableBubbles()Z", "0x1")
+            "bubbles" -> method.injectSwitch("$SETTINGS->enableBubbles()Z", "0x0")
             "bubble_mode" -> method.injectNativeBubbleMode()
             "allow_screenshot" -> when {
                 method.isProtectedViewerWindow() -> method.injectProtectedViewerWindow()

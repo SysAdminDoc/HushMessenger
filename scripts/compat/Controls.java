@@ -422,8 +422,8 @@ final class Controls {
                     }
                 }
 
-                // bubbles
-                if (gate) {
+                // bubbles: 591's device check answers with the reason it said no, from its own instance
+                if (isStatic && "Ljava/lang/String;".equals(method.getReturnType()) && paramTypes.equals(List.of(cls.getType()))) {
                     boolean hasSdkInt = false, hasLowRam = false;
                     for (var r : refs) {
                         String rs = r.toString();

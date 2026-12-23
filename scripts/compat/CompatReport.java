@@ -805,7 +805,7 @@ public class CompatReport {
         var modes = controls.get("bubble_mode");
         if (modes.size() == 1) {
             var modeCode = instructions(modes.get(0));
-            // 590's mode gate: the capability read at 11, the rollout read at 22 (Bubbles.validNativeBubbleMode).
+            // 591's mode gate: the capability read at 11, the rollout read at 22 (Bubbles.validNativeBubbleMode).
             if (modeCode.size() == 26) {
                 found.fields.put("bubbleCapabilityGetter", ref(modeCode.get(11)));
                 found.fields.put("bubbleRolloutGetter", ref(modeCode.get(22)));

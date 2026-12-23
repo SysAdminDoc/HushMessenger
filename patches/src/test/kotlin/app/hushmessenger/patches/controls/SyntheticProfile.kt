@@ -33,7 +33,7 @@ internal val syntheticHooks: Map<String, Set<String>> = mapOf(
     "subtabs" to setOf("LX/2UL;->run()V"),
     "typing" to setOf("LX/Ahp;->run()V"),
     "typing_mailbox" to setOf("LX/8eb;->A0I(Ljava/lang/String;Z)LX/325;"),
-    "bubbles" to setOf("LX/2ZW;->A00()Z"),
+    "bubbles" to setOf("LX/2ZW;->A00(LX/2ZW;)Ljava/lang/String;"),
     "bubble_mode" to setOf("LX/2ZW;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
     "browser" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z"),
     "people_jewel" to setOf(PEOPLE_JEWEL_HOOK),

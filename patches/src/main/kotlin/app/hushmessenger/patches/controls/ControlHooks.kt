@@ -572,7 +572,9 @@ private class ControlScan(
             if (original == "ConversationTypingContext\$sendActiveStateRunnable\$1") add("typing")
             if (original == "SecureWindowUtils\$1") add("allow_screenshot")
         }
-        if (gate && refs.any { it.toString() == "Landroid/os/Build\$VERSION;->SDK_INT:I" } &&
+        // 591's device check for bubbles answers with the reason it said no, from its own instance.
+        if (ret == "Ljava/lang/String;" && AccessFlags.STATIC.isSet(method.accessFlags) && params.singleOrNull()?.toString() == cls.type &&
+            refs.any { it.toString() == "Landroid/os/Build\$VERSION;->SDK_INT:I" } &&
             refs.any { it.toString() == "Landroid/app/ActivityManager;->isLowRamDevice()Z" }) add("bubbles")
         if (!AccessFlags.STATIC.isSet(method.accessFlags) && ret == "Z" &&
             params == listOf(BUBBLE_SESSION) && instructions.any {
