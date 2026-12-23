@@ -25,11 +25,11 @@ internal const val GENERATE_MENU_LABEL = 0x7f141cc8
 /** "Generate" in 591's armeabi-v7a string packs, which hold two more strings before it. */
 internal const val GENERATE_MENU_LABEL_V7A = 0x7f141cca
 /**
- * The viewer's onCreateDialog override, A1b in 591 (590 named it A1Z, 589 A1O, 588 A1N on arm64 and A1L on armv7).
- * Older releases used other names for this body, so the name is what keeps their viewers out.
+ * The viewer's onCreateDialog override, known by what it takes and returns: 591's builds name it A1b, A1a or, on
+ * armeabi-v7a, A1U.
  */
-internal const val EPHEMERAL_DIALOG = "A1b"
-internal val EPHEMERAL_DIALOGS = setOf(EPHEMERAL_DIALOG)
+internal fun Method.isEphemeralDialog() = definingClass == EPHEMERAL_VIEWER && parameterTypes.map { it.toString() } == listOf("Landroid/os/Bundle;") &&
+    returnType == "Landroid/app/Dialog;"
 /** The Quicksnap viewer's onCreateView frame in 591, as in 590 and 589. */
 internal const val QUICKSNAP_REGISTERS = 40
 internal val QUICKSNAP_FRAMES = setOf(QUICKSNAP_REGISTERS)
@@ -59,12 +59,6 @@ internal fun MutableMethod.injectProtectedViewerWindow() {
     """.trimIndent(), ExternalLabel("stock_behavior", getInstruction(0)))
 }
 
-internal fun screenshotViewerHooks() = setOf(
-    "$EPHEMERAL_VIEWER->$EPHEMERAL_DIALOG(Landroid/os/Bundle;)Landroid/app/Dialog;",
-    "$EPHEMERAL_VIEWER->onResume()V",
-    "$QUICKSNAP_VIEWER->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;",
-)
-
 private fun Instruction.mediaRef() = (this as? ReferenceInstruction)?.reference.toString()
 private fun Instruction.mediaRegister() = (this as? OneRegisterInstruction)?.registerA
 private fun Method.mediaCode() = implementation?.instructions?.toList().orEmpty()
@@ -73,8 +67,9 @@ private fun mediaFailure(method: Method): Nothing = throw PatchException("Messen
 /**
  * The Quicksnap viewer doesn't flag its window itself: onCreateView hands its dialog's window to a helper with yes,
  * and the helper adds the flag for yes and clears it for no. The helper's id when the viewer has no window flag call of
- * its own and makes that one call, on the window `Dialog.getWindow()` gave it and a yes every path sets, or null. A
- * missing dialog's tail hands it a null window instead, which the helper checks before anything else.
+ * its own and makes that one call, on the window `Dialog.getWindow()` gave it (armeabi-v7a: a static helper given the
+ * viewer) and a yes every path sets, or null. A missing dialog's tail hands it a null window instead, which the helper
+ * checks before anything else.
  */
 internal fun Method.quicksnapSecureHelper(): String? {
     val code = mediaCode()
@@ -91,8 +86,21 @@ internal fun Method.quicksnapSecureHelper(): String? {
     val yeses = runCatching { flow.definitionsAt(call, args[3]) }.getOrNull() ?: return null
     fun dialogWindow(at: Int) = at >= 1 && code[at].opcode == Opcode.MOVE_RESULT_OBJECT &&
         code[at - 1].mediaRef() == "Landroid/app/Dialog;->getWindow()$WINDOW"
+    // The viewer itself: this, read where the call is or through the one copy the body made of it.
+    val viewer = parameterRegister(0)
+    fun holdsViewer(at: Int, register: Int): Boolean {
+        val defs = runCatching { flow.definitionsAt(at, register) }.getOrNull() ?: return false
+        if (register == viewer) return defs == setOf(-1)
+        val copy = defs.singleOrNull()?.takeIf { it >= 0 } ?: return false
+        return code[copy].opcode in setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16) &&
+            (code[copy] as TwoRegisterInstruction).registerB == viewer && runCatching { flow.definitionsAt(copy, viewer) }.getOrNull() == setOf(-1)
+    }
+    // 591's armeabi-v7a builds ask a static helper for it (Sqw.A0C: the fragment's dialog's window, or null without a dialog).
+    fun helperWindow(at: Int) = at >= 1 && code[at].opcode == Opcode.MOVE_RESULT_OBJECT && code[at - 1].opcode == Opcode.INVOKE_STATIC &&
+        ((code[at - 1] as? ReferenceInstruction)?.reference as? MethodReference)?.let { it.returnType == WINDOW && it.parameterTypes.size == 1 } == true &&
+        code[at - 1].invokeArgs().singleOrNull()?.let { holdsViewer(at - 1, it) } == true
     fun noWindow(at: Int) = at >= 0 && code[at].opcode == Opcode.CONST_4 && (code[at] as NarrowLiteralInstruction).narrowLiteral == 0
-    if (windows.none(::dialogWindow) || windows.any { !dialogWindow(it) && !noWindow(it) }) return null
+    if (windows.none { dialogWindow(it) || helperWindow(it) } || windows.any { !dialogWindow(it) && !helperWindow(it) && !noWindow(it) }) return null
     if (yeses.isEmpty() || yeses.any { it < 0 || code[it].opcode != Opcode.CONST_4 || (code[it] as NarrowLiteralInstruction).narrowLiteral != 1 }) return null
     return code[call].mediaRef()
 }
@@ -151,8 +159,7 @@ internal fun Method.screenshotViewerSites(): List<Int> {
                 call(site + 2, CLEAR_FLAGS, listOf(window, flag)) && op(site + 3, Opcode.RETURN_VOID) && code.size == site + 4 &&
                 code.none { it.writesRegister(window) }
         }
-        definingClass == EPHEMERAL_VIEWER && name in EPHEMERAL_DIALOGS &&
-            parameterTypes.map { it.toString() } == listOf("Landroid/os/Bundle;") && returnType == "Landroid/app/Dialog;" -> {
+        isEphemeralDialog() -> {
             sites = listOf(9); allowedJumps = emptySet()
             tries.isEmpty() && implementation!!.registerCount == 5 && code.size == 15 && result(4, "Landroid/app/Dialog;", 2) && window(5, "Landroid/app/Dialog;", 2, 1, 10) &&
                 literal(8, 0) && call(9, SET_FLAGS, listOf(1, 0, 0))

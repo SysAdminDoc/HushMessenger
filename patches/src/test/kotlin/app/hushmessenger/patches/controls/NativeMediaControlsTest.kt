@@ -378,16 +378,18 @@ class NativeMediaControlsTest {
         }
         val mask = screenshotViewerFixture(resume).apply { replaceInstruction(10, "const/16 v1, 0x80") }
         assertFailsWith<PatchException> { mask.screenshotViewerSites() }
-        // 591 names it A1b in every build.
-        val dialog = screenshotViewerFixture("$EPHEMERAL_VIEWER->$EPHEMERAL_DIALOG(Landroid/os/Bundle;)Landroid/app/Dialog;")
-        assertEquals(listOf(9), dialog.screenshotViewerSites())
-        assertEquals(listOf(9), CompatMirror.screenshotViewerSites(dialog))
-        // 590's A1Z, 589's A1O, 588's A1N and A1L, 587's A1M, 586's A1K, 585's A1J and A1H, 584's A1I, 583's A1F and 582's A1D
-        // overrides, same body, are refused.
-        for (old in listOf("A1Z", "A1O", "A1N", "A1L", "A1M", "A1K", "A1J", "A1H", "A1I", "A1F", "A1D")) {
-            val override = screenshotViewerFixture("$EPHEMERAL_VIEWER->$old(Landroid/os/Bundle;)Landroid/app/Dialog;")
-            assertFailsWith<PatchException>(old) { override.screenshotViewerSites() }
-            assertEquals(emptyList(), CompatMirror.screenshotViewerSites(override), old)
+        // 591's build groups name the dialog override A1b, A1a and, on armeabi-v7a, A1U, so it's known by its signature.
+        for (name in listOf("A1b", "A1a", "A1U")) {
+            val dialog = screenshotViewerFixture("$EPHEMERAL_VIEWER->$name(Landroid/os/Bundle;)Landroid/app/Dialog;")
+            assertEquals(listOf(9), dialog.screenshotViewerSites(), name)
+            assertEquals(listOf(9), CompatMirror.screenshotViewerSites(dialog), name)
+        }
+        // The same body under another signature or on another class isn't the override.
+        for (other in listOf("$EPHEMERAL_VIEWER->A1b(Landroid/os/Bundle;)Landroid/app/AlertDialog;", "$EPHEMERAL_VIEWER->A1b(Landroid/content/Context;)Landroid/app/Dialog;",
+            "$QUICKSNAP_VIEWER->A1b(Landroid/os/Bundle;)Landroid/app/Dialog;")) {
+            val override = screenshotViewerFixture(other)
+            assertFailsWith<PatchException>(other) { override.screenshotViewerSites() }
+            assertEquals(emptyList(), CompatMirror.screenshotViewerSites(override), other)
         }
         val quick = "$QUICKSNAP_VIEWER->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;"
         // Builds have put the flag anywhere from 29 to 35. The one addFlags call is the site, with a guarded prefix ahead
@@ -562,9 +564,11 @@ class NativeMediaControlsTest {
             mirroredControls(listOf(fixtureClass(QUICKSNAP_VIEWER, listOf(viewer)), fixtureClass(helperType, listOf(helper))))
                 .getValue("screenshot_viewers").map { it.hookId() }
         assertEquals(listOf(helperId), found(viewer()))
-        // 590 took the window from a static helper given the viewer instead.
-        val staticWindow = fixtureMethod(quick, """
-            invoke-static {v8}, LX/QHC;->A0C(LX/Fragment;)Landroid/view/Window;
+        // As 591's armeabi-v7a builds have it: a static helper given the viewer hands back its dialog's window, or null
+        // without one. The real body hands over the copy of this it made at the top.
+        fun staticWindow(arg: String = "v5", copy: String = "move-object/from16 v5, v8") = fixtureMethod(quick, """
+            $copy
+            invoke-static {$arg}, LX/Sqw;->A0C(LX/Fragment;)Landroid/view/Window;
             move-result-object v1
             iget-object v2, v8, LX/Fragment;->session:Lcom/facebook/auth/usersession/FbUserSession;
             iget-object v3, v8, LX/Fragment;->secure:$helperType
@@ -573,12 +577,16 @@ class NativeMediaControlsTest {
             const/4 v0, 0x0
             return-object v0
         """.trimIndent(), registers = 12)
+        assertEquals(listOf(helperId), found(staticWindow()))
+        assertEquals(listOf(helperId), found(staticWindow("v8", "nop")), "this itself")
         val helper = screenshotViewerFixture(helperId)
         assertEquals(listOf(7), helper.screenshotViewerSites())
         assertEquals(listOf(7), CompatMirror.screenshotViewerSites(helper))
         // The viewer asks with another window, a no, or twice; the helper changes its mask or loses its clear.
         val refused = mapOf(
-            "a static helper's window" to found(staticWindow),
+            "a static window for another object" to found(staticWindow("v9", "nop")),
+            "a static window for a copy of another object" to found(staticWindow(copy = "move-object/from16 v5, v9")),
+            "a static window for an overwritten copy" to found(staticWindow(copy = "move-object/from16 v5, v8\nconst/4 v5, 0x0")),
             "the activity's window" to found(viewer(window = "Landroid/app/Activity;->getWindow()Landroid/view/Window;")),
             "the fragment for a missing window" to found(viewer(missing = "move-object v1, v8")),
             "no instead of yes" to found(viewer(yes = "const/4 v4, 0x0")),

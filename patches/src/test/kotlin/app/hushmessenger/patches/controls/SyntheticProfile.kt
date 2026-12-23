@@ -48,7 +48,11 @@ internal val syntheticHooks: Map<String, Set<String>> = mapOf(
         "LX/8xp;->onScreenCaptured()V",
         "LX/4nW;->A00(Landroid/view/Window;)V",
     ) + SYNTHETIC_RECORDING_SITES,
-    "screenshot_viewers" to screenshotViewerHooks(),
+    "screenshot_viewers" to setOf(
+        "$EPHEMERAL_VIEWER->A1b(Landroid/os/Bundle;)Landroid/app/Dialog;",
+        "$EPHEMERAL_VIEWER->onResume()V",
+        "$QUICKSNAP_VIEWER->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;",
+    ),
     HIDE_READ_RECEIPTS to setOf(SYNTHETIC_CHAT_SEEN),
     REPLY_READ to setOf(SYNTHETIC_SEND_EVENT),
     DELIVERY_RECEIPT to setOf(SYNTHETIC_DELIVERY),

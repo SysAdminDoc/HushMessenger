@@ -69,8 +69,6 @@ final class Media {
     // The cell constructor's parameter count and label field, as in NativeMediaControls.kt
     static final int AI_CELL_PARAMETERS = 13;
     static final String AI_CELL_LABEL_FIELD = "A01";
-    // The viewer's onCreateDialog override: A1b in 591 (A1Z in 590)
-    static final Set<String> EPHEMERAL_DIALOGS = Set.of("A1b");
     // The Quicksnap viewer's onCreateView frame: 40 registers in 591
     static final Set<Integer> QUICKSNAP_FRAMES = Set.of(40);
 
@@ -738,6 +736,11 @@ final class Media {
         return mediaCall(c, at, owner + "->getWindow()" + WINDOW, source) && mediaOp(c, at + 1, Opcode.MOVE_RESULT_OBJECT) &&
             register(c.get(at + 1)) == result && mediaNull(c, at + 2, result, target);
     }
+    /** The viewer's onCreateDialog override by its signature, as in NativeMediaControls.kt: each 591 build group names it its own way. */
+    static boolean ephemeralDialog(Method m) {
+        return EPHEMERAL_VIEWER.equals(m.getDefiningClass()) && bubbleParameters(m).equals(List.of("Landroid/os/Bundle;")) && "Landroid/app/Dialog;".equals(m.getReturnType());
+    }
+
     /**
      * Mirrors NativeMediaControls.kt. No lifecycle body is eligible for an entry return, and no try block may cover a
      * guarded prefix: the Ephemeral viewer's bodies have none, and the Quicksnap viewer's all start past its site.
@@ -747,8 +750,7 @@ final class Media {
         var impl = method.getImplementation(); var c = instructions(method); var p = bubbleParameters(method);
         if (impl == null || AccessFlags.STATIC.isSet(method.getAccessFlags())) return List.of();
         List<Integer> sites; boolean valid, resume = false, hoisted = false; int reentry = -1, reentrySource = -1;
-        if (method.getDefiningClass().equals(EPHEMERAL_VIEWER) && EPHEMERAL_DIALOGS.contains(method.getName()) &&
-                p.equals(List.of("Landroid/os/Bundle;")) && method.getReturnType().equals("Landroid/app/Dialog;")) {
+        if (ephemeralDialog(method)) {
             sites = List.of(9);
             valid = impl.getTryBlocks().isEmpty() && impl.getRegisterCount() == 5 && c.size() == 15 && mediaResult(c, 4, "Landroid/app/Dialog;", 2) &&
                 mediaWindow(c, 5, "Landroid/app/Dialog;", 2, 1, 10) && mediaLiteral(c, 8, 0) && mediaCall(c, 9, SET_FLAGS, 1, 0, 0);
@@ -832,14 +834,30 @@ final class Media {
         boolean fromDialog = false;
         for (int w : windows) {
             boolean dialog = w >= 1 && c.get(w).getOpcode() == Opcode.MOVE_RESULT_OBJECT && ("Landroid/app/Dialog;->getWindow()" + WINDOW).equals(ref(c.get(w - 1)));
+            // armeabi-v7a asks a static helper given the viewer for it (Sqw.A0C: the dialog's window, or null without a dialog).
+            boolean helper = w >= 1 && c.get(w).getOpcode() == Opcode.MOVE_RESULT_OBJECT && c.get(w - 1).getOpcode() == Opcode.INVOKE_STATIC &&
+                c.get(w - 1) instanceof ReferenceInstruction hr && hr.getReference() instanceof MethodReference hm && WINDOW.equals(hm.getReturnType()) &&
+                hm.getParameterTypes().size() == 1 && bubbleArgs(c.get(w - 1)).size() == 1 && holdsViewer(viewer, c, w - 1, bubbleArgs(c.get(w - 1)).get(0));
             boolean none = w >= 0 && c.get(w).getOpcode() == Opcode.CONST_4 && ((NarrowLiteralInstruction) c.get(w)).getNarrowLiteral() == 0;
-            if (!dialog && !none) return null;
-            fromDialog |= dialog;
+            if (!dialog && !helper && !none) return null;
+            fromDialog |= dialog || helper;
         }
         if (!fromDialog) return null;
         for (int y : yeses)
             if (y < 0 || c.get(y).getOpcode() != Opcode.CONST_4 || ((NarrowLiteralInstruction) c.get(y)).getNarrowLiteral() != 1) return null;
         return ref(c.get(call));
+    }
+
+    /** Mirrors holdsViewer in NativeMediaControls.kt: this, read where the call is or through the one copy the body made of it. */
+    static boolean holdsViewer(Method viewer, List<Instruction> c, int at, int register) {
+        int self = parameterRegister(viewer, 0);
+        var defs = definitionsAt(viewer, at, register);
+        if (defs == null) return false;
+        if (register == self) return defs.equals(Set.of(-1));
+        if (defs.size() != 1 || defs.iterator().next() < 0) return false;
+        int copy = defs.iterator().next();
+        return Set.of(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16).contains(c.get(copy).getOpcode()) &&
+            ((TwoRegisterInstruction) c.get(copy)).getRegisterB() == self && Set.of(-1).equals(definitionsAt(viewer, copy, self));
     }
 
     /** The helper's addFlags site, the one between its flag constant and its clearFlags for no, or none. */

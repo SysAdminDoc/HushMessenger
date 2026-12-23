@@ -511,7 +511,7 @@ private class ControlScan(
     val foregroundAvailability = StringMatch(FOREGROUND_AVAILABILITY)
 
     fun visit(cls: ClassDef, original: String?, method: Method) {
-        if ((cls.type == EPHEMERAL_VIEWER && (method.name in EPHEMERAL_DIALOGS || method.name == "onResume")) ||
+        if ((cls.type == EPHEMERAL_VIEWER && (method.isEphemeralDialog() || method.name == "onResume")) ||
             (cls.type == QUICKSNAP_VIEWER && method.name == "onCreateView")) {
             try {
                 // 588's Quicksnap viewer hands its window to a helper, which is checked once every class is in.
