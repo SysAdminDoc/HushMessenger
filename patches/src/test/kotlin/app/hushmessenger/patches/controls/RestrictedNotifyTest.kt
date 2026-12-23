@@ -9,6 +9,7 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import kotlin.test.assertContains
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -318,7 +319,10 @@ class RestrictedNotifyTest {
             // 590 takes the folder from LX/1EX;->A03's map while a server switch is on, and off the summary when it's off. The
             // guard goes where both meet: the map's answer falls into it and the summary read's goto lands on it.
             assertTrue(site.joined, code)
-            assertEquals(FOLDER_MAP_LOOKUP, (before[site.index - 2] as ReferenceInstruction).reference.toString(), code)
+            // 591 names the lookup A0W in one family and A0X in the other, and some builds ask the map itself.
+            val lookup = (before[site.index - 2] as ReferenceInstruction).reference.toString()
+            assertContains(listOf(FOLDER_MAP_LOOKUP, FOLDER_MAP_LOOKUP.replace("->A0W(", "->A0X("),
+                "Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;"), lookup, code)
             assertEquals(Opcode.MOVE_RESULT_OBJECT, before[site.index - 1].opcode, code)
             val back = before.indices.single { before.branchTarget(it) == site.index }
             assertEquals(Opcode.IGET_OBJECT, before[back - 1].opcode, code)

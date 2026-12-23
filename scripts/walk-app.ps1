@@ -970,6 +970,11 @@ function Invoke-WalkApp {
             }
             if (-not $problem -and ($launch.Stdout -join "`n") -notmatch '(?m)^Status:\s*ok\r?$') { $problem = "$($definition.Id) wouldn't start" }
             $activity = Read-WalkResumedComponent @((Invoke-WalkAdb @('shell', 'dumpsys', 'activity', 'activities')).Stdout)
+            # A cold start of 591 shows the inbox for several seconds before the chat link lands, longer on a busy PC.
+            for ($landing = 0; $definition.Kind -ceq 'chat' -and $landing -lt 10 -and $activity -notmatch $definition.Activity; $landing++) {
+                Start-Sleep -Seconds 2
+                $activity = Read-WalkResumedComponent @((Invoke-WalkAdb @('shell', 'dumpsys', 'activity', 'activities')).Stdout)
+            }
             $name = $definition.Id -replace '[^\w.-]', '_'
             $xmlFile = Join-Path $evidenceDir "$name.xml"
             $pngFile = Join-Path $evidenceDir "$name.png"

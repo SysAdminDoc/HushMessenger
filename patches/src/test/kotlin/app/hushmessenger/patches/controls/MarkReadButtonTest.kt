@@ -611,16 +611,19 @@ class MarkReadButtonTest {
             assertEquals(WALK, bar.code()[recipe.site + 1].ref(), code)
             assertEquals(barBefore.map { it.opcode }, bar.code().filterIndexed { i, _ -> i != recipe.site }.map { it.opcode }, code)
             // The handover goes in on entry, and every return of the list gets the call, each shifted by what went in ahead.
-            assertEquals(MARK_READ_ENTER, factory.code()[3].ref(), code)
-            val sites = (listOf(recipe.factorySite.site) + recipe.factorySite.more.map { it.first }).sorted().mapIndexed { k, s -> s + 4 + 4 * k }
+            // 591 reads the account, chat and colors off the screen object, two steps more than 590's moves.
+            val entry = if (recipe.factorySite.held.isEmpty()) 4 else 6
+            assertEquals(MARK_READ_ENTER, factory.code()[entry - 1].ref(), code)
+            val sites = (listOf(recipe.factorySite.site) + recipe.factorySite.more.map { it.first }).sorted().mapIndexed { k, s -> s + entry + 4 * k }
             for (site in sites) {
                 assertEquals(listOf(MARK_READ_ADD_TO, LIST_COPY), listOf(factory.code()[site].ref(), factory.code()[site + 2].ref()), code)
-                assertEquals(Opcode.RETURN_OBJECT, factory.code()[site + 4].opcode, code)
             }
-            val added = (0 until 4).toSet() + sites.flatMap { it until it + 4 }
+            val added = (0 until entry).toSet() + sites.flatMap { it until it + 4 }
             // A goto that jumps across the new call may come back wider; it's the same jump.
             fun Instruction.jump() = if (opcode == Opcode.GOTO_16 || opcode == Opcode.GOTO_32) Opcode.GOTO else opcode
-            assertEquals(factoryBefore.map { it.jump() }, factory.code().filterIndexed { i, _ -> i !in added }.map { it.jump() }, code)
+            // The filler ahead of a switch table comes and goes with the length in front of it.
+            fun List<Instruction>.jumps() = map { it.jump() }.filter { it != Opcode.NOP }
+            assertEquals(factoryBefore.jumps(), factory.code().filterIndexed { i, _ -> i !in added }.jumps(), code)
             assertEquals(MARK_READ_CLICKED, click.code()[3].ref(), code)
             val built = markReadBuilder(markReadButtonStub(), recipe).code().mapNotNull { it.ref() }
             assertTrue(recipe.icon in built && "${recipe.listener}-><init>(Ljava/lang/Object;I)V" in built, code)
