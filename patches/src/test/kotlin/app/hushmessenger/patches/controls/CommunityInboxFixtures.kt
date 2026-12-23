@@ -38,9 +38,11 @@ internal fun communityStub(id: String, body: String = "const/4 v0, 0x0\nreturn v
  * the coordinator's own scope getter, reads the switch's lifecycle field inline, and has 22 registers in the closure,
  * which reads the list into v2 at 76 and keeps the section builder live in v3. [inlineCheck] on a family B record
  * builds 583 and 584's split form with made-up key method IDs.
+ *
+ * [trimmedSwitch] gives any line the folder switch of 591's armeabi-v7a builds, 41 instructions and 5 registers.
  */
 internal fun communityInboxFixture(anyBody: String? = null, channelBody: String? = null, inlineCheck: Boolean = false,
-    secondRead: Int = 60): List<MutableClass> {
+    secondRead: Int = 60, trimmedSwitch: Boolean = false): List<MutableClass> {
     val code = controlProfiles.entries.firstOrNull { it.value === activeProfile }?.key
     val record = code?.let { Files.readAllLines(Path.of("../scripts/profiles/$it.txt")) }
     val ids = (record?.single { it.startsWith("nativeCommunityInbox ") }?.substringAfter(' ') ?: activeProfile.nativeCommunityInbox).split('|')
@@ -118,7 +120,18 @@ internal fun communityInboxFixture(anyBody: String? = null, channelBody: String?
         30,
         AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)
     // Family B's switch reads the lifecycle field into v1 itself and throws from a tail of three when it's null.
-    val switch = fixtureMethod(switchId, sparse(if (familyB) 45 else 42, mapOf(
+    val switch = if (trimmedSwitch) fixtureMethod(switchId, sparse(41, mapOf(
+        0 to "iget-object v1, p0, ${path[1]}", 1 to "if-eqz v1, :no_loader",
+        2 to "sget-object v0, $requests", 3 to "if-ne p1, v0, :inbox", 4 to "sget-object v3, $FOLDER->pending:$FOLDER",
+        5 to ":chosen\niget-object v2, v1, ${path[2]}", 6 to "if-ne p1, v0, :named", 7 to "sget-object v3, $FOLDER->pending:$FOLDER",
+        8 to ":named\nconst-string v1, \"InboxLoaderCoordinator.setFolderAndFilter\"",
+        11 to "goto :config", 12 to ":inbox\nsget-object v3, $inbox", 13 to "goto :chosen",
+        14 to ":config\niget-object v2, v2, ${path[3]}", 22 to "new-instance v1, $BUILDER",
+        24 to "iput-object p1, v1, $BUILDER->scope:$scope", 27 to "iput-object v3, v1, $BUILDER->folder:$FOLDER",
+        28 to "const-string v0, \"folderName\"", 30 to "invoke-static {v2, v1}, $BUILDER->apply($LIFE$BUILDER)V", 33 to "return-void",
+        38 to ":no_loader\n$missing", 39 to "move-result-object v0", 40 to "throw v0")), 5,
+        AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)
+    else fixtureMethod(switchId, sparse(if (familyB) 45 else 42, mapOf(
         0 to (if (familyB) "iget-object v1, p0, ${path[1]}" else "invoke-static {p0}, $checkedLoaderId"),
         1 to (if (familyB) "if-eqz v1, :no_loader" else "move-result-object v1"),
         2 to "sget-object v0, $requests", 3 to "if-ne p1, v0, :inbox",

@@ -79,9 +79,27 @@ private fun List<Instruction>.communityThrowingTail(at: Int) = at >= 0 && at + 2
     this[at + 1].opcode == Opcode.MOVE_RESULT_OBJECT && this[at + 2].opcode == Opcode.THROW &&
     this[at + 1].communityRegister() == this[at + 2].communityRegister()
 
-/** 586's family B folder switch reads the lifecycle field inline and throws from a tail of three when it's null. */
-private fun List<Instruction>.communityInlineLifecycleRead() = size == 45 && this[0].opcode == Opcode.IGET_OBJECT && this[1].opcode == Opcode.IF_EQZ &&
+/**
+ * The folder switch that reads the lifecycle field inline and throws from a tail of three when it's null: 45 instructions, or
+ * exactly the 41 of 591's armeabi-v7a builds (see [communityTrimmedSwitch]).
+ */
+private fun List<Instruction>.communityInlineLifecycleRead() = (size == 45 || communityTrimmedSwitch()) && this[0].opcode == Opcode.IGET_OBJECT && this[1].opcode == Opcode.IF_EQZ &&
     this[0].communityRegister() == 1 && this[1].communityRegister() == 1 && branchTarget(1) == size - 3 && communityThrowingTail(size - 3)
+
+/**
+ * 591's armeabi-v7a folder switch. Redex trimmed the config flag's constant and store and made the config's apply static, so the
+ * arm64 builds' new config, constructor and call are one call here, four instructions fewer in all: the plugin
+ * lifecycle read at 14 and the config made at 22 go to a void static helper at 30, and nothing stores a flag.
+ */
+private fun List<Instruction>.communityTrimmedSwitch(): Boolean {
+    if (size != 41 || this[14].opcode != Opcode.IGET_OBJECT || this[22].opcode != Opcode.NEW_INSTANCE || this[30].opcode != Opcode.INVOKE_STATIC ||
+        this[33].opcode != Opcode.RETURN_VOID || any { it.opcode == Opcode.IPUT_BOOLEAN }) return false
+    val lifecycle = this[14].communityRef() as? FieldReference ?: return false
+    val config = this[22].communityRef() as? TypeReference ?: return false
+    val apply = this[30].communityRef() as? MethodReference ?: return false
+    return apply.returnType == "V" && apply.parameterTypes.map(CharSequence::toString) == listOf(lifecycle.type, config.type) &&
+        this[30].communityArgs() == listOf(this[14].communityRegister(), this[22].communityRegister())
+}
 
 /**
  * Family B's coordinator scope getter: its lifecycle field, a null test that throws, the lifecycle's config, and the
@@ -320,7 +338,7 @@ private fun communityRowSummary(byType: Map<String, ClassDef>, u: List<Instructi
 private fun communitySwitchChecks(switch: Method, s: List<Instruction>, main: ClassDef, scope: FieldReference, requests: FieldReference,
     folders: Map<String, FieldReference>, folderGetter: Method) {
     // Some 584.1 arm64 builds drop a flag store and move the config's apply into a static helper: 38 instructions, not 42.
-    // 586's family B builds read the lifecycle field inline and throw from a tail of three when it's null: 45.
+    // 591's builds read the lifecycle field inline and throw from a tail of three when it's null: 45, or 41 on armeabi-v7a.
     // Either way the switch's own scope parameter and the chosen folder are the two values stored into the new config.
     fun stores(type: String) = s.indices.filter { s[it].opcode == Opcode.IPUT_OBJECT && (s[it].communityRef() as? FieldReference)?.type == type }
         .communitySingle().let { s[it] as TwoRegisterInstruction }

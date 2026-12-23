@@ -1,5 +1,7 @@
 package app.hushmessenger.patches.controls
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -156,6 +158,36 @@ class CommunityInboxTest {
         twice.flatMap { it.methods }.single { it.hookId() == contract.joined }.replaceInstruction(5, "sget-object v0, LX/KeyKind;->channel:LX/KeyKind;")
         assertNull(findCommunityInbox(twice))
         assertFailsWith<PatchException> { validateControls(mirroredControls(twice), setOf(COMMUNITY_INBOX)) }
+    }
+
+    @Test fun theArmeabiSwitchIsTakenOnlyInItsExactShape() {
+        val inbox = assertNotNull(findCommunityInbox(communityInboxFixture(trimmedSwitch = true)))
+        assertEquals(assertNotNull(findCommunityInbox(communityInboxFixture())).identity, inbox.identity)
+        validateControls(mirroredControls(communityInboxFixture(trimmedSwitch = true)), setOf(COMMUNITY_INBOX))
+        val switchId = inbox.identity.split('|')[3]
+        val life = inbox.folderPath[3].substringAfter(':')
+        val builder = "LX/InboxBuilder;"
+        val changes = mapOf<String, MutableMethod.() -> Unit>(
+            // 41 is one build's length, not the end of a range.
+            "one longer" to { addInstruction(35, "nop") },
+            "one shorter" to { removeInstruction(35) },
+            "flag stored" to { replaceInstruction(29, "iput-boolean v0, v1, $builder->flag:Z") },
+            "no apply" to { replaceInstruction(30, "nop") },
+            "apply on the config" to { replaceInstruction(30, "invoke-virtual {v2, v1}, $life->apply($builder)V") },
+            "apply swapped" to { replaceInstruction(30, "invoke-static {v1, v2}, $builder->apply($life$builder)V") },
+            "apply of another type" to { replaceInstruction(30, "invoke-static {v2, v1}, $builder->apply(${life}LX/Other;)V") },
+            "apply that answers" to { replaceInstruction(30, "invoke-static {v2, v1}, $builder->apply($life$builder)Z") },
+            "config not made here" to { replaceInstruction(22, "nop") },
+            "no return after it" to { replaceInstruction(33, "nop") },
+            "tail that returns" to { replaceInstruction(40, "return-void") })
+        for ((change, edit) in changes) {
+            val classes = communityInboxFixture(trimmedSwitch = true)
+            (classes.flatMap { it.methods }.single { it.hookId() == switchId } as MutableMethod).edit()
+            val before = classes.flatMap { it.methods }.associate { it.hookId() to body(it).map(::structural) }
+            assertNull(findCommunityInbox(classes), change)
+            assertFailsWith<PatchException>(change) { validateControls(mirroredControls(classes), setOf(COMMUNITY_INBOX)) }
+            assertEquals(before, classes.flatMap { it.methods }.associate { it.hookId() to body(it).map(::structural) }, change)
+        }
     }
 
     @Test fun theSecondListReadIsTakenOnlyAt60() {

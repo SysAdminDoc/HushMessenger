@@ -239,13 +239,30 @@ final class Inbox {
 
     record CommunityInbox(Method render, String identity) {}
     /**
-     * The folder switch's lifecycle read with its checked static getter inlined, as 586's family B builds have it: the
-     * field into v1, a null test jumping to a throwing tail of three, 45 instructions in all. CommunityInbox.kt matches it too.
+     * The folder switch's lifecycle read with its checked static getter inlined: the field into v1, a null test jumping to
+     * a throwing tail of three, 45 instructions in all, or exactly the 41 of 591's armeabi-v7a builds (trimmedSwitch).
+     * CommunityInbox.kt matches it too.
      */
     static boolean inlineLifecycleRead(List<Instruction> c) {
         int n = c.size();
-        return n == 45 && c.get(0).getOpcode() == Opcode.IGET_OBJECT && c.get(1).getOpcode() == Opcode.IF_EQZ &&
+        return (n == 45 || trimmedSwitch(c)) && c.get(0).getOpcode() == Opcode.IGET_OBJECT && c.get(1).getOpcode() == Opcode.IF_EQZ &&
             register(c.get(0)) == 1 && register(c.get(1)) == 1 && jumpsTo(c, 1, n - 3) && throwingTail(c, n - 3);
+    }
+
+    /**
+     * 591's armeabi-v7a folder switch. Redex trimmed the config flag's constant and store and made the config's apply static,
+     * so it's four instructions shorter than arm64's: the plugin lifecycle read at 14 and the config made at 22 go to a void
+     * static helper at 30, and nothing stores a flag. Mirrors communityTrimmedSwitch in CommunityInbox.kt.
+     */
+    static boolean trimmedSwitch(List<Instruction> c) {
+        if (c.size() != 41 || c.get(14).getOpcode() != Opcode.IGET_OBJECT || c.get(22).getOpcode() != Opcode.NEW_INSTANCE ||
+            c.get(30).getOpcode() != Opcode.INVOKE_STATIC || c.get(33).getOpcode() != Opcode.RETURN_VOID ||
+            c.stream().anyMatch(i -> i.getOpcode() == Opcode.IPUT_BOOLEAN)) return false;
+        return ((ReferenceInstruction)c.get(14)).getReference() instanceof FieldReference lifecycle &&
+            ((ReferenceInstruction)c.get(22)).getReference() instanceof TypeReference config &&
+            ((ReferenceInstruction)c.get(30)).getReference() instanceof MethodReference apply && apply.getReturnType().equals("V") &&
+            apply.getParameterTypes().stream().map(Object::toString).toList().equals(List.of(lifecycle.getType(), config.getType())) &&
+            calls(c.get(30), register(c.get(14)), register(c.get(22)));
     }
 
     /** An inlined null check's landing: a static call that makes the exception, its result, and the throw. */
@@ -476,7 +493,7 @@ final class Inbox {
         var folderOverride=single(methods(main).stream().filter(m->hasString(m,"folderName")).toList(),"main typed folder override");
         var overrideCode=instructions(folderOverride);
         // Some 584.1 arm64 builds drop a flag store and move the config's apply into a static helper: 38 instructions, not 42.
-        // 586's family B builds read the lifecycle field inline and throw from a tail of three when it's null: 45.
+        // 591's builds read the lifecycle field inline and throw from a tail of three when it's null: 45, or 41 on armeabi-v7a.
         require(hasString(folderOverride,"InboxLoaderCoordinator.setFolderAndFilter") && (overrideCode.size()==42 || overrideCode.size()==38 || inlineLifecycleRead(overrideCode)) && (inlineLifecycleRead(overrideCode) || (overrideCode.get(0).getOpcode()==Opcode.INVOKE_STATIC && overrideCode.get(1).getOpcode()==Opcode.MOVE_RESULT_OBJECT)) && folderOverride.getParameterTypes().size()==2,"main folder switch changed");
         String scopeType=folderOverride.getParameterTypes().get(1).toString();
         var scopeLabels=enumFieldNames(scopeType); var folderLabels=enumFieldNames(folderType);
