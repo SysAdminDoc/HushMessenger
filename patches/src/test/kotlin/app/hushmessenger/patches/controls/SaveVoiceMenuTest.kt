@@ -179,6 +179,18 @@ private val CASTER_BODY = """
     return-void
 """.trimIndent()
 
+// One 591 armeabi-v7a build merges a callback that was handed the model earlier into a body with others, cast and all.
+private const val MERGED_TAKE = "LX/PZZ;"
+private val MERGED_TAKE_BODY = """
+    const/4 v4, 0x0
+    iget-object v5, v8, $MERGED_TAKE->A01:$OBJECT
+    check-cast v5, $ROW_MODEL
+    const-string v0, "$AUDIO_MESSAGE_CAST"
+    invoke-static {v5, v0}, LX/Zkv;->A0n($OBJECT${'L'}java/lang/String;)V
+    check-cast v5, LX/PYl;
+    return-void
+""".trimIndent()
+
 // 587's reader takes the message and a name, no session, and asks the classifier's static step itself.
 private val READ_AUDIO = "$READER->A0A(${MESSAGE}Ljava/lang/String;)$MENU_AUDIO_DATA"
 private val CLASSIFY = "$CLASSIFIER->A00($CLASSIFIER$MESSAGE)$KIND"
@@ -429,6 +441,33 @@ class SaveVoiceMenuTest {
         val other = "LX/COr;"
         val second = fixtureClass(other, listOf(fixtureMethod("$other->A00($HOLD_TYPE)V", CASTER_BODY, 11, PUBLIC_STATIC)))
         assertEquals(emptySet(), found(saveVoiceMenuFixture() + second))
+    }
+
+    private fun mergedTake(body: String = MERGED_TAKE_BODY, parameters: String = "${MERGED_TAKE}I", flags: Int = PUBLIC_STATIC) = fixtureClass(MERGED_TAKE,
+        listOf(fixtureMethod("$MERGED_TAKE->A04($parameters)V", body, 10, flags)), extraFields = listOf(field(MERGED_TAKE, "A01", OBJECT)))
+
+    @Test fun anArmv7MergedCallbackThatAlsoNamesTheCastDoesntHideTheRealOne() {
+        val classes = saveVoiceMenuFixture() + mergedTake()
+        assertEquals(setOf(MENU_ROWS_CTOR, MENU_TAP, MENU_SHEET, MENU_SHEET_TAP), found(classes))
+        validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU))
+        // The menu's pieces still come from the method that asks the held message, not from the merged one's own cast.
+        val recipe = assertNotNull(saveVoiceMenuRecipe)
+        assertEquals(listOf(MODEL_GETTER, HOLD_TYPE, AUDIO_MESSAGE), listOf(recipe.rowModel, recipe.holdClass, recipe.audioMessage))
+        val other = "LX/COr;"
+        val cases = mapOf(
+            "a second place that asks the held message" to classes + fixtureClass(other, listOf(fixtureMethod("$other->A00($HOLD_TYPE)V", CASTER_BODY, 11, PUBLIC_STATIC))),
+            "a merged callback alone" to classes.filter { it.type != CASTER },
+            "a callback that isn't merged" to saveVoiceMenuFixture() + mergedTake(parameters = MERGED_TAKE),
+            "a callback of its own" to saveVoiceMenuFixture() + mergedTake(parameters = "I", flags = PUBLIC),
+            "a merged callback handed another type" to saveVoiceMenuFixture() + mergedTake(changed(MERGED_TAKE_BODY, "check-cast v5, $ROW_MODEL\n", "check-cast v5, $ROW\n")),
+            "a merged callback that casts something else" to saveVoiceMenuFixture() + mergedTake(changed(MERGED_TAKE_BODY, "check-cast v5, $ROW_MODEL\n", "check-cast v4, $ROW_MODEL\n")),
+            "a merged callback that reads another class" to saveVoiceMenuFixture() + mergedTake(changed(MERGED_TAKE_BODY, "$MERGED_TAKE->A01:$OBJECT", "$HOLD_TYPE->A01:$OBJECT")),
+            "a merged callback that names the cast twice" to saveVoiceMenuFixture() + mergedTake(changed(MERGED_TAKE_BODY, "return-void", "const-string v0, \"$AUDIO_MESSAGE_CAST\"\nreturn-void")),
+        )
+        for ((case, refused) in cases) {
+            assertEquals(emptySet(), found(refused), case)
+            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(refused), setOf(SAVE_VOICE_MENU)) }
+        }
     }
 
     @Test fun twoTapsAreTooManyToTrust() {

@@ -298,6 +298,34 @@ final class Menus {
         return found;
     }
 
+    /** The held message's own interface getter, asked for the row model right before the cast. 586 read a field of the row type. */
+    static MethodReference menuAudioRowModel(List<Instruction> code, Map<String, Map<Integer, String>> tables) {
+        var loads = stringLoads(code, AUDIO_MESSAGE_CAST, tables);
+        if (loads.isEmpty() || loads.get(0)[0] < 2) return null;
+        int at = loads.get(0)[0];
+        var ask = code.get(at - 2);
+        if (code.get(at - 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT ||
+            (ask.getOpcode() != Opcode.INVOKE_INTERFACE && ask.getOpcode() != Opcode.INVOKE_INTERFACE_RANGE)) return null;
+        var call = menuCall(ask);
+        return call != null && refParams(call).isEmpty() && call.getReturnType().startsWith("L") ? call : null;
+    }
+
+    /**
+     * The merged callback body one 591 armeabi-v7a build also names the cast in: a static (itself, which one) that reads a
+     * model it was handed earlier back out of its own Object field. Mirrors SaveVoiceMenu.kt.
+     */
+    static boolean menuMergedAudioTake(Method m, String model, Map<String, Map<Integer, String>> tables) {
+        if (!AccessFlags.STATIC.isSet(m.getAccessFlags()) || !params(m).equals(List.of(m.getDefiningClass(), "I"))) return false;
+        var code = instructions(m);
+        var loads = stringLoads(code, AUDIO_MESSAGE_CAST, tables);
+        if (loads.size() != 1 || loads.get(0)[0] < 2) return false;
+        var read = code.get(loads.get(0)[0] - 2);
+        var cast = code.get(loads.get(0)[0] - 1);
+        var field = menuField(read);
+        return cast.getOpcode() == Opcode.CHECK_CAST && model.equals(ref(cast)) && read.getOpcode() == Opcode.IGET_OBJECT && field != null &&
+            m.getDefiningClass().equals(field.getDefiningClass()) && "Ljava/lang/Object;".equals(field.getType()) && register(read) == register(cast);
+    }
+
     /** The sheet and its tap, taken only when every piece their stubs are written from reads as expected and is public. */
     static List<Method> saveVoiceSheet(List<ClassDef> classes, Map<String, ClassDef> byType, Map<String, Map<Integer, String>> tables) {
         Method sheet = null;
@@ -354,26 +382,23 @@ final class Menus {
         if (sheetField == null || heldField == null || !menuOpenField(byType, sheetField, false) || !menuOpenField(byType, heldField, false)) return List.of();
 
         // 591 looks the cast's message up in a string table.
-        List<Instruction> caster = null;
-        int[] named = null;
-        for (var c : classes) for (var m : c.getMethods()) {
-            if (!"V".equals(m.getReturnType())) continue;
-            var code = instructions(m);
-            var loads = stringLoads(code, AUDIO_MESSAGE_CAST, tables);
-            if (loads.isEmpty()) continue;
-            if (caster != null) return List.of();
-            caster = code;
-            named = loads.get(0);
-        }
-        if (caster == null) return List.of();
-        // The held message's own interface getter hands over the model. 586 read a field of the row type.
+        var casters = new ArrayList<Method>();
+        for (var c : classes) for (var m : c.getMethods())
+            if ("V".equals(m.getReturnType()) && !stringLoads(instructions(m), AUDIO_MESSAGE_CAST, tables).isEmpty()) casters.add(m);
+        // One of them asks the held message for its model. Any other has to be a merged callback body, or none is trusted.
+        Method asks = null;
         MethodReference modelGetter = null;
-        if (named[0] >= 2 && caster.get(named[0] - 1).getOpcode() == Opcode.MOVE_RESULT_OBJECT &&
-            (caster.get(named[0] - 2).getOpcode() == Opcode.INVOKE_INTERFACE || caster.get(named[0] - 2).getOpcode() == Opcode.INVOKE_INTERFACE_RANGE)) {
-            var call = menuCall(caster.get(named[0] - 2));
-            if (call != null && refParams(call).isEmpty() && call.getReturnType().startsWith("L")) modelGetter = call;
+        for (var m : casters) {
+            var getter = menuAudioRowModel(instructions(m), tables);
+            if (getter == null) continue;
+            if (asks != null) return List.of();
+            asks = m;
+            modelGetter = getter;
         }
-        if (modelGetter == null) return List.of();
+        if (asks == null) return List.of();
+        for (var m : casters) if (m != asks && !menuMergedAudioTake(m, modelGetter.getReturnType(), tables)) return List.of();
+        var caster = instructions(asks);
+        var named = stringLoads(caster, AUDIO_MESSAGE_CAST, tables).get(0);
         String rowModel = modelGetter.toString();
         boolean sheetReads = false;
         for (var i : sheetCode)
