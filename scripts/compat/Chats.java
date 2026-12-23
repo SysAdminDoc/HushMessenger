@@ -1611,27 +1611,18 @@ final class Chats {
         int read = reads.get(0);
         var state = selectAllField(code.get(read));
         var mode = selectAllField(code.get(read + 1));
-        // 589 asks the state for its picked set; 590 copies the state's picked field with a static ImmutableSet call.
         var picks = new ArrayList<Integer>();
         for (int i = 0; i < code.size(); i++) {
             var call = selectAllCall(code.get(i));
             if (call == null) continue;
             if (code.get(i).getOpcode() == Opcode.INVOKE_VIRTUAL && call.getDefiningClass().equals(state.getType()) &&
                 call.getParameterTypes().isEmpty() && SELECT_ALL_SET.equals(call.getReturnType())) picks.add(i);
-            else if (code.get(i).getOpcode() == Opcode.INVOKE_STATIC && SELECT_ALL_SET.equals(call.getDefiningClass()) &&
-                SELECT_ALL_SET.equals(call.getReturnType()) && selectAllParams(call).equals(List.of("Ljava/util/Collection;")) && i > 0 &&
-                code.get(i - 1).getOpcode() == Opcode.IGET_OBJECT && selectAllField(code.get(i - 1)) != null &&
-                selectAllField(code.get(i - 1)).getDefiningClass().equals(state.getType())) picks.add(i);
         }
         if (picks.size() != 1) return null;
         int picked = picks.get(0);
         if (picked + 4 > code.size() - 1 || code.get(picked + 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT) return null;
         int set = ((OneRegisterInstruction) code.get(picked + 1)).getRegisterA();
-        var check = code.get(picked + 2);
-        boolean checked = check.getOpcode() == Opcode.INVOKE_STATIC && bubbleArgs(check).equals(List.of(set)) &&
-            selectAllCall(check) != null && "V".equals(selectAllCall(check).getReturnType());
-        int at = picked + (checked ? 3 : 2);
-        if (at + 2 > code.size() - 1) return null;
+        int at = picked + 2;
         if (code.get(at).getOpcode() != Opcode.CONST_4) return null;
         int scratch = ((OneRegisterInstruction) code.get(at)).getRegisterA();
         if (scratch == 0 || scratch > 15 || scratch == owner || scratch == threads || scratch == set) return null;
@@ -1745,32 +1736,40 @@ final class Chats {
         return archive && equals && copied;
     }
 
-    /** Whether the state has exactly one (ThreadKey) add that reads its picked field, adds, then redraws, as selectAllPick. */
+    /** Whether the state's picked-set copy and its own clear name one picked field and one redraw call, as selectAllPick. */
     static boolean selectAllPick(ClassDef state) {
-        var found = new LinkedHashSet<String>();
+        var copies = new ArrayList<Method>();
+        for (var m : state.getMethods()) if (!AccessFlags.STATIC.isSet(m.getAccessFlags()) && SELECT_ALL_SET.equals(m.getReturnType()) &&
+            m.getParameterTypes().isEmpty()) copies.add(m);
+        if (copies.size() != 1) return false;
+        var copy = instructions(copies.get(0));
+        if (copy.size() < 2) return false;
+        var picked = selectAllField(copy.get(0));
+        var copied = selectAllCall(copy.get(1));
+        if (copy.get(0).getOpcode() != Opcode.IGET_OBJECT || picked == null || !picked.getDefiningClass().equals(state.getType()) ||
+            ((TwoRegisterInstruction) copy.get(0)).getRegisterB() != parameterRegister(copies.get(0), 0) || copy.get(1).getOpcode() != Opcode.INVOKE_STATIC ||
+            copied == null || !SELECT_ALL_SET.equals(copied.getDefiningClass()) || !SELECT_ALL_SET.equals(copied.getReturnType()) ||
+            !selectAllParams(copied).equals(List.of("Ljava/util/Collection;")) ||
+            !bubbleArgs(copy.get(1)).equals(List.of(((TwoRegisterInstruction) copy.get(0)).getRegisterA()))) return false;
+        var redraws = new LinkedHashSet<String>();
         for (var m : state.getMethods()) {
-            if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || !"V".equals(m.getReturnType()) || m.getImplementation() == null) continue;
-            if (!m.getParameterTypes().stream().map(Object::toString).toList().equals(List.of(SELECT_ALL_KEY))) continue;
+            if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || m.getImplementation() == null) continue;
             var code = instructions(m);
-            int self = parameterRegister(m, 0), key = parameterRegister(m, 1);
             for (int i = 0; i + 2 < code.size(); i++) {
                 var read = selectAllField(code.get(i));
-                var add = selectAllCall(code.get(i + 1));
+                var clear = selectAllCall(code.get(i + 1));
                 var redraw = selectAllCall(code.get(i + 2));
-                if (code.get(i).getOpcode() != Opcode.IGET_OBJECT || read == null || !read.getDefiningClass().equals(state.getType()) ||
-                    ((TwoRegisterInstruction) code.get(i)).getRegisterB() != self) continue;
-                int held = ((TwoRegisterInstruction) code.get(i)).getRegisterA();
-                if (code.get(i + 1).getOpcode() != Opcode.INVOKE_VIRTUAL || add == null || !"add".equals(add.getName()) ||
-                    !add.getDefiningClass().equals(read.getType()) || !selectAllParams(add).equals(List.of("Ljava/lang/Object;")) ||
-                    !"Z".equals(add.getReturnType()) || !bubbleArgs(code.get(i + 1)).equals(List.of(held, key))) continue;
+                if (code.get(i).getOpcode() != Opcode.IGET_OBJECT || read == null || !selectAllId(read).equals(selectAllId(picked))) continue;
+                int held = ((TwoRegisterInstruction) code.get(i)).getRegisterA(), self = ((TwoRegisterInstruction) code.get(i)).getRegisterB();
+                if (code.get(i + 1).getOpcode() != Opcode.INVOKE_VIRTUAL || clear == null || !selectAllId(clear).equals(picked.getType() + "->clear()V") ||
+                    !bubbleArgs(code.get(i + 1)).equals(List.of(held))) continue;
                 if (code.get(i + 2).getOpcode() != Opcode.INVOKE_STATIC || redraw == null || !redraw.getDefiningClass().equals(state.getType()) ||
                     !selectAllParams(redraw).equals(List.of(state.getType())) || !"V".equals(redraw.getReturnType()) ||
                     !bubbleArgs(code.get(i + 2)).equals(List.of(self))) continue;
-                found.add(read.getName() + "," + redraw.getName());
-                break;
+                redraws.add(redraw.getName());
             }
         }
-        return found.size() == 1;
+        return redraws.size() == 1;
     }
 
     /** Whether the key call's first instruction reads a ThreadKey off its ThreadSummary parameter. */
