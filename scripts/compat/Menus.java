@@ -1925,11 +1925,17 @@ final class Menus {
         return label <= 255 && !mediaTargets(m, true).contains(at);
     }
 
-    /** Mirrors isUnsendPick in UnsendMore.kt: the confirm dialog's own handler does nothing on 591. */
+    /**
+     * Mirrors isUnsendPick in UnsendMore.kt: the confirm dialog's own handler does nothing on 591's arm64 builds, and
+     * asks which of its subclasses it is first on the armeabi-v7a ones.
+     */
     static boolean umPick(Method m) {
         var body = instructions(m);
         return UM_CONFIRM.equals(m.getDefiningClass()) && !"<init>".equals(m.getName()) && "V".equals(m.getReturnType()) &&
-            m.getParameterTypes().isEmpty() && umInstance(m) && body.size() == 1 && body.get(0).getOpcode() == Opcode.RETURN_VOID;
+            m.getParameterTypes().isEmpty() && umInstance(m) && !body.isEmpty() &&
+            (body.size() == 1 && body.get(0).getOpcode() == Opcode.RETURN_VOID ||
+                body.get(0).getOpcode() == Opcode.INSTANCE_OF && ((TwoRegisterInstruction) body.get(0)).getRegisterB() == parameterRegister(m, 0) &&
+                umLocals(m) >= 1 && body.stream().noneMatch(i -> UM_DIALOG.equals(ref(i))));
     }
 
     static boolean umSuccess(Method m) {
