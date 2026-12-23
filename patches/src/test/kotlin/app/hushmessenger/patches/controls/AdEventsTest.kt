@@ -203,6 +203,21 @@ class AdEventsTest {
         assertEquals(before, code.take(name + 1) + code.drop(name + 4))
     }
 
+    /** 591 hands the logger the user session next to the event. */
+    @Test fun aLoggerThatTakesTheSessionIsSkippedWithTheEvent() {
+        val submit = "LX/5vW;->A04(LX/2Kb;Lcom/facebook/auth/usersession/FbUserSession;)V"
+        val method = visibility(body = VISIBILITY_BODY.replace("invoke-virtual {v0, v2}, LX/5vW;->A03(LX/2Kb;)V",
+            "iget-object v1, v11, LX/24f;->A00:Lcom/facebook/auth/usersession/FbUserSession;\ninvoke-virtual {v0, v2, v1}, $submit"))
+        val before = method.code()
+        val name = before.indexOfFirst { it.string() == INBOX_VISIBILITY_EVENT }
+        injectControl(AD_EVENTS, mapOf(AD_EVENTS to listOf(method)))
+        val code = method.code()
+        val guard = code.indexOfLast { it.opcode == Opcode.IF_EQZ }
+        assertEquals(guard, code.branchTarget(name + 3))
+        assertEquals(submit, code[guard - 1].ref())
+        assertEquals(before, code.take(name + 1) + code.drop(name + 4))
+    }
+
     @Test fun aChangedCallbackRefusesBothEventsBeforeAnyEdit() {
         val getter = "invoke-virtual {v11}, LX/24f;->A02()I\nmove-result v0"
         val bodies = mapOf(

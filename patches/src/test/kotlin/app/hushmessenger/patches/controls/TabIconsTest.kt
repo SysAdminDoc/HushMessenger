@@ -11,6 +11,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableExceptionHandler
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -49,6 +50,7 @@ private fun builder(
     firstMove: String = "move-result-object v2",
     descriptionCall: String = "$TAB_DESCRIPTION-><init>(${TAB_HOLDER}Ljava/lang/String;Ljava/lang/String;Z)V",
     between: String = "nop",
+    beforeSecond: String = "",
     tail: String = "nop",
     registers: Int = 8,
 ): MutableMethod {
@@ -65,6 +67,7 @@ private fun builder(
         invoke-direct {v3, v2, v6, v6, v5}, $descriptionCall
         $between
         sget-object v0, $secondPlugin->A00:Ljava/lang/Object;
+        $beforeSecond
         invoke-static {$secondArguments}, $holderCall
         move-result-object v2
         new-instance v3, $TAB_DESCRIPTION
@@ -191,6 +194,19 @@ class TabIconsTest {
         // One site sits in front of the jump and one behind it, so the jump moved three and its target six.
         assertEquals(jump + 3, after.indexOfFirst { it.opcode == Opcode.IF_EQZ })
         assertEquals(target + 6, after.branchTarget(jump + 3))
+    }
+
+    /** 591 jumps straight onto an icon call once it has picked the size, so the jump has to land on the hook. */
+    @Test fun aJumpOntoAnIconGoesThroughTheExtension() {
+        val method = builder(beforeSecond = "if-eqz v5, :icon\nconst-string v6, \"Bigger\"\n:icon")
+        val site = method.validateTabIcons().last()
+        val jump = method.body().indexOfFirst { it.opcode == Opcode.IF_EQZ }
+        assertEquals(site.at, method.body().branchTarget(jump))
+        injectControl("tab_icons", mapOf(TAB_ICONS to listOf(method)))
+        val after = method.body()
+        assertEquals(site.at + 3, after.branchTarget(jump + 3))
+        assertIconHook(after, site.at + 3, site, "jumped onto")
+        assertEquals(TAB_HOLDER, ((after[site.at + 6] as ReferenceInstruction).reference as MethodReference).returnType)
     }
 
     /**
