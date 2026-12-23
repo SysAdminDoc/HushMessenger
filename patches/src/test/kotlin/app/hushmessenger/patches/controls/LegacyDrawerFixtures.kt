@@ -203,11 +203,16 @@ internal fun legacyDrawerFixture(profile: ControlProfile, broken: String = "none
         invoke-direct/range {v0 .. v8}, ${model.section}-><init>(${sectionParams.joinToString("")})V
         return-object v0
     """.trimIndent(), 10)
-    // The key's name comes from a string table, by its number.
+    // The key's name comes from a string table, by its number. The armeabi-v7a builds load the string itself.
+    val keyName = when (broken) {
+        "plain-key" -> "const-string v0, \"Settings\""
+        "plain-key-name" -> "const-string v0, \"Archive\""
+        "plain-key-result" -> "const-string v0, \"Settings\"\nmove-object v0, v0"
+        else -> "const/16 v0, ${if (broken == "key-name") "0xa6" else "0xa5"}\n" +
+            "invoke-static {v0}, $FIXTURE_NAMES->A00(I)Ljava/lang/String;\nmove-result-object v0"
+    }
     val keyCtor = fixtureMethod("$SETTINGS_KEY-><init>()V", """
-        const/16 v0, ${if (broken == "key-name") "0xa6" else "0xa5"}
-        invoke-static {v0}, $FIXTURE_NAMES->A00(I)Ljava/lang/String;
-        move-result-object v0
+        $keyName
         invoke-direct {p0, v0}, $DRAWER_KEY-><init>(Ljava/lang/String;)V
         return-void
     """.trimIndent(), 2, if (broken == "key-constructor") AccessFlags.PRIVATE.value or AccessFlags.CONSTRUCTOR.value else PUBLIC_CONSTRUCTOR)

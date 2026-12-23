@@ -442,16 +442,20 @@ final class Drawer {
             var keyCtor = keyCtors.get(0);
             var keyCode = code(keyCtor);
             int keyRegisters = keyCtor.getImplementation().getRegisterCount();
-            // 591 takes the key's name from a string table: the number, the lookup, then the super call.
+            // 591's arm64 builds take the key's name from a string table: the number, the lookup, then the super call. The
+            // armeabi-v7a ones load the string itself.
+            String named = !keyCode.isEmpty() && reference(keyCode.get(0)) instanceof StringReference label ? label.getString() : null;
             var table = keyCode.size() > 1 && reference(keyCode.get(1)) instanceof MethodReference lookup ? classes.get(lookup.getDefiningClass()) : null;
             var names = stringTables(table == null ? List.of() : List.of(table));
+            int superAt = named != null ? 1 : 3;
             if (!KEY.equals(key.getSuperclass()) || !key.getInterfaces().contains("Landroid/os/Parcelable;") ||
                 !is(AccessFlags.PUBLIC, keyCtor.getAccessFlags()) || is(AccessFlags.STATIC, keyCtor.getAccessFlags()) ||
                 !"V".equals(keyCtor.getReturnType()) || !keyCtor.getImplementation().getTryBlocks().isEmpty() ||
-                keyCode.size() != 5 || !"Settings".equals(tableLookupAt(keyCode, 1, names)) || keyCode.get(2).getOpcode() != Opcode.MOVE_RESULT_OBJECT ||
-                keyCode.get(3).getOpcode() != Opcode.INVOKE_DIRECT || !(KEY + "-><init>(" + STRING + ")V").equals(ref(keyCode.get(3))) ||
-                !callArgs(keyCode.get(3)).equals(List.of(keyRegisters - 1, register(keyCode.get(2)))) ||
-                keyCode.get(4).getOpcode() != Opcode.RETURN_VOID ||
+                keyCode.size() != superAt + 2 || !"Settings".equals(named != null ? named : tableLookupAt(keyCode, 1, names)) ||
+                keyCode.get(superAt - 1).getOpcode() != (named != null ? Opcode.CONST_STRING : Opcode.MOVE_RESULT_OBJECT) ||
+                keyCode.get(superAt).getOpcode() != Opcode.INVOKE_DIRECT || !(KEY + "-><init>(" + STRING + ")V").equals(ref(keyCode.get(superAt))) ||
+                !callArgs(keyCode.get(superAt)).equals(List.of(keyRegisters - 1, register(keyCode.get(superAt - 1)))) ||
+                keyCode.get(superAt + 1).getOpcode() != Opcode.RETURN_VOID ||
                 definesEquality(key) || definesEquality(type(KEY))) throw changed("settings key is not independently constructible");
             constructor(KEY, List.of(STRING), List.of("A00"), Set.of(), false, false);
             constructor(METADATA, List.of("Ljava/util/Map;"), List.of("A00"), Set.of(), true, true);

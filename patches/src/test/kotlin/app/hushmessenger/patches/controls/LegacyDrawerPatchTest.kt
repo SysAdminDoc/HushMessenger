@@ -109,6 +109,13 @@ class LegacyDrawerPatchTest {
         assertEquals(Opcode.IPUT_OBJECT, code[5].opcode)
     }
 
+    /** 591's armeabi-v7a builds load the settings key's name themselves instead of asking a string table for it. */
+    @Test fun aKeyNamedByItsOwnStringBuildsTheSameFactory() {
+        fun factory(broken: String) = legacyDrawerFixture(SYNTHETIC_PROFILE, broken).let { plan(it, SYNTHETIC_PROFILE) }.factory.implementation!!.instructions
+            .map { it.opcode to (it as? ReferenceInstruction)?.reference?.toString() }
+        assertEquals(factory(""), factory("plain-key"))
+    }
+
     /** 587 null-checks the model arguments through one-argument wrappers around the same (Object, I) check. */
     @Test fun a587WrappedNullCheckBuildsTheSameFactory() {
         for (profile in controlProfiles.values.distinct()) {
@@ -124,7 +131,7 @@ class LegacyDrawerPatchTest {
     @Test fun unsupportedNativeContractsAreRefusedWithoutEditingAnyMethod() {
         val common = listOf("refresh-result", "refresh-owner", "refresh-duplicate", "refresh-incoming", "refresh-registers",
             "provider", "fragment", "row-field", "row-store", "glyph",
-            "key-constructor", "key-name", "key-table", "key-equality", "map-store", "section-store", "section-kind", "section-branch",
+            "key-constructor", "key-name", "key-table", "plain-key-name", "plain-key-result", "key-equality", "map-store", "section-store", "section-kind", "section-branch",
             "factory", "cache-helper", "append-helper", "wrapped-work", "wrapped-order", "wrapped-slot",
             "icon-factory", "icon-missing-ctor", "icon-constructor", "icon-third-type", "icon-type", "icon-color",
             "icon-null-value", "icon-null-set", "icon-null-merge")
@@ -145,7 +152,7 @@ class LegacyDrawerPatchTest {
         }
         val common = listOf("refresh-result", "refresh-owner", "refresh-duplicate", "refresh-incoming", "refresh-registers",
             "provider", "fragment", "row-field", "row-store", "glyph",
-            "key-constructor", "key-name", "key-table", "key-equality", "map-store", "section-store", "section-kind", "section-branch",
+            "key-constructor", "key-name", "key-table", "plain-key-name", "plain-key-result", "key-equality", "map-store", "section-store", "section-kind", "section-branch",
             "check-missing", "check-side-effect", "check-parameter", "check-access", "check-target",
             "wrapped-work", "wrapped-order", "wrapped-slot",
             "icon-factory", "icon-missing-ctor", "icon-constructor", "icon-third-type", "icon-type", "icon-color",
@@ -154,6 +161,7 @@ class LegacyDrawerPatchTest {
         for (profile in controlProfiles.values.distinct()) {
             assertEquals(emptyList(), problems(legacyDrawerFixture(profile), profile), "$profile")
             assertEquals(emptyList(), problems(legacyDrawerFixture(profile, "wrapped"), profile), "$profile wrapped")
+            assertEquals(emptyList(), problems(legacyDrawerFixture(profile, "plain-key"), profile), "$profile plain key")
             for (broken in common) {
                 // The patch's refusal for the same fixture, so a variant only it refuses for an extension reason can't slip in.
                 assertFailsWith<PatchException>(broken) { plan(legacyDrawerFixture(profile, broken), profile) }

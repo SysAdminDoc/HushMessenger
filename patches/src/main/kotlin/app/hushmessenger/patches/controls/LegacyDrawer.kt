@@ -337,15 +337,19 @@ internal fun prepareLegacyDrawer(
     val key = models.allocatable(SETTINGS_KEY)
     val keyCtor = key.methods.singleOrNull { it.name == "<init>" && it.drawerParams().isEmpty() } ?: drawerChanged("settings key constructor changed")
     val keyCode = keyCtor.drawerCode()
-    // 591 takes the key's name from a string table: the number, the lookup, then the super call.
+    // 591's arm64 builds take the key's name from a string table: the number, the lookup, then the super call. The
+    // armeabi-v7a ones load the string itself.
+    val named = (keyCode.firstOrNull()?.drawerRef() as? StringReference)?.string
     val names = redexStringTables(listOfNotNull((keyCode.getOrNull(1)?.drawerRef() as? MethodReference)?.definingClass?.let(models.resolve)))
+    val superAt = if (named != null) 1 else 3
     if (key.superclass != DRAWER_KEY || "Landroid/os/Parcelable;" !in key.interfaces ||
         !AccessFlags.PUBLIC.isSet(keyCtor.accessFlags) || AccessFlags.STATIC.isSet(keyCtor.accessFlags) || keyCtor.returnType != "V" ||
         keyCtor.implementation!!.tryBlocks.isNotEmpty() ||
-        keyCode.size != 5 || keyCode.tableLookupAt(1, names) != "Settings" || keyCode[2].opcode != Opcode.MOVE_RESULT_OBJECT ||
-        keyCode[3].opcode != Opcode.INVOKE_DIRECT || keyCode[3].drawerRef().toString() != "$DRAWER_KEY-><init>($STRING)V" ||
-        keyCode[3].drawerArgs() != listOf(keyCtor.implementation!!.registerCount - 1, (keyCode[2] as OneRegisterInstruction).registerA) ||
-        keyCode[4].opcode != Opcode.RETURN_VOID ||
+        keyCode.size != superAt + 2 || (named ?: keyCode.tableLookupAt(1, names)) != "Settings" ||
+        keyCode[superAt - 1].opcode != (if (named != null) Opcode.CONST_STRING else Opcode.MOVE_RESULT_OBJECT) ||
+        keyCode[superAt].opcode != Opcode.INVOKE_DIRECT || keyCode[superAt].drawerRef().toString() != "$DRAWER_KEY-><init>($STRING)V" ||
+        keyCode[superAt].drawerArgs() != listOf(keyCtor.implementation!!.registerCount - 1, (keyCode[superAt - 1] as OneRegisterInstruction).registerA) ||
+        keyCode[superAt + 1].opcode != Opcode.RETURN_VOID ||
         listOf(key, models.type(DRAWER_KEY)).any { c -> c.methods.any { it.name in setOf("equals", "hashCode") } })
         drawerChanged("settings key is not independently constructible")
     models.constructor(DRAWER_KEY, listOf(STRING), listOf("A00"), emptySet(), public = false, allocated = false)
