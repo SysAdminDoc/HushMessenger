@@ -299,7 +299,7 @@ final class Menus {
     }
 
     /** The sheet and its tap, taken only when every piece their stubs are written from reads as expected and is public. */
-    static List<Method> saveVoiceSheet(List<ClassDef> classes, Map<String, ClassDef> byType) {
+    static List<Method> saveVoiceSheet(List<ClassDef> classes, Map<String, ClassDef> byType, Map<String, Map<Integer, String>> tables) {
         Method sheet = null;
         String builderType = null;
         for (var c : classes) for (var m : c.getMethods()) {
@@ -353,35 +353,34 @@ final class Menus {
         var heldField = menuTapFieldCastTo(tapCode, tapClass, params(sheet).get(params(sheet).size() - 1));
         if (sheetField == null || heldField == null || !menuOpenField(byType, sheetField, false) || !menuOpenField(byType, heldField, false)) return List.of();
 
+        // 591 looks the cast's message up in a string table.
         List<Instruction> caster = null;
+        int[] named = null;
         for (var c : classes) for (var m : c.getMethods()) {
             if (!"V".equals(m.getReturnType())) continue;
             var code = instructions(m);
-            boolean names = false;
-            for (var i : code) if (AUDIO_MESSAGE_CAST.equals(menuString(i))) names = true;
-            if (!names) continue;
+            var loads = stringLoads(code, AUDIO_MESSAGE_CAST, tables);
+            if (loads.isEmpty()) continue;
             if (caster != null) return List.of();
             caster = code;
+            named = loads.get(0);
         }
         if (caster == null) return List.of();
-        int named = 0;
-        while (!AUDIO_MESSAGE_CAST.equals(menuString(caster.get(named)))) named++;
-        // 587 reads the model through the held message's own interface getter; 586 read a field of the row type.
-        FieldReference modelField = null;
+        // The held message's own interface getter hands over the model. 586 read a field of the row type.
         MethodReference modelGetter = null;
-        if (named >= 1 && caster.get(named - 1).getOpcode() == Opcode.IGET_OBJECT) modelField = menuField(caster.get(named - 1));
-        else if (named >= 2 && caster.get(named - 1).getOpcode() == Opcode.MOVE_RESULT_OBJECT &&
-            (caster.get(named - 2).getOpcode() == Opcode.INVOKE_INTERFACE || caster.get(named - 2).getOpcode() == Opcode.INVOKE_INTERFACE_RANGE)) {
-            var call = menuCall(caster.get(named - 2));
+        if (named[0] >= 2 && caster.get(named[0] - 1).getOpcode() == Opcode.MOVE_RESULT_OBJECT &&
+            (caster.get(named[0] - 2).getOpcode() == Opcode.INVOKE_INTERFACE || caster.get(named[0] - 2).getOpcode() == Opcode.INVOKE_INTERFACE_RANGE)) {
+            var call = menuCall(caster.get(named[0] - 2));
             if (call != null && refParams(call).isEmpty() && call.getReturnType().startsWith("L")) modelGetter = call;
         }
-        if (modelField == null && modelGetter == null) return List.of();
-        String rowModel = modelField != null ? modelField.toString() : modelGetter.toString();
+        if (modelGetter == null) return List.of();
+        String rowModel = modelGetter.toString();
         boolean sheetReads = false;
-        for (var i : sheetCode) if ((i.getOpcode() == Opcode.IGET_OBJECT || i.getOpcode() == Opcode.INVOKE_INTERFACE) && rowModel.equals(ref(i))) sheetReads = true;
+        for (var i : sheetCode)
+            if ((i.getOpcode() == Opcode.INVOKE_INTERFACE || i.getOpcode() == Opcode.INVOKE_INTERFACE_RANGE) && rowModel.equals(ref(i))) sheetReads = true;
         if (!sheetReads) return List.of();
         String audioMessage = null;
-        for (int i = named + 1; i < Math.min(named + 5, caster.size()) && audioMessage == null; i++)
+        for (int i = named[1] + 1; i < Math.min(named[1] + 5, caster.size()) && audioMessage == null; i++)
             if (caster.get(i).getOpcode() == Opcode.CHECK_CAST) audioMessage = ref(caster.get(i));
         if (audioMessage == null || !byType.containsKey(audioMessage)) return List.of();
         int uris = 0;
@@ -390,7 +389,7 @@ final class Menus {
             uris++;
             openUri = AccessFlags.PUBLIC.isSet(f.getAccessFlags());
         }
-        boolean modelOpen = modelField != null ? menuOpenField(byType, modelField, false) : menuOpenMethod(byType, modelGetter, false);
+        boolean modelOpen = menuOpenMethod(byType, modelGetter, false);
         if (uris != 1 || !openUri || !modelOpen || !menuOpenClass(byType, audioMessage)) return List.of();
         return List.of(sheet, tap);
     }
@@ -563,7 +562,7 @@ final class Menus {
             }
         if (classify == null || !classify.getName().equals(asked.getName()) || !menuOpenField(byType, classifierField, false) || !AccessFlags.PUBLIC.isSet(classifier.getAccessFlags()) || !AccessFlags.PUBLIC.isSet(classify.getAccessFlags()) ||
             !menuOpenField(byType, audioKind, false) || !menuOpenClass(byType, MENU_MESSAGE) || !menuOpenClass(byType, kind)) return List.of();
-        var sheet = saveVoiceSheet(classes, byType);
+        var sheet = saveVoiceSheet(classes, byType, tables);
         return sheet.isEmpty() ? List.of() : List.of(rows, tap, sheet.get(0), sheet.get(1));
     }
 

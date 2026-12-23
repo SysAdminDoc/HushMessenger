@@ -560,6 +560,49 @@ class SaveVoiceMenuTest {
         }
     }
 
+    /** 591's string table the voice message cast reads its message from, cut down to two under 0x32b and 0x32c. */
+    private val castPool = "LX/000;->A00(I)Ljava/lang/String;"
+    private fun castPoolClass() = fixtureClass("LX/000;", listOf(fixtureMethod(castPool, """
+        packed-switch p0, :keys
+        const-string v0, ""
+        return-object v0
+        :photo
+        const-string v0, "null cannot be cast to non-null type com.facebook.xapp.messaging.threadview.model.photo.PhotoMessage"
+        return-object v0
+        :audio
+        const-string v0, "$AUDIO_MESSAGE_CAST"
+        return-object v0
+        :keys
+        .packed-switch 0x32b
+            :photo
+            :audio
+        .end packed-switch
+    """.trimIndent(), 1, PUBLIC_STATIC)))
+
+    private fun pooledCaster(key: Int = 0x32c) = casterClass(changed(CASTER_BODY, "const-string v0, \"$AUDIO_MESSAGE_CAST\"",
+        "const/16 v0, $key\ninvoke-static {v0}, $castPool\nmove-result-object v0"))
+
+    @Test fun a591CastWhoseMessageComesFromAStringTableIsFoundByAWholeScan() {
+        val classes = saveVoiceMenuFixture(pooledCaster()) + castPoolClass()
+        assertEquals(setOf(MENU_ROWS_CTOR, MENU_TAP, MENU_SHEET, MENU_SHEET_TAP), found(classes))
+        validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU))
+        val recipe = assertNotNull(saveVoiceMenuRecipe)
+        assertEquals(listOf(MODEL_GETTER, HOLD_TYPE, AUDIO_MESSAGE), listOf(recipe.rowModel, recipe.holdClass, recipe.audioMessage))
+        val other = "LX/COr;"
+        val cases = mapOf(
+            "a key for another cast" to saveVoiceMenuFixture(pooledCaster(0x32b)) + castPoolClass(),
+            "no table" to saveVoiceMenuFixture(pooledCaster()),
+            "a second place that names the cast itself" to classes + fixtureClass(other, listOf(fixtureMethod("$other->A00($HOLD_TYPE)V", CASTER_BODY, 11, PUBLIC_STATIC))),
+            "no row model before the lookup" to saveVoiceMenuFixture(casterClass(changed(
+                changed(CASTER_BODY, "const-string v0, \"$AUDIO_MESSAGE_CAST\"", "const/16 v0, 0x32c\ninvoke-static {v0}, $castPool\nmove-result-object v0"),
+                "invoke-interface {v10}, $MODEL_GETTER\nmove-result-object v9", "move-object v9, v10"))) + castPoolClass(),
+        )
+        for ((case, refused) in cases) {
+            assertEquals(emptySet(), found(refused), case)
+            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(refused), setOf(SAVE_VOICE_MENU)) }
+        }
+    }
+
     @Test fun aNewMenusRowsPassTheExtensionOnTheirWayIntoTheMenu() {
         val method = rowsMethod()
         val before = method.code()

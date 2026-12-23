@@ -400,15 +400,15 @@ internal fun resolveSaveVoiceMenu(classes: Iterable<ClassDef>): SaveVoiceMenuRec
     if (!openField(sheetField) || !openField(heldField)) return null
 
     // The one place that takes a held message as a voice message says which row model that is, and the model's Uri is the sound.
-    val caster = audioCasters.methods(classes).singleOrNull()?.menuCode() ?: return null
-    val named = caster.indexOfFirst { it.menuString() == AUDIO_MESSAGE_CAST }
+    val caster = audioCaster(classes)?.menuCode() ?: return null
+    val named = caster.stringLoads(AUDIO_MESSAGE_CAST).firstOrNull() ?: return null
     // It asks the held message's own interface getter for the model. 586 read a field of the row type instead.
-    val rowModel = caster.getOrNull(named - 2)?.takeIf {
-        caster[named - 1].opcode == Opcode.MOVE_RESULT_OBJECT && (it.opcode == Opcode.INVOKE_INTERFACE || it.opcode == Opcode.INVOKE_INTERFACE_RANGE)
+    val rowModel = caster.getOrNull(named.start - 2)?.takeIf {
+        caster[named.start - 1].opcode == Opcode.MOVE_RESULT_OBJECT && (it.opcode == Opcode.INVOKE_INTERFACE || it.opcode == Opcode.INVOKE_INTERFACE_RANGE)
     }?.menuCall()?.takeIf { it.menuParams().isEmpty() && it.returnType.startsWith("L") } ?: return null
     val modelCalls = setOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_INTERFACE_RANGE)
     if (sheetCode.none { it.opcode in modelCalls && it.menuRef()?.toString() == rowModel.toString() }) return null
-    val audioMessage = caster.drop(named + 1).take(4).firstOrNull { it.opcode == Opcode.CHECK_CAST }?.menuRef()?.toString() ?: return null
+    val audioMessage = caster.drop(named.end + 1).take(4).firstOrNull { it.opcode == Opcode.CHECK_CAST }?.menuRef()?.toString() ?: return null
     val audioMessageUri = byType[audioMessage]?.fields?.singleOrNull { !AccessFlags.STATIC.isSet(it.accessFlags) && it.type == MENU_URI } ?: return null
     if (!openMethod(rowModel, static = false) || !openClass(audioMessage) || !isPublic(audioMessageUri.accessFlags)) return null
 
@@ -465,6 +465,17 @@ private fun saveVideoRow(classes: Iterable<ClassDef>) =
 internal val moreSheets = methodCheck { _, m -> m.moreSheetSite() != null }
 
 internal val audioCasters = methodCheck { _, m -> m.returnType == "V" && m.menuCode().any { it.menuString() == AUDIO_MESSAGE_CAST } }
+
+/**
+ * The one method that takes a held message as a voice message: it names [AUDIO_MESSAGE_CAST] itself, or (591) looks it up
+ * in a string table. The shared walk runs before the tables are read, so the lookups come from the tables' own callers.
+ */
+private fun audioCaster(classes: Iterable<ClassDef>): Method? {
+    val tables = activeStringTables.filterValues { AUDIO_MESSAGE_CAST in it.values }.keys
+    val lookups = if (tables.isEmpty()) emptyList() else codeReferrers(classes, tables).map { it.second }
+        .filter { it.returnType == "V" && it.menuCode().stringLoads(AUDIO_MESSAGE_CAST).isNotEmpty() }
+    return (audioCasters.methods(classes) + lookups).distinctBy { it.hookId() }.singleOrNull()
+}
 
 /** The older menu's constructor and tap, then the More sheet and its tap, or none when any piece of the recipe doesn't resolve. */
 internal fun findSaveVoiceMenu(classes: Iterable<ClassDef>): List<Method> {
