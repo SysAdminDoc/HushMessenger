@@ -2,10 +2,8 @@ package app.hushmessenger.patches.controls
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -155,9 +153,9 @@ private fun Method.unsendLabelSite(): UnsendLabelSite? {
     return UnsendLabelSite(at, label)
 }
 
-/** The middle button's handler: an instance ()V of the confirm dialog with a local for the extension's answer. */
+/** The middle button's handler: an instance ()V of the confirm dialog that does nothing, as 591 leaves it for its subclasses to fill in. */
 private fun Method.isUnsendPick() = definingClass == CONFIRM_DIALOG && name != "<init>" && returnType == "V" && parameterTypes.isEmpty() &&
-    isInstance() && unsendLocals() >= 1
+    isInstance() && unsendCode().singleOrNull()?.opcode == Opcode.RETURN_VOID
 
 /** The unsend callback's success method, with two locals for the callback and the answer. */
 private fun Method.isUnsendSuccess() = name == "onSuccess" && returnType == "V" && parameterTypes.isEmpty() && isInstance() && unsendLocals() >= 2
@@ -400,8 +398,8 @@ internal fun MutableMethod.validateUnsendMore() {
 }
 
 /**
- * The dialog's params get the extension's label for the middle button (null leaves it off), the middle button asks the
- * extension first, and the unsend's success and failure each tell it how the unsend went. A second pass changes nothing.
+ * The dialog's params get the extension's label for the middle button (null leaves it off), the middle button tells
+ * the extension it was tapped, and the unsend's success and failure each tell it how the unsend went. A second pass changes nothing.
  */
 internal fun MutableMethod.injectUnsendMore() {
     validateUnsendMore()
@@ -412,12 +410,8 @@ internal fun MutableMethod.injectUnsendMore() {
             invoke-static/range {p0 .. p0}, $UNSEND_MORE_LABEL
             move-result-object v${label.label}
         """.trimIndent())
-        isUnsendPick() -> addInstructionsWithLabels(0, """
-            invoke-static/range {p0 .. p0}, $UNSEND_MORE_PICKED
-            move-result v0
-            if-eqz v0, :stock_pick
-            return-void
-        """.trimIndent(), ExternalLabel("stock_pick", getInstruction(0)))
+        // The stock handler only returns, so there's nothing to skip and no local to hold the extension's answer.
+        isUnsendPick() -> addInstructions(0, "invoke-static/range {p0 .. p0}, $UNSEND_MORE_PICKED")
         else -> addInstructions(0, """
             move-object/from16 v0, p0
             const/4 v1, ${if (isUnsendSuccess()) "0x1" else "0x0"}

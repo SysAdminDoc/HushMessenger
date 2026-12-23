@@ -1930,9 +1930,11 @@ final class Menus {
         return label <= 255 && !mediaTargets(m, true).contains(at);
     }
 
+    /** Mirrors isUnsendPick in UnsendMore.kt: the confirm dialog's own handler does nothing on 591. */
     static boolean umPick(Method m) {
+        var body = instructions(m);
         return UM_CONFIRM.equals(m.getDefiningClass()) && !"<init>".equals(m.getName()) && "V".equals(m.getReturnType()) &&
-            m.getParameterTypes().isEmpty() && umInstance(m) && umLocals(m) >= 1;
+            m.getParameterTypes().isEmpty() && umInstance(m) && body.size() == 1 && body.get(0).getOpcode() == Opcode.RETURN_VOID;
     }
 
     static boolean umSuccess(Method m) {

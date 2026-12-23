@@ -245,7 +245,7 @@ internal fun unsendMoreFixture(
     check: String = UM_CHECK_BODY,
     factory: String = UM_FACTORY_BODY,
     idHelper: String = UM_ID_HELPER_BODY,
-    pickRegisters: Int = 2,
+    pick: String = "return-void",
     successRegisters: Int = 3,
     dialogSuper: String = CONFIRM_DIALOG,
     sessionFlags: Int = UM_PUBLIC,
@@ -257,7 +257,7 @@ internal fun unsendMoreFixture(
     ), superclass = dialogSuper, extraFields = listOf(umField(UNSEND_DIALOG, "A00", UM_HOLDER),
         umField(UNSEND_DIALOG, "A01", FB_USER_SESSION, sessionFlags), umField(UNSEND_DIALOG, "A02", MESSAGE), umField(UNSEND_DIALOG, "A04", "Z"))),
     fixtureClass(CONFIRM_DIALOG, listOf(
-        fixtureMethod(SYNTHETIC_UNSEND_MORE_PICK, "return-void", registers = pickRegisters),
+        fixtureMethod(SYNTHETIC_UNSEND_MORE_PICK, pick, registers = 1),
         fixtureMethod("$CONFIRM_DIALOG->A1n()V", "return-void", registers = 2),
         fixtureMethod("$CONFIRM_DIALOG->A0w(Landroid/os/Bundle;)Landroid/app/Dialog;", builder, registers = 7),
     ), superclass = UM_FRAGMENT, extraFields = listOf(umField(CONFIRM_DIALOG, "A00", CONFIRM_PARAMS))),
@@ -341,21 +341,14 @@ private fun assertLabelHook(method: MutableMethod, before: List<Instruction>, br
     assertEquals(1, after.count { it.umRef() == UNSEND_MORE_LABEL }, label)
 }
 
-/** Four instructions at the top: the extension asked with the dialog, and a return when it took the tap. */
-private fun assertPickHook(method: MutableMethod, before: List<Instruction>, branches: Map<Int, Int>, label: String) {
+/** One call in front of the stock return, told the dialog. */
+private fun assertPickHook(method: MutableMethod, before: List<Instruction>, label: String) {
     val after = method.umCode()
-    assertEquals(before.umNoNops().size + 4, after.umNoNops().size, label)
+    assertEquals(listOf(Opcode.RETURN_VOID), before.map { it.opcode }, label)
+    assertEquals(listOf(Opcode.INVOKE_STATIC_RANGE, Opcode.RETURN_VOID), after.map { it.opcode }, label)
     assertEquals(UNSEND_MORE_PICKED, after[0].umRef(), label)
     assertEquals(listOf(method.parameterRegister(0)), after[0].umArgs(), label)
-    assertEquals(Opcode.MOVE_RESULT, after[1].opcode, label)
-    assertEquals(0, (after[1] as OneRegisterInstruction).registerA, label)
-    assertEquals(Opcode.IF_EQZ, after[2].opcode, label)
-    assertEquals(4, (after[2] as BuilderOffsetInstruction).target.location.index, "$label: a no goes on to the stock handler")
-    assertEquals(Opcode.RETURN_VOID, after[3].opcode, label)
-    assertSame(before[0], after[4], label)
-    assertStockKept(before.umNoNops(), after.drop(4).umNoNops(), label)
-    assertEquals(branches.umShifted(0, 4), after.umBranches() - 2, "$label: stock branches")
-    assertEquals(1, after.count { it.umRef() == UNSEND_MORE_PICKED }, label)
+    assertSame(before[0], after[1], label)
 }
 
 /** Three instructions at the top: the callback copied into v0, how it went into v1, and the call. */
@@ -376,7 +369,7 @@ private fun assertAnswerHook(method: MutableMethod, before: List<Instruction>, b
 
 private fun assertAllFourHooks(sites: List<MutableMethod>, before: List<List<Instruction>>, branches: List<Map<Int, Int>>, label: String) {
     assertLabelHook(sites[0], before[0], branches[0], label)
-    assertPickHook(sites[1], before[1], branches[1], label)
+    assertPickHook(sites[1], before[1], label)
     assertAnswerHook(sites[2], before[2], branches[2], 1, "$label success")
     assertAnswerHook(sites[3], before[3], branches[3], 0, "$label failure")
 }
@@ -511,7 +504,7 @@ class UnsendMoreTest {
             "the answer going to another callback" to unsendMoreFixture(unsend = changed(UM_UNSEND_BODY, "new-instance v1, $UM_CALLBACK",
                 "new-instance v1, Ljava/lang/Object;")),
             "no failure log" to unsendMoreFixture(failure = changed(UM_FAILURE_BODY, UNSEND_FAILURE, "UnsendMessageUIController::other")),
-            "no local in the middle button" to unsendMoreFixture(pickRegisters = 1),
+            "a middle button that does something" to unsendMoreFixture(pick = "invoke-virtual {p0}, $CONFIRM_DIALOG->A1n()V\nreturn-void"),
             "one local in the success" to unsendMoreFixture(successRegisters = 2),
             "a private account field" to unsendMoreFixture(sessionFlags = AccessFlags.PRIVATE.value),
             "a private user id" to unsendMoreFixture(userIdFlags = AccessFlags.PRIVATE.value),
@@ -536,7 +529,8 @@ class UnsendMoreTest {
         findUnsendMore(classes)
         val cases = listOf(
             Triple("the dialog without its params call", 0, fixtureMethod(SYNTHETIC_UNSEND_MORE_CREATE, "return-void", registers = 12)),
-            Triple("the middle button with no local", 1, fixtureMethod(SYNTHETIC_UNSEND_MORE_PICK, "return-void", registers = 1)),
+            Triple("the middle button that does something", 1, fixtureMethod(SYNTHETIC_UNSEND_MORE_PICK,
+                "invoke-virtual {p0}, $CONFIRM_DIALOG->A1n()V\nreturn-void", registers = 1)),
             Triple("the success with one local", 2, fixtureMethod(SYNTHETIC_UNSEND_MORE_SUCCESS, "return-void", registers = 2)),
             Triple("the failure without its log", 3, fixtureMethod(SYNTHETIC_UNSEND_MORE_FAILURE, "const-string v0, \"other\"\nreturn-void", registers = 5)),
         )
