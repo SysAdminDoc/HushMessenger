@@ -852,10 +852,10 @@ final class Menus {
      * the null path's copy, the dispatch, the dispatch's first register, how far before the dispatch the composer is
      * staged, the register the dispatch's first String comes from, and the frame size.
      */
-    static final int[] REPLY_READ_SHAPE = {4, 3, 10, 23, 20, 6, 26, 18, 8, 85, 266, 12, 3, 22, 39};
+    static final int[] REPLY_READ_SHAPE = {4, 3, 10, 25, 20, 6, 26, 18, 8, 109, 237, 12, 5, 22, 41};
 
-    /** Each shape by its body size: 440 instructions on 590. */
-    static final Map<Integer, int[]> REPLY_READ_SHAPES = Map.of(440, REPLY_READ_SHAPE);
+    /** Each shape by its body size: 399 instructions on 591. */
+    static final Map<Integer, int[]> REPLY_READ_SHAPES = Map.of(399, REPLY_READ_SHAPE);
 
     /**
      * reply_read injects at a fixed index, so ReadReceipts.kt's validateReplyRead pins the method's shape. The same
