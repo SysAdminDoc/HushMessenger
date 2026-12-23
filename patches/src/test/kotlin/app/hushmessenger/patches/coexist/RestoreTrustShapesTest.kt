@@ -1,6 +1,6 @@
 package app.hushmessenger.patches.coexist
 
-import app.hushmessenger.patches.controls.controlProfiles
+import app.hushmessenger.patches.stockApksByProfile
 import app.hushmessenger.patches.controls.fixtureClass
 import app.hushmessenger.patches.controls.fixtureMethod
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -20,11 +20,8 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
-import java.nio.file.Files
-import java.nio.file.Path
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import app.hushmessenger.patches.StockFixtureCache
@@ -426,10 +423,7 @@ class RestoreTrustShapesTest {
     @Tag("native")
     @Test
     fun `every supported build reports both link launchers`() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString()
             val classes = StockFixtureCache.classes(apk)
@@ -454,10 +448,7 @@ class RestoreTrustShapesTest {
     @Tag("native")
     @Test
     fun `every supported build routes its one fbns check`() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString()
             val checks = StockFixtureCache.classes(apk)

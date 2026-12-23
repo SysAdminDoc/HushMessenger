@@ -25,9 +25,9 @@ class SourceIndexTest {
             MessengerTarget.VERSIONS.entries.single { it.key == target.version }.value
                 .forEach { assertContains(description, it.toString()) }
         }
-        // #145: 590 has four arm64 builds and the map holds one code per ABI, so Manager is told none and the
+        // #145: 591 has 17 arm64 builds and six armv7 ones and the map holds one code per ABI, so Manager is told none and the
         // patch-time check is what refuses a build that isn't recorded. Declaring one would turn the others away.
-        assertNull(targets.single { it.version == "590.0.0.61.199" }.versionCodes)
+        assertNull(targets.single { it.version == "591.1.0.72.94" }.versionCodes)
     }
 
     @Test

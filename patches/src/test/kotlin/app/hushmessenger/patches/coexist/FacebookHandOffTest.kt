@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.coexist
 
+import app.hushmessenger.patches.stockApksByCode
 import app.hushmessenger.patches.controls.fixtureClass
 import app.hushmessenger.patches.controls.fixtureMethod
 import app.hushmessenger.patches.controls.hookId
@@ -7,7 +8,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import app.hushmessenger.patches.MessengerTarget
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -17,9 +17,6 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction10t
 import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction21c
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -149,10 +146,7 @@ class FacebookHandOffTest {
     }
 
     @Tag("native") @Test fun everyStockBuildHasHandOffsAndTheyAllMove() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(MessengerTarget.VERSION_CODES.size, apks.size)
+        val apks = stockApksByCode().values
         for (apk in apks) {
             val classes: List<ClassDef> = StockFixtureCache.classes(apk)
             val sites = findFacebookHandOffs(classes)

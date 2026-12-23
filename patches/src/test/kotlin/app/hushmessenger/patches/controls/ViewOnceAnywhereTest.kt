@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -8,9 +9,6 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -114,7 +112,7 @@ class ViewOnceAnywhereTest {
         assertEquals(ViewOnceGate(VIEW_ONCE_BUILDER, VIEW_ONCE_COMPONENT, 1), viewOnceGate)
         assertEquals(setOf(SYNTHETIC_VIEW_ONCE), SYNTHETIC_PROFILE.hooks.getValue(VIEW_ONCE_ANYWHERE))
         // The fixtures keep 587's names. 589 renames the builder and both its scope types.
-        assertEquals(setOf("LX/9bD;->render(LX/6tp;LX/Vsc;$VIEW_ONCE_CAPABILITIES)V"), BASE_PROFILE.hooks.getValue(VIEW_ONCE_ANYWHERE))
+        assertEquals(setOf("LX/933;->render(LX/755;LX/c9D;$VIEW_ONCE_CAPABILITIES)V"), BASE_PROFILE.hooks.getValue(VIEW_ONCE_ANYWHERE))
         assertEquals(8, host().validateViewOnceAnywhere())
     }
 
@@ -185,10 +183,7 @@ class ViewOnceAnywhereTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildPassesThePropThrough() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)

@@ -88,7 +88,7 @@ private fun fixtureCall(target: Any, name: String, vararg arguments: Any): Any? 
 }.invoke(target, *arguments)
 
 /** The supported build number the lifecycle manifest claims. Its classes follow the synthetic mapping instead. */
-internal const val LIFECYCLE_VERSION_CODE = 348023504
+internal const val LIFECYCLE_VERSION_CODE = 348119500
 
 private data class LifecycleResourcesKey(val fixtureModified: Long, val manifestExtra: String, val applicationExtra: String)
 
@@ -115,7 +115,7 @@ private fun buildLifecycleResources(resourceFixture: File, manifestExtra: String
             fixtureCall(manifest, "setPackageBlock", pkg)
             fixtureCall(manifest, "parse", parser.invoke(null, StringReader("""
                 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.facebook.orca"
-                    android:versionCode="$LIFECYCLE_VERSION_CODE" android:versionName="590.0.0.61.199">
+                    android:versionCode="$LIFECYCLE_VERSION_CODE" android:versionName="591.1.0.72.94">
                   <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36"/>
                   $manifestExtra
                   <application android:appComponentFactory="$APP_COMPONENT_FACTORY">

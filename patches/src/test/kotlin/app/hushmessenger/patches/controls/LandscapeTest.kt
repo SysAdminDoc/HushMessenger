@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -12,9 +13,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -109,8 +107,8 @@ class LandscapeTest {
         assertEquals(setOf(LANDSCAPE_LOCK, LANDSCAPE_MEDIA), controlHooks.getValue(LANDSCAPE))
         assertEquals(setOf(SYNTHETIC_PORTRAIT_LOCK), SYNTHETIC_PROFILE.hooks.getValue(LANDSCAPE_LOCK))
         assertEquals(setOf(SYNTHETIC_MEDIA_ORIENTATION), SYNTHETIC_PROFILE.hooks.getValue(LANDSCAPE_MEDIA))
-        assertEquals(setOf("LX/08C;->A0K()Z"), BASE_PROFILE.hooks.getValue(LANDSCAPE_LOCK))
-        assertEquals(setOf("LX/6ok;->A00(LX/6ok;I)V"), BASE_PROFILE.hooks.getValue(LANDSCAPE_MEDIA))
+        assertEquals(setOf("LX/08r;->A0G()Z"), BASE_PROFILE.hooks.getValue(LANDSCAPE_LOCK))
+        assertEquals(setOf("LX/704;->A00(LX/704;I)V"), BASE_PROFILE.hooks.getValue(LANDSCAPE_MEDIA))
     }
 
     // The lock's answer is changed at each return, so a check that reads something else, or one whose returns or
@@ -235,10 +233,7 @@ class LandscapeTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildHooksTheLockAndTheViewers() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)

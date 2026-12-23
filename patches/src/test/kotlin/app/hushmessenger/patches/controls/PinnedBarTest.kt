@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -17,9 +18,6 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -70,10 +68,9 @@ private fun PinnedBarRecipe.pins() = mapOf("chat" to chat, "encrypted" to encryp
     "locator" to locator, "locatorId" to locatorId, "unwrap" to unwrap, "loader" to loader, "options" to options, "load" to load,
     "listen" to listen, "rows" to rows, "row" to row, "childManager" to childManager, "setResult" to setResult)
 
-/** Each family's recipe, read from its sheet's view setup and count helper. */
+/** The base build's recipe, read from its sheet's view setup and count helper. */
 private val NATIVE_RECIPES = mapOf<ControlProfile, Map<String, Any>>(
-    // 590 (504 and 523 dex dumps): the count helper asks LX/1Gg;->A01 through its wrapper LX/1Gg;->A02(session, 1, 98890).
-    PROFILE_348023504 to mapOf("chat" to "LX/1sN;", "encrypted" to "$THREAD_KEY_TYPE->A1B()Z", "keyId" to KEY_ID, "keyLong" to KEY_LONG,
+    PROFILE_348119500 to mapOf("chat" to "LX/1sN;", "encrypted" to "$THREAD_KEY_TYPE->A1B()Z", "keyId" to KEY_ID, "keyLong" to KEY_LONG,
         "locator" to "LX/1Gg;->A01(LX/Q62;I)LX/1Bc;", "locatorId" to 98890, "unwrap" to "LX/8Uw;->A0l(LX/1Bc;)Ljava/lang/Object;",
         "loader" to "LX/FQs;", "options" to "LX/QHD;->A0I()$PINNED_LOAD_OPTIONS",
         "load" to "LX/FQs;->A01(${PINNED_LOAD_OPTIONS}Ljava/lang/String;IJZZ)$MAILBOX_FUTURE", "listen" to "LX/3B2;->GQ4($MAILBOX_CALLBACK)V",
@@ -446,10 +443,7 @@ class PinnedBarTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildFeedsTheBarFromSeeAllsList() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         reset()
         // Every build whose recipe moved is listed at once, so one run shows each family's members.
         val moved = mutableListOf<String>()
@@ -462,7 +456,10 @@ class PinnedBarTest {
             validateControls(found, setOf(PINNED_BAR))
             val recipe = assertNotNull(pinnedBarRecipe, code)
             // From the sheet's view setup and the count helper of each family.
-            if (recipe.pins() != NATIVE_RECIPES.getValue(activeProfile)) {
+            // The other mappings rename the same members, so only what no rename touches is read off the base build's.
+            val base = NATIVE_RECIPES.getValue(PROFILE_348119500)
+            val named = if (activeProfile === PROFILE_348119500) base.keys else setOf("encrypted", "keyId", "keyLong", "locatorId")
+            if (recipe.pins().filterKeys { it in named } != base.filterKeys { it in named }) {
                 moved += "$code ${recipe.pins()}"
                 continue
             }

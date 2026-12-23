@@ -1,5 +1,6 @@
 package app.hushmessenger.patches
 
+import app.hushmessenger.patches.controls.controlProfiles
 import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
@@ -11,6 +12,26 @@ import java.security.MessageDigest
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import java.util.zip.ZipFile
+import kotlin.io.path.nameWithoutExtension
+import kotlin.test.assertEquals
+import org.junit.jupiter.api.Assumptions.assumeTrue
+
+/** Every supported build's stock APK by version code, from the folder HUSH_NATIVE_FIXTURES names. */
+internal fun stockApksByCode(): Map<Int, Path> {
+    val root = System.getenv("HUSH_NATIVE_FIXTURES")
+    assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
+    val apks = Files.list(Path.of(root!!)).use { files -> files.filter { it.toString().endsWith(".apk") }.toList() }
+        .associateBy { it.nameWithoutExtension.substringAfterLast('-').toInt() }.toSortedMap()
+    assertEquals(MessengerTarget.VERSION_CODES.sorted(), apks.keys.toList(), "stock APKs in $root")
+    return apks
+}
+
+/**
+ * One stock APK for each distinct profile. 591 has 23 builds and most repeat another's code under a new version code, so
+ * the lowest code stands for the builds that share its hooks. Each code's own record is checked in CompatProfileTest.
+ */
+internal fun stockApksByProfile(): List<Path> =
+    stockApksByCode().entries.distinctBy { controlProfiles.getValue(it.key) }.map { it.value }
 
 /**
  * Caches parsed stock APK DEX files across native replay tests, keyed by the SHA-256 of the APK's

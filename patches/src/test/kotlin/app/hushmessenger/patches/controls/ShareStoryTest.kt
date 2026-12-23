@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -11,9 +12,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -160,7 +158,7 @@ class ShareStoryTest {
 
     @Test fun eachFamilyMapsItsOwnSection() {
         val hoisted = "$HOISTED_SHARE_LOADER->A01()V"
-        assertEquals(setOf("LX/UqY;->A9z()V", hoisted), BASE_PROFILE.hooks.getValue(SHARE_STORY))
+        assertEquals(setOf("LX/ReN;->A9w()V", hoisted), BASE_PROFILE.hooks.getValue(SHARE_STORY))
     }
 
     // The switch promises that only Your story leaves the list. A row we can't tie to the story, or a gate that could
@@ -250,7 +248,7 @@ class ShareStoryTest {
     @Test fun theChatListsYourStoryShareTargetToggleIsFound() {
         assertEquals(setOf(SYNTHETIC_STORY_TARGET), target(shareTargetFixture()))
         validateControls(mirroredControls(shareTargetFixture()), setOf(SHARE_STORY_TARGET))
-        assertEquals(setOf("LX/6dq;->onActivityCreated(Landroid/os/Bundle;)V"), PROFILE_348023504.hooks.getValue(SHARE_STORY_TARGET))
+        assertEquals(setOf("LX/6uN;->onActivityCreated(Landroid/os/Bundle;)V"), PROFILE_348119500.hooks.getValue(SHARE_STORY_TARGET))
     }
 
     // Only Messenger's own answer for Your story may change. A call we can't tie to that activity and to a toggle that
@@ -318,10 +316,7 @@ class ShareStoryTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildGatesTheSameTwoLoadersAndTheShareTarget() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)

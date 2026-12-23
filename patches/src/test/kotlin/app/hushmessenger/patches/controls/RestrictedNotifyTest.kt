@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -8,9 +9,6 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -33,8 +31,8 @@ private const val FOLDER = "LX/204;"
 private const val NOTIFY_SETTING = "Lcom/facebook/messaging/model/threads/NotificationSetting;"
 private const val FOLDER_READ = "iget-object v5, v2, $THREAD_SUMMARY->A10:$FOLDER"
 
-/** The folder enum's type in each stock build. */
-private val NATIVE_FOLDERS = mapOf(PROFILE_348023504 to "LX/1EX;")
+/** The folder enum's type in the stock build being read, which its Community chats recipe ends on. */
+private fun nativeFolder() = activeProfile.nativeCommunityInbox.substringAfterLast(":")
 
 /**
  * The thread check cut down from 586: a chat or sender it can't load fails it, Other, Spam and Restricted end it, a
@@ -302,10 +300,7 @@ class RestrictedNotifyTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildGuardsTheSameFolderRead() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
@@ -313,11 +308,11 @@ class RestrictedNotifyTest {
             val hooks = findRestrictedNotify(classes)
             assertEquals(activeProfile.hooks.getValue(RESTRICTED_NOTIFY), hooks.map { it.hookId() }.toSet(), code)
             validateControls(mapOf(RESTRICTED_NOTIFY to hooks), setOf(RESTRICTED_NOTIFY))
-            val folderClass = classes.single { it.type == NATIVE_FOLDERS.getValue(activeProfile) }.enumConstantFields()
+            val folderClass = classes.single { it.type == nativeFolder() }.enumConstantFields()
             val method = MutableMethod(hooks.single())
             val before = method.code()
             val site = method.folderRead()!!
-            assertEquals(NATIVE_FOLDERS.getValue(activeProfile), site.type, code)
+            assertEquals(nativeFolder(), site.type, code)
             assertEquals(5, site.register, code)
             assertTrue(folderClass.getValue(RESTRICTED_FOLDER) in site.compared && folderClass.getValue(INBOX_FOLDER) in site.compared, code)
             // 590 takes the folder from LX/1EX;->A03's map while a server switch is on, and off the summary when it's off. The

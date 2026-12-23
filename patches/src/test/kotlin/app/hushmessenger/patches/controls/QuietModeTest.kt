@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -9,9 +10,6 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -83,7 +81,7 @@ class QuietModeTest {
             "Lcom/facebook/messaging/notify/type/MessagingNotification;Ljava/lang/String;I)Z")
         assertEquals(setOf(SYNTHETIC_NOTIFY_POSTER), SYNTHETIC_PROFILE.hooks.getValue(QUIET_MODE))
         // Each build family names the notification host and its poster its own way, so each profile records its own.
-        assertEquals(poster("LX/4j3;->A02"), BASE_PROFILE.hooks.getValue(QUIET_MODE))
+        assertEquals(poster("LX/5PR;->A01"), BASE_PROFILE.hooks.getValue(QUIET_MODE))
     }
 
     // A break has to quiet Messenger's messages and nothing else, so anything but the one messaging notification poster
@@ -162,10 +160,7 @@ class QuietModeTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildQuietsTheSamePoster() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)

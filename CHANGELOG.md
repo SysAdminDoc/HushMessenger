@@ -4,6 +4,7 @@
 
 ### Changed and fixed
 
+- Works with Messenger 591.1.0.72.94, and 590 is retired. All 23 APK builds APKMirror has for 591 are covered, so it no longer matters which one you download. Until now a build that wasn't on the list stopped the patch before it began, and Morphe Manager has no way to say which ones are. The 32-bit (armeabi-v7a) builds are back too, so a phone that had to stay on Messenger 588 can move up.
 - `Paste a photo into the chat` now hooks Messenger's keyboard `onCommitContent` listener (`paste_photo_keyboard`) in addition to the view receive-content listener, so pasting photos from Gboard or Samsung Keyboard clipboard panels waits in the chat tray instead of sending immediately on Android 17 and Messenger 590. Refs #394, #180.
 - `Blur behind menus` and `Floating message menu` now keep non-clickable Messenger 590 text, link, and forwarded message bubbles sharp above the blur instead of lifting only the tiny sender avatar or forward icon beside them; `Translucent chat bars` also fades spanning opaque theme children inside chat bars and blurs themed wallpaper siblings cleanly. Refs #407, #403, #364.
 - `Jump to the first message or a date` no longer opens the date picker when tapping non-clickable Messenger 590 text message rows, holding a message, or tapping while a message menu is open. Refs #381.
@@ -18,6 +19,7 @@
 - Read a file stops as soon as a backup unpacks past its size limit, counting the parts this version doesn't use too. A restored auto reply picture is saved again as a fresh copy of the picture alone, the way picking it does.
 - Save to a file builds its zip in Messenger's cache instead of holding all of it in memory. The file it writes is the same as before.
 - `Keep a message log` patched in without Hide chosen chats, Scheduled messages or Special contacts now puts its row in the menu you get when you press and hold a chat. That row needs details about the chat list that only those other controls handed over.
+- `Show turn off and delete for secure storage` is gone. Messenger 591 took both rows off its Message storage page, so the switch had nothing left to show. Refs #197.
 
 ### Checks
 

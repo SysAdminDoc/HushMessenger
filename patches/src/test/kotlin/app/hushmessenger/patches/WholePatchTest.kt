@@ -116,7 +116,7 @@ class WholePatchTest {
     @Tag("native") @Test fun aMessageLogOnItsOwnHandsTheExtensionTheHiddenChatRoute(@TempDir temporary: Path) {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apk = File(root!!, "messenger-590.0-348023504.apk")
+        val apk = File(root!!, "messenger-591.1-348119500.apk")
         assertTrue(apk.isFile, "$apk is missing")
         Patcher(PatcherConfig(apk, temporary.resolve("patcher").toFile())).use { patcher ->
             patcher += setOf(keepMessageLogPatch)
@@ -139,7 +139,7 @@ class WholePatchTest {
     private fun assertExtensionAsBuilt(temporary: Path, patches: Set<Patch>, intended: Set<String>) {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apk = File(root!!, "messenger-590.0-348023504.apk")
+        val apk = File(root!!, "messenger-591.1-348119500.apk")
         assertTrue(apk.isFile, "$apk is missing")
         // The built dex also carries framework classes it was compiled against (android/speech/RecognitionSupportCallback),
         // which aren't the extension's own code.

@@ -1,6 +1,6 @@
 package app.hushmessenger.patches.misc
 
-import app.hushmessenger.patches.MessengerTarget
+import app.hushmessenger.patches.stockApksByCode
 import app.hushmessenger.patches.controls.fixtureClass
 import app.hushmessenger.patches.controls.fixtureMethod
 import app.hushmessenger.patches.controls.hookId
@@ -20,7 +20,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.value.ImmutableStringEncodedValue
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import org.xml.sax.InputSource
@@ -307,10 +306,7 @@ class GmsCoreSupportTest {
 
     /** Every supported stock build has exactly one of each check and still asks for a token both ways. */
     @Tag("native") @Test fun everyStockBuildPlansTheSameReroute() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(MessengerTarget.VERSION_CODES.size, apks.size)
+        val apks = stockApksByCode().values
         val problems = mutableListOf<String>()
         for (apk in apks) {
             val classes = StockFixtureCache.classes(apk)
@@ -327,10 +323,7 @@ class GmsCoreSupportTest {
      * 589's 347826175 is signed with v2 alone, by that same first certificate, so it carries just the one.
      */
     @Tag("native") @Test fun everyStockBuildIsSignedFirstWithThePinnedCertificate() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(MessengerTarget.VERSION_CODES.size, apks.size)
+        val apks = stockApksByCode().values
         for (apk in apks) {
             val certificates = signingBlockCertificates(apk)
             assertTrue(certificates.isNotEmpty(), "${apk.fileName}: no certificates")

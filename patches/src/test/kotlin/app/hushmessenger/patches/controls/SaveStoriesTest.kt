@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.hushmessenger.patches.useClasses
 import app.hushmessenger.patches.withPatcherContext
 import app.morphe.patcher.patch.PatchException
@@ -17,9 +18,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
-import java.nio.file.Files
 import java.nio.file.Path
 import org.junit.jupiter.api.Tag
 import app.hushmessenger.patches.StockFixtureCache
@@ -311,10 +310,7 @@ class SaveStoriesTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildGetsSaveFromItsOwnMenu() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         try {
             for (apk in apks) {
                 val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')

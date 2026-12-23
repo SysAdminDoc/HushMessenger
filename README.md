@@ -103,21 +103,42 @@ These start unselected:
 | Field | Value |
 | --- | --- |
 | Package | `com.facebook.orca` |
-| Version | `590.0.0.61.199` |
-| Version codes, arm64-v8a | `348023504`, `348023523`, `348023594`, `348023597` |
-| Icons for one screen density | 120-160 dpi `348023504`, `348023594`. 360-480 dpi `348023523`, `348023597` |
+| Version | `591.1.0.72.94` |
+| Version codes, arm64-v8a | `348119480`, `348119483`, `348119484`, `348119485`, `348119500`, `348119501`, `348119513`, `348119515`, `348119517`, `348119518`, `348119550`, `348119552`, `348119553`, `348119570`, `348119571`, `348119572`, `348119575` |
+| Version codes, armeabi-v7a | `348119478`, `348119494`, `348119511`, `348119547`, `348119568`, `348119580` |
+| Icons for every screen density (nodpi) | `348119480`, `348119513`, `348119570` and armeabi-v7a `348119580` |
+| Icons for one screen density | 120-160 dpi `348119550`, `348119571`. 213-240 dpi `348119515`, `348119572`. 280-320 dpi `348119483`, `348119552`. 360-480 dpi `348119484`, `348119500`, `348119517`, `348119553` and the other armeabi-v7a builds. 560-640 dpi `348119485`, `348119501`, `348119518`, `348119575` |
 | Minimum Android version | Android 9 (API 28) |
-| APKMirror download | [590.0.0.61.199](https://www.apkmirror.com/apk/facebook-2/messenger/facebook-messenger-590-0-0-61-199-release/) |
+| APKMirror download | [591.1.0.72.94](https://www.apkmirror.com/apk/facebook-2/messenger/facebook-messenger-591-1-0-72-94-release/) |
 
-That's every APK build APKMirror lists for 590. It has no armeabi-v7a build yet. v0.32.0 took Messenger 588.1.0.66.98, which [its own README](https://github.com/SysAdminDoc/HushMessenger/blob/v0.32.0/README.md#supported-messenger-builds) lists, and it's still the one for a 32-bit phone until 590 gets an armv7 build. The patch checks the version code before it changes anything and stops on a build that isn't listed. Older Messenger versions need the release that targeted them, and the [changelog](CHANGELOG.md) names each one.
+That's every APK build APKMirror lists for 591 (its three bundle uploads aren't covered). The next release takes these builds. Until then v0.33.0 is the current one, and it takes Messenger 590.0.0.61.199, which [its own README](https://github.com/SysAdminDoc/HushMessenger/blob/v0.33.0/README.md#supported-messenger-builds) lists. 591 has armeabi-v7a builds again, so a 32-bit phone can leave 588 with that release. The patch checks the version code before it changes anything and stops on a build that isn't listed. Older Messenger versions need the release that targeted them, and the [changelog](CHANGELOG.md) names each one.
 
 SHA-256 of the stock APKs the checks ran against:
 
 ```text
-348023504  6db447899d4dcbe17b86d938e37cd3c8249e74060a86bb56b9ed2dedf883a668
-348023523  141906a89e9bdee097151caa9f3fb366145d7eaf4287278aab3055d2d382edc2
-348023594  2e0cbdfb01580e580618e0e2e1f91b828f61a7c8fb91b07efc9bc8e92ea3ce89
-348023597  027e3dca7f743b93ac6de42fb101056731b9a357381350feeedb9a422da0fa72
+348119478  2bfb79376dfdef33c8eab45a941fe6ac2f8fb84e16d068d04ad3959e8ca3078f
+348119480  2e31dfb595c0dae6e653c0a32147b4d3e16a82faf7c2d50ba170d05eb1d53929
+348119483  1afd0fadb386c09e21bb33eb4526bfd785970333f07e67e2d1d77d93bc2a417f
+348119484  956de1042c6df986bcaa2bee71aa16e9d91f6ba4a5b4a01bda4c750dbd1d0da2
+348119485  76b983f4845adb0a0c54162dd1c75d7f6410867595549482b2b5afa3af8bebc2
+348119494  165dd1ea468d35b2c8be1b5ed3608666747ff0ef88d78311abd8be42f7c22604
+348119500  c86fbb8f11d259b5236fa6d823a28c922e5f185431f1bb251375fb883155b84f
+348119501  15c987a749814a9f5fe97b86d8f6c850b7c433df3d0d44bc8a60f257063c5652
+348119511  f9a799d2b3c342664411cdcbbbf2ced2eb8f3215b4ce724177695cf6519be520
+348119513  92a076635ac335d8cae80bd5b0978db45f54c9142bb483b63aaf390a091b2750
+348119515  d0ebd1317f98d53b084679ab4be72675911eb1c7d9361a3270731fb75557b2b3
+348119517  2dabb5d4120c626b4d902673021f26d5df44d7c35d6aa78469d2eccc28240e1e
+348119518  117897a8320cbd5787891da6ab0e73c775fa556a9b920884f94960ede23ba43b
+348119547  457082e28adf206cbe6b8ff7ad0213bde662f5e8d4d71db6958da1af53cc98da
+348119550  d162d69052ef81afb4244f6b8ee5dc3bf29e177211b16f4f7a90ee95e8dcd411
+348119552  61a96b916294f7e76c24ad6601e433414221ed32dbf97346bcb1f2c029ea5495
+348119553  c21eb23db5b6255c529d07fe2b74fabc5ac6ff6ebc9f57b4d228636b1055936d
+348119568  c3dda8c1347cc1d313b1ba8240f5aff4d37a3c5ea956b1047cbc376596e431dc
+348119570  ce722ffdf8ace71e8587ef870b570ff1a0e003a09b715f5bad81dca0d56c591d
+348119571  b67b270ab292348391d07c7ef76898defa981136bc583d509cdda32ba8b64d89
+348119572  fbdec00c37dbc15e51d06211c8acadd1aa86cd351a3cc8774cf2dc64840be391
+348119575  4eb2c359fd6ef797a48f9c99d500f44a9921b8ec009933e505777133c7b4a57e
+348119580  a278bde29a77da6a3f7e209dd2d65fc86f9389281faf88ef1dc83197d1937925
 ```
 
 On Windows, compare your file with `Get-FileHash -Algorithm SHA256 .\messenger.apk`. Meta sometimes publishes different APKs under one version name.

@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.coexist
 
+import app.hushmessenger.patches.stockApksByCode
 import app.hushmessenger.patches.MessengerTarget
 import app.hushmessenger.patches.controls.DEFAULT_STRINGS
 import app.hushmessenger.patches.controls.MANIFEST_STRINGS
@@ -35,13 +36,11 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import java.io.StringReader
 import java.io.StringWriter
-import java.nio.file.Files
 import java.nio.file.Path
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.TransformerFactory
 import javax.xml.transform.dom.DOMSource
 import javax.xml.transform.stream.StreamResult
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
 import org.w3c.dom.Document
 import org.w3c.dom.Element
@@ -689,14 +688,17 @@ class CloneInstallPatchTest {
 
     @Test fun eachBuildFamilyHasItsOwnPinnedSites() {
         val families = MessengerTarget.VERSION_CODES.map { expectedCloneSitesFor(it.toString()) }.toSet()
-        // 590's four arm64 builds share one family.
-        assertEquals(1, families.size)
+        // 591's 17 arm64 builds have four families between them, and its six armv7 builds two.
+        assertEquals(6, families.size)
         assertTrue(families.all { it.size == 7 && it.count { id -> '@' in id } == 5 })
-        assertEquals(setOf("LX/hx4;-><init>()V", "LX/4XA;$ATTACHMENT_CHECK", "LX/3Ih;->A00(Landroid/content/Intent;Landroid/content/Context;)V@1",
-            "LX/50X;->A04(Landroid/os/Bundle;)LX/5Bn;@230", "LX/50X;->A04(Landroid/os/Bundle;)LX/5Bn;@326",
-            "LX/G7N;->onClick(Landroid/view/View;)V@72", "LX/Ung;->onClick(Landroid/view/View;)V@69"), expectedCloneSitesFor("348023504"))
-        // 589's builds and an older release's are refused.
-        assertFailsWith<PatchException> { expectedCloneSitesFor("347826075") }
+        assertEquals(setOf("LX/acC;-><init>()V", "LX/4X8;$ATTACHMENT_CHECK", "LX/3IB;->A00(Landroid/content/Intent;Landroid/content/Context;)V@1",
+            "LX/4y6;->A04(Landroid/os/Bundle;)LX/57A;@230", "LX/4y6;->A04(Landroid/os/Bundle;)LX/57A;@328",
+            "LX/Lwd;->onClick(Landroid/view/View;)V@68", "LX/Lwt;->onClick(Landroid/view/View;)V@67"), expectedCloneSitesFor("348119500"))
+        assertEquals(setOf("LX/eDi;-><init>()V", "LX/4Ze;$ATTACHMENT_CHECK", "LX/3Ik;->A00(Landroid/content/Intent;Landroid/content/Context;)V@1",
+            "LX/50c;->A05(Landroid/os/Bundle;)LX/59M;@189", "LX/50c;->A05(Landroid/os/Bundle;)LX/59M;@287",
+            "LX/LXs;->onClick(Landroid/view/View;)V@105", "LX/bH3;->onClick(Landroid/view/View;)V@100"), expectedCloneSitesFor("348119478"))
+        // 590's builds and an older release's are refused.
+        assertFailsWith<PatchException> { expectedCloneSitesFor("348023504") }
         assertFailsWith<PatchException> { expectedCloneSitesFor("346611999") }
     }
 
@@ -767,7 +769,7 @@ class CloneInstallPatchTest {
             val classes: List<ClassDef> = StockFixtureCache.classes(apk)
             val expected = expectedCloneSitesFor(code)
             val pools = ownNamePoolKeys(classes)
-            // Every 589 build keeps Messenger's name under one string pool key. Its inbox click reads it there, and so
+            // Every build keeps Messenger's name under one string pool key. Its inbox click reads it there, and so
             // does the armv7 builds' story link button (arm64's loads the constant).
             assertEquals(1, pools.size, code)
             assertEquals(expected, findCloneSites(classes, pools), code)
@@ -934,11 +936,5 @@ class CloneInstallPatchTest {
         }
     }
 
-    private fun stockApks(): List<Path> {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(MessengerTarget.VERSION_CODES.size, apks.size)
-        return apks
-    }
+    private fun stockApks(): List<Path> = stockApksByCode().values.toList()
 }

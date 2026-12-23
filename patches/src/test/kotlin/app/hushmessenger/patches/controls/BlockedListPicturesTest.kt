@@ -1,16 +1,15 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -27,8 +26,6 @@ internal const val SYNTHETIC_BLOCKED_ROWS = "$ROWS->call()Ljava/lang/Object;"
 private const val ROW = "LX/91d;"
 private const val PICTURE = "LX/KNi;"
 
-/** The row's picture type in each stock build, the same one-method interface under each build's own name. */
-private val NATIVE_PICTURES = mapOf(PROFILE_348023504 to "LX/YzC;")
 private const val TILE = "LX/91c;"
 private const val LOOKUP = "LX/NNP;->A0j(LX/1xr;Ljava/lang/String;)$USER_MODEL"
 private const val TILE_PARAMS = "LX/1xl;->A0f($USER_MODEL)LX/VuA;"
@@ -80,7 +77,7 @@ class BlockedListPicturesTest {
         assertEquals(listOf(SYNTHETIC_BLOCKED_ROWS), found(blockedListPicturesFixture()))
         validateControls(mirroredControls(blockedListPicturesFixture()), setOf(BLOCKED_LIST_PICTURES))
         assertEquals(setOf(SYNTHETIC_BLOCKED_ROWS), SYNTHETIC_PROFILE.hooks.getValue(BLOCKED_LIST_PICTURES))
-        assertEquals(setOf("LX/GUe;->call()Ljava/lang/Object;"), BASE_PROFILE.hooks.getValue(BLOCKED_LIST_PICTURES))
+        assertEquals(setOf("LX/KEn;->call()Ljava/lang/Object;"), BASE_PROFILE.hooks.getValue(BLOCKED_LIST_PICTURES))
     }
 
     // On a list shaped any other way, a null could land on someone it shouldn't or skip the row's own empty case, so
@@ -139,10 +136,7 @@ class BlockedListPicturesTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildSwapsTheSamePicture() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)
@@ -152,7 +146,10 @@ class BlockedListPicturesTest {
             val method = MutableMethod(hooks.single())
             val before = method.code()
             val site = method.blockedPicture()!!
-            assertEquals(NATIVE_PICTURES.getValue(activeProfile), site.type, code)
+            // The row's picture type is a one-method interface under each build's own name.
+            val picture = StockFixtureCache.classesByType(apk).getValue(site.type)
+            assertTrue(AccessFlags.INTERFACE.isSet(picture.accessFlags), code)
+            assertEquals(1, picture.methods.count(), code)
             method.injectBlockedListPictures()
             val after = method.code()
             assertEquals("$SETTINGS->blockedListPicture(Ljava/lang/Object;)Ljava/lang/Object;",

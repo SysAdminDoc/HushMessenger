@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.misc
 
+import app.hushmessenger.patches.stockApksByCode
 import app.hushmessenger.patches.MessengerTarget
 import app.hushmessenger.patches.controls.collectLifecycle
 import app.hushmessenger.patches.controls.lifecycleManifest
@@ -12,10 +13,8 @@ import app.morphe.patcher.patch.StringOption
 import java.io.Closeable
 import java.io.File
 import java.io.StringReader
-import java.nio.file.Files
 import java.nio.file.Path
 import javax.xml.parsers.DocumentBuilderFactory
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
 import org.w3c.dom.Document
 import org.w3c.dom.Element
@@ -169,13 +168,7 @@ class CustomLauncherIconPatchTest {
         }
     }
 
-    private fun stockApks(): List<Path> {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(MessengerTarget.VERSION_CODES.size, apks.size)
-        return apks
-    }
+    private fun stockApks(): List<Path> = stockApksByCode().values.toList()
 
     private fun call(target: Any, name: String, vararg arguments: Any?): Any? =
         target.javaClass.methods.single { it.name == name && it.parameterCount == arguments.size }.invoke(target, *arguments)

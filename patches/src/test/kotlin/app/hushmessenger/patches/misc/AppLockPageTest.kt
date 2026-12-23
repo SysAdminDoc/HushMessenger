@@ -1,6 +1,6 @@
 package app.hushmessenger.patches.misc
 
-import app.hushmessenger.patches.MessengerTarget
+import app.hushmessenger.patches.stockApksByCode
 import app.hushmessenger.patches.controls.lifecycleManifest
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -8,9 +8,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import java.io.File
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.w3c.dom.Element
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -39,10 +36,7 @@ class AppLockPageTest {
 
     @Tag("native") @Test fun everyStockBuildDeclaresAndOpensTheAppLockPageTheRowNames() {
         val page = extensionPage()
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(MessengerTarget.VERSION_CODES.size, apks.size)
+        val apks = stockApksByCode().values
         val type = "L" + page.replace('.', '/') + ";"
         for (apk in apks) {
             val code = apk.fileName.toString()

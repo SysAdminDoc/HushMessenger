@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -10,9 +11,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -131,7 +129,7 @@ class AdEventsTest {
     }
 
     @Test fun everyProfileHooksBothEvents() {
-        assertEquals(setOf("LX/2Jv;->GiQ(LX/03L;Z)V", "LX/5EY;->A00(LX/5B9;$FB_USER_SESSION$S$S$S$S)V"),
+        assertEquals(setOf("LX/2Er;->Gm9(LX/0Ct;Z)V", "LX/59w;->A00(LX/56U;$FB_USER_SESSION$S$S$S$S)V"),
             BASE_PROFILE.hooks.getValue(AD_EVENTS))
         assertEquals(setOf(SYNTHETIC_INBOX_VISIBILITY, SYNTHETIC_AD_ENTRY), SYNTHETIC_PROFILE.hooks.getValue(AD_EVENTS))
     }
@@ -256,10 +254,7 @@ class AdEventsTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildSkipsBothEvents() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)

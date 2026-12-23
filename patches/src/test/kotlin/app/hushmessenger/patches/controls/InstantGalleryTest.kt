@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -16,9 +17,6 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableExceptionHandler
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableTryBlock
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -141,7 +139,7 @@ class InstantGalleryTest {
         assertEquals(BOTH, found(fixture()))
         validateControls(mirroredControls(fixture()), setOf(INSTANT_GALLERY))
         assertEquals(BOTH.toSet(), SYNTHETIC_PROFILE.hooks.getValue(INSTANT_GALLERY))
-        assertEquals(setOf("LX/SGI;->FPc(LX/2kQ;)V", "LX/SGX;->A00(LX/2kQ;LX/S4z;LX/Rgb;LX/RMf;JZZZ)LX/RGQ;"),
+        assertEquals(setOf("LX/Xuq;->FSU(LX/34A;)V", "LX/Ur8;->A00(LX/34A;LX/OdB;LX/ULO;LX/Wwa;JZZZ)LX/Wpw;"),
             BASE_PROFILE.hooks.getValue(INSTANT_GALLERY))
         assertEquals(listOf(InstantFrameRead(4, 2), InstantFrameRead(10, 4)), builder().validateInstantGallery())
         assertEquals(emptyList(), callback().validateInstantGallery())
@@ -245,10 +243,7 @@ class InstantGalleryTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildSwapsEachPhotoRead() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)

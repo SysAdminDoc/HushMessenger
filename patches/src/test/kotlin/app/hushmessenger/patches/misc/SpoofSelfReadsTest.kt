@@ -1,6 +1,6 @@
 package app.hushmessenger.patches.misc
 
-import app.hushmessenger.patches.MessengerTarget
+import app.hushmessenger.patches.stockApksByCode
 import app.hushmessenger.patches.controls.fixtureMethod
 import app.hushmessenger.patches.controls.hookId
 import app.morphe.patcher.patch.PatchException
@@ -11,9 +11,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import org.junit.jupiter.api.Assumptions.assumeTrue
-import java.nio.file.Files
-import java.nio.file.Path
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
@@ -214,10 +211,7 @@ class SpoofSelfReadsTest {
 
     /** Every supported stock build has its family's own reads, AppComponentManager's mismatch check among them. */
     @Tag("native") @Test fun everyStockBuildHasItsFamilysOwnVersionReads() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(MessengerTarget.VERSION_CODES.size, apks.size)
+        val apks = stockApksByCode().values
         // Every build's miscount is listed at once, with its readers, so one run shows what moved.
         val miscounts = mutableListOf<String>()
         for (apk in apks) {

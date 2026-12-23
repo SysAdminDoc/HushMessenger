@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.hushmessenger.patches.CompatMirror
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -12,9 +13,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
-import java.nio.file.Files
-import java.nio.file.Path
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -77,7 +75,7 @@ class AiSummaryTest {
 
     @Test fun theMappingHooksTheEligibilityCheck() {
         assertEquals(setOf(SYNTHETIC_AI_SUMMARY), SYNTHETIC_PROFILE.hooks.getValue(AI_SUMMARY))
-        assertEquals(setOf("LX/5Sq;->A04(Lcom/facebook/messaging/model/threadkey/ThreadKey;" +
+        assertEquals(setOf("LX/5Qk;->A05(Lcom/facebook/messaging/model/threadkey/ThreadKey;" +
             "Lcom/facebook/xapp/messaging/capability/vector/Capabilities;JZZ)Z"), BASE_PROFILE.hooks.getValue(AI_SUMMARY))
         assertTrue(AI_SUMMARY in controlHooks.getValue("meta_ai"))
     }
@@ -143,10 +141,7 @@ class AiSummaryTest {
     }
 
     @Tag("native") @Test fun everySupportedBuildHooksTheCheckEveryOfferAsks() {
-        val root = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(root!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
             activeProfile = controlProfileFor(code)

@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.stockApksByProfile
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -21,7 +22,6 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.*
 import org.junit.jupiter.api.Tag
 import app.hushmessenger.patches.StockFixtureCache
@@ -115,10 +115,10 @@ class CommunityInboxTest {
     }
 
     /**
-     * The base profile in 586's family B shape, which no 588 build has: the scope getter moves from the loader to the
-     * loader's coordinator (347215273 named `LX/1zk;->A01()`), and the three key test IDs go.
+     * The synthetic profile in 586's family B shape: the scope getter moves from the loader to the loader's
+     * coordinator (347215273 named `LX/1zk;->A01()`), and the three key test IDs go. 591's builds only lose the IDs.
      */
-    private fun familyBProfile() = BASE_PROFILE.run {
+    private fun familyBProfile() = SYNTHETIC_PROFILE.run {
         val parts = nativeCommunityInbox.split('|')
         val coordinatorGetter = "${parts[13].substringAfter(':')}->A01()${parts[2].substringAfter(')')}"
         val inlined = (parts.take(2) + coordinatorGetter + parts.subList(3, 6) + parts.drop(9)).joinToString("|")
@@ -621,10 +621,7 @@ class CommunityInboxTest {
     }
 
     @Tag("native") @Test fun allExactStockInputsKeepTheSnapshotHeaderCallbacksAndNativeRoutes() {
-        val folder = System.getenv("HUSH_NATIVE_FIXTURES")
-        assumeTrue(folder != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        val apks = Files.list(Path.of(folder!!)).use { it.filter { p -> p.toString().endsWith(".apk") }.sorted().toList() }
-        assertEquals(controlProfiles.size, apks.size)
+        val apks = stockApksByProfile()
         assertEquals(controlProfiles.keys.map { it.toString() }.toSet(), apks.map { it.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-') }.toSet())
         for (apk in apks) {
             val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')

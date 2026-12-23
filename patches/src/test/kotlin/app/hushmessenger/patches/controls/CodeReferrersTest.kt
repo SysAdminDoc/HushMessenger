@@ -120,7 +120,7 @@ class CodeReferrersTest {
     @Tag("native") @Test fun nativeBuildsFindExactlyTheReferrers() {
         val root = System.getenv("HUSH_NATIVE_FIXTURES")
         assumeTrue(root != null, "Set HUSH_NATIVE_FIXTURES to the exact stock fixture directory")
-        for (code in listOf("348023504", "348023597")) {
+        for (code in listOf("348119500", "348119478")) {
             val apk = Files.list(Path.of(root!!)).use { files -> files.filter { it.toString().endsWith("-$code.apk") }.toList() }.single()
             val dexes = StockFixtureCache.dexFiles(apk)
             val classes = StockFixtureCache.classes(apk)
