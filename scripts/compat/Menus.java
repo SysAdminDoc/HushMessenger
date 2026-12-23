@@ -1592,6 +1592,14 @@ final class Menus {
         return -1;
     }
 
+    /** contactWriter followed back through plain register copies to the instruction that made the value, or -1. */
+    static int contactMaker(List<Instruction> code, int at, int register) {
+        int made = contactWriter(code, at, register);
+        while (made >= 0 && Set.of(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16).contains(code.get(made).getOpcode()))
+            made = contactWriter(code, made, ((TwoRegisterInstruction) code.get(made)).getRegisterB());
+        return made;
+    }
+
     static Integer contactLiteral(Instruction i) {
         var op = i.getOpcode();
         return op == Opcode.CONST_4 || op == Opcode.CONST_16 || op == Opcode.CONST ? ((NarrowLiteralInstruction) i).getNarrowLiteral() : null;
@@ -1662,7 +1670,7 @@ final class Menus {
         int helperWrite = -1, settableAt = -1;
         var roles = new HashSet<String>();
         for (int s = 2; s < 6; s++) {
-            int at = contactWriter(code, made, args.get(s));
+            int at = contactMaker(code, made, args.get(s));
             if (at < 0) return null;
             var wrote = code.get(at);
             var f = menuField(wrote);
@@ -1688,29 +1696,17 @@ final class Menus {
             }
         }
         if (keyCall < 0 || keyCall + 1 >= code.size() || code.get(keyCall + 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT) return null;
-        // 589 makes the one-key set with its constructor, 590 through a static call. Mirrors removalStart.
-        int setMade = -1, setFactory = -1;
-        for (int k = 0; k < code.size(); k++) {
-            var c = menuCall(code.get(k));
-            boolean init = code.get(k).getOpcode() == Opcode.INVOKE_DIRECT && (CONTACT_SINGLE_SET + "-><init>(" + CONTACT_OBJECT + ")V").equals(ref(code.get(k)));
-            boolean factory = code.get(k).getOpcode() == Opcode.INVOKE_STATIC && c != null && CONTACT_SINGLE_SET.equals(c.getReturnType()) && refParams(c).equals(List.of(CONTACT_OBJECT));
-            if (!init && !factory) continue;
-            if (setMade >= 0) return null;
-            setMade = k;
-            if (factory) setFactory = k;
+        int setInit = -1;
+        for (int k = 0; k < code.size(); k++) if (code.get(k).getOpcode() == Opcode.INVOKE_DIRECT &&
+            (CONTACT_SINGLE_SET + "-><init>(" + CONTACT_OBJECT + ")V").equals(ref(code.get(k)))) {
+            if (setInit >= 0) return null;
+            setInit = k;
         }
-        if (setMade < 0) return null;
-        var setArgs = callArgs(code.get(setMade));
-        int setWrite;
-        if (setFactory >= 0) {
-            if (setArgs.size() != 1 || contactWriter(code, setMade, setArgs.get(0)) != keyCall + 1 || setMade + 1 >= code.size()
-                || code.get(setMade + 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT) return null;
-            setWrite = setMade + 1;
-        } else {
-            if (setArgs.size() != 2 || contactWriter(code, setMade, setArgs.get(1)) != keyCall + 1) return null;
-            setWrite = contactWriter(code, setMade, setArgs.get(0));
-            if (setWrite < 0 || !CONTACT_SINGLE_SET.equals(contactType(code.get(setWrite)))) return null;
-        }
+        if (setInit < 0) return null;
+        var setArgs = callArgs(code.get(setInit));
+        if (setArgs.size() != 2 || contactWriter(code, setInit, setArgs.get(1)) != keyCall + 1) return null;
+        int setMade = contactWriter(code, setInit, setArgs.get(0));
+        if (setMade < 0 || !CONTACT_SINGLE_SET.equals(contactType(code.get(setMade)))) return null;
 
         int fetchAt = -1;
         for (int k = 0; k < code.size(); k++) {
@@ -1735,7 +1731,7 @@ final class Menus {
         if (code.get(fetcherAt).getOpcode() != Opcode.IGET_OBJECT || fetcherField == null || !helper.equals(fetcherField.getDefiningClass()) ||
             !refParams(fetch).get(1).equals(fetcherField.getType()) || contactWriter(code, fetcherAt, ((TwoRegisterInstruction) code.get(fetcherAt)).getRegisterB()) != helperWrite) return null;
         if (code.get(modeAt).getOpcode() != Opcode.SGET_OBJECT || modeField == null || !refParams(fetch).get(2).equals(modeField.getType())) return null;
-        if (contactWriter(code, fetchAt, fetchArgs.get(3)) != setWrite) return null;
+        if (contactWriter(code, fetchAt, fetchArgs.get(3)) != setMade) return null;
         if (fetchAt + 1 >= code.size() || code.get(fetchAt + 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT) return null;
 
         int transformAt = -1;
@@ -1776,7 +1772,7 @@ final class Menus {
 
         // Everything the stub names, reachable from the extension. Checked after the start is known to be the only one.
         boolean open = menuOpenConstructor(byType, helper, List.of()) && menuOpenConstructor(byType, transform, List.of(CONTACT_FUNCTION, CONTACT_FUTURE)) &&
-            (setFactory >= 0 ? menuOpenMethod(byType, menuCall(code.get(setFactory)), true) : menuOpenConstructor(byType, CONTACT_SINGLE_SET, List.of(CONTACT_OBJECT)));
+            menuOpenConstructor(byType, CONTACT_SINGLE_SET, List.of(CONTACT_OBJECT));
         for (var at : List.of(settableAt, keyCall, fetchAt, registerAt)) open &= menuOpenMethod(byType, menuCall(code.get(at)), true);
         open &= contactOpenStaticField(byType, fetcherField, false) && contactOpenStaticField(byType, executorField, false) &&
             contactOpenStaticField(byType, modeField, true) && contactOpenStaticField(byType, callerField, true) &&
