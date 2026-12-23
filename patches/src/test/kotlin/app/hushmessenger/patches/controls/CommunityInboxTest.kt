@@ -277,7 +277,7 @@ class CommunityInboxTest {
     }
 
     @Test fun changedSnapshotScopePredicateAndForeignSearchCallerFailBeforeMutation() {
-        for (change in listOf("enum_init", "channel_field", "snapshot", "scope", "first_read", "list_written", "predicate", "null_key", "foreign_search", "captured_write", "branch", "folder_path", "folder_getter", "scratch0", "scratch3", "scratch_one", "scratch_wide", "session_slot", "sink_slot")) {
+        for (change in listOf("enum_init", "channel_field", "snapshot", "scope", "loader_tail", "loader_receiver", "loader_field", "first_read", "list_written", "predicate", "null_key", "foreign_search", "captured_write", "branch", "folder_path", "folder_getter", "scratch0", "scratch3", "scratch_one", "scratch_wide", "session_slot", "sink_slot")) {
             val classes = communityInboxFixture().toMutableList()
             val valid = assertNotNull(findCommunityInbox(classes))
             val ids = valid.identity.split('|')
@@ -289,6 +289,10 @@ class CommunityInboxTest {
                 "channel_field" -> classes.flatMap { it.methods }.single { it.hookId() == ids[8] }.replaceInstruction(0, "const-string v1, \"changed\"")
                 "snapshot" -> update.replaceInstruction(58, "move-object/from16 v26, v2")
                 "scope" -> update.replaceInstruction(111, "const/16 v23, 0x0")
+                // The loader's null test has to throw, and the field it tests has to be the one the getter is called on.
+                "loader_tail" -> update.replaceInstruction(199, "return-void")
+                "loader_receiver" -> update.replaceInstruction(108, "iget-object v5, v13, ${valid.folderPath[1]}")
+                "loader_field" -> update.replaceInstruction(108, "iget-object v4, v13, ${valid.folderPath[1].substringBeforeLast(':')}:LX/OtherLoader;")
                 "first_read" -> renderer.replaceInstruction(6, "invoke-virtual {v1}, Ljava/util/AbstractCollection;->isEmpty()Z")
                 "list_written" -> renderer.replaceInstruction(at + 11, "move-object/from16 v15, v0")
                 // 587's sink took the list as its twelfth argument.

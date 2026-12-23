@@ -562,17 +562,12 @@ final class Inbox {
                 coordinator.getType().equals(scopeGetter.getDefiningClass()),"Main loader getter changed");
             currentPath=List.of(callbackMain,mainLoader,coordinator,(FieldReference)ref(getterCode.get(0)),(FieldReference)ref(getterCode.get(7)));
         } else {
-            // 584 reads the loader through a lazy field: the field, a null test that skips a checked static getter, then the call.
-            require(getterCall>=4 && renderCode.get(getterCall-1).getOpcode()==Opcode.MOVE_RESULT_OBJECT && register(renderCode.get(getterCall-1))==getterReceiver &&
-                renderCode.get(getterCall-2).getOpcode()==Opcode.INVOKE_STATIC && renderCode.get(getterCall-3).getOpcode()==Opcode.IF_NEZ &&
-                register(renderCode.get(getterCall-3))==getterReceiver && branch(render,getterCall-3)==getterCall &&
-                renderCode.get(getterCall-4).getOpcode()==Opcode.IGET_OBJECT && register(renderCode.get(getterCall-4))==getterReceiver,"Main loader source absent");
-            var mainLoader=(FieldReference)ref(renderCode.get(getterCall-4));
-            var checkedLoader=definition((MethodReference)ref(renderCode.get(getterCall-2))); var checkedCode=instructions(checkedLoader);
-            require(AccessFlags.STATIC.isSet(checkedLoader.getAccessFlags()) && checkedLoader.getParameterTypes().stream().map(Object::toString).toList().equals(List.of(main.getType())) &&
-                checkedLoader.getReturnType().equals(mainLoader.getType()) && checkedCode.stream().map(Instruction::getOpcode).toList().equals(List.of(Opcode.IGET_OBJECT,
-                Opcode.IF_EQZ, Opcode.RETURN_OBJECT, Opcode.INVOKE_STATIC, Opcode.MOVE_RESULT_OBJECT, Opcode.THROW)) &&
-                Objects.toString(ref(checkedCode.get(0))).equals(mainLoader.toString()),"Main loader getter changed");
+            // 591 reads the loader field on Main, tests it with a jump to a throwing tail, then calls the loader's own getter.
+            require(getterCall>=2 && renderCode.get(getterCall-1).getOpcode()==Opcode.IF_EQZ && register(renderCode.get(getterCall-1))==getterReceiver &&
+                throwingTail(renderCode,branch(render,getterCall-1)) &&
+                renderCode.get(getterCall-2).getOpcode()==Opcode.IGET_OBJECT && register(renderCode.get(getterCall-2))==getterReceiver,"Main loader source absent");
+            var mainLoader=(FieldReference)ref(renderCode.get(getterCall-2));
+            require(mainLoader.getType().equals(scopeGetter.getDefiningClass()),"Main loader getter changed");
             currentPath=List.of(callbackMain,mainLoader,(FieldReference)ref(getterCode.get(0)),(FieldReference)ref(getterCode.get(1)),(FieldReference)ref(getterCode.get(8)));
         }
         String owner=callbackCtor.getDefiningClass();

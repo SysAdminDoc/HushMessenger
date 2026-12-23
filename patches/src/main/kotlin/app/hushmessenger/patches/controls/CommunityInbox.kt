@@ -183,7 +183,7 @@ internal fun findCommunityInbox(classes: Iterable<ClassDef>): CommunityInboxCont
         // Family B reads the loader's coordinator in the render and calls the coordinator's own 15-instruction getter.
         val coordinatorRead = scopeGetter.communityCoordinatorGetter()
         communityRequire(scopeGetter.returnType == scope.type && (coordinatorRead || scopeGetter.communityCode().size == 13))
-        val (mainLoader, getterPath) = communityLoaderPath(byType, main, u, scopeWrite - 1, scopeGetter, coordinatorRead)
+        val (mainLoader, getterPath) = communityLoaderPath(u, scopeWrite - 1, scopeGetter, coordinatorRead)
         val loaderType = mainLoader.type
         val configScopeGetter = definition(calls(scopeGetter).filter { it.returnType == scope.type }.communitySingle())
         val config = byType[configScopeGetter.definingClass] ?: throw CommunityChanged()
@@ -257,7 +257,7 @@ private fun communityDefinition(byType: Map<String, ClassDef>, ref: MethodRefere
 private fun communityCalls(m: Method) = m.communityCode().mapNotNull { it.communityRef() as? MethodReference }
 
 /** The loader field the render reads, and the getter path from the loader to the live folder config, for both getter shapes. */
-private fun communityLoaderPath(byType: Map<String, ClassDef>, main: ClassDef, u: List<Instruction>, getterCall: Int, scopeGetter: Method,
+private fun communityLoaderPath(u: List<Instruction>, getterCall: Int, scopeGetter: Method,
     coordinatorRead: Boolean): Pair<FieldReference, List<Reference?>> {
     val receiver = u[getterCall].communityArgs().communitySingle()
     val g = scopeGetter.communityCode()
@@ -272,17 +272,12 @@ private fun communityLoaderPath(byType: Map<String, ClassDef>, main: ClassDef, u
         communityRequire(coordinatorField.definingClass == mainLoader.type && coordinatorField.type == scopeGetter.definingClass)
         return mainLoader to listOf(coordinatorField, g[0].communityRef(), g[7].communityRef())
     }
-    // 584 reads the loader through a lazy field: the field, a null test that skips a checked static getter, then the call.
-    communityRequire(getterCall >= 4 && u[getterCall - 1].opcode == Opcode.MOVE_RESULT_OBJECT && u[getterCall - 1].communityRegister() == receiver &&
-        u[getterCall - 2].opcode == Opcode.INVOKE_STATIC && u[getterCall - 3].opcode == Opcode.IF_NEZ &&
-        u[getterCall - 3].communityRegister() == receiver && u.branchTarget(getterCall - 3) == getterCall &&
-        u[getterCall - 4].opcode == Opcode.IGET_OBJECT && u[getterCall - 4].communityRegister() == receiver)
-    val mainLoader = u[getterCall - 4].communityRef() as? FieldReference ?: throw CommunityChanged()
-    val checkedLoader = communityDefinition(byType, u[getterCall - 2].communityRef() as? MethodReference ?: throw CommunityChanged())
-    communityRequire(AccessFlags.STATIC.isSet(checkedLoader.accessFlags) && checkedLoader.parameterTypes.map(CharSequence::toString) == listOf(main.type) &&
-        checkedLoader.returnType == mainLoader.type && checkedLoader.communityCode().map { it.opcode } == listOf(Opcode.IGET_OBJECT, Opcode.IF_EQZ,
-        Opcode.RETURN_OBJECT, Opcode.INVOKE_STATIC, Opcode.MOVE_RESULT_OBJECT, Opcode.THROW) &&
-        checkedLoader.communityCode()[0].communityRef().toString() == mainLoader.toString() && scopeGetter.definingClass == mainLoader.type)
+    // 591 reads the loader field on Main, tests it with a jump to a throwing tail, then calls the loader's own getter.
+    communityRequire(getterCall >= 2 && u[getterCall - 1].opcode == Opcode.IF_EQZ && u[getterCall - 1].communityRegister() == receiver &&
+        u.communityThrowingTail(u.branchTarget(getterCall - 1)) &&
+        u[getterCall - 2].opcode == Opcode.IGET_OBJECT && u[getterCall - 2].communityRegister() == receiver)
+    val mainLoader = u[getterCall - 2].communityRef() as? FieldReference ?: throw CommunityChanged()
+    communityRequire(scopeGetter.definingClass == mainLoader.type)
     return mainLoader to listOf(g[0].communityRef(), g[1].communityRef(), g[8].communityRef())
 }
 

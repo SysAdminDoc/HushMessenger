@@ -102,16 +102,14 @@ internal fun communityInboxFixture(anyBody: String? = null, channelBody: String?
         move-result-object v0
         throw v0
     """.trimIndent(), 2, AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)
-    // Family B reads the loader, tests it with a jump to a throwing tail after the return, then reads its coordinator.
-    val loading = if (familyB) mapOf(
-        107 to "iget-object v4, v13, ${path[1]}", 108 to "if-eqz v4, :no_loader",
-        109 to "iget-object v4, v4, ${path[2]}", 110 to "invoke-virtual {v4}, $scopeGetterId", 111 to "move-result-object v23",
+    // 591 reads the loader field, tests it with a jump to a throwing tail after the return, then calls the loader's own
+    // getter. Family B reads the loader's coordinator in between and calls the coordinator's.
+    val loading = (if (familyB) mapOf(107 to "iget-object v4, v13, ${path[1]}", 108 to "if-eqz v4, :no_loader",
+        109 to "iget-object v4, v4, ${path[2]}")
+    else mapOf(108 to "iget-object v4, v13, ${path[1]}", 109 to "if-eqz v4, :no_loader")) + mapOf(
+        110 to "invoke-virtual {v4}, $scopeGetterId", 111 to "move-result-object v23",
         197 to ":no_loader\n$missing", 198 to "move-result-object v0", 199 to "throw v0")
-    else mapOf(
-        106 to "iget-object v4, v13, ${path[1]}", 107 to "if-nez v4, :loaded",
-        108 to "invoke-static {v13}, $checkedLoaderId", 109 to "move-result-object v4",
-        110 to ":loaded\ninvoke-virtual {v4}, $scopeGetterId", 111 to "move-result-object v23")
-    val update = fixtureMethod(updateId, sparse(if (familyB) 200 else 197, mapOf(
+    val update = fixtureMethod(updateId, sparse(200, mapOf(
         12 to "const-string v0, \"InboxFragment_updateSectionTree\"",
         57 to "iget-object v3, v7, $model->rows:$IMMUTABLE_LIST", 58 to "move-object/from16 v26, v3",
         74 to "instance-of v3, v5, $row",
