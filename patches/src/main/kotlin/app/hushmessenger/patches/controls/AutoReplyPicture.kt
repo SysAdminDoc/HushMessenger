@@ -101,8 +101,63 @@ internal fun resolveAutoReplyPictureRecipe(
     null
 }
 
+private fun pictureMethod(byType: Map<String, ClassDef>, id: String): Method? =
+    byType[id.substringBefore("->")]?.methods?.singleOrNull { it.hookId() == id }
+
+/** The media resource's builder, the fields a photo needs set on it, and the photo constant. */
+private data class PictureMedia(val builder: String, val uri: FieldReference, val type: FieldReference, val thread: String, val photo: String)
+
+private fun resolvePictureMedia(byType: Map<String, ClassDef>): PictureMedia? {
+    // The media resource checks the values a resource can't go without: its file, its media type and, on the 273 family,
+    // a second enum. The builder's own constructor fills in everything checked but the media type, so that's the one
+    // checked enum it leaves unset.
+    val media = byType[AUTO_REPLY_MEDIA] ?: return null
+    val shaped = media.methods.filter { it.name == "<init>" && it.parameterTypes.size == 1 }.mapNotNull { ctor ->
+        val builderType = ctor.parameterTypes[0].toString()
+        val defaults = pictureMethod(byType, "$builderType-><init>()V")?.let { init ->
+            val self = init.parameterRegister(0)
+            init.pictureCode().mapNotNull { insn ->
+                val field = insn.pictureRef() as? FieldReference
+                field?.takeIf { insn.opcode in PICTURE_FIELD_WRITES && (insn as TwoRegisterInstruction).registerB == self && it.definingClass == builderType }
+                    ?.pictureId()
+            }.toSet()
+        } ?: return@mapNotNull null
+        val code = ctor.pictureCode()
+        val param = ctor.parameterRegister(1)
+        val required = code.indices.mapNotNull { i ->
+            val read = code[i] as? TwoRegisterInstruction ?: return@mapNotNull null
+            val field = code[i].pictureRef() as? FieldReference ?: return@mapNotNull null
+            if (code[i].opcode != Opcode.IGET_OBJECT || read.registerB != param || field.definingClass != builderType) return@mapNotNull null
+            val check = (i + 1 until code.size).firstOrNull { code[it].opcode !in PICTURE_STRINGS } ?: return@mapNotNull null
+            field.takeIf { code[check].opcode == Opcode.IF_EQZ && (code[check] as OneRegisterInstruction).registerA == read.registerA }
+        }
+        val uri = required.singleOrNull { it.type == PICTURE_URI }
+        val kind = required.filter { it.type != PICTURE_URI && it.pictureId() !in defaults }.singleOrNull()
+            ?.takeIf { byType[it.type]?.superclass == PICTURE_ENUM }
+        if (uri != null && kind != null) Triple(builderType, uri, kind) else null
+    }
+    val (builder, uriField, typeField) = shaped.singleOrNull() ?: return null
+    val threadField = byType[builder]?.fields?.singleOrNull { it.type == THREAD_KEY_TYPE && !AccessFlags.STATIC.isSet(it.accessFlags) }
+        ?.let { "$builder->${it.name}:${it.type}" } ?: return null
+    // The photo constant is the enum entry its initializer names PHOTO.
+    val mediaType = typeField.type
+    val photo = pictureMethod(byType, "$mediaType-><clinit>()V")?.pictureCode()?.let { c ->
+        c.indices.filter { (c[it].pictureRef() as? StringReference)?.string == AUTO_REPLY_PHOTO && c[it].opcode in PICTURE_STRINGS }.mapNotNull { k ->
+            val name = (c[k] as OneRegisterInstruction).registerA
+            val init = (k + 1 until c.size).firstOrNull { j ->
+                val ref = c[j].pictureRef() as? MethodReference
+                c[j].opcode == Opcode.INVOKE_DIRECT && ref?.definingClass == mediaType && ref.name == "<init>" && c[j].pictureArgs().getOrNull(1) == name
+            } ?: return@mapNotNull null
+            if ((k + 1 until init).any { j -> c[j].writesRegister(name) }) return@mapNotNull null
+            val store = (init + 1 until c.size).firstOrNull { j -> c[j].opcode == Opcode.SPUT_OBJECT || c[j].opcode == Opcode.NEW_INSTANCE } ?: return@mapNotNull null
+            (c[store].pictureRef() as? FieldReference)?.takeIf { c[store].opcode == Opcode.SPUT_OBJECT && it.definingClass == mediaType && it.type == mediaType }?.pictureId()
+        }.distinct().singleOrNull()
+    } ?: return null
+    return PictureMedia(builder, uriField, typeField, threadField, photo)
+}
+
 private fun resolvePictureRecipe(byType: Map<String, ClassDef>, tables: Map<String, Map<Int, String>>): AutoReplyPictureRecipe? {
-    fun method(id: String) = byType[id.substringBefore("->")]?.methods?.singleOrNull { it.hookId() == id }
+    fun method(id: String) = pictureMethod(byType, id)
     fun publicMethod(id: String, static: Boolean): Boolean {
         val owner = byType[id.substringBefore("->")] ?: return false
         val m = owner.methods.singleOrNull { it.hookId() == id } ?: return false
@@ -212,51 +267,7 @@ private fun resolvePictureRecipe(byType: Map<String, ClassDef>, tables: Map<Stri
     val sender = sendRef.definingClass
     if (method("$sender-><init>($FB_USER_SESSION)V") == null) return null
 
-    // The media resource checks the values a resource can't go without: its file, its media type and, on the 273 family,
-    // a second enum. The builder's own constructor fills in everything checked but the media type, so that's the one
-    // checked enum it leaves unset.
-    val media = byType[AUTO_REPLY_MEDIA] ?: return null
-    val shaped = media.methods.filter { it.name == "<init>" && it.parameterTypes.size == 1 }.mapNotNull { ctor ->
-        val builderType = ctor.parameterTypes[0].toString()
-        val defaults = method("$builderType-><init>()V")?.let { init ->
-            val self = init.parameterRegister(0)
-            init.pictureCode().mapNotNull { insn ->
-                val field = insn.pictureRef() as? FieldReference
-                field?.takeIf { insn.opcode in PICTURE_FIELD_WRITES && (insn as TwoRegisterInstruction).registerB == self && it.definingClass == builderType }
-                    ?.pictureId()
-            }.toSet()
-        } ?: return@mapNotNull null
-        val code = ctor.pictureCode()
-        val param = ctor.parameterRegister(1)
-        val required = code.indices.mapNotNull { i ->
-            val read = code[i] as? TwoRegisterInstruction ?: return@mapNotNull null
-            val field = code[i].pictureRef() as? FieldReference ?: return@mapNotNull null
-            if (code[i].opcode != Opcode.IGET_OBJECT || read.registerB != param || field.definingClass != builderType) return@mapNotNull null
-            val check = (i + 1 until code.size).firstOrNull { code[it].opcode !in PICTURE_STRINGS } ?: return@mapNotNull null
-            field.takeIf { code[check].opcode == Opcode.IF_EQZ && (code[check] as OneRegisterInstruction).registerA == read.registerA }
-        }
-        val uri = required.singleOrNull { it.type == PICTURE_URI }
-        val kind = required.filter { it.type != PICTURE_URI && it.pictureId() !in defaults }.singleOrNull()
-            ?.takeIf { byType[it.type]?.superclass == PICTURE_ENUM }
-        if (uri != null && kind != null) Triple(builderType, uri, kind) else null
-    }
-    val (builder, uriField, typeField) = shaped.singleOrNull() ?: return null
-    val threadField = byType[builder]?.fields?.singleOrNull { it.type == THREAD_KEY_TYPE && !AccessFlags.STATIC.isSet(it.accessFlags) }
-        ?.let { "$builder->${it.name}:${it.type}" } ?: return null
-    // The photo constant is the enum entry its initializer names PHOTO.
-    val mediaType = typeField.type
-    val photo = method("$mediaType-><clinit>()V")?.pictureCode()?.let { c ->
-        c.indices.filter { (c[it].pictureRef() as? StringReference)?.string == AUTO_REPLY_PHOTO && c[it].opcode in PICTURE_STRINGS }.mapNotNull { k ->
-            val name = (c[k] as OneRegisterInstruction).registerA
-            val init = (k + 1 until c.size).firstOrNull { j ->
-                val ref = c[j].pictureRef() as? MethodReference
-                c[j].opcode == Opcode.INVOKE_DIRECT && ref?.definingClass == mediaType && ref.name == "<init>" && c[j].pictureArgs().getOrNull(1) == name
-            } ?: return@mapNotNull null
-            if ((k + 1 until init).any { j -> c[j].writesRegister(name) }) return@mapNotNull null
-            val store = (init + 1 until c.size).firstOrNull { j -> c[j].opcode == Opcode.SPUT_OBJECT || c[j].opcode == Opcode.NEW_INSTANCE } ?: return@mapNotNull null
-            (c[store].pictureRef() as? FieldReference)?.takeIf { c[store].opcode == Opcode.SPUT_OBJECT && it.definingClass == mediaType && it.type == mediaType }?.pictureId()
-        }.distinct().singleOrNull()
-    } ?: return null
+    val (builder, uriField, typeField, threadField, photo) = resolvePictureMedia(byType) ?: return null
 
     // The factory: given the chat, the kind and the list of resources, it builds the messages to send. Up to 588 it's a
     // static that takes the factory itself; 590 has an instance method without the app attribution and second String.
