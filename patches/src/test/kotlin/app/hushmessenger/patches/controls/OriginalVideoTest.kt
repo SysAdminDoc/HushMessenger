@@ -118,7 +118,11 @@ class OriginalVideoTest {
         )
         for ((case, body) in cases) {
             assertFailsWith<PatchException>(case) { fixtureMethod(VIDEO_TRANSCODE, body, registers = 24).videoPassthroughSite() }
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(transcoder(body)), setOf(ORIGINAL_VIDEO)) }
+            // The worker is found by its id, so the refusal has to come before the first edit. CompatReport refuses it up front.
+            val worker = mirroredControls(transcoder(body)).getValue(ORIGINAL_VIDEO).single() as MutableMethod
+            val before = worker.code()
+            assertFailsWith<PatchException>(case) { injectControl(ORIGINAL_VIDEO, mapOf(ORIGINAL_VIDEO to listOf(worker))) }
+            assertEquals(before, worker.code(), case)
         }
     }
 
