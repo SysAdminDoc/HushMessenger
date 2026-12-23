@@ -799,11 +799,12 @@ final class Tabs {
 
     /**
      * xhe_audio: the no-argument call() that names its copies "orca_share_media" and ends one copy with
-     * new FileOutputStream(File, Z), a static (InputStream, OutputStream) copy returning nothing or, in 587, a
+     * a static that opens a FileOutputStream on the File, a static (InputStream, OutputStream) copy returning nothing or a
      * dropped long, OutputStream.close() and Uri.fromFile on the same File. Counted only when exactly one method looks like it. Mirrors XheAudio.kt.
      */
     static List<Method> shareCopies(List<ClassDef> classes) {
         var copies = new ArrayList<Method>();
+        MethodReference opener = null;
         for (var cls : classes) for (var method : cls.getMethods()) {
             boolean isStatic = AccessFlags.STATIC.isSet(method.getAccessFlags());
             boolean call = "call".equals(method.getName()) && method.getParameterTypes().isEmpty() && !isStatic;
@@ -814,7 +815,7 @@ final class Tabs {
             if (code.stream().noneMatch(i -> i instanceof ReferenceInstruction ri && ri.getReference() instanceof StringReference sr &&
                 "orca_share_media".equals(sr.getString()))) continue;
             int sites = 0;
-            for (int at = 3; at < code.size(); at++) {
+            for (int at = 4; at < code.size(); at++) {
                 if (!(code.get(at) instanceof FiveRegisterInstruction point) || code.get(at).getOpcode() != Opcode.INVOKE_STATIC ||
                     !"Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;".equals(ref(code.get(at)))) continue;
                 if (!(code.get(at - 1) instanceof FiveRegisterInstruction close) || close.getOpcode() != Opcode.INVOKE_VIRTUAL ||
@@ -822,13 +823,36 @@ final class Tabs {
                 if (!(code.get(at - 2) instanceof FiveRegisterInstruction copy) || copy.getOpcode() != Opcode.INVOKE_STATIC ||
                     !(((ReferenceInstruction) copy).getReference() instanceof MethodReference copier) || !Set.of("V", "J").contains(copier.getReturnType()) ||
                     !copier.getParameterTypes().stream().map(Object::toString).toList().equals(List.of("Ljava/io/InputStream;", "Ljava/io/OutputStream;"))) continue;
-                if (!(code.get(at - 3) instanceof FiveRegisterInstruction open) || open.getOpcode() != Opcode.INVOKE_DIRECT ||
-                    !"Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V".equals(ref(open))) continue;
-                if (open.getRegisterD() == point.getRegisterC() && open.getRegisterC() == close.getRegisterC() && copy.getRegisterD() == close.getRegisterC()) sites++;
+                if (!(code.get(at - 4) instanceof FiveRegisterInstruction open) || open.getOpcode() != Opcode.INVOKE_STATIC ||
+                    !(((ReferenceInstruction) open).getReference() instanceof MethodReference opens) || !"Ljava/io/FileOutputStream;".equals(opens.getReturnType()) ||
+                    opens.getParameterTypes().isEmpty() || !"Ljava/io/File;".equals(opens.getParameterTypes().get(0).toString())) continue;
+                if (code.get(at - 3).getOpcode() != Opcode.MOVE_RESULT_OBJECT || register(code.get(at - 3)) != close.getRegisterC()) continue;
+                if (open.getRegisterC() != point.getRegisterC() || copy.getRegisterD() != close.getRegisterC()) continue;
+                sites++;
+                opener = opens;
             }
             if (sites == 1) copies.add(method);
         }
-        return copies.size() == 1 ? copies : List.of();
+        if (copies.size() != 1) return List.of();
+        Method helper = null;
+        for (var cls : classes) if (cls.getType().equals(opener.getDefiningClass()))
+            for (var method : cls.getMethods()) if (hookId(method).equals(opener.toString())) {
+                if (helper != null) return List.of();
+                helper = method;
+            }
+        return helper != null && opensShareCopy(helper) ? copies : List.of();
+    }
+
+    /** A static that ends by opening its first parameter's File, which nothing overwrites, and handing that stream back. */
+    private static boolean opensShareCopy(Method method) {
+        var code = instructions(method);
+        if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) || code.size() < 2) return false;
+        int file = parameterRegister(method, 0);
+        for (var i : code) if (writes(i, file) || i instanceof OffsetInstruction) return false;
+        var back = code.get(code.size() - 1);
+        return code.get(code.size() - 2) instanceof FiveRegisterInstruction open && open.getOpcode() == Opcode.INVOKE_DIRECT &&
+            "Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V".equals(ref(open)) && open.getRegisterD() == file &&
+            back.getOpcode() == Opcode.RETURN_OBJECT && register(back) == open.getRegisterC();
     }
 
     static final String OVERSCROLL_BEHAVIOR = "Lcom/facebook/messaging/threadview/overscroll/ui/OverScrollActionBehavior;";
