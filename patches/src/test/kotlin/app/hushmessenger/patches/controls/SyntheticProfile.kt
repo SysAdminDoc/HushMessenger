@@ -234,7 +234,7 @@ internal val syntheticHooks: Map<String, Set<String>> = mapOf(
     "people" to setOf("LX/1pm;->A0C()Z", "LX/2Wl;->A04()Z"),
     "people_list_end" to setOf("LX/1pm;->A0B()Z", "LX/2Wl;->A03()Z"),
     "friend_requests" to setOf("LX/1pm;->A09()Z", "LX/2Wl;->A02()Z"),
-    "growth" to setOf("LX/1pm;->A0A()Z", "LX/2GE;->A0A(LX/2GE;)Z"),
+    "growth" to setOf("LX/1pm;->A0A()Z"),
     "moments" to setOf("LX/HFe;->A05()Z", "LX/Jiu;->A05()Z"),
     "ai_stickers" to setOf("LX/PKW;->A03(LX/PKW;)Z", "LX/PKz;->A07(LX/PKz;)Z"),
     "avatar_stickers" to setOf("LX/PKW;->A01(LX/PKW;)Z"),
