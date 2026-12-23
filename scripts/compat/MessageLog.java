@@ -512,9 +512,9 @@ final class MessageLog {
     static final String MEDIA_PREFETCH_TASK = "ForegroundPrefetchMediaMessages";
 
     /**
-     * message_log_prefetch: the media prefetcher's one instance (String, String)V method that queues under
-     * ForegroundPrefetchMediaMessages and makes one task of a new class whose constructor takes the prefetcher and both
-     * strings, the task's register fitting four bits, then puts that task in a Runnable field. Mirrors MessageLogPrefetch.kt.
+     * message_log_prefetch: the media prefetcher's one instance (Integer, String, String)V method that queues under
+     * ForegroundPrefetchMediaMessages and makes one task of a new class whose constructor takes the prefetcher and all
+     * three, the task's register fitting four bits, then puts that task in a Runnable field. Mirrors MessageLogPrefetch.kt.
      */
     static List<Method> messageLogPrefetch(List<ClassDef> classes) {
         var found = new ArrayList<Method>();
@@ -524,10 +524,10 @@ final class MessageLog {
 
     static boolean messageLogPrefetchSite(Method method) {
         if (AccessFlags.STATIC.isSet(method.getAccessFlags()) || !"V".equals(method.getReturnType())) return false;
-        if (!refParams(method).equals(List.of("Ljava/lang/String;", "Ljava/lang/String;"))) return false;
+        if (!refParams(method).equals(List.of("Ljava/lang/Integer;", "Ljava/lang/String;", "Ljava/lang/String;"))) return false;
         if (method.getImplementation() == null || !stringsOf(method).contains(MEDIA_PREFETCH_TASK)) return false;
         var code = instructions(method);
-        var wanted = List.of(method.getDefiningClass(), "Ljava/lang/String;", "Ljava/lang/String;");
+        var wanted = List.of(method.getDefiningClass(), "Ljava/lang/Integer;", "Ljava/lang/String;", "Ljava/lang/String;");
         int built = -1;
         for (int at = 0; at < code.size(); at++) {
             var call = code.get(at);
