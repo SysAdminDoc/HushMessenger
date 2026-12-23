@@ -32,7 +32,8 @@ private const val MORE_OWNER = "LX/6PS;"
 private const val MORE_LIST = "$MORE_OWNER->A04:$IMMUTABLE_LIST"
 private const val LIST_BUILDER = "Lcom/google/common/collect/ImmutableList\$Builder;"
 private const val COPY = "$IMMUTABLE_LIST->copyOf(Ljava/util/Collection;)$IMMUTABLE_LIST"
-private const val BUILD = "LX/35T;->A01(${LIST_BUILDER}Ljava/lang/Iterable;)$IMMUTABLE_LIST"
+private const val BUILD = "LX/3Ax;->A00($LIST_BUILDER)$IMMUTABLE_LIST"
+private const val ADD_ALL = "$LIST_BUILDER->addAll(Ljava/lang/Iterable;)$LIST_BUILDER"
 private const val LIST_SIZE = "Ljava/util/AbstractCollection;->size()I"
 private const val SHEET_BUILDER = "LX/Gs7;"
 
@@ -85,7 +86,8 @@ private val MORE_BODY = """
     move-result-object v1
     new-instance v0, Ljava/util/ArrayList;
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-    invoke-static {v1, v0}, $BUILD
+    invoke-virtual {v1, v0}, $ADD_ALL
+    invoke-static {v1}, $BUILD
     move-result-object v9
     :build
     new-instance v1, $SHEET_BUILDER
@@ -107,7 +109,8 @@ private val SHARED_SHEET_BODY = """
     move-result-object v1
     new-instance v0, Ljava/util/ArrayList;
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-    invoke-static {v1, v0}, $BUILD
+    invoke-virtual {v1, v0}, $ADD_ALL
+    invoke-static {v1}, $BUILD
     move-result-object v9
     :build
     new-instance v1, $SHEET_BUILDER
@@ -212,8 +215,9 @@ class MessageActionsTest {
             "lists read off two fields" to changed(MORE_BODY, "iget-object v0, v7, $MORE_LIST", "iget-object v0, v7, $MORE_OWNER->A05:$IMMUTABLE_LIST"),
             "no test right after the read" to changed(MORE_BODY, "iget-object v9, v7, $MORE_LIST\n", "iget-object v9, v7, $MORE_LIST\nnop\n"),
             "a sort that isn't skipped by a test" to changed(MORE_BODY, "if-eqz v17, :build", "if-gez v17, :build"),
-            "the sorted list in another register" to changed(MORE_BODY, "invoke-static {v1, v0}, $BUILD\nmove-result-object v9", "invoke-static {v1, v0}, $BUILD\nmove-result-object v3"),
-            "a sorted list made some other way" to changed(MORE_BODY, "invoke-static {v1, v0}, $BUILD", "invoke-static {v1, v0}, $IMMUTABLE_LIST->of(Ljava/lang/Object;Ljava/lang/Object;)$IMMUTABLE_LIST"),
+            "the sorted list in another register" to changed(MORE_BODY, "invoke-static {v1}, $BUILD\nmove-result-object v9", "invoke-static {v1}, $BUILD\nmove-result-object v3"),
+            "a build that also takes the rest" to changed(MORE_BODY, "invoke-static {v1}, $BUILD", "invoke-static {v1, v0}, LX/35T;->A01(${LIST_BUILDER}Ljava/lang/Iterable;)$IMMUTABLE_LIST"),
+            "a sorted list made some other way" to changed(MORE_BODY, "invoke-static {v1}, $BUILD", "invoke-static {v1, v0}, $IMMUTABLE_LIST->of(Ljava/lang/Object;Ljava/lang/Object;)$IMMUTABLE_LIST"),
             "the sheet written over before the builder" to changed(MORE_BODY, "invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V\n", "invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V\nconst/4 v7, 0x0\n"),
             "a second way into the builder" to changed(MORE_BODY, "if-eqz v17, :build\n", "if-eqz v17, :build\nif-nez v9, :build\n"),
             "the builder made in the list's register" to changed(MORE_BODY, "new-instance v1, $SHEET_BUILDER\ninvoke-direct {v1}", "new-instance v9, $SHEET_BUILDER\ninvoke-direct {v9}"),

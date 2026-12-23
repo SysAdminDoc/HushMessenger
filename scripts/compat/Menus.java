@@ -661,7 +661,7 @@ final class Menus {
         boolean tagged = false;
         for (var i : code) if (MORE_SHEET_TAG.equals(menuString(i))) tagged = true;
         if (!tagged) return false;
-        // Every read of the handed list goes through one field; 586 kept a copy of it and built with build(builder).
+        // Every read of the handed list goes through one field, and the sorted one comes out of a static build(builder).
         int read = -1;
         String field = null;
         for (int k = 0; k < code.size(); k++) {
@@ -682,7 +682,7 @@ final class Menus {
         if (code.get(at - 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT || register(code.get(at - 1)) != list) return false;
         var built = menuCall(code.get(at - 2));
         if (code.get(at - 2).getOpcode() != Opcode.INVOKE_STATIC || built == null || !ACTIONS_LIST.equals(built.getReturnType()) ||
-            !refParams(built).equals(List.of(ACTIONS_LIST_BUILDER, "Ljava/lang/Iterable;"))) return false;
+            !refParams(built).equals(List.of(ACTIONS_LIST_BUILDER))) return false;
         if (list > 15 || scratch > 15 || sheet > 15 || list == scratch || list == sheet || scratch == sheet) return false;
         for (int k = read + 1; k < at; k++) if (writes(code.get(k), sheet)) return false;
         int landings = 0;
