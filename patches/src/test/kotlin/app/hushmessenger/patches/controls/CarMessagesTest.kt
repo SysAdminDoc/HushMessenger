@@ -311,7 +311,8 @@ class CarMessagesTest {
             assertEquals(Opcode.MOVE_RESULT, gateAfter[at - 1].opcode, code)
             assertEquals(Opcode.MOVE_RESULT, gateAfter[at + 1].opcode, code)
             assertEquals(Opcode.IF_EQZ, gateAfter[at + 2].opcode, code)
-            assertEquals(CAR_EXTENSION_STEP, ((gateAfter[at + 3] as ReferenceInstruction).reference as StringReference).string, code)
+            // 591 asks whether a car is connected between the branch and the step.
+            assertEquals(1, gateAfter.drop(at + 3).count { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == CAR_EXTENSION_STEP }, code)
         }
     }
 }

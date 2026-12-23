@@ -324,8 +324,8 @@ class AnonymousStoriesTest {
             viewerCreated.injectStoryViewerCreated()
             assertEquals("$STORY_EYE->viewerCreated(Ljava/lang/Object;Landroid/view/View;)V",
                 reference(viewerCreated.implementation!!.instructions.first()), code)
-            // Every 588 build keeps the card's ID in A0K, the armv7 family included.
-            assertEquals(readCardId, readSet.cardId, code)
+            // 591 keeps the card's ID in A0M (588 and 590 had A0K).
+            assertEquals("$MONTAGE_CARD->A0M:Ljava/lang/String;", readSet.cardId, code)
             val ring = preview.validateStoryRing()
             assertEquals(STORY_PREVIEW_INIT, ring.constructor, code)
             ringFields += "${ring.card} ${ring.unread} ${ring.unreadCount}"
