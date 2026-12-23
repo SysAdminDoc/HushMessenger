@@ -1032,6 +1032,139 @@ public class CompatReport {
         return 0;
     }
 
+    /**
+     * --save-twins: Meta ships one version as several APKs, and some hold the same code apart from their own version
+     * code (591's 23 APKs have 11 sets of dex files). Every stock APK in [apkDir] that matches [record]'s APK that way,
+     * manifest included, gets the same record under its own code and hash without another search. An APK that differs
+     * anywhere else is left for --save.
+     */
+    static int saveTwins(Path record, Path apkDir) throws Exception {
+        var build = Profile.read(record);
+        List<File> apks;
+        try (var files = Files.list(apkDir)) {
+            apks = files.filter(f -> f.toString().endsWith(".apk")).sorted().map(Path::toFile).toList();
+        }
+        var infos = new LinkedHashMap<File, ApkInfo>();
+        for (var apk : apks) {
+            var info = parseApkInfo(apk);
+            if (info != null && info.versionCode() != null && info.versionCode().matches("\\d{1,10}")) infos.put(apk, info);
+        }
+        File source = null;
+        for (var e : infos.entrySet()) {
+            if (source == null && build.code.equals(e.getValue().versionCode()) && build.sha256.equals(sha256(e.getKey()))) source = e.getKey();
+        }
+        if (source == null) {
+            System.err.println("No APK in " + apkDir + " has the recorded SHA-256 of build " + build.code);
+            return 2;
+        }
+        int written = 0;
+        boolean failed = false;
+        for (var e : infos.entrySet()) {
+            var apk = e.getKey();
+            var info = e.getValue();
+            var code = info.versionCode();
+            if (code.equals(build.code)) continue;
+            String why = twinDifference(source, build, apk, info);
+            if (why != null) {
+                System.out.println(code + ": left for --save, " + why);
+                continue;
+            }
+            var twin = new Profile();
+            twin.version = build.version;
+            twin.code = code;
+            twin.sha256 = sha256(apk);
+            twin.hooks.putAll(build.hooks);
+            twin.fields.putAll(build.fields);
+            twin.dexSites.putAll(build.dexSites);
+            Path file = record.toAbsolutePath().resolveSibling(code + ".txt");
+            if (!Files.exists(file)) {
+                Files.writeString(file, String.join("\n", twin.lines()) + "\n");
+                System.out.println(code + ": same code as " + build.code + ", wrote " + file.getFileName());
+                written++;
+            } else if (Profile.read(file).lines().equals(twin.lines())) {
+                System.out.println(code + ": same code as " + build.code + ", recorded already");
+            } else {
+                System.out.println(code + ": same code as " + build.code + ", but " + file.getFileName() + " says otherwise. Delete it first to replace it.");
+                failed = true;
+            }
+        }
+        System.out.println("Wrote " + written + " records.");
+        return failed ? 1 : 0;
+    }
+
+    /** What keeps [apk] from being [build]'s APK [source] under another version code, or null when nothing does. */
+    static String twinDifference(File source, Profile build, File apk, ApkInfo info) throws Exception {
+        if (!PACKAGE.equals(info.packageName()) || !build.version.equals(info.versionName())) return "it's " + info.packageName() + " " + info.versionName();
+        if (!findAbis(source).equals(findAbis(apk))) return "its libraries are for another processor";
+        try (var a = new ZipFile(source); var b = new ZipFile(apk)) {
+            var names = dexNames(a);
+            if (!names.equals(dexNames(b))) return "it has other dex files";
+            for (var name : names) {
+                var one = a.getEntry(name);
+                var two = b.getEntry(name);
+                if (one.getSize() == two.getSize() && one.getCrc() == two.getCrc()) continue;
+                try (var x = a.getInputStream(one); var y = b.getInputStream(two)) {
+                    if (!sameButCode(x.readAllBytes(), y.readAllBytes(), Integer.parseInt(build.code), Integer.parseInt(info.versionCode()))) return name + " differs";
+                }
+            }
+        }
+        var manifest = manifestText(source);
+        var other = manifestText(apk);
+        if (manifest == null || other == null) return "aapt2 couldn't read a manifest";
+        if (!manifest.replace(build.code, "").equals(other.replace(info.versionCode(), ""))) return "its manifest differs";
+        String signer = parseSignerFingerprint(apk);
+        if (!FACEBOOK_SIGNER.equals(signer) && !META_SIGNER.equals(signer)) return "it isn't signed by Facebook or Meta";
+        return null;
+    }
+
+    static Set<String> dexNames(ZipFile apk) {
+        var names = new TreeSet<String>();
+        for (var e : Collections.list(apk.entries())) if (e.getName().matches("classes[0-9]*\\.dex")) names.add(e.getName());
+        return names;
+    }
+
+    /**
+     * Whether two dex files are the same except where one holds version code [codeA] and the other [codeB], and in the
+     * build number kept as the next int constant after it. Their headers' checksum and signature (bytes 8 to 31) cover
+     * both, so those always differ.
+     */
+    static boolean sameButCode(byte[] a, byte[] b, int codeA, int codeB) {
+        if (a.length != b.length || !Arrays.equals(a, 0, 8, b, 0, 8)) return false;
+        for (int i = 32; i < a.length; i++) {
+            if (a[i] == b[i]) continue;
+            int at = -1;
+            for (int start = Math.max(32, i - 3); start <= i && start + 4 <= a.length; start++) {
+                if (word(a, start) == codeA && word(b, start) == codeB) at = start;
+            }
+            if (at < 0) return false;
+            i = at + 3;
+            // 0x64 opens a four-byte int in a class's list of static values.
+            if (at + 8 < a.length && a[at + 4] == 0x64 && b[at + 4] == 0x64) i = at + 8;
+        }
+        return true;
+    }
+
+    static int word(byte[] bytes, int at) {
+        return bytes[at] & 0xff | (bytes[at + 1] & 0xff) << 8 | (bytes[at + 2] & 0xff) << 16 | (bytes[at + 3] & 0xff) << 24;
+    }
+
+    /** What each upload of the same code stamps on its own: when Facebook built it, under what number, and Google Play's copy of it. */
+    static final Pattern UPLOAD_STAMP = Pattern.compile(
+        "(:name\\(0x01010003\\)=\"(?:com\\.facebook\\.build_time|com\\.facebook\\.build_id|com\\.android\\.vending\\.derived\\.apk\\.id)\"[^\n]*\n[^\n]*:value\\(0x01010024\\)=)[^\n]*");
+
+    /** [apk]'s manifest as aapt2 prints it, without [UPLOAD_STAMP]'s values, or null when it can't. */
+    static String manifestText(File apk) {
+        String aapt2 = findTool("aapt2");
+        if (aapt2 == null) return null;
+        try {
+            var process = new ProcessBuilder(aapt2, "dump", "xmltree", apk.getAbsolutePath(), "--file", "AndroidManifest.xml").redirectErrorStream(true).start();
+            String text = new String(process.getInputStream().readAllBytes());
+            return process.waitFor() == 0 && !text.isBlank() ? UPLOAD_STAMP.matcher(text).replaceAll("$1") : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     static String sha256(File apk) throws Exception {
         var digest = MessageDigest.getInstance("SHA-256");
         try (var in = new FileInputStream(apk); var out = new DigestOutputStream(OutputStream.nullOutputStream(), digest)) {
@@ -1624,8 +1757,12 @@ public class CompatReport {
         if (args.length == 3 && "--record-control".equals(args[0])) {
             System.exit(recordControl(args[1], Path.of(args[2])));
         }
+        if (args.length == 3 && "--save-twins".equals(args[0])) {
+            System.exit(saveTwins(Path.of(args[1]), Path.of(args[2])));
+        }
         if (args.length < 1 || (args.length > 3 && args.length != 5) || (args.length > 1 && !"--save".equals(args[1]))) {
             System.err.println("Usage: CompatReport <apk> [--save <profiles dir> <desktop.jar> <bundle.mpp>]");
+            System.err.println("       CompatReport --save-twins <recorded build .txt> <stock APK dir>");
             System.err.println("       CompatReport --kotlin <recorded build .txt>");
             System.err.println("       CompatReport --record-control <control>[,<control>...] <stock APK dir>");
             System.exit(2);
