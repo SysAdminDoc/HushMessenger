@@ -1529,8 +1529,8 @@ final class Media {
         return TRAY_NULLS.contains(i.getOpcode()) && ((NarrowLiteralInstruction) i).getNarrowLiteral() == 0;
     }
 
-    /** The tray gate's single return, when no branch lands on it and its register is below v16. Mirrors traySite. */
-    static int traySite(Method m) {
+    /** The return of the tray gate's answer for this factory, when no branch lands on it and its register is below v16. Mirrors traySite. */
+    static int traySite(Method m, String factory) {
         if (!m.getParameterTypes().isEmpty() || !"Z".equals(m.getReturnType()) || m.getImplementation() == null) return -1;
         var code = instructions(m);
         int at = -1, ends = 0;
@@ -1539,39 +1539,42 @@ final class Media {
                 ends++;
                 at = i;
             }
-        if (ends != 1) at = trayDispatchReturn(m);
+        if (ends != 1) at = trayDispatches(m).getOrDefault(factory, -1);
         if (at < 0 || code.get(at).getOpcode() != Opcode.RETURN || register(code.get(at)) > 15 || mediaTargets(m).contains(at)) return -1;
         return at;
     }
 
     /**
-     * 588's base tray gate, which answers for one factory behind instance-of on this and false for every other: the
-     * index of that factory's branch's return, or -1. Mirrors trayDispatch in GalleryToChat.kt.
+     * The base tray gate, which answers for one factory after another behind instance-of on this (588 had one in there, 591
+     * two) and false for every other: each factory with the index of its branch's return, or empty. Mirrors
+     * trayDispatches in GalleryToChat.kt.
      */
-    static int trayDispatchReturn(Method m) {
-        if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || m.getImplementation() == null) return -1;
+    static Map<String, Integer> trayDispatches(Method m) {
+        if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || m.getImplementation() == null) return Map.of();
         var code = instructions(m);
-        if (code.size() < 5 || code.get(0).getOpcode() != Opcode.INSTANCE_OF || code.get(1).getOpcode() != Opcode.IF_EQZ) return -1;
-        var test = (TwoRegisterInstruction) code.get(0);
-        if (test.getRegisterB() != parameterRegister(m, 0) || register(code.get(1)) != test.getRegisterA()) return -1;
-        int other = mediaTarget(code, 1);
-        if (other < 3 || other + 2 != code.size() || code.get(other).getOpcode() != Opcode.CONST_4 ||
-            ((NarrowLiteralInstruction) code.get(other)).getNarrowLiteral() != 0 || register(code.get(other)) != register(code.get(other + 1)) ||
-            code.get(other + 1).getOpcode() != Opcode.RETURN || code.get(other - 1).getOpcode() != Opcode.RETURN) return -1;
-        for (int i = 2; i < other - 1; i++)
-            if (code.get(i) instanceof OffsetInstruction || CHAT_RUN_ENDS.contains(code.get(i).getOpcode())) return -1;
-        return other - 1;
-    }
-
-    /** The factory a base tray gate answers for, or null. */
-    static String trayDispatchType(Method m) {
-        return trayDispatchReturn(m) < 0 ? null : typeOf(instructions(m).get(0));
+        int self = parameterRegister(m, 0), at = 0;
+        var answers = new LinkedHashMap<String, Integer>();
+        while (at + 1 < code.size() && code.get(at).getOpcode() == Opcode.INSTANCE_OF) {
+            var test = (TwoRegisterInstruction) code.get(at);
+            if (test.getRegisterB() != self || test.getRegisterA() == self || code.get(at + 1).getOpcode() != Opcode.IF_EQZ ||
+                register(code.get(at + 1)) != test.getRegisterA()) return Map.of();
+            int next = mediaTarget(code, at + 1);
+            if (next < at + 3 || code.get(next - 1).getOpcode() != Opcode.RETURN) return Map.of();
+            for (int i = at + 2; i < next - 1; i++)
+                if (code.get(i) instanceof OffsetInstruction || CHAT_RUN_ENDS.contains(code.get(i).getOpcode())) return Map.of();
+            if (answers.put(typeOf(code.get(at)), next - 1) != null) return Map.of();
+            at = next;
+        }
+        if (answers.isEmpty() || at + 2 != code.size() || code.get(at).getOpcode() != Opcode.CONST_4 ||
+            ((NarrowLiteralInstruction) code.get(at)).getNarrowLiteral() != 0 || code.get(at + 1).getOpcode() != Opcode.RETURN ||
+            register(code.get(at)) != register(code.get(at + 1))) return Map.of();
+        return answers;
     }
 
     /**
      * The composer factory's override of the base call it asks before building the tray plugin, the one whose event set
      * takes the tray insert. A false answer jumps to a zero for the plugin (on 588 a copy of a register only zeros reach)
-     * and a goto past where it's built. Only a factory that overrides its gate counts, or on 588 the base gate that
+     * and a goto past where it's built. Only a factory that overrides its gate counts, or on 588 and 591 the base gate that
      * answers for that factory behind an instance-of. Mirrors trayGate in GalleryToChat.kt.
      */
     static Method trayGate(List<ClassDef> classes) {
@@ -1580,7 +1583,7 @@ final class Media {
             if (!m.getParameterTypes().isEmpty() || !"Ljava/util/Set;".equals(m.getReturnType()) || m.getImplementation() == null) continue;
             for (var i : instructions(m)) if (i.getOpcode() == Opcode.CONST_CLASS && INSERT_PREVIEW.equals(typeOf(i))) trays.add(cls.getType());
         }
-        var gates = new LinkedHashSet<String>();
+        var gates = new LinkedHashSet<List<String>>();
         ClassDef base = null;
         for (var cls : classes) if (COMPOSER_FACTORY.equals(cls.getType())) base = cls;
         for (var factory : classes) {
@@ -1606,20 +1609,26 @@ final class Media {
                         }
                         for (int guard = 2; guard < code.size(); guard++) {
                             if (code.get(guard).getOpcode() != Opcode.IF_EQZ || mediaTarget(code, guard) != none) continue;
-                            var call = code.get(guard - 2);
-                            if (code.get(guard - 1).getOpcode() != Opcode.MOVE_RESULT || register(code.get(guard - 1)) != register(code.get(guard)) ||
+                            // 591 saves another register between the answer and its test.
+                            var answers = definitionsAt(m, guard, register(code.get(guard)));
+                            if (answers == null || answers.size() != 1) continue;
+                            int answer = answers.iterator().next();
+                            if (answer < 1) continue;
+                            var call = code.get(answer - 1);
+                            if (code.get(answer).getOpcode() != Opcode.MOVE_RESULT ||
                                 (call.getOpcode() != Opcode.INVOKE_VIRTUAL && call.getOpcode() != Opcode.INVOKE_VIRTUAL_RANGE) ||
                                 !(((ReferenceInstruction) call).getReference() instanceof MethodReference asked) ||
                                 !COMPOSER_FACTORY.equals(asked.getDefiningClass()) || !asked.getParameterTypes().isEmpty() || !"Z".equals(asked.getReturnType())) continue;
                             boolean overridden = false;
                             for (var own : factory.getMethods())
                                 overridden |= own.getName().equals(asked.getName()) && own.getParameterTypes().isEmpty() && "Z".equals(own.getReturnType());
-                            if (overridden) gates.add(factory.getType() + "->" + asked.getName() + "()Z");
+                            if (overridden) gates.add(List.of(factory.getType() + "->" + asked.getName() + "()Z", factory.getType()));
                             else if (base != null) {
                                 Method folded = null; int same = 0;
                                 for (var own : base.getMethods())
                                     if (own.getName().equals(asked.getName()) && own.getParameterTypes().isEmpty() && "Z".equals(own.getReturnType())) { same++; folded = own; }
-                                if (same == 1 && factory.getType().equals(trayDispatchType(folded))) gates.add(COMPOSER_FACTORY + "->" + asked.getName() + "()Z");
+                                if (same == 1 && trayDispatches(folded).containsKey(factory.getType()))
+                                    gates.add(List.of(COMPOSER_FACTORY + "->" + asked.getName() + "()Z", factory.getType()));
                             }
                         }
                     }
@@ -1627,12 +1636,13 @@ final class Media {
             }
         }
         if (gates.size() != 1) return null;
+        var found = gates.iterator().next();
         Method gate = null;
-        for (var cls : classes) for (var m : cls.getMethods()) if (hookId(m).equals(gates.iterator().next())) {
+        for (var cls : classes) for (var m : cls.getMethods()) if (hookId(m).equals(found.get(0))) {
             if (gate != null) return null;
             gate = m;
         }
-        return gate != null && traySite(gate) >= 0 ? gate : null;
+        return gate != null && traySite(gate, found.get(1)) >= 0 ? gate : null;
     }
 
     /**
