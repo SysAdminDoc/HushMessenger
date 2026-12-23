@@ -183,10 +183,10 @@ class SpoofSelfReadsTest {
 
     @Test fun aWrongCountOrShapeChangesNothing() {
         val methods = listOf(ownField(), ownGetter(), wrapper(), throughWrapper())
-        assertEquals(setOf(methods[0].hookId(), methods[1].hookId(), methods[3].hookId()), planSelfVersionReads(methods, expected = 3))
+        assertEquals(setOf(methods[0].hookId(), methods[1].hookId(), methods[3].hookId()), planSelfVersionReads(methods, expected = setOf(3)))
         val before = methods.map { it.implementation!!.instructions.toList() }
         val failure = assertFailsWith<PatchException> { planSelfVersionReads(methods) }
-        assertContains(failure.message.orEmpty(), "found 3 version code reads, expected $SELF_VERSION_READS")
+        assertContains(failure.message.orEmpty(), "found 3 version code reads, expected 68 or 78")
         assertEquals(before, methods.map { it.implementation!!.instructions.toList() })
 
         val odd = fixtureMethod("LX/odd;->A00(Landroid/content/Context;)J", """
@@ -201,7 +201,7 @@ class SpoofSelfReadsTest {
             move-result-wide v0
             return-wide v0
         """.trimIndent(), 4, static)
-        val shape = assertFailsWith<PatchException> { planSelfVersionReads(listOf(odd), expected = 1) }
+        val shape = assertFailsWith<PatchException> { planSelfVersionReads(listOf(odd), expected = setOf(1)) }
         assertContains(shape.message.orEmpty(), "LX/odd;->A00(Landroid/content/Context;)J reads its version with")
     }
 
@@ -216,13 +216,14 @@ class SpoofSelfReadsTest {
         val miscounts = mutableListOf<String>()
         for (apk in apks) {
             val methods = StockFixtureCache.classes(apk).flatMap { it.methods }
-            val expected = SELF_VERSION_READS
+            // The armeabi-v7a builds have ten more reads than the arm64 ones.
+            val expected = if (java.util.zip.ZipFile(apk.toFile()).use { zip -> zip.entries().asSequence().any { it.name.startsWith("lib/armeabi-v7a/") } }) 78 else 68
             val reads = findSelfVersionReads(methods)
             if (reads.values.sum() != expected) {
                 miscounts += "${apk.fileName} ${reads.values.sum()} not $expected: ${reads.entries.map { "${it.key.hookId()} x${it.value}" }.sorted()}"
                 continue
             }
-            val found = planSelfVersionReads(methods, expected)
+            val found = planSelfVersionReads(methods)
             // The obfuscated owners move between builds, so those two go by the version check's log line and the trace hook's name.
             val versionCheck = methods.filter { m ->
                 m.implementation?.instructions?.any { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string?.startsWith(VERSION_CHECK_LOG) == true } == true
