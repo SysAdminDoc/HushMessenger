@@ -148,7 +148,7 @@ On Windows, compare your file with `Get-FileHash -Algorithm SHA256 .\messenger.a
 The [v0.34.0 release](https://github.com/SysAdminDoc/HushMessenger/releases/tag/v0.34.0) ships `SHA256SUMS.txt` beside the bundle. Compare its `.mpp` hash with your download.
 
 ```text
-2d496769101d0af4dfa3955feb22d9da92d7333f21d5a70d677f3b29d2193465  patches-0.34.0.mpp
+05f5a5ec9705630958e5bef5196a831a5942ba36a499a15cff86508c5c50ad55  patches-0.34.0.mpp
 ```
 
 `SHA256SUMS.txt.sig` is an SSH signature made with the project's release key. Its fingerprint is `SHA256:Z+UfHy7IUbtgNRO/wHkIr68+u4I+SIKPY9avfx/VAPU` and its public half is in [`scripts/release_signers`](scripts/release_signers). Morphe doesn't check this one, so that's up to you. Download the three files from the same tag and run this (OpenSSH 8.1 or newer, which Windows 10 and later include). In PowerShell, wrap it in `cmd /c "..."`.
