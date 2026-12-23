@@ -60,18 +60,18 @@ final class Media {
     static final String QUICKSNAP_VIEWER = "Lcom/facebook/messaging/quicksnap/consumption/viewer/MsgrQuicksnapViewerFragment;";
     static final String WINDOW = "Landroid/view/Window;";
     static final String SET_FLAGS = WINDOW + "->setFlags(II)V", ADD_FLAGS = WINDOW + "->addFlags(I)V";
-    // "Generate AI stickers" as 590 numbers it, as in NativeMediaControls.kt
-    static final int GENERATE_AI_LABEL = 0x7f14054c;
+    // "Generate AI stickers" as 591 numbers it, as in NativeMediaControls.kt
+    static final int GENERATE_AI_LABEL = 0x7f14054d;
     // "Generate": the same cell's label when its tap opens the custom, AI and music sticker menu
-    static final int GENERATE_MENU_LABEL = 0x7f141cad;
-    // The same label in 590's 348023504 string pack, three resources on
-    static final int GENERATE_MENU_LABEL_504 = 0x7f141cb0;
-    // The cell constructor's parameter count and label field, as in NativeMediaControls.kt (589: 11 and A00)
+    static final int GENERATE_MENU_LABEL = 0x7f141cc8;
+    // The same string in 591's armeabi-v7a packs
+    static final int GENERATE_MENU_LABEL_V7A = 0x7f141cca;
+    // The cell constructor's parameter count and label field, as in NativeMediaControls.kt
     static final int AI_CELL_PARAMETERS = 13;
     static final String AI_CELL_LABEL_FIELD = "A01";
-    // The viewer's onCreateDialog override: A1Z in 590 (A1O in 589)
-    static final Set<String> EPHEMERAL_DIALOGS = Set.of("A1Z");
-    // The Quicksnap viewer's onCreateView frame: 40 registers in 590 and 589
+    // The viewer's onCreateDialog override: A1b in 591 (A1Z in 590)
+    static final Set<String> EPHEMERAL_DIALOGS = Set.of("A1b");
+    // The Quicksnap viewer's onCreateView frame: 40 registers in 591
     static final Set<Integer> QUICKSNAP_FRAMES = Set.of(40);
 
     static int mediaTarget(List<Instruction> code, int at) {
@@ -753,11 +753,11 @@ final class Media {
             valid = impl.getTryBlocks().isEmpty() && impl.getRegisterCount() == 5 && c.size() == 15 && mediaResult(c, 4, "Landroid/app/Dialog;", 2) &&
                 mediaWindow(c, 5, "Landroid/app/Dialog;", 2, 1, 10) && mediaLiteral(c, 8, 0) && mediaCall(c, 9, SET_FLAGS, 1, 0, 0);
         } else if (method.getDefiningClass().equals(EPHEMERAL_VIEWER) && method.getName().equals("onResume") && p.isEmpty() && method.getReturnType().equals("V")) {
-            // 590 casts the activity holder once more than 589, so each piece sits one later (47 instructions, 589 had 46).
+            // 591's tail also names the screenshot observer: 52 instructions in 6 registers (590 had 47 in 5).
             sites = List.of(15, 22); resume = true;
-            valid = impl.getTryBlocks().isEmpty() && impl.getRegisterCount() == 5 && c.size() == 47 && mediaResult(c, 9, "Landroid/app/Activity;", 0) && mediaLiteral(c, 10, 1) &&
+            valid = impl.getTryBlocks().isEmpty() && impl.getRegisterCount() == 6 && c.size() == 52 && mediaResult(c, 9, "Landroid/app/Activity;", 0) && mediaLiteral(c, 10, 1) &&
                 mediaNull(c, 11, 0, 16) && mediaWindow(c, 12, "Landroid/app/Activity;", 0, 0, 16) && mediaCall(c, 15, SET_FLAGS, 0, 1, 1) &&
-                mediaOp(c, 16, Opcode.INVOKE_VIRTUAL) && bubbleArgs(c.get(16)).equals(List.of(4)) &&
+                mediaOp(c, 16, Opcode.INVOKE_VIRTUAL) && bubbleArgs(c.get(16)).equals(List.of(5)) &&
                 c.get(16) instanceof ReferenceInstruction ri && ri.getReference() instanceof MethodReference mr && mr.getReturnType().equals("Landroid/app/Dialog;") &&
                 mediaOp(c, 17, Opcode.MOVE_RESULT_OBJECT) && register(c.get(17)) == 0 && mediaNull(c, 18, 0, 23) &&
                 mediaWindow(c, 19, "Landroid/app/Dialog;", 0, 0, 23) && mediaCall(c, 22, SET_FLAGS, 0, 1, 1);
@@ -806,7 +806,7 @@ final class Media {
     static final List<String> QUICKSNAP_SECURE_PARAMS = List.of(WINDOW, "Lcom/facebook/auth/usersession/FbUserSession;", "Z");
 
     /**
-     * 588's Quicksnap viewer hands its dialog's window to a helper with yes, and has no window flag call of its own: the
+     * The Quicksnap viewer hands its dialog's window to a helper with yes, and has no window flag call of its own: the
      * helper's id, when the viewer makes that one call on the window Dialog.getWindow() gave it and a yes every path
      * sets, or null. Mirrors quicksnapSecureHelper in NativeMediaControls.kt.
      */
@@ -832,30 +832,14 @@ final class Media {
         boolean fromDialog = false;
         for (int w : windows) {
             boolean dialog = w >= 1 && c.get(w).getOpcode() == Opcode.MOVE_RESULT_OBJECT && ("Landroid/app/Dialog;->getWindow()" + WINDOW).equals(ref(c.get(w - 1)));
-            // 590 asks a static helper given the viewer for it (QHC.A0C: the dialog's window, or null without a dialog).
-            boolean helper = w >= 1 && c.get(w).getOpcode() == Opcode.MOVE_RESULT_OBJECT && c.get(w - 1).getOpcode() == Opcode.INVOKE_STATIC &&
-                c.get(w - 1) instanceof ReferenceInstruction hr && hr.getReference() instanceof MethodReference hm && WINDOW.equals(hm.getReturnType()) &&
-                hm.getParameterTypes().size() == 1 && bubbleArgs(c.get(w - 1)).size() == 1 && holdsViewer(viewer, c, w - 1, bubbleArgs(c.get(w - 1)).get(0));
             boolean none = w >= 0 && c.get(w).getOpcode() == Opcode.CONST_4 && ((NarrowLiteralInstruction) c.get(w)).getNarrowLiteral() == 0;
-            if (!dialog && !helper && !none) return null;
-            fromDialog |= dialog || helper;
+            if (!dialog && !none) return null;
+            fromDialog |= dialog;
         }
         if (!fromDialog) return null;
         for (int y : yeses)
             if (y < 0 || c.get(y).getOpcode() != Opcode.CONST_4 || ((NarrowLiteralInstruction) c.get(y)).getNarrowLiteral() != 1) return null;
         return ref(c.get(call));
-    }
-
-    /** Mirrors holdsViewer in NativeMediaControls.kt: this, read where the call is or through the one copy the body made of it. */
-    static boolean holdsViewer(Method viewer, List<Instruction> c, int at, int register) {
-        int self = parameterRegister(viewer, 0);
-        var defs = definitionsAt(viewer, at, register);
-        if (defs == null) return false;
-        if (register == self) return defs.equals(Set.of(-1));
-        if (defs.size() != 1 || defs.iterator().next() < 0) return false;
-        int copy = defs.iterator().next();
-        return Set.of(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16).contains(c.get(copy).getOpcode()) &&
-            ((TwoRegisterInstruction) c.get(copy)).getRegisterB() == self && Set.of(-1).equals(definitionsAt(viewer, copy, self));
     }
 
     /** The helper's addFlags site, the one between its flag constant and its clearFlags for no, or none. */

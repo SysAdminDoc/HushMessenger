@@ -57,7 +57,7 @@ final class Inbox {
 
     /**
      * Mirrors NativeMediaControls.kt discoverAiCells: the cell is the one class of its name whose constructor stores its
-     * last argument as its A00 label, whose render overrides the abstract render of the Litho base it extends, and whose
+     * last argument as its label, whose render overrides the abstract render of the Litho base it extends, and whose
      * labels and render size and registers match one of AI_CELL_SHAPES. Four renders offer the AI label and one the Generate
      * menu label. Every build names the cell and its types differently, so they're read off the class that matches.
      */
@@ -66,9 +66,9 @@ final class Inbox {
     }
     record AiCellShape(int label, int sources, int size, int menu, int menuSources, int registers) {}
     static final List<AiCellShape> AI_CELL_SHAPES = List.of(
-        new AiCellShape(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL, 1, 33),
-        // 590's 348023504: its own Generate label, the same render.
-        new AiCellShape(GENERATE_AI_LABEL, 4, 124, GENERATE_MENU_LABEL_504, 1, 33));
+        new AiCellShape(GENERATE_AI_LABEL, 4, 126, GENERATE_MENU_LABEL, 1, 34),
+        // The armeabi-v7a builds: their own Generate label, the same render.
+        new AiCellShape(GENERATE_AI_LABEL, 4, 126, GENERATE_MENU_LABEL_V7A, 1, 34));
     record FoundAiCell(AiCell cell, Method render) {}
     static List<FoundAiCell> discoverAiCells(List<ClassDef> classes) {
         var byType = new HashMap<String, List<ClassDef>>();
@@ -129,10 +129,12 @@ final class Inbox {
             }
             int size = instructions(render).size(), registers = render.getImplementation().getRegisterCount();
             // The music sticker branch jumps into the menu cell's constructor call, so the menu label counts either way.
-            var shape = AI_CELL_SHAPES.stream().filter(s -> s.size() == size && s.registers() == registers &&
+            // A cell offering both packs' Generate labels is neither build's.
+            var shapes = AI_CELL_SHAPES.stream().filter(s -> s.size() == size && s.registers() == registers &&
                     straight.stream().filter(v -> v == s.label()).count() == s.sources() &&
-                    labels.stream().filter(v -> v == s.menu()).count() == s.menuSources()).findFirst().orElse(null);
-            if (shape == null) continue;
+                    labels.stream().filter(v -> v == s.menu()).count() == s.menuSources()).toList();
+            if (shapes.size() != 1) continue;
+            var shape = shapes.getFirst();
             result.add(new FoundAiCell(new AiCell(type, base.getType(), scope, component, shape.label(), shape.sources(), shape.size(), shape.menu(), shape.menuSources(), shape.registers()), render));
         }
         return result;
