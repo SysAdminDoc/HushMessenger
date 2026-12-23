@@ -569,6 +569,8 @@ final class Menus {
     static final String ACTIONS_COPY = "Lcom/google/common/collect/ImmutableList;->copyOf(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;";
     static final String ACTIONS_LIST = "Lcom/google/common/collect/ImmutableList;";
     static final String ACTIONS_LIST_BUILDER = "Lcom/google/common/collect/ImmutableList$Builder;";
+    /** What the sorted list's static build takes, armeabi-v7a's with the last items. Mirrors MessageActions.kt. */
+    static final Set<List<String>> ACTIONS_LIST_BUILDS = Set.of(List.of(ACTIONS_LIST_BUILDER), List.of(ACTIONS_LIST_BUILDER, "Ljava/lang/Iterable;"));
     static final Set<Opcode> ACTIONS_MOVES = EnumSet.of(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16);
     /** Where a straight path ends: nothing falls through past these. */
     static final Set<Opcode> ACTIONS_PATH_ENDS = EnumSet.of(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32, Opcode.RETURN, Opcode.RETURN_VOID,
@@ -660,7 +662,8 @@ final class Menus {
         boolean tagged = false;
         for (var i : code) if (MORE_SHEET_TAG.equals(menuString(i))) tagged = true;
         if (!tagged) return false;
-        // Every read of the handed list goes through one field, and the sorted one comes out of a static build(builder).
+        // Every read of the handed list goes through one field, and the sorted one comes out of a static build(builder),
+        // or build(builder, rest) on armeabi-v7a.
         int read = -1;
         String field = null;
         for (int k = 0; k < code.size(); k++) {
@@ -681,7 +684,7 @@ final class Menus {
         if (code.get(at - 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT || register(code.get(at - 1)) != list) return false;
         var built = menuCall(code.get(at - 2));
         if (code.get(at - 2).getOpcode() != Opcode.INVOKE_STATIC || built == null || !ACTIONS_LIST.equals(built.getReturnType()) ||
-            !refParams(built).equals(List.of(ACTIONS_LIST_BUILDER))) return false;
+            !ACTIONS_LIST_BUILDS.contains(refParams(built))) return false;
         if (list > 15 || scratch > 15 || sheet > 15 || list == scratch || list == sheet || scratch == sheet) return false;
         for (int k = read + 1; k < at; k++) if (writes(code.get(k), sheet)) return false;
         int landings = 0;
