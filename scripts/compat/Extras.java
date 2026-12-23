@@ -797,15 +797,19 @@ final class Extras {
     }
 
     /** One side of a picked row in Message storage. Mirrors RecoveryArm in RecoveryCodeRow.kt. */
-    private record RecoveryArm(int title, String label, int owner, int text, int action, int self) { }
+    private record RecoveryArm(int titleRegister, String label, int owner, int text, int codeRegister) { }
 
-    private static final Set<List<Integer>> RECOVERY_ROW_TITLES =
-        Set.of(List.of(0x7f1417c5, 0x7f1417c7), List.of(0x7f1417c8, 0x7f1417ca));
+    /** "Create PIN" and "Generate 40-character code", then the armeabi-v7a builds' ids. Mirrors RECOVERY_ROW_TITLES. */
+    private static final Set<List<Integer>> RECOVERY_ROW_TITLES = Set.of(List.of(0x7f1417ea, 0x7f1417ec), List.of(0x7f1417ec, 0x7f1417ee));
+
+    private static final Set<Opcode> RECOVERY_MOVES = Set.of(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16,
+        Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_16);
 
     private static List<Integer> recoveryArguments(Instruction i) {
-        if (!(i instanceof FiveRegisterInstruction call)) return null;
-        int[] all = {call.getRegisterC(), call.getRegisterD(), call.getRegisterE(), call.getRegisterF(), call.getRegisterG()};
         var used = new ArrayList<Integer>();
+        if (i instanceof RegisterRangeInstruction range) for (int n = 0; n < range.getRegisterCount(); n++) used.add(range.getStartRegister() + n);
+        if (!(i instanceof FiveRegisterInstruction call)) return used;
+        int[] all = {call.getRegisterC(), call.getRegisterD(), call.getRegisterE(), call.getRegisterF(), call.getRegisterG()};
         for (int n = 0; n < call.getRegisterCount(); n++) used.add(all[n]);
         return used;
     }
@@ -818,26 +822,69 @@ final class Extras {
         return m.getParameterTypes().stream().map(Object::toString).toList();
     }
 
-    /** The six instructions of a side, or null. Mirrors recoveryArm in RecoveryCodeRow.kt. */
-    private static RecoveryArm recoveryArm(List<Instruction> code, int at, int flag) {
-        if (at < 0 || at + 5 >= code.size()) return null;
+    /** The four instructions of a side, or null. Mirrors recoveryArm in RecoveryCodeRow.kt. */
+    private static RecoveryArm recoveryArm(List<Instruction> code, int at) {
+        if (at < 0 || at + 3 >= code.size()) return null;
         var title = code.get(at); var lookup = code.get(at + 1); var result = code.get(at + 2); var rowCode = code.get(at + 3);
-        var action = code.get(at + 4); var init = code.get(at + 5);
-        if (title.getOpcode() != Opcode.CONST || ((OneRegisterInstruction) title).getRegisterA() != flag) return null;
-        if (rowCode.getOpcode() != Opcode.CONST_16 || ((OneRegisterInstruction) rowCode).getRegisterA() != flag) return null;
-        if (result.getOpcode() != Opcode.MOVE_RESULT_OBJECT || action.getOpcode() != Opcode.NEW_INSTANCE) return null;
-        int text = ((OneRegisterInstruction) result).getRegisterA();
+        if (title.getOpcode() != Opcode.CONST || result.getOpcode() != Opcode.MOVE_RESULT_OBJECT ||
+            rowCode.getOpcode() != Opcode.CONST_4 && rowCode.getOpcode() != Opcode.CONST_16) return null;
+        int titleRegister = ((OneRegisterInstruction) title).getRegisterA();
+        var label = recoveryCall(lookup); var arguments = recoveryArguments(lookup);
+        if (lookup.getOpcode() != Opcode.INVOKE_STATIC || label == null || arguments.size() != 2 || arguments.get(1) != titleRegister) return null;
+        var types = recoveryTypes(label);
+        if (!"Ljava/lang/String;".equals(label.getReturnType()) || types.isEmpty() || !"I".equals(types.get(types.size() - 1))) return null;
+        return new RecoveryArm(titleRegister, label.toString(), arguments.get(0), ((OneRegisterInstruction) result).getRegisterA(),
+            ((OneRegisterInstruction) rowCode).getRegisterA());
+    }
+
+    /** What a register holds: what the side and the shared code put there, else whatever it held before, which is noted. */
+    private static String recoveryHolds(Map<Integer, String> held, Set<Integer> borrowed, int register) {
+        if (held.containsKey(register)) return held.get(register);
+        borrowed.add(register);
+        return "before";
+    }
+
+    /** Whether both sides go on to make, build and add the row at this index. Mirrors recoveryRow in RecoveryCodeRow.kt. */
+    private static boolean recoveryRow(List<Instruction> code, int at, RecoveryArm arm, String page) {
+        if (at + 1 >= code.size()) return false;
+        var held = new HashMap<Integer, String>(); var borrowed = new HashSet<Integer>(Set.of(arm.owner()));
+        held.put(arm.titleRegister(), "title"); held.put(arm.text(), "text"); held.put(arm.codeRegister(), "code");
+        var action = code.get(at); var init = code.get(at + 1);
+        if (action.getOpcode() != Opcode.NEW_INSTANCE || init.getOpcode() != Opcode.INVOKE_DIRECT) return false;
         int actionRegister = ((OneRegisterInstruction) action).getRegisterA();
-        var label = recoveryCall(lookup); var arguments = lookup.getOpcode() == Opcode.INVOKE_STATIC ? recoveryArguments(lookup) : null;
-        if (label == null || arguments == null || text == flag || arguments.size() != 2 || arguments.get(1) != flag) return null;
-        var types = label.getParameterTypes();
-        if (!"Ljava/lang/String;".equals(label.getReturnType()) || types.isEmpty() || !"I".equals(types.get(types.size() - 1).toString())) return null;
-        String actionType = ((ReferenceInstruction) action).getReference().toString();
-        var made = recoveryCall(init); var madeWith = init.getOpcode() == Opcode.INVOKE_DIRECT ? recoveryArguments(init) : null;
-        if (made == null || madeWith == null || !made.getDefiningClass().equals(actionType) || !"<init>".equals(made.getName())
-            || !recoveryTypes(made).equals(List.of("Ljava/lang/Object;", "I")) || madeWith.size() != 3 || madeWith.get(0) != actionRegister
-            || madeWith.get(2) != flag || actionRegister == flag || actionRegister == text) return null;
-        return new RecoveryArm(((NarrowLiteralInstruction) title).getNarrowLiteral(), label.toString(), arguments.get(0), text, actionRegister, madeWith.get(1));
+        held.put(actionRegister, "action");
+        var made = recoveryCall(init); var madeWith = recoveryArguments(init);
+        if (!made.getDefiningClass().equals(((ReferenceInstruction) action).getReference().toString()) || !"<init>".equals(made.getName())
+            || !recoveryTypes(made).equals(List.of("Ljava/lang/Object;", "I"))
+            || !madeWith.stream().map(r -> recoveryHolds(held, borrowed, r)).toList().equals(List.of("action", "before", "code"))
+            || madeWith.get(0) != actionRegister) return false;
+        int next = at + 2;
+        for (; ; next++) {
+            if (next >= code.size()) return false;
+            var step = code.get(next);
+            if (RECOVERY_MOVES.contains(step.getOpcode())) {
+                held.put(((TwoRegisterInstruction) step).getRegisterA(), recoveryHolds(held, borrowed, ((TwoRegisterInstruction) step).getRegisterB()));
+            } else if ((step.getOpcode() == Opcode.CONST_4 || step.getOpcode() == Opcode.CONST_16) && ((NarrowLiteralInstruction) step).getNarrowLiteral() == 0) {
+                held.put(((OneRegisterInstruction) step).getRegisterA(), "null");
+            } else break;
+            if (next - at - 1 > 6) return false;
+        }
+        if (next + 2 >= code.size()) return false;
+        var built = code.get(next); var row = code.get(next + 1); var added = code.get(next + 2);
+        var build = recoveryCall(built);
+        if (built.getOpcode() != Opcode.INVOKE_STATIC_RANGE || build == null || !build.getDefiningClass().equals(page) || !build.getReturnType().startsWith("L")) return false;
+        var types = recoveryTypes(build); var buildWith = recoveryArguments(built);
+        if (types.size() != 6 || !types.get(0).startsWith("L") || buildWith.size() != 6 || !types.subList(1, 6).equals(
+            List.of("Ljava/lang/String;", "Ljava/lang/String;", "Lkotlin/jvm/functions/Function0;", "Z", "Z"))) return false;
+        var given = buildWith.stream().map(r -> recoveryHolds(held, borrowed, r)).toList();
+        if (!given.get(0).equals("null") || !given.get(1).equals("text") || !Set.of("null", "before").contains(given.get(2)) ||
+            !given.subList(3, 6).equals(List.of("action", "before", "before"))) return false;
+        if (row.getOpcode() != Opcode.MOVE_RESULT_OBJECT) return false;
+        held.put(((OneRegisterInstruction) row).getRegisterA(), "row");
+        var add = recoveryCall(added);
+        if (added.getOpcode() != Opcode.INVOKE_VIRTUAL || add == null || !"V".equals(add.getReturnType()) || !recoveryTypes(add).equals(List.of(build.getReturnType()))
+            || !recoveryArguments(added).stream().map(r -> recoveryHolds(held, borrowed, r)).toList().equals(List.of("before", "row"))) return false;
+        return borrowed.stream().noneMatch(held::containsKey);
     }
 
     /** Whether this is the Message storage page's render method. Mirrors recoveryCodeSite in RecoveryCodeRow.kt. */
@@ -848,38 +895,14 @@ final class Extras {
         var picks = new ArrayList<int[]>();
         for (int at = 0; at < code.size(); at++) {
             if (code.get(at).getOpcode() != Opcode.IF_EQZ) continue;
-            int flag = ((OneRegisterInstruction) code.get(at)).getRegisterA();
-            var chosen = recoveryArm(code, at + 1, flag);
-            int joinAt = at + 7;
-            if (chosen == null || joinAt + 3 >= code.size()) continue;
-            var none = code.get(joinAt); var built = code.get(joinAt + 1); var row = code.get(joinAt + 2); var added = code.get(joinAt + 3);
-            if (none.getOpcode() != Opcode.CONST_4 || ((NarrowLiteralInstruction) none).getNarrowLiteral() != 0) continue;
-            int nothing = ((OneRegisterInstruction) none).getRegisterA();
-            var build = recoveryCall(built); var buildWith = built.getOpcode() == Opcode.INVOKE_STATIC ? recoveryArguments(built) : null;
-            if (build == null || buildWith == null || !build.getDefiningClass().equals(method.getDefiningClass()) || "V".equals(build.getReturnType())
-                || !recoveryTypes(build).equals(List.of("Ljava/lang/String;", "Ljava/lang/String;", "Lkotlin/jvm/functions/Function0;", "Z"))
-                || buildWith.size() != 4 || buildWith.get(0) != chosen.text() || buildWith.get(1) != nothing || buildWith.get(2) != chosen.action()) continue;
-            int enabled = buildWith.get(3);
-            if (row.getOpcode() != Opcode.MOVE_RESULT_OBJECT) continue;
-            int made = ((OneRegisterInstruction) row).getRegisterA();
-            var add = recoveryCall(added); var addWith = added.getOpcode() == Opcode.INVOKE_VIRTUAL ? recoveryArguments(added) : null;
-            if (add == null || addWith == null || !"V".equals(add.getReturnType()) || !recoveryTypes(add).equals(List.of(build.getReturnType()))
-                || addWith.size() != 2 || addWith.get(1) != made) continue;
-            int list = addWith.get(0);
-            // The hook writes what the flag's side writes before reading it; none of that may be a register the side only reads.
-            var written = new HashSet<>(List.of(flag, chosen.text(), chosen.action(), nothing, made));
-            var readOnly = List.of(chosen.owner(), chosen.self(), enabled, list);
-            if (readOnly.stream().anyMatch(written::contains) || nothing == chosen.text() || nothing == chosen.action()) continue;
+            var chosen = recoveryArm(code, at + 1);
+            if (chosen == null || chosen.titleRegister() != ((OneRegisterInstruction) code.get(at)).getRegisterA() ||
+                !recoveryRow(code, at + 5, chosen, method.getDefiningClass())) continue;
             int elseAt = mediaTarget(code, at);
-            var otherwise = recoveryArm(code, elseAt, flag);
-            if (otherwise == null || !otherwise.label().equals(chosen.label()) || otherwise.owner() != chosen.owner() || otherwise.text() != chosen.text()
-                || otherwise.action() != chosen.action() || otherwise.self() != chosen.self()) continue;
-            int backAt = elseAt + 6;
-            if (backAt >= code.size()) continue;
-            var back = code.get(backAt).getOpcode();
-            if (back != Opcode.GOTO && back != Opcode.GOTO_16 && back != Opcode.GOTO_32) continue;
-            if (mediaTarget(code, backAt) != joinAt) continue;
-            picks.add(new int[] {at + 1, otherwise.title()});
+            if (!chosen.equals(recoveryArm(code, elseAt)) || elseAt + 4 >= code.size()) continue;
+            var back = code.get(elseAt + 4).getOpcode();
+            if (back != Opcode.GOTO && back != Opcode.GOTO_16 && back != Opcode.GOTO_32 || mediaTarget(code, elseAt + 4) != at + 5) continue;
+            picks.add(new int[] {at + 1, ((NarrowLiteralInstruction) code.get(elseAt)).getNarrowLiteral()});
         }
         return picks.size() == 2 && RECOVERY_ROW_TITLES.contains(List.of(picks.get(0)[1], picks.get(1)[1]))
             && !mediaTargets(method).contains(picks.get(1)[0]);
