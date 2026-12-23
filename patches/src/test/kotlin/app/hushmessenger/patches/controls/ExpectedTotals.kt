@@ -6,11 +6,11 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 134
+    const val CONTROLS = 133
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 133
+    const val DIRECTED_CONTROLS = 132
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 129
+    const val REPLAYED_CONTROLS = 128
     /**
      * Hook methods per 590 build (589: 380). 590 reads the emoji drawer flag in one instance getter the renderer calls
      * straight (589: three readers). 589 read the inbox search icon flag in one shared getter (588: five readers), added
@@ -32,5 +32,5 @@ internal object ExpectedTotals {
      */
     const val HOOKS_590 = 381
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 349
+    const val DISCOVERY_FIXTURE_HOOKS = 348
 }
