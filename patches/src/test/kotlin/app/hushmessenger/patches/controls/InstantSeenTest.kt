@@ -88,7 +88,7 @@ class InstantSeenTest {
         val cases = mapOf(
             "the empty list goes in another register" to changed("sget-object v2, Lkotlin", "sget-object v3, Lkotlin"),
             "the full list jumps past the join" to changed("if-nez v2, :join", "if-nez v2, :send"),
-            "the list is written before its size is read" to changed(":join\n", ":join\nconst/4 v2, 0x0\n"),
+            "the list is written before its size is read" to changed("\n:join\n", "\n:join\nconst/4 v2, 0x0\n"),
             "the size is asked of another list" to changed("invoke-interface {v2}, Ljava/util/List;->size()I", "invoke-interface {v1}, Ljava/util/List;->size()I"),
             "two joins" to instantSeenMethod(INSTANT_SEEN_BODY + "\n" + INSTANT_SEEN_BODY.replace(":join", ":again").replace(":send", ":later")),
             "another class" to instantSeenMethod(id = SYNTHETIC_INSTANT_SEEN.replace(INSTANT_SEEN_WORKER, "LX/Fixture;")),
