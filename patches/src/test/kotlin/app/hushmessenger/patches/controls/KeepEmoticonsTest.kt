@@ -47,7 +47,7 @@ class KeepEmoticonsTest {
         assertEquals("Lapp/hushmessenger/extension/Emoticons;->keepAsText()Z", (code[0] as ReferenceInstruction).reference.toString())
         assertEquals(listOf(Opcode.MOVE_RESULT, Opcode.IF_EQZ, Opcode.CONST_4, Opcode.RETURN_OBJECT), code.subList(1, 5).map { it.opcode })
         assertEquals(listOf(0, 0, 0, 0), code.subList(1, 5).map { (it as OneRegisterInstruction).registerA })
-        assertEquals("Off runs Messenger's own first instruction", 5, code.branchTarget(2))
+        assertEquals(5, code.branchTarget(2), "Off runs Messenger's own first instruction")
         assertStockKept(stock, code.drop(5), "emoticon table")
     }
 
