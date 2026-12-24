@@ -223,6 +223,9 @@ hook local_chat_search LX/Q68;->GSz(Lcom/facebook/messaging/model/threads/Thread
 hook local_chat_search LX/Q68;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook local_read LX/2XQ;->A0K(Lcom/facebook/messaging/model/threads/ThreadSummary;)Z
 hook longer_notes Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;->A0Q(LX/fcm;Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;)V
+hook longer_status LX/VWR;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+hook longer_status Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;)V
+hook longer_status Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;->A0E(Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;)V
 hook mark_read_action LX/M21;->A0D()Z
 hook mark_read_action LX/M22;->A0P()Z
 hook mark_read_bar LX/74z;->GWF(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6kQ;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V

@@ -142,7 +142,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     inboundCopies, tempFolderChecks, configHolders, playoutSwitches, playoutWriters, recordHandovers, recentMediaDetectors,
     attributionUploads, instantCaptures, pinLimitLoaders, sharedFlagReaders, aiMentionShapes, imagineYourselfReaders, headerRenders, logBars,
     ringMountClasses, roundingPrinterClasses, legacyRoundings, tileShapeFlags, messageTextColumns,
-    profileMenuBuilders, profileCallRows, recoveryCodeRows, noteLimitMethods, contactMenuRows, contactDeleteCallbacks, unsendFailures, unsendChecks,
+    profileMenuBuilders, profileCallRows, recoveryCodeRows, noteLimitMethods, statusLimitMethods, contactMenuRows, contactDeleteCallbacks, unsendFailures, unsendChecks,
     searchResultSources, searchSectionTypes, aiChatLaunchers,
     storyTrayBuilders,
     messageSoundPickers,
@@ -230,6 +230,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(EMOJI_DRAWER).addAll(connectEmojiDrawer(scan.drawerReaders, scan.drawerAnchors, scan.drawerInterfaces))
     found.getValue(INBOX_SEARCH_BAR).addAll(connectSearchBar(scan.searchIconReaders, scan.searchIconAnchors))
     found.getValue(LONGER_NOTES).addAll(findLongerNotes(classes))
+    found.getValue(LONGER_STATUS).addAll(findLongerStatus(classes))
     found.getValue(EMOJI_SEARCH).addAll(findEmojiSearch(classes))
     found.getValue(TAB_BADGES).addAll(findTabBadges(classes))
     found.getValue(FACEBOOK_BADGE).addAll(findFacebookBadge(classes))

@@ -37,9 +37,10 @@ internal object ExpectedTotals {
      * answer Messenger's plugin gate and the search bar's QR code check (#207), and two add Select all to Delete
      * messages: the circle tap's call and the Delete bar's event handler (#207), and one adds a + to the story reaction
      * row (#359), and one rounds or squares the chat bubbles' corners (#299), and one hands the chat list's time to the
-     * extension right after Messenger writes it (#372).
+     * extension right after Messenger writes it (#372), and three give the Status screen the longer note limit: its text
+     * box and the two places its view model builds the screen state (#405).
      */
-    const val HOOKS_591 = 401
+    const val HOOKS_591 = 404
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 366
+    const val DISCOVERY_FIXTURE_HOOKS = 369
 }

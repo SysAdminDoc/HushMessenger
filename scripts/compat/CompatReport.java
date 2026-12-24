@@ -174,7 +174,7 @@ public class CompatReport {
         PATCHES.put("Exact times in your chat list", List.of("exact_time"));
         PATCHES.put("Put your words above the photo", List.of("media_caption", "media_caption_editor", "media_caption_chat", "media_caption_direct", "media_caption_result", "media_caption_chip", "media_caption_chip_send"));
         PATCHES.put("Keep the search bar", List.of("inbox_search_bar"));
-        PATCHES.put("Write longer notes", List.of("longer_notes"));
+        PATCHES.put("Write longer notes", List.of("longer_notes", "longer_status"));
         PATCHES.put("Preview chats on long press", List.of("chat_preview"));
         PATCHES.put("Bigger chat preview", List.of("chat_preview_size"));
         PATCHES.put("Keep taps in the chat preview", List.of("chat_preview_size", "hidden_chat_list", "hidden_chat_row", "hidden_chat_tap"));

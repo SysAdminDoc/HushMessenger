@@ -1478,4 +1478,105 @@ final class Extras {
         if (Media.mediaTargets(oneToOne.get(0)).contains(0) || Media.mediaTargets(group.get(0)).contains(0)) return List.of();
         return List.of(oneToOne.get(0), group.get(0));
     }
+
+    private static final String STATUS_VIEW_MODEL = "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;";
+    private static final Set<Opcode> STATUS_OBJECT_MOVES = Set.of(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16);
+
+    private static List<Integer> statusArgs(Instruction i) {
+        var out = new ArrayList<Integer>();
+        if (i instanceof RegisterRangeInstruction r) for (int k = 0; k < r.getRegisterCount(); k++) out.add(r.getStartRegister() + k);
+        else if (i instanceof FiveRegisterInstruction f) {
+            int[] all = {f.getRegisterC(), f.getRegisterD(), f.getRegisterE(), f.getRegisterF(), f.getRegisterG()};
+            for (int k = 0; k < f.getRegisterCount(); k++) out.add(all[k]);
+        }
+        return out;
+    }
+
+    /** Mirrors buildsWith in LongerStatus.kt: a constructor call on an object held in created that hands it register. */
+    private static boolean statusBuildsWith(Instruction i, Set<Integer> created, int register) {
+        if (i.getOpcode() != Opcode.INVOKE_DIRECT && i.getOpcode() != Opcode.INVOKE_DIRECT_RANGE) return false;
+        if (!(i instanceof ReferenceInstruction r) || !(r.getReference() instanceof MethodReference m) || !"<init>".equals(m.getName())) return false;
+        var args = statusArgs(i);
+        return !args.isEmpty() && created.contains(args.get(0)) && args.subList(1, args.size()).contains(register);
+    }
+
+    /** Mirrors stateLimitAt in LongerStatus.kt: the view model's 60 going straight into the screen state it builds. */
+    private static boolean isStateLimit(List<Instruction> code, int loadAt, Set<Integer> targets) {
+        var load = code.get(loadAt);
+        if (load.getOpcode() != Opcode.CONST_16 || ((NarrowLiteralInstruction) load).getNarrowLiteral() != 60) return false;
+        int limit = ((OneRegisterInstruction) load).getRegisterA();
+        var created = new HashSet<Integer>();
+        for (int at = loadAt + 1; at < code.size(); at++) {
+            var i = code.get(at);
+            if (targets.contains(at) || i instanceof OffsetInstruction) return false;
+            if (statusBuildsWith(i, created, limit)) return true;
+            if (writes(i, limit)) return false;
+            if (i.getOpcode() == Opcode.NEW_INSTANCE) {
+                created.clear();
+                created.add(((OneRegisterInstruction) i).getRegisterA());
+            } else if (STATUS_OBJECT_MOVES.contains(i.getOpcode()) && created.contains(((TwoRegisterInstruction) i).getRegisterB())) {
+                created.add(((TwoRegisterInstruction) i).getRegisterA());
+            } else {
+                created.removeIf(r -> writes(i, r));
+            }
+        }
+        return false;
+    }
+
+    /** Mirrors boxLimitAt in LongerStatus.kt: an int field read the next two instructions build the text filter with. */
+    private static boolean isBoxLimit(List<Instruction> code, int readAt, Set<Integer> targets) {
+        var read = code.get(readAt);
+        if (read.getOpcode() != Opcode.IGET || !(read instanceof ReferenceInstruction rr) || !(rr.getReference() instanceof FieldReference f)
+            || !"I".equals(f.getType())) return false;
+        int limit = ((OneRegisterInstruction) read).getRegisterA();
+        int createAt = readAt + 1;
+        if (createAt >= code.size() || targets.contains(createAt) || code.get(createAt).getOpcode() != Opcode.NEW_INSTANCE) return false;
+        int created = ((OneRegisterInstruction) code.get(createAt)).getRegisterA();
+        int buildAt = createAt + 1;
+        while (buildAt < code.size() && STATUS_OBJECT_MOVES.contains(code.get(buildAt).getOpcode())) {
+            int into = ((OneRegisterInstruction) code.get(buildAt)).getRegisterA();
+            if (targets.contains(buildAt) || into == limit || into == created) return false;
+            buildAt++;
+        }
+        if (buildAt >= code.size() || targets.contains(buildAt)) return false;
+        var build = code.get(buildAt);
+        if (!statusBuildsWith(build, Set.of(created), limit)) return false;
+        var args = statusArgs(build);
+        if (args.get(args.size() - 1) != limit) return false;
+        var types = ((MethodReference) ((ReferenceInstruction) build).getReference()).getParameterTypes();
+        return !types.isEmpty() && "I".contentEquals(types.get(types.size() - 1));
+    }
+
+    private static boolean loadsStatusTextBox(List<Instruction> code) {
+        for (var i : code) if (i instanceof ReferenceInstruction r && r.getReference() instanceof StringReference s
+            && "StatusBubbleActivityTextInput".equals(s.getString())) return true;
+        return false;
+    }
+
+    /**
+     * longer_status: the Status screen view model's methods that hand 60 to the screen state, and the one text box method
+     * (it loads "StatusBubbleActivityTextInput") that builds its text filter from an int field, each with exactly one such
+     * site, taken only together. Mirrors findLongerStatus in LongerStatus.kt.
+     */
+    static List<Method> longerStatus(List<ClassDef> classes) {
+        var states = new ArrayList<Method>();
+        var boxes = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) {
+            if (method.getImplementation() == null) continue;
+            boolean state = STATUS_VIEW_MODEL.equals(cls.getType());
+            var code = instructions(method);
+            if (!state && !loadsStatusTextBox(code)) continue;
+            var targets = mediaTargets(method);
+            int sites = 0;
+            for (int at = 0; at < code.size(); at++) {
+                if (state ? isStateLimit(code, at, targets) : isBoxLimit(code, at, targets)) sites++;
+            }
+            if (sites == 1) (state ? states : boxes).add(method);
+        }
+        if (states.isEmpty() || boxes.size() != 1) return List.of();
+        var found = new ArrayList<Method>();
+        // Class order, then method order, the way the Kotlin walk returns them.
+        for (var cls : classes) for (var method : cls.getMethods()) if (states.contains(method) || boxes.contains(method)) found.add(method);
+        return found;
+    }
 }

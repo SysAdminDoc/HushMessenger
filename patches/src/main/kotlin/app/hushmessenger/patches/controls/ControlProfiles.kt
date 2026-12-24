@@ -255,6 +255,11 @@ internal val PROFILE_348119500 = ControlProfile(
         ),
         "local_read" to setOf("LX/2XQ;->A0K(Lcom/facebook/messaging/model/threads/ThreadSummary;)Z"),
         "longer_notes" to setOf("Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;->A0Q(LX/fcR;Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;)V"),
+        "longer_status" to setOf(
+            "LX/VV7;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;)V",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;->A0E(Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;)V",
+        ),
         "mark_read_action" to setOf("LX/M01;->A0D()Z", "LX/M02;->A0P()Z"),
         "mark_read_bar" to setOf(
             "LX/73Q;->GWF(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6ir;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V",
@@ -698,6 +703,11 @@ internal val PROFILE_348119478 = ControlProfile(
         ),
         "local_read" to setOf("LX/2Xq;->A0K(Lcom/facebook/messaging/model/threads/ThreadSummary;)Z"),
         "longer_notes" to setOf("Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;->A0P(LX/URs;Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;)V"),
+        "longer_status" to setOf(
+            "LX/NDh;->A08(LX/1XU;LX/PYv;LX/NDh;LX/UW7;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;IZ)LX/9Vo;",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;)V",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;->A0D(Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;)V",
+        ),
         "mark_read_action" to setOf("LX/LaQ;->A0D()Z", "LX/LaR;->A0P()Z"),
         "mark_read_bar" to setOf(
             "LX/75O;->GWa(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6kp;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V",
@@ -1142,6 +1152,11 @@ internal val PROFILE_348119480 = ControlProfile(
         ),
         "local_read" to setOf("LX/2XQ;->A0K(Lcom/facebook/messaging/model/threads/ThreadSummary;)Z"),
         "longer_notes" to setOf("Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;->A0Q(LX/fcm;Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;)V"),
+        "longer_status" to setOf(
+            "LX/VWR;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;)V",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;->A0E(Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;)V",
+        ),
         "mark_read_action" to setOf("LX/M21;->A0D()Z", "LX/M22;->A0P()Z"),
         "mark_read_bar" to setOf(
             "LX/74z;->GWF(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6kQ;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V",
@@ -1586,6 +1601,11 @@ internal val PROFILE_348119485 = ControlProfile(
         ),
         "local_read" to setOf("LX/2XQ;->A0K(Lcom/facebook/messaging/model/threads/ThreadSummary;)Z"),
         "longer_notes" to setOf("Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;->A0Q(LX/fci;Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;)V"),
+        "longer_status" to setOf(
+            "LX/VW7;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;)V",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;->A0E(Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;)V",
+        ),
         "mark_read_action" to setOf("LX/M27;->A0D()Z", "LX/M28;->A0P()Z"),
         "mark_read_bar" to setOf(
             "LX/74x;->GWF(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6kO;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V",
@@ -2028,6 +2048,11 @@ internal val PROFILE_348119494 = ControlProfile(
         ),
         "local_read" to setOf("LX/2Xq;->A0K(Lcom/facebook/messaging/model/threads/ThreadSummary;)Z"),
         "longer_notes" to setOf("Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;->A0P(LX/UQQ;Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;)V"),
+        "longer_status" to setOf(
+            "LX/NBL;->A08(LX/1XU;LX/PWl;LX/NBL;LX/UUf;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;IZ)LX/9U5;",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;)V",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;->A0D(Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;)V",
+        ),
         "mark_read_action" to setOf("LX/LXy;->A0D()Z", "LX/LXz;->A0P()Z"),
         "mark_read_bar" to setOf(
             "LX/73Z;->GWZ(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6j0;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V",
@@ -2471,6 +2496,11 @@ internal val PROFILE_348119501 = ControlProfile(
         ),
         "local_read" to setOf("LX/2XQ;->A0K(Lcom/facebook/messaging/model/threads/ThreadSummary;)Z"),
         "longer_notes" to setOf("Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;->A0Q(LX/fcP;Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;)V"),
+        "longer_status" to setOf(
+            "LX/VUo;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;)V",
+            "Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;->A0E(Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;)V",
+        ),
         "mark_read_action" to setOf("LX/M01;->A0D()Z", "LX/M02;->A0P()Z"),
         "mark_read_bar" to setOf(
             "LX/73R;->GWF(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6is;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V",

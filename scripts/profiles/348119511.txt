@@ -223,6 +223,9 @@ hook local_chat_search LX/W0z;->GTI(Lcom/facebook/messaging/model/threads/Thread
 hook local_chat_search LX/W0z;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook local_read LX/2Xq;->A0K(Lcom/facebook/messaging/model/threads/ThreadSummary;)Z
 hook longer_notes Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;->A0P(LX/URs;Lcom/facebook/presence/note/ui/creation/NotesCreationFragment;)V
+hook longer_status LX/NDh;->A08(LX/1XU;LX/PYv;LX/NDh;LX/UW7;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;IZ)LX/9Vo;
+hook longer_status Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;)V
+hook longer_status Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;->A0D(Lcom/facebook/presence/status/creation/composer/viewmodel/StatusComposerViewModel;)V
 hook mark_read_action LX/LaQ;->A0D()Z
 hook mark_read_action LX/LaR;->A0P()Z
 hook mark_read_bar LX/75O;->GWa(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6kp;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V
