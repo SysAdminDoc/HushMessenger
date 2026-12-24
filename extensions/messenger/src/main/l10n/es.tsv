@@ -153,6 +153,8 @@ call_recording_keep_help	Se revisa después de guardar una llamada. Solo cuenta 
 call_recording_keep_picked	Conservar las grabaciones: %1$s
 call_recording_notify	Avisar cuando se guarde una llamada
 call_recording_notify_help	Una notificación en cuanto se escribe la grabación, con el nombre del archivo. Tócala para escucharla, Enviar a un chat para dejarla en un chat tuyo, o Compartir para enviarla a cualquier otro sitio.
+call_recording_hide_buttons	Ocultar Pausar y Detener mientras graba
+call_recording_hide_buttons_help	Pausar y Detener no aparecen en la pantalla de la llamada mientras se graba. Detén la grabación desde su notificación o colgando. Si Messenger no puede mostrar notificaciones, o descartas esa notificación, los botones vuelven.
 call_recording_saved_channel	Grabaciones de llamadas guardadas
 call_recording_saved_title	Grabación de llamada guardada
 call_recording_share	Compartir

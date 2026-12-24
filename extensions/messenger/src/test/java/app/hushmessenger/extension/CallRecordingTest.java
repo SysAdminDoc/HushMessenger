@@ -607,6 +607,66 @@ public class CallRecordingTest {
         assertEquals(View.GONE, pausePill().getVisibility());
     }
 
+    /** #341: with the buttons hidden while it records, nothing sits over the call and the notification's Stop ends it. */
+    @Test public void hiddenWhileItRecordsTheNotificationStopsIt() throws Exception {
+        on();
+        Settings.preferences.edit().putBoolean("call_recording_hide_buttons", true).commit();
+        open();
+        callStarts();
+        assertEquals("Before it records, the Record button shows as always", "Record", pill().getText().toString());
+        recording();
+        idle();
+        assertNull("Pause and Stop stay off the call", bar());
+        assertEquals(1, active());
+
+        ShadowSystemClock.advanceBy(Duration.ofSeconds(1));
+        CallRecording.heard(speaker, frame((short) 500), 320);
+        NotificationManager manager = RuntimeEnvironment.getApplication().getSystemService(NotificationManager.class);
+        manager.getActiveNotifications()[0].getNotification().actions[0].actionIntent.send();
+        idle();
+        finished();
+        assertTrue(store.kept);
+        assertEquals(0, active());
+        assertEquals("The Record button is back for the rest of the call", "Record", pill().getText().toString());
+    }
+
+    /** #341: a recording that started on its own hides them too. */
+    @Test public void aRecordingThatStartsItselfIsHiddenToo() throws Exception {
+        on();
+        Settings.preferences.edit().putBoolean("call_recording_hide_buttons", true)
+            .putString(CallRecordings.SCOPE, CallRecordings.ALL).commit();
+        open();
+        callStarts();
+        waitFor(CallRecording::listening);
+        idle();
+        assertNull(bar());
+        assertEquals(1, active());
+        callEnds();
+        finished();
+    }
+
+    /** #341: Android 14 lets the notification be swiped away, and its Stop goes with it, so the buttons come back. */
+    @Test public void swipingTheNotificationAwayBringsTheButtonsBack() throws Exception {
+        on();
+        Settings.preferences.edit().putBoolean("call_recording_hide_buttons", true).commit();
+        open();
+        callStarts();
+        recording();
+        idle();
+        assertNull(bar());
+        NotificationManager manager = RuntimeEnvironment.getApplication().getSystemService(NotificationManager.class);
+        manager.getActiveNotifications()[0].getNotification().deleteIntent.send();
+        idle();
+        assertNotNull("Pause and Stop are back", bar());
+        assertEquals(View.VISIBLE, pausePill().getVisibility());
+        assertTrue(pill().getText().toString().startsWith("Stop"));
+        ShadowSystemClock.advanceBy(Duration.ofSeconds(1));
+        CallRecording.heard(speaker, frame((short) 500), 320);
+        pill().performClick();
+        finished();
+        assertTrue(store.kept);
+    }
+
     /** #303: a view the call screen adds after the button, like a video call's picture, neither covers it nor takes its taps. */
     @Test public void aViewTheCallScreenAddsLaterDoesNotCoverTheButton() throws Exception {
         on();
@@ -636,6 +696,22 @@ public class CallRecordingTest {
         idle();
         // A tap on the button reaches it, not the picture, so the recording starts.
         waitFor(CallRecording::listening);
+        pill().performClick();
+        finished();
+    }
+
+    /** #341: with no notification to stop it from, the buttons are the only way, so they stay. */
+    @Test public void withNoNotificationToStopItTheButtonsStay() throws Exception {
+        shadowOf(RuntimeEnvironment.getApplication()).denyPermissions(Manifest.permission.POST_NOTIFICATIONS);
+        on();
+        Settings.preferences.edit().putBoolean("call_recording_hide_buttons", true).commit();
+        open();
+        callStarts();
+        recording();
+        idle();
+        assertEquals(0, active());
+        assertEquals("Stop 0:00", pill().getText().toString());
+        assertEquals(View.VISIBLE, pausePill().getVisibility());
         pill().performClick();
         finished();
     }

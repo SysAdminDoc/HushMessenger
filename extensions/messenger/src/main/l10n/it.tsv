@@ -153,6 +153,8 @@ call_recording_keep_help	Controllato dopo il salvataggio di una chiamata. Contan
 call_recording_keep_picked	Conserva le registrazioni: %1$s
 call_recording_notify	Avvisa quando una chiamata viene salvata
 call_recording_notify_help	Una notifica quando la registrazione è scritta, con il nome del file. Toccala per ascoltare la registrazione, Invia in una chat per metterla in una tua chat, o Condividi per mandarla altrove.
+call_recording_hide_buttons	Nascondi Pausa e Ferma durante la registrazione
+call_recording_hide_buttons_help	Pausa e Ferma non compaiono sulla schermata della chiamata mentre viene registrata. Ferma la registrazione dalla sua notifica o riattaccando. Se Messenger non può mostrare notifiche, o scorri via quella notifica, i pulsanti tornano.
 call_recording_saved_channel	Registrazioni delle chiamate salvate
 call_recording_saved_title	Registrazione della chiamata salvata
 call_recording_share	Condividi

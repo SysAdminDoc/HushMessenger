@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New
+
+- `Record calls` has a new switch, `Hide Pause and Stop while recording`. While a call records, the two buttons stay off the call screen, and the recording notification (or hanging up) stops it. If Messenger can't show that notification, or you swipe it away, the buttons come back. Refs #341.
+
 ### Changed and fixed
 
 - The Record button stays on top of anything the call screen adds after it, like a video call's picture, which could cover it and take its taps. Refs #303.

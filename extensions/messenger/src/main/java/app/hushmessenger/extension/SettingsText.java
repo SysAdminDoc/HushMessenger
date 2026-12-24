@@ -287,6 +287,8 @@ final class SettingsText {
         ENGLISH.put("call_recording_keep_picked", "Keep recordings: %1$s");
         ENGLISH.put("call_recording_notify", "Notify when a call is saved");
         ENGLISH.put("call_recording_notify_help", "A notification once the recording is written, with the name of the file. Tap it to play the recording, Send in a chat to put it in a chat of your own, or Share to send it anywhere else.");
+        ENGLISH.put("call_recording_hide_buttons", "Hide Pause and Stop while recording");
+        ENGLISH.put("call_recording_hide_buttons_help", "Pause and Stop stay off the call screen while a call records. Stop it from the recording notification or by hanging up. If Messenger can't show notifications, or you swipe that one away, the buttons come back.");
         ENGLISH.put("call_recording_saved_channel", "Saved call recordings");
         ENGLISH.put("call_recording_saved_title", "Call recording saved");
         ENGLISH.put("call_recording_share", "Share");

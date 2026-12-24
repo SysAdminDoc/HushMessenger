@@ -112,6 +112,10 @@ public final class CallRecording {
     private static TextView pausePill;
     private static Session session;
     private static BroadcastReceiver stopReceiver;
+    /** Whether the recording notification, and its Stop, is up for the recording in progress. */
+    private static boolean notified;
+    /** The recording the hidden buttons were last noted in the log for, so a call writes the line once. */
+    private static Session hiddenFor;
     /** Messenger itself, for a call that records itself with no screen of its own in front. */
     private static Context application;
     /** Whether the call in progress has already had its one look at the chosen scope. */
@@ -133,6 +137,8 @@ public final class CallRecording {
         pausePill = null;
         session = null;
         stopReceiver = null;
+        notified = false;
+        hiddenFor = null;
         application = null;
         startedThisCall = false;
         MAIN.removeCallbacks(TICKING);
@@ -368,7 +374,7 @@ public final class CallRecording {
     private static void refreshPill() {
         try {
             View found = top == null ? null : top.findViewById(android.R.id.content);
-            if (!(found instanceof FrameLayout) || !offered()) {
+            if (!(found instanceof FrameLayout) || !offered() || buttonsHidden()) {
                 removePill();
                 return;
             }
@@ -411,6 +417,21 @@ public final class CallRecording {
                 .append(child.getWidth()).append('x').append(child.getHeight());
         }
         return seen.length() == 0 ? "nothing" : seen.toString();
+    }
+
+    /**
+     * Pause and Stop stay off the call while it records when the switch asks (#341), but only while the recording
+     * notification is up to stop it from. With no notification, or once it's swiped away, the buttons come back.
+     */
+    private static boolean buttonsHidden() {
+        Session running = session;
+        if (running == null || !notified || Settings.preferences == null
+            || !Settings.preferences.getBoolean(CallRecordings.HIDE_BUTTONS, false)) return false;
+        if (hiddenFor != running) {
+            hiddenFor = running;
+            android.util.Log.i("HushMessenger", "call_recording: Pause and Stop hidden while it records, the notification stops it");
+        }
+        return true;
     }
 
     /** A recording's time, as a phone's own call screen counts it. */
@@ -547,6 +568,8 @@ public final class CallRecording {
             manager.createNotificationChannel(new NotificationChannel(CHANNEL, text.get("call_recording_channel"), NotificationManager.IMPORTANCE_LOW));
             // A private action, since this receiver has no export flag to set below Android 13.
             String action = STOP_ACTION + UUID.randomUUID();
+            // Android 14 lets an ongoing notification be swiped away, and with it the Stop that hidden buttons count on.
+            String dismissed = action + ".dismissed";
             BroadcastReceiver previous = stopReceiver;
             if (previous != null) {
                 stopReceiver = null;
@@ -554,20 +577,32 @@ public final class CallRecording {
             }
             BroadcastReceiver receiver = new BroadcastReceiver() {
                 @Override public void onReceive(Context received, Intent intent) {
-                    if (session != null) session.finishUp();
+                    if (dismissed.equals(intent.getAction())) {
+                        notified = false;
+                        refresh();
+                    } else if (session != null) {
+                        session.finishUp();
+                    }
                 }
             };
             IntentFilter filter = new IntentFilter(action);
+            filter.addAction(dismissed);
             if (Build.VERSION.SDK_INT >= 33) context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
             else context.registerReceiver(receiver, filter);
             stopReceiver = receiver;
             PendingIntent stop = PendingIntent.getBroadcast(context, NOTIFICATION, new Intent(action).setPackage(context.getPackageName()),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+            PendingIntent gone = PendingIntent.getBroadcast(context, NOTIFICATION, new Intent(dismissed).setPackage(context.getPackageName()),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             Icon dot = dot();
             manager.notify(NOTIFICATION, new Notification.Builder(context, CHANNEL).setSmallIcon(dot)
                 .setContentTitle(text.get("call_recording_on")).setOngoing(true).setUsesChronometer(true)
-                .setWhen(System.currentTimeMillis()).setShowWhen(true)
+                .setWhen(System.currentTimeMillis()).setShowWhen(true).setDeleteIntent(gone)
                 .addAction(new Notification.Action.Builder(dot, text.get("call_recording_stop"), stop).build()).build());
+            // Posted isn't the same as shown: notifications turned off for Messenger, or this channel, drop it quietly.
+            NotificationChannel shown = manager.getNotificationChannel(CHANNEL);
+            notified = manager.areNotificationsEnabled()
+                && (shown == null || shown.getImportance() != NotificationManager.IMPORTANCE_NONE);
         } catch (RuntimeException error) {
             // The pill still says it's recording, and hanging up still finishes the file.
             Settings.hookFailedPrivately(KEY, "Couldn't show the recording notification", error);
@@ -592,6 +627,7 @@ public final class CallRecording {
             Settings.hookFailedPrivately(KEY, "Couldn't take the recording notification down", error);
         } finally {
             stopReceiver = null;
+            notified = false;
         }
     }
 
