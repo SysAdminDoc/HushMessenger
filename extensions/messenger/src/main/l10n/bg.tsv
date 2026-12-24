@@ -27,6 +27,8 @@ page_down	Страница надолу
 search_settings	Търсене в настройките
 show_as_list	Всички настройки в списък
 show_by_category	Настройки по категории
+show_as_grid	Категориите в мрежа
+show_as_rows	Категориите в редове
 header_version	Версия %1$s за Messenger %2$s
 header_version_alone	Версия %s
 reopen	Някои промени влизат в сила след Приложение > Рестартиране на Messenger.

@@ -27,6 +27,8 @@ page_down	Pagina giù
 search_settings	Cerca nelle impostazioni
 show_as_list	Mostra tutte le impostazioni in un elenco
 show_by_category	Mostra le impostazioni per categoria
+show_as_grid	Mostra le categorie a griglia
+show_as_rows	Mostra le categorie in righe
 header_version	Versione %1$s per Messenger %2$s
 header_version_alone	Versione %s
 reopen	Alcune modifiche si applicano dopo App > Riavvia Messenger.

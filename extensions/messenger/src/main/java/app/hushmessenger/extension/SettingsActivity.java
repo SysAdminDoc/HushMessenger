@@ -55,6 +55,13 @@ public final class SettingsActivity extends Activity {
     private android.widget.ImageView heroTile;
     /** Each category's row on the main page, by section id. */
     private final Map<String, LinearLayout> categoryRows = new java.util.LinkedHashMap<>();
+    /** Each category's tile in the grid, by section id. */
+    private final Map<String, LinearLayout> categoryTiles = new java.util.LinkedHashMap<>();
+    /** Each group on the main page: its label, its grid of tiles (null with no categories) and its card of rows. */
+    private final List<View[]> homeGroupParts = new ArrayList<>();
+    /** The main page's own rows a search can find, each with the words that find it, and the ones the search found. */
+    private final Map<View, String> homeFinds = new java.util.LinkedHashMap<>();
+    private final java.util.Set<View> homeFound = new java.util.HashSet<>();
     /** The chips on a category's page. */
     private CategoryStrip strip;
     /** Each Controls category's Reset to defaults, shown only on that category's own page. */
@@ -134,9 +141,11 @@ public final class SettingsActivity extends Activity {
     static final String SECTIONS_STORE = "hushmessenger_sections", LIST_VIEW = "list";
     /** HushGram's descriptions switch, in the same store: true puts what each switch does back under its name. */
     static final String DESCRIPTIONS = "descriptions";
+    /** HushGram's grid switch, in the same store: true shows the main page's categories as tiles instead of rows. */
+    static final String GRID_VIEW = "grid";
     /** A category page to open on arrival, for a link or a check that has to reach a row inside it. */
     static final String OPEN_EXTRA = "app.hushmessenger.open";
-    private boolean listView, descriptionsShown;
+    private boolean listView, descriptionsShown, gridView;
     /** A category page's switch rows with a "?": title, description line (or null), key, title words, description words. */
     private final Map<TextView, Object[]> described = new java.util.WeakHashMap<>();
     /** The help sheet a "?" opened, closed with settings. */
@@ -156,7 +165,7 @@ public final class SettingsActivity extends Activity {
     /** Shown on every page while a change waits for Messenger to restart. */
     private LinearLayout restartRow;
     /** The list switch's row, and the card it sits on: at the bottom of the main page, or under Search in the long list. */
-    private LinearLayout viewToggle, viewCard, descriptionsToggle;
+    private LinearLayout viewToggle, viewCard, descriptionsToggle, gridToggle;
     /** Shown above the page for a few seconds after Clear log, which acts at once with no dialog. */
     private Button undoButton;
     /** What Undo does and when its time runs out. Main thread only, null when nothing can be taken back. */
@@ -423,6 +432,7 @@ public final class SettingsActivity extends Activity {
         // The list of open sections older versions kept here, which any launch could once add to.
         if (sectionStore().contains("open")) sectionStore().edit().remove("open").apply();
         descriptionsShown = sectionStore().getBoolean(DESCRIPTIONS, false);
+        gridView = sectionStore().getBoolean(GRID_VIEW, false);
         // What Messenger read as it started, as near as settings can tell, so the restart row knows what changed since.
         RestartWaiting.baseline(Settings.preferences, readAtStart());
         LinearLayout root = new LinearLayout(this) {
@@ -2127,43 +2137,60 @@ public final class SettingsActivity extends Activity {
             if (ids.isEmpty() && !app) continue;
             LinearLayout card = CategoryRows.card(ui, rightToLeft);
             card.setTag("home_card_" + group[0]);
+            Map<String, String> names = new java.util.HashMap<>(), icons = new java.util.HashMap<>();
             for (String id : ids) {
                 LinearLayout row = CategoryRows.row(ui, "category_" + id, sectionIcon(id), CategoryTiles.color(id), text.get(titleId(id)), true,
                     () -> showPage(id));
                 categoryRows.put(id, row);
                 card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+                names.put(id, text.get(titleId(id)));
+                icons.put(id, sectionIcon(id));
             }
             if (app) addAppActions(card);
-            homeGroups.addView(CategoryRows.label(ui, text.heading(group[0]), "home_group_" + group[0]), new LinearLayout.LayoutParams(-1, -2));
+            TextView label = CategoryRows.label(ui, text.heading(group[0]), "home_group_" + group[0]);
+            homeGroups.addView(label, new LinearLayout.LayoutParams(-1, -2));
+            // The same categories as tiles, for the grid switch. The App group's own rows stay on its card under them.
+            LinearLayout grid = null;
+            if (!ids.isEmpty()) {
+                grid = CategoryGrid.build(ui, ids, names, icons, categoryTiles, this::showPage);
+                grid.setTag("home_grid_" + group[0]);
+                homeGroups.addView(grid, CategoryGrid.space(ui));
+            }
             homeGroups.addView(card, new LinearLayout.LayoutParams(-1, -2));
+            homeGroupParts.add(new View[] {label, grid, card});
         }
         content.addView(homeGroups, new LinearLayout.LayoutParams(-1, -2));
 
         homeBottom = ui.column();
         homeBottom.setTag("home_bottom");
         // Built when tapped, so the controls listed are the ones on right then.
-        homeCard(rightToLeft, 22).addView(explained(CategoryRows.row(ui, "report_problem", SettingsIcons.BUG, CategoryTiles.color("report_problem"),
-            text.get("report"), true, () -> openPage(ProblemReport.issueUrl(reportFacts()))), "report"), new LinearLayout.LayoutParams(-1, -2));
+        homeCard(rightToLeft, 22).addView(findable(explained(CategoryRows.row(ui, "report_problem", SettingsIcons.BUG, CategoryTiles.color("report_problem"),
+            text.get("report"), true, () -> openPage(ProblemReport.issueUrl(reportFacts()))), "report"), "report", "bug crash issue feedback"),
+            new LinearLayout.LayoutParams(-1, -2));
         // HushGram's list switch: every page's settings on the main page under their names, or a row for each category.
         viewCard = homeCard(rightToLeft, 22);
         viewToggle = CategoryRows.row(ui, "view_toggle", SettingsIcons.MENU, CategoryTiles.color("view_list"), text.get("show_as_list"), false,
             this::flipSectionView);
         viewCard.addView(viewToggle, new LinearLayout.LayoutParams(-1, -2));
+        // HushGram's grid switch: the categories as tiles, two to a line, or as rows.
+        gridToggle = CategoryRows.row(ui, "view_grid", SettingsIcons.LAYOUT, CategoryTiles.color("view_list"), text.get("show_as_grid"), false,
+            this::flipGrid);
+        viewCard.addView(gridToggle, new LinearLayout.LayoutParams(-1, -2));
         // HushGram's descriptions switch: what each switch does under its name, or behind a "?" beside it.
         descriptionsToggle = CategoryRows.row(ui, "descriptions_toggle", SettingsIcons.ABOUT, CategoryTiles.color("view_list"),
             text.get("show_descriptions"), false, this::flipDescriptions);
         viewCard.addView(descriptionsToggle, new LinearLayout.LayoutParams(-1, -2));
         // Copy and Paste, the same as Your choices' buttons.
         LinearLayout backupCard = homeCard(rightToLeft, 22);
-        backupCard.addView(CategoryRows.row(ui, "home_export", SettingsIcons.EXPORT, CategoryTiles.color("backup_export"), text.get("export"), false,
-            backup::exportChoices), new LinearLayout.LayoutParams(-1, -2));
-        backupCard.addView(CategoryRows.row(ui, "home_import", SettingsIcons.DOWNLOADS, CategoryTiles.color("backup_import"),
-            text.get("import_choices"), false, backup::importChoices), new LinearLayout.LayoutParams(-1, -2));
+        backupCard.addView(findable(CategoryRows.row(ui, "home_export", SettingsIcons.EXPORT, CategoryTiles.color("backup_export"), text.get("export"),
+            false, backup::exportChoices), "export", "backup copy save"), new LinearLayout.LayoutParams(-1, -2));
+        backupCard.addView(findable(CategoryRows.row(ui, "home_import", SettingsIcons.DOWNLOADS, CategoryTiles.color("backup_import"),
+            text.get("import_choices"), false, backup::importChoices), "import_choices", "backup paste restore"), new LinearLayout.LayoutParams(-1, -2));
         // "If your account gets suspended" opens in place, with its chevron turned down.
         LinearLayout suspendedCard = homeCard(rightToLeft, 22);
         LinearLayout suspended = CategoryRows.row(ui, RiskNotice.SUSPENDED, SettingsIcons.BLOCK, CategoryTiles.color("suspended"),
             text.get("suspended"), true, this::toggleSuspended);
-        suspendedCard.addView(suspended, new LinearLayout.LayoutParams(-1, -2));
+        suspendedCard.addView(findable(suspended, "suspended", "banned ban blocked disabled account"), new LinearLayout.LayoutParams(-1, -2));
         // TalkBack says expanded or collapsed from the action it's offered.
         suspended.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
@@ -2187,8 +2214,8 @@ public final class SettingsActivity extends Activity {
         suspendedSteps.setVisibility(View.GONE);
         suspendedCard.addView(suspendedSteps, new LinearLayout.LayoutParams(-1, -2));
         paintSuspended();
-        homeCard(rightToLeft, 22).addView(CategoryRows.row(ui, "support", SettingsIcons.LIKE, CategoryTiles.color("support"), text.get("support"),
-            true, () -> openPage(SUPPORT_PAGE)), new LinearLayout.LayoutParams(-1, -2));
+        homeCard(rightToLeft, 22).addView(findable(CategoryRows.row(ui, "support", SettingsIcons.LIKE, CategoryTiles.color("support"), text.get("support"),
+            true, () -> openPage(SUPPORT_PAGE)), "support", "coffee donate donation ko-fi kofi tip"), new LinearLayout.LayoutParams(-1, -2));
         TextView credits = ui.text(text.get("credits"), 12, ui.muted, false);
         credits.setPaddingRelative(ui.dp(CategoryRows.LABEL_START_DP), 0, ui.dp(CategoryRows.LABEL_START_DP), 0);
         ui.add(homeBottom, credits, 20);
@@ -2227,22 +2254,51 @@ public final class SettingsActivity extends Activity {
             this::openAppLock);
         if (AppLock.available(this)) explained(appLock, "app_lock");
         else CategoryRows.unavailable(ui, appLock, text.get("app_lock_unavailable"));
-        card.addView(appLock, new LinearLayout.LayoutParams(-1, -2));
+        card.addView(findable(appLock, "app_lock", "pin password fingerprint"), new LinearLayout.LayoutParams(-1, -2));
         // #356: a PIN or password on these settings, apart from Messenger's App lock just above.
         settingsLock.addTo(card);
+        findable(card.findViewWithTag(SettingsLockRow.ROW), SettingsLockRow.ROW, "pin password fingerprint");
         // Messenger's own Log out, no dialog in front of it. It acts on the spot, so it gets no chevron.
         LinearLayout logOut = CategoryRows.row(ui, "log_out", SettingsIcons.PERSON, CategoryTiles.color("log_out"), text.get("log_out"), false,
             this::logOut);
         if (LogOut.available()) explained(logOut, "log_out");
         else CategoryRows.unavailable(ui, logOut, text.get("log_out_unavailable"));
-        card.addView(logOut, new LinearLayout.LayoutParams(-1, -2));
+        card.addView(findable(logOut, "log_out", "sign out account"), new LinearLayout.LayoutParams(-1, -2));
         // NOTICE itself, in the app, so Morphe's notice reaches whoever uses it with no page to load.
-        card.addView(CategoryRows.row(ui, "source_licenses", SettingsIcons.LICENSE, CategoryTiles.color("about"), text.get("source"), true,
-            this::showLicenses), new LinearLayout.LayoutParams(-1, -2));
-        card.addView(CategoryRows.row(ui, "open_messenger", SettingsIcons.OPENING, CategoryTiles.color("open_messenger"),
-            text.get("open_messenger"), true, this::openMessenger), new LinearLayout.LayoutParams(-1, -2));
-        card.addView(CategoryRows.row(ui, "restart_messenger", SettingsIcons.TOOLS, CategoryTiles.color("restart_messenger"), text.get("restart"),
-            false, () -> HostScreens.restartInto(this, page)), new LinearLayout.LayoutParams(-1, -2));
+        card.addView(findable(CategoryRows.row(ui, "source_licenses", SettingsIcons.LICENSE, CategoryTiles.color("about"), text.get("source"), true,
+            this::showLicenses), "source", "licenses notice open source credits"), new LinearLayout.LayoutParams(-1, -2));
+        card.addView(findable(CategoryRows.row(ui, "open_messenger", SettingsIcons.OPENING, CategoryTiles.color("open_messenger"),
+            text.get("open_messenger"), true, this::openMessenger), "open_messenger", ""), new LinearLayout.LayoutParams(-1, -2));
+        card.addView(findable(CategoryRows.row(ui, "restart_messenger", SettingsIcons.TOOLS, CategoryTiles.color("restart_messenger"), text.get("restart"),
+            false, () -> HostScreens.restartInto(this, page)), "restart", "reboot reload apply"), new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    /**
+     * Lets a search find one of the main page's own rows (the settings template's item 4: "coffee" finds Support) by its
+     * name in this language and in English, and by [aliases].
+     */
+    private LinearLayout findable(LinearLayout row, String id, String aliases) {
+        homeFinds.put(row, text.get(id) + " " + SettingsText.english(id) + " " + aliases);
+        return row;
+    }
+
+    /**
+     * The main page's own rows during a search: the ones it found, with the matching switches, wherever it was typed,
+     * and none of the rest. Without a search the main page shows them all. Says whether a bottom row was found.
+     */
+    private boolean showFoundHomeRows() {
+        for (View row : homeFinds.keySet()) row.setVisibility(!searching || homeFound.contains(row) ? View.VISIBLE : View.GONE);
+        boolean any = false;
+        for (int i = 0; i < homeBottom.getChildCount(); i++) {
+            View child = homeBottom.getChildAt(i);
+            boolean shown = !searching;
+            // A card shows for a row it holds that was found; the view switches, credits and the rest wait for the search to end.
+            if (searching && child != viewCard && child instanceof LinearLayout card)
+                for (int j = 0; j < card.getChildCount() && !shown; j++) shown = homeFound.contains(card.getChildAt(j));
+            child.setVisibility(shown ? View.VISIBLE : View.GONE);
+            any |= shown;
+        }
+        return any;
     }
 
     /** Got it: the notice goes at once and never comes back. */
@@ -2495,6 +2551,13 @@ public final class SettingsActivity extends Activity {
         if (listView) controlsScroll.post(() -> controlsScroll.scrollTo(0, 0));
     }
 
+    /** The grid switch's tap: the main page's categories as tiles, or as rows. Kept for next time. */
+    private void flipGrid() {
+        gridView = !gridView;
+        sectionStore().edit().putBoolean(GRID_VIEW, gridView).apply();
+        applyMode();
+    }
+
     /** The descriptions switch's tap: what each switch does under its name, or behind its "?". Kept for next time. */
     private void flipDescriptions() {
         descriptionsShown = !descriptionsShown;
@@ -2537,6 +2600,16 @@ public final class SettingsActivity extends Activity {
                 descriptionsToggle.setContentDescription(says);
             }
         }
+        if (gridToggle != null) {
+            // The long list has no categories to lay out, so the grid switch waits for them.
+            gridToggle.setVisibility(listView ? View.GONE : View.VISIBLE);
+            String says = text.get(gridView ? "show_as_rows" : "show_as_grid");
+            TextView words = CategoryRows.title(gridToggle);
+            if (!says.contentEquals(words.getText())) {
+                words.setText(says);
+                gridToggle.setContentDescription(says);
+            }
+        }
         if (viewToggle == null) return;
         String label = text.get(listView ? "show_by_category" : "show_as_list");
         TextView title = CategoryRows.title(viewToggle);
@@ -2561,6 +2634,11 @@ public final class SettingsActivity extends Activity {
             NewRowDots.paint(label, accent);
             // In the table's case, so a screen reader doesn't spell out the capitals.
             label.setContentDescription(text.get(titleId(entry.getKey())) + ". " + text.get("new_setting"));
+            LinearLayout tile = categoryTiles.get(entry.getKey());
+            if (tile != null) {
+                NewRowDots.paint(CategoryGrid.title(tile), accent);
+                tile.setContentDescription(text.get(titleId(entry.getKey())) + ". " + text.get("new_setting"));
+            }
             LinearLayout row = categoryRows.get(entry.getKey());
             if (row == null) continue;
             NewRowDots.paint(CategoryRows.title(row), accent);
@@ -2615,20 +2693,25 @@ public final class SettingsActivity extends Activity {
             Button reset = pageResets.get(id);
             if (reset != null) reset.setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
         }
-        homeGroups.setVisibility(home && !searching ? View.VISIBLE : View.GONE);
         strip.view().setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
         if (!home) strip.select(page);
-        // The long list shows every category's settings, so only the App group's own rows stay.
-        for (LinearLayout row : categoryRows.values()) row.setVisibility(listView ? View.GONE : View.VISIBLE);
-        for (int i = 1; i < homeGroups.getChildCount(); i += 2) {
-            LinearLayout card = (LinearLayout) homeGroups.getChildAt(i);
+        placeViewCard(list);
+        boolean bottomFound = showFoundHomeRows();
+        // The long list shows every category's settings, so only the App group's own rows stay. The grid shows the
+        // categories as tiles in place of their rows. A search shows only the rows it found.
+        boolean tiles = gridView && !listView && !searching, groupFound = false;
+        for (LinearLayout row : categoryRows.values()) row.setVisibility(listView || tiles || searching ? View.GONE : View.VISIBLE);
+        for (View[] part : homeGroupParts) {
+            LinearLayout card = (LinearLayout) part[2];
             boolean any = false;
             for (int j = 0; j < card.getChildCount() && !any; j++) any = card.getChildAt(j).getVisibility() == View.VISIBLE;
             card.setVisibility(any ? View.VISIBLE : View.GONE);
-            homeGroups.getChildAt(i - 1).setVisibility(any ? View.VISIBLE : View.GONE);
+            if (part[1] != null) part[1].setVisibility(tiles ? View.VISIBLE : View.GONE);
+            part[0].setVisibility(any || part[1] != null && tiles ? View.VISIBLE : View.GONE);
+            groupFound |= any;
         }
-        homeBottom.setVisibility(home && !searching ? View.VISIBLE : View.GONE);
-        placeViewCard(list);
+        homeGroups.setVisibility(searching ? groupFound ? View.VISIBLE : View.GONE : home ? View.VISIBLE : View.GONE);
+        homeBottom.setVisibility(searching ? bottomFound ? View.VISIBLE : View.GONE : home ? View.VISIBLE : View.GONE);
         // A search shows the status line; without one, only a build with nothing installed has something to say there.
         searchStatus.setVisibility(searching || controlRows.isEmpty() ? View.VISIBLE : View.GONE);
         if (!home && !searching) drawerSearchLink.setVisibility(View.GONE);
@@ -2830,12 +2913,17 @@ public final class SettingsActivity extends Activity {
         matchedSections.clear();
         for (View row : controlRows) if (row.getVisibility() == View.VISIBLE) matchedSections.add((String) row.getTag());
         updateTallies();
+        // The main page's own rows too: Support for "coffee", Report a problem for "bug".
+        homeFound.clear();
+        if (!terms.isEmpty())
+            for (Map.Entry<View, String> find : homeFinds.entrySet()) if (SettingsSearch.matches(terms, find.getValue())) homeFound.add(find.getKey());
         // A search shows every category's matches on one list for as long as it's typed.
         searching = !terms.isEmpty();
+        boolean none = visible == 0 && homeFound.isEmpty();
         searchStatus.setText(controlRows.isEmpty() ? text.get("none_installed") :
-            visible == 0 ? text.get("no_matches") : text.get(controlRows.size() == 1 ? "results_one" : "results_many", visible, controlRows.size()));
+            none ? text.get("no_matches") : text.get(controlRows.size() == 1 ? "results_one" : "results_many", visible, controlRows.size()));
         // With nothing installed, the status line already explains what to do.
-        emptyState.setVisibility(visible == 0 && !controlRows.isEmpty() ? View.VISIBLE : View.GONE);
+        emptyState.setVisibility(none && !controlRows.isEmpty() ? View.VISIBLE : View.GONE);
         applyMode();
     }
 

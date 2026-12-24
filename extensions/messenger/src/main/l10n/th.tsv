@@ -27,6 +27,8 @@ page_down	เลื่อนลงหนึ่งหน้า
 search_settings	ค้นหาการตั้งค่า
 show_as_list	แสดงการตั้งค่าทั้งหมดเป็นรายการ
 show_by_category	แสดงการตั้งค่าตามหมวดหมู่
+show_as_grid	แสดงหมวดหมู่เป็นตาราง
+show_as_rows	แสดงหมวดหมู่เป็นแถว
 header_version	เวอร์ชัน %1$s สำหรับ Messenger %2$s
 header_version_alone	เวอร์ชัน %s
 reopen	การเปลี่ยนแปลงบางอย่างจะมีผลหลังจาก แอป > เริ่มต้น Messenger ใหม่อีกครั้ง

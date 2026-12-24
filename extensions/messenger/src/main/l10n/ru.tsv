@@ -27,6 +27,8 @@ page_down	Страница вниз
 search_settings	Поиск по настройкам
 show_as_list	Показать все настройки списком
 show_by_category	Показать настройки по категориям
+show_as_grid	Показать категории сеткой
+show_as_rows	Показать категории строками
 header_version	Версия %1$s для Messenger %2$s
 header_version_alone	Версия %s
 reopen	Некоторые изменения вступят в силу после «Приложение > Перезапустить Messenger».

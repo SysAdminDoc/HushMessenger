@@ -77,6 +77,10 @@ final class Sketches {
         SKETCHES.put("pinned_bar", Sketches::pinnedBar);
         SKETCHES.put("chat_bar_plus", Sketches::chatBarPlus);
         SKETCHES.put("hide_call_buttons", (p, on) -> chat(p, !on, p.palette.accent));
+        SKETCHES.put("mark_read_button", Sketches::markReadButton);
+        SKETCHES.put(ChatJump.KEY, (p, on) -> chatJump(p, on, false));
+        SKETCHES.put(ChatJump.PAGES, (p, on) -> chatJump(p, true, on));
+        SKETCHES.put("blocked_list_pictures", Sketches::blockedList);
         SKETCHES.put("media_caption", Sketches::mediaCaption);
         SKETCHES.put("recent_media", Sketches::recentMedia);
         SKETCHES.put("call_captions", Sketches::callCaptions);
@@ -455,6 +459,48 @@ final class Sketches {
         }
         p.bubbles(on ? 36 : 28, 140, p.palette.line);
         p.composer(3, p.palette.block);
+    }
+
+    private static void markReadButton(PicturePair.Phone p, boolean on) {
+        p.chatTop(true, p.palette.block);
+        // Messenger's Mark as read icon in the top bar, ahead of the call buttons.
+        if (on) {
+            p.circle(53, 15, 3.5f, p.palette.accent);
+            p.circle(53, 15, 1.5f, p.palette.bar);
+        }
+        p.bubbles(28, 140, p.palette.line);
+        p.composer(3, p.palette.block);
+    }
+
+    /** The arrow at a chat's bottom start that goes to its first message, with the page buttons over it when [pages]. */
+    private static void chatJump(PicturePair.Phone p, boolean arrow, boolean pages) {
+        p.chatTop(true, p.palette.block);
+        p.bubbles(28, 102, p.palette.line);
+        if (pages) {
+            p.circle(10, 110, 4.5f, p.palette.accent);
+            p.circle(10, 121, 4.5f, p.palette.accent);
+        }
+        if (arrow) {
+            int color = pages ? p.palette.block : p.palette.accent;
+            p.circle(10, 133, 5, color);
+            p.rect(9.25f, 130, 10.75f, 136, 0.75f, p.palette.screen);
+            p.rect(7.5f, 130, 12.5f, 131.5f, 0.75f, p.palette.screen);
+        }
+        p.composer(3, p.palette.block);
+    }
+
+    /** The Blocked list under Privacy and safety: a picture, a name and Unblock on each row. */
+    private static void blockedList(PicturePair.Phone p, boolean on) {
+        p.rect(0, PicturePair.Phone.STATUS, PicturePair.Phone.WIDTH, 22, 0, p.palette.bar);
+        p.rect(4, 14, 8, 16, 1, p.palette.line);
+        p.text(14, 15, 30, p.palette.line);
+        for (float row = 30; row + 12 <= 150; row += 16) {
+            // Off, each row shows the person's picture. On, the place stays and the picture goes.
+            p.circle(11, row + 6, 6, on ? p.palette.accent : p.palette.line);
+            if (on) p.circle(11, row + 6, 4.5f, p.palette.screen);
+            p.text(21, row + 6, 30, p.palette.line);
+            p.rect(60, row + 2, 79, row + 10, 4, p.palette.block);
+        }
     }
 
     private static void chatBarPlus(PicturePair.Phone p, boolean on) {

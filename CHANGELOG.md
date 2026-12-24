@@ -15,6 +15,7 @@
 - Switches that change what Messenger tells Meta, like `Hide read receipts`, `Hide typing indicator`, `Appear offline` and `View stories anonymously`, have a red ! where their icon was and a red `Meta can see this.` line under them. We haven't seen any reports of Messenger accounts banned for these patches, so that's all the line says. Refs #345.
 - `Lock these settings` in the App group puts a PIN or password on HushMessenger's own settings, separate from Messenger's App lock. Every way into settings asks for it first, and a fingerprint or face works too on phones that have one set up. Each wrong try makes you wait a bit longer than the last. If you forget it, clearing Messenger's data in Android's app settings removes the lock, though that also signs you out. Refs #356.
 - `Quiet the chat heads notice` under Notifications. The Chat heads active notice stays off a paired watch and stops alerting each time another chat head opens, so one message means one buzz on the watch. Android won't run chat heads without the notice on the phone, so it stays in the notification shade, silent, at the bottom and off the lock screen. It's off until you turn it on. Refs #410.
+- `Show categories as a grid` at the bottom of the main page lays the categories out as tiles, two to a line (three on a tablet), each with its colored icon over its name. Tap it again for rows, and settings open the way you left them. A category with a new switch in it gets a dot after its name on its tile too, the same as on its row. Refs #373.
 
 ### Changed and fixed
 
@@ -28,6 +29,8 @@
 - `Pause all changes` is the first row of the App group now. `Copy choices` and `Paste choices` sit near the bottom of the main page with `Report a problem` and `Support HushMessenger`.
 - Quick setups are gone from settings. Every switch they turned on or off stays the way it is, and nothing you picked changes.
 - When a change needs Messenger to restart, a green `Tap to apply changes` button shows under the settings on every page. It goes away again if you flip the switch back.
+- Search finds the main page's own rows too, from any page. `coffee` finds Support, `bug` finds `Report a problem`, `backup` finds `Copy choices` and `Paste choices`, and `sign out` finds `Log out`.
+- `Mark as read button`, `Jump to the first message or a date`, `Page up and page down buttons` and `Hide pictures on the Blocked list` show Off and On pictures in their `?` sheet now.
 
 ## 0.34.0 (2026-12-23)
 

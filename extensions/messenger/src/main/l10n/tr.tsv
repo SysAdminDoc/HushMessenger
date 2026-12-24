@@ -27,6 +27,8 @@ page_down	Sayfa aşağı
 search_settings	Ayarlarda ara
 show_as_list	Tüm ayarları liste olarak göster
 show_by_category	Ayarları kategoriye göre göster
+show_as_grid	Kategorileri ızgara olarak göster
+show_as_rows	Kategorileri satır olarak göster
 header_version	Messenger %2$s için sürüm %1$s
 header_version_alone	Sürüm %s
 reopen	Bazı değişiklikler Uygulama > Messenger'ı yeniden başlat adımından sonra geçerli olur.

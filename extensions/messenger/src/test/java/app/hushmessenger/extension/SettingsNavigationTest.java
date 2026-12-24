@@ -217,7 +217,7 @@ public class SettingsNavigationTest {
             View root = screen.get().getWindow().getDecorView();
             android.view.ViewGroup groups = root.findViewWithTag("home_groups");
             java.util.List<String> labels = new java.util.ArrayList<>();
-            for (int i = 0; i < groups.getChildCount(); i += 2) labels.add(((TextView) groups.getChildAt(i)).getText().toString());
+            for (int i = 0; i < groups.getChildCount(); i++) if (groups.getChildAt(i) instanceof TextView label) labels.add(label.getText().toString());
             assertEquals(java.util.List.of("PRIVACY", "CONTENT", "MEDIA AND STORAGE", "LOOK", "APP"), labels);
             assertTrue(root.findViewWithTag("home_group_privacy").createAccessibilityNodeInfo().isHeading());
             java.util.List<String> app = rowTags(root.findViewWithTag("home_card_app"));
@@ -239,7 +239,7 @@ public class SettingsNavigationTest {
         }
     }
 
-    /** The rows under the groups, in HushGram's order: Report a problem, the two view switches, Copy and Paste, suspended, Support. */
+    /** The rows under the groups, in HushGram's order: Report a problem, the three view switches, Copy and Paste, suspended, Support. */
     @Test public void theBottomRowsComeInHushGramsOrder() {
         OpenSections.only();
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
@@ -248,7 +248,7 @@ public class SettingsNavigationTest {
             java.util.List<String> rows = new java.util.ArrayList<>();
             for (int i = 0; i < bottom.getChildCount(); i++) if (bottom.getChildAt(i) instanceof android.widget.LinearLayout)
                 rows.addAll(rowTags((android.view.ViewGroup) bottom.getChildAt(i)));
-            assertEquals(java.util.List.of("report_problem", "view_toggle", "descriptions_toggle", "home_export", "home_import",
+            assertEquals(java.util.List.of("report_problem", "view_toggle", "view_grid", "descriptions_toggle", "home_export", "home_import",
                 RiskNotice.SUSPENDED, "support"), rows);
             // Credits and the independence line close the page.
             assertEquals(new SettingsText(screen.get()).get("independent"),

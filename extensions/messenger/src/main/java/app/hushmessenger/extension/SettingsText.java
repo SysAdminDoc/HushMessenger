@@ -154,6 +154,9 @@ final class SettingsText {
         // The list switch says what a tap shows.
         ENGLISH.put("show_as_list", "Show all settings as a list");
         ENGLISH.put("show_by_category", "Show settings by category");
+        // HushGram's grid switch, saying what a tap shows.
+        ENGLISH.put("show_as_grid", "Show categories as a grid");
+        ENGLISH.put("show_as_rows", "Show categories as rows");
         // HushGram's descriptions switch and the pictures in a switch's help sheet.
         ENGLISH.put("show_descriptions", "Show descriptions under the names");
         ENGLISH.put("hide_descriptions", "Put descriptions behind the ?");
