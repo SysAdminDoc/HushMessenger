@@ -1317,3 +1317,65 @@ picture_off	Wyłączone
 picture_on	Włączone
 # context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
 picture_said	Obrazek: %s wyłączone, a potem włączone
+# context: voice_keep_*, the notification Keep voice messages playing shows while a voice message plays on after its chat closed
+voice_keep_channel	Wiadomości głosowe
+voice_keep_now_playing	Odtwarzanie wiadomości głosowej
+voice_keep_now_paused	Wiadomość głosowa wstrzymana
+voice_keep_pause	Wstrzymaj
+voice_keep_play	Odtwórz
+voice_keep_stop	Zatrzymaj
+# context: unsend_more_nothing, a toast when Select all in Delete messages finds no messages on screen
+unsend_more_nothing	Brak wiadomości do zaznaczenia
+own_chat_sounds_sound_new_message	Powiadomienie o nowej wiadomości
+# context: own_chat_sounds_channel, the name Android's notification settings show for the copied channel; %1$s is Messenger's channel name
+own_chat_sounds_channel	%1$s (Twój dźwięk)
+# context: chat_groups_count, the summary line of grouped message notifications; %1$d is how many chats (2 or more)
+chat_groups_count	Czaty: %1$d
+# context: story_reaction_pick_*, the + at the end of a story's emoji row and the box it opens
+story_reaction_pick_title	Zareaguj dowolnym emoji
+story_reaction_pick_hint	Wpisz lub wklej emoji
+story_reaction_pick_send	Wyślij
+story_reaction_pick_cancel	Anuluj
+story_reaction_pick_button	Zareaguj innym emoji
+story_reaction_pick_failed	Nie udało się wysłać tej reakcji
+# context: qr_code and get_started_tip; Get started and Tap to send a message are Messenger's own words on an empty chat list
+qr_code.title	Ukryj kod QR
+qr_code.description	Usuwa przycisk kodu QR z górnego paska listy czatów i z paska wyszukiwania, a kod QR z menu bocznego i z Twojego profilu. Uruchom ponownie Messengera, żeby zniknął.
+get_started_tip.title	Ukryj wskazówkę Zacznij
+get_started_tip.description	Usuwa tytuł Zacznij i wiersz Dotknij, aby wysłać wiadomość z pustej listy czatów. Uruchom ponownie Messengera, żeby zniknęły.
+story_reaction_pick.title	Reaguj na relacje dowolnym emoji
+story_reaction_pick.description	Dodaje + na końcu rzędu emoji pod relacją. Dotknij go, wpisz lub wklej dowolne emoji, a zostanie wysłane jako Twoja reakcja. Kilka ostatnio wybranych zostaje w rzędzie.
+# context: notification_chat_list; Seen (Wyświetlono) and Reply (Odpowiedz) are Messenger's own labels
+notification_chat_list.title	Otwieraj listę czatów z powiadomień
+notification_chat_list.description	Dotknięcie powiadomienia o wiadomości otwiera Messengera na liście czatów zamiast w czacie, więc czat się nie otwiera i nie jest oznaczany jako Wyświetlono, dopóki nie wybierzesz go z listy. Messenger zaczyna od listy czatów, więc ekran pozostawiony w nim otwarty się zamyka. Odpowiedz i inne przyciski powiadomienia działają jak wcześniej.
+chat_groups.title	Grupuj powiadomienia czatów
+chat_groups.description	Czaty od różnych osób pojawiają się jako jedno powiadomienie Messengera, które po rozwinięciu pokazuje każdy czat, zamiast osobnego powiadomienia dla każdego. Każdy czat nadal dzwoni tak jak teraz, a Odpowiedz działa w każdym z nich.
+quick_reaction.title	Ukryj przycisk szybkiej reakcji
+quick_reaction.description	Usuwa łapkę w górę albo emoji, którego Twój czat używa zamiast niej, z końca pola wiadomości, więc przypadkowe dotknięcie kciukiem jej nie wyśle. Gdy zaczniesz pisać, w tym miejscu jak zwykle pojawi się Wyślij.
+# context: hide_call_invite; Add people (Dodaj osoby) is the button at the top right of Messenger's call screen
+hide_call_invite.title	Ukryj Dodaj osoby w połączeniach
+hide_call_invite.description	Usuwa przycisk Dodaj osoby z prawego górnego rogu ekranu połączenia, więc nikt nie zostanie wciągnięty do rozmowy przez przypadkowe dotknięcie. Reszta ekranu połączenia zostaje na swoim miejscu. Zmiana zadziała od następnego połączenia.
+voice_autoplay.title	Odtwarzaj następną wiadomość głosową
+voice_autoplay.description	Gdy odtwarzana wiadomość głosowa dobiegnie końca, następna wiadomość głosowa niżej w czacie zaczyna się sama, więc cała seria gra po kolei. Zatrzymuje się po ostatniej, a wstrzymywanie działa jak zwykle.
+voice_keep_playing.title	Nie przerywaj wiadomości głosowych
+voice_keep_playing.description	Odtwarzana wiadomość głosowa gra dalej, gdy wyjdziesz z czatu albo z Messengera, a w powiadomieniu są Wstrzymaj i Zatrzymaj. Nadal kończy się na końcu nagrania, gdy ją wstrzymasz albo gdy inna aplikacja zacznie odtwarzać dźwięk.
+# context: request_notify; Message requests (Prośby o wiadomość) is Messenger's own folder name
+request_notify.title	Powiadamiaj o prośbach o wiadomość
+request_notify.description	Wiadomości od osób, których nie masz w znajomych, powiadamiają Cię jak inne czaty, zamiast czekać niezauważone w Prośbach o wiadomość. Spam nadal nie powiadamia, a czaty szyfrowane end-to-end nie są objęte. Czat zostaje w Prośbach o wiadomość, dopóki go nie zaakceptujesz.
+round_bubbles.title	Okrągłe dymki czatu
+round_bubbles.description	Nadaje każdemu dymkowi wiadomości w pełni zaokrąglone rogi, więc wiadomości wysłane jedna po drugiej nie mają ciaśniejszych rogów tam, gdzie się stykają. Uruchom ponownie Messengera, żeby to zobaczyć.
+square_bubbles.title	Kwadratowe dymki czatu
+square_bubbles.description	Rysuje dymki wiadomości z prawie kwadratowymi rogami, jak w LINE czy KakaoTalk. Wygrywa z Okrągłymi dymkami czatu, gdy oba są włączone. Uruchom ponownie Messengera, żeby to zobaczyć.
+# context: chats_background_*, the picture behind the Chats list; %1$d is a size in MB, %1$s in _dim_picked is a share such as 40%
+chats_background_help	Twój obrazek wypełnia ekran za czatami, przycięty do rozmiaru. Najlepiej sprawdza się wysokie zdjęcie. Obrazek może mieć do %1$d MB.
+chats_background_none	Nie ma jeszcze obrazka, więc Czaty mają tło Messengera.
+chats_background_using	Twój obrazek jest widoczny za czatami.
+chats_background_saved	Zapisano obrazek. Uruchom ponownie Messengera, żeby go zobaczyć.
+chats_background_dim	Przyciemnij obrazek
+chats_background_dim_help	Ciemniejszy w trybie ciemnym i jaśniejszy w trybie jasnym, żeby nazwy i wiadomości były łatwe do odczytania. Uruchom ponownie Messengera, żeby zobaczyć zmianę.
+chats_background_dim_picked	Obrazek zostanie przyciemniony o %1$s po ponownym uruchomieniu Messengera
+chats_background.title	Własne tło Czatów
+chats_background.description	Umieszcza wybrany tutaj obrazek za listą czatów, przyciemniony tak, jak wybierzesz, żeby nazwy i wiadomości były łatwe do odczytania. Inne karty zachowują tło Messengera. Uruchom ponownie Messengera, żeby zobaczyć zmianę.
+# context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
+exact_time.title	Dokładne godziny na liście czatów
+exact_time.description	Pokazuje na liście czatów godzinę, o której przyszła ostatnia wiadomość każdego czatu, na przykład 15:42, zamiast tego, ile czasu minęło. Czaty z ostatniego tygodnia dodają dzień, a starsze datę.
