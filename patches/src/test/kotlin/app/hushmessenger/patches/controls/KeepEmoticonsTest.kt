@@ -1,5 +1,6 @@
 package app.hushmessenger.patches.controls
 
+import app.hushmessenger.patches.CompatMirror
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -76,9 +77,11 @@ class KeepEmoticonsTest {
         assertTrue(found(listOf(fixtureClass("LX/2kG;", listOf(emoticonTable())), fixtureClass("LX/Zz1;", listOf(emoticonIndex())))).isEmpty())
     }
 
-    // A table that reads v0 before writing it leaves nothing for the hook, so the patch stops before changing it.
+    // A table that reads v0 before writing it leaves nothing for the hook, so the patch stops before changing it, and
+    // CompatReport doesn't record a table the patch would refuse.
     @Test fun aTableReadingV0FirstIsRefused() {
         val changed: MutableMethod = emoticonTable(firstUse = "add-int/lit8 v0, v0, 0x1")
+        assertTrue(CompatMirror.controls(listOf(fixtureClass("LX/2kG;", listOf(changed, emoticonIndex()))))[EMOTICON_TABLE].orEmpty().isEmpty())
         val before = changed.implementation!!.instructions.toList()
         assertFailsWith<PatchException> { changed.injectKeepEmoticons() }
         assertEquals(before, changed.implementation!!.instructions.toList())

@@ -114,6 +114,8 @@ class ControlDiscoveryTest {
                     }
                     "browser" -> "const/4 v0, 0x0\nreturn v0"
                     EMOTICON_TABLE -> """
+                        invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
+                        move-result v0
                         invoke-static {p1, v0}, $EMOTICON_INDEX_ID
                         move-result v0
                         const/4 v0, 0x0

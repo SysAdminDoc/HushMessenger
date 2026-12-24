@@ -1033,9 +1033,48 @@ final class Controls {
 
     /**
      * Mirrors isEmoticonTable in KeepEmoticons.kt: both faces in the method itself (591's 478, 480 and 485 builds), or in
-     * one (String, int) to short lookup on the same class (its 494, 500 and 501 builds).
+     * one (String, int) to short lookup on the same class (its 494, 500 and 501 builds). Like validateEmoticonTable there,
+     * the hook's v0 has to be free at the entry and nothing may jump back onto it, or the patch refuses the table.
      */
     static boolean isEmoticonTable(ClassDef cls, Method method) {
+        return emoticonFaces(cls, method) && emoticonEntryFree(method);
+    }
+
+    /** KeepEmoticons.kt's entryWritesV0First and its no-jump-onto-the-entry check, the shape the hook's v0 needs. */
+    static boolean emoticonEntryFree(Method method) {
+        if (mediaTargets(method).contains(0)) return false;
+        for (var instruction : method.getImplementation().getInstructions()) {
+            if (namesRegister(instruction, 0)) {
+                return EMOTICON_WRITE_ONLY.contains(instruction.getOpcode()) && ((OneRegisterInstruction) instruction).getRegisterA() == 0;
+            }
+            Opcode op = instruction.getOpcode();
+            if (instruction instanceof OffsetInstruction || op == Opcode.PACKED_SWITCH || op == Opcode.SPARSE_SWITCH || !op.canContinue()) return false;
+        }
+        return false;
+    }
+
+    static final Set<Opcode> EMOTICON_WRITE_ONLY = Set.of(Opcode.MOVE_RESULT, Opcode.MOVE_RESULT_OBJECT, Opcode.CONST_4,
+        Opcode.CONST_16, Opcode.CONST, Opcode.CONST_HIGH16, Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO, Opcode.CONST_CLASS);
+
+    /** KeepEmoticons.kt's mentions: the instruction names the register, as a read or a write. */
+    static boolean namesRegister(Instruction instruction, int register) {
+        if (instruction instanceof FiveRegisterInstruction five) {
+            int[] all = {five.getRegisterC(), five.getRegisterD(), five.getRegisterE(), five.getRegisterF(), five.getRegisterG()};
+            for (int k = 0; k < five.getRegisterCount(); k++) if (all[k] == register) return true;
+            return false;
+        }
+        if (instruction instanceof RegisterRangeInstruction range) {
+            return register >= range.getStartRegister() && register < range.getStartRegister() + range.getRegisterCount();
+        }
+        if (instruction instanceof ThreeRegisterInstruction three) {
+            return three.getRegisterA() == register || three.getRegisterB() == register || three.getRegisterC() == register;
+        }
+        if (instruction instanceof TwoRegisterInstruction two) return two.getRegisterA() == register || two.getRegisterB() == register;
+        if (instruction instanceof OneRegisterInstruction one) return one.getRegisterA() == register;
+        return false;
+    }
+
+    static boolean emoticonFaces(ClassDef cls, Method method) {
         if (method.getImplementation() == null) return false;
         Set<String> own = new HashSet<>();
         for (var instruction : method.getImplementation().getInstructions()) {
