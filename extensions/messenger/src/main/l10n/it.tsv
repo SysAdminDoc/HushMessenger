@@ -1427,3 +1427,6 @@ chat_lock_prompt	Apri chat bloccata
 chat_lock_prompt_failed	Impossibile chiedere il blocco schermo
 chat_lock_notification_title	Chat bloccata
 chat_lock_notification_text	Nuovo messaggio
+# context: theme_history, a switch that moves a chat's recent themes to the front of Messenger's theme picker (the chat's Theme page)
+theme_history.title	Temi recenti per primi
+theme_history.description	Ricorda i temi che ogni chat ha avuto su questo telefono e mette quelli recenti della chat in cima al selettore dei temi di Messenger, così un tema cambiato per sbaglio è a un tocco di distanza. Un tema che Messenger non offre più non torna.

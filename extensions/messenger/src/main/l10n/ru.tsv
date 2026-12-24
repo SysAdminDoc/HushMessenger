@@ -1427,3 +1427,6 @@ chat_lock_prompt	Открыть заблокированный чат
 chat_lock_prompt_failed	Не удалось запросить блокировку экрана
 chat_lock_notification_title	Заблокированный чат
 chat_lock_notification_text	Новое сообщение
+# context: theme_history, a switch that moves a chat's recent themes to the front of Messenger's theme picker (the chat's Theme page)
+theme_history.title	Сначала недавние темы
+theme_history.description	Запоминает темы, которые были у каждого чата на этом телефоне, и показывает недавние темы чата первыми в выборе тем Messenger, так что тему, сменённую случайно, можно вернуть одним касанием. Тема, которую Messenger больше не предлагает, не вернётся.

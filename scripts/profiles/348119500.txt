@@ -397,6 +397,8 @@ hook tab_notifications LX/1ua;->A09(LX/1ua;)Z
 hook tab_people LX/1ua;->A0E(LX/1ua;)Z
 hook tab_swipe LX/1rh;->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
 hook text_style LX/9WU;->onSelectionChanged(II)V
+hook theme_history LX/IUG;->A0W(Lcom/facebook/messaging/model/threads/ThreadSummary;LX/Izm;)Landroid/os/Bundle;
+hook theme_history_picker Lcom/facebook/messaging/msys/thread/customization/theme/fragment/ThemeCustomizationPickerFragment;->A05(LX/1Wa;Lcom/facebook/messaging/msys/thread/customization/theme/fragment/ThemeCustomizationPickerFragment;Lcom/facebook/xapp/messaging/threadview/theme/custom/model/ThreadThemeInfo;Lcom/google/common/collect/ImmutableList;JZ)V
 hook typing LX/Bcr;->run()V
 hook typing_mailbox LX/4ej;->A0N(Ljava/lang/String;Z)LX/2ex;
 hook unread_badge LX/5qU;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V

@@ -1434,3 +1434,6 @@ chat_lock_prompt	Otwórz zablokowany czat
 chat_lock_prompt_failed	Nie udało się poprosić o blokadę ekranu
 chat_lock_notification_title	Zablokowany czat
 chat_lock_notification_text	Nowa wiadomość
+# context: theme_history, a switch that moves a chat's recent themes to the front of Messenger's theme picker (the chat's Theme page)
+theme_history.title	Najpierw ostatnie motywy
+theme_history.description	Zapamiętuje motywy, które każdy czat miał na tym telefonie, i pokazuje ostatnie motywy czatu na początku wyboru motywów w Messengerze, więc motyw zmieniony przypadkiem jest o jedno dotknięcie. Motyw, którego Messenger już nie oferuje, nie wraca.

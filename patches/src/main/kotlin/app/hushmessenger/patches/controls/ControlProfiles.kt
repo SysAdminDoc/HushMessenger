@@ -459,6 +459,8 @@ internal val PROFILE_348119500 = ControlProfile(
         "tab_people" to setOf("LX/1ua;->A0E(LX/1ua;)Z"),
         "tab_swipe" to setOf("LX/1rh;->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;"),
         "text_style" to setOf("LX/9WU;->onSelectionChanged(II)V"),
+        "theme_history" to setOf("LX/IUG;->A0W(Lcom/facebook/messaging/model/threads/ThreadSummary;LX/Izm;)Landroid/os/Bundle;"),
+        "theme_history_picker" to setOf("Lcom/facebook/messaging/msys/thread/customization/theme/fragment/ThemeCustomizationPickerFragment;->A05(LX/1Wa;Lcom/facebook/messaging/msys/thread/customization/theme/fragment/ThemeCustomizationPickerFragment;Lcom/facebook/xapp/messaging/threadview/theme/custom/model/ThreadThemeInfo;Lcom/google/common/collect/ImmutableList;JZ)V"),
         "typing" to setOf("LX/Bcr;->run()V"),
         "typing_mailbox" to setOf("LX/4ej;->A0N(Ljava/lang/String;Z)LX/2ex;"),
         "unread_badge" to setOf("LX/5qU;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V"),

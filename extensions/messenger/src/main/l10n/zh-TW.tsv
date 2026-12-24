@@ -1427,3 +1427,6 @@ chat_lock_prompt	開啟已鎖定的聊天室
 chat_lock_prompt_failed	無法要求螢幕鎖定
 chat_lock_notification_title	已鎖定的聊天室
 chat_lock_notification_text	新訊息
+# context: theme_history, a switch that moves a chat's recent themes to the front of Messenger's theme picker (the chat's Theme page)
+theme_history.title	最近的主題優先
+theme_history.description	記住每個聊天在這支手機上用過的主題，並把該聊天最近的主題排在 Messenger 主題選擇器的最前面，誤換的主題只要點一下就能找回。Messenger 已不再提供的主題不會回來。

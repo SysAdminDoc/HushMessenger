@@ -533,6 +533,75 @@ final class Chats {
         return List.of();
     }
 
+    static final String THREAD_THEME_INFO = "Lcom/facebook/xapp/messaging/threadview/theme/custom/model/ThreadThemeInfo;";
+    static final String THEME_PICKER_FRAGMENT = "Lcom/facebook/messaging/msys/thread/customization/theme/fragment/ThemeCustomizationPickerFragment;";
+
+    /**
+     * theme_history: the one method that loads "DeltaUpdateThreadThemeHandler" and builds a ThreadThemeInfo through a
+     * static call taking an object and a long, moved right after, with a ThreadKey moved out of a call before it and not
+     * written again up to the theme's move. Mirrors ThemeHistory.kt's themeChangeSite.
+     */
+    static List<Method> themeHistory(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) {
+            if (method.getImplementation() == null) continue;
+            var code = instructions(method);
+            boolean tagged = false;
+            for (var ins : code) if (ins instanceof ReferenceInstruction ri && ri.getReference() instanceof StringReference s &&
+                s.getString().equals("DeltaUpdateThreadThemeHandler")) { tagged = true; break; }
+            if (tagged && themeChangeSite(code) != null) found.add(method);
+        }
+        return found.size() == 1 ? found : List.of();
+    }
+
+    /** {call, theme register, key register} for the first ThreadThemeInfo build, or null. */
+    static int[] themeChangeSite(List<? extends Instruction> code) {
+        int call = -1;
+        for (int i = 0; i + 1 < code.size() && call < 0; i++) {
+            if (code.get(i).getOpcode() != Opcode.INVOKE_STATIC || !(code.get(i) instanceof ReferenceInstruction ri) ||
+                !(ri.getReference() instanceof MethodReference target)) continue;
+            var params = target.getParameterTypes().stream().map(Object::toString).toList();
+            if (target.getReturnType().equals(THREAD_THEME_INFO) && params.size() == 2 && params.get(0).startsWith("L") &&
+                params.get(1).equals("J") && code.get(i + 1).getOpcode() == Opcode.MOVE_RESULT_OBJECT) call = i;
+        }
+        if (call < 0) return null;
+        int keyAt = -1;
+        for (int j = call - 1; j >= 1 && keyAt < 0; j--) {
+            if (code.get(j).getOpcode() == Opcode.MOVE_RESULT_OBJECT && code.get(j - 1) instanceof ReferenceInstruction ri &&
+                ri.getReference() instanceof MethodReference target &&
+                target.getReturnType().equals("Lcom/facebook/messaging/model/threadkey/ThreadKey;")) keyAt = j;
+        }
+        if (keyAt < 0) return null;
+        int key = ((OneRegisterInstruction) code.get(keyAt)).getRegisterA();
+        for (int j = keyAt + 1; j <= call + 1; j++) {
+            var ins = code.get(j);
+            if (!ins.getOpcode().setsRegister() || !(ins instanceof OneRegisterInstruction one)) continue;
+            if (one.getRegisterA() == key || (ins.getOpcode().setsWideRegister() && one.getRegisterA() + 1 == key)) return null;
+        }
+        return new int[] {call, ((OneRegisterInstruction) code.get(call + 1)).getRegisterA(), key};
+    }
+
+    /**
+     * theme_history_picker: ThemeCustomizationPickerFragment's one static void method that takes the fragment, the chat's
+     * ThreadThemeInfo and an ImmutableList side by side, the theme list it draws. Mirrors ThemeHistory.kt.
+     */
+    static List<Method> themeHistoryPicker(List<ClassDef> classes) {
+        for (var cls : classes) {
+            if (!cls.getType().equals(THEME_PICKER_FRAGMENT)) continue;
+            var found = new ArrayList<Method>();
+            for (var method : cls.getMethods()) {
+                if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) || !method.getReturnType().equals("V") ||
+                    method.getImplementation() == null) continue;
+                var params = method.getParameterTypes().stream().map(Object::toString).toList();
+                int at = params.indexOf(THEME_PICKER_FRAGMENT);
+                if (at >= 0 && at + 2 < params.size() && params.get(at + 1).equals(THREAD_THEME_INFO) &&
+                    params.get(at + 2).equals("Lcom/google/common/collect/ImmutableList;")) found.add(method);
+            }
+            return found.size() == 1 ? found : List.of();
+        }
+        return List.of();
+    }
+
     /**
      * bubble_corners: the corner holder's no-argument constructor, the class getBubbleCorners' tracer calls a picker on (an
      * instance call ending in five booleans, returning an object), when it fills exactly two int fields of its own class

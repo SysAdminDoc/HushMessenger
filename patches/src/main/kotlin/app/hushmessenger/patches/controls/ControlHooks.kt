@@ -155,6 +155,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     pluginGateTags,
     qrSearchButtons,
     bubbleCornerTracers,
+    themeDeltaHandlers,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
@@ -393,6 +394,8 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(SEARCH_QR).addAll(findSearchQr(classes))
     found.getValue(BUBBLE_CORNERS).addAll(findBubbleCorners(classes))
     found.getValue(EXACT_TIME).addAll(findExactTime(classes))
+    found.getValue(THEME_HISTORY).addAll(findThemeHistory(classes))
+    found.getValue(THEME_HISTORY_PICKER).addAll(findThemeHistoryPicker(classes))
     return found
 }
 
