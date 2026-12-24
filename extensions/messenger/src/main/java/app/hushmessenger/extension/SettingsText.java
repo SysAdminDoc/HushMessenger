@@ -368,6 +368,7 @@ final class SettingsText {
         ENGLISH.put("remove_contact_row", "Remove contact");
         ENGLISH.put("remove_contact_done", "Removed from your contacts");
         ENGLISH.put("remove_contact_failed", "Couldn't remove this contact");
+        ENGLISH.put("remove_contact_not_saved", "They aren't saved in your contacts");
         ENGLISH.put("select_all_chats_all", "Select all");
         ENGLISH.put("select_all_chats_none", "Unselect all");
         ENGLISH.put("unsend_more_button", "Pick more");

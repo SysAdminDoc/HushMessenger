@@ -216,6 +216,8 @@ remove_contact_row	ลบผู้ติดต่อ
 remove_contact_done	ลบออกจากผู้ติดต่อของคุณแล้ว
 # context: remove_contact_failed, the toast when that row couldn't take the person out of your contacts
 remove_contact_failed	ไม่สามารถลบผู้ติดต่อนี้ได้
+# context: remove_contact_not_saved, the toast when the person you tapped Remove contact for isn't saved as a contact at all, so there was nothing to remove
+remove_contact_not_saved	คนนี้ไม่ได้อยู่ในผู้ติดต่อที่บันทึกไว้
 # context: select_all_chats_all, the button that switch adds to that top bar. A tap picks every chat. Keep it as short as Messenger's own buttons there.
 select_all_chats_all	เลือกทั้งหมด
 # context: select_all_chats_none, the same button once every chat is picked. A tap clears the selection. Keep it as short as Messenger's own buttons there.

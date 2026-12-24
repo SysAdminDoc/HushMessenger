@@ -60,6 +60,7 @@
 - `Mark as read button`, `Jump to the first message or a date`, `Page up and page down buttons` and `Hide pictures on the Blocked list` show Off and On pictures in their `?` sheet now.
 - Settings open a little faster. They read only the language they show, where they used to load every translation first, and Messenger's start checks its crash record in one read.
 - A story ring that animates around a square picture reuses its outline instead of building a new one every frame, and the Menu tab finds its rows' parts once rather than on every row it shows. Settings opened from the app drawer on a Root Mount install read your choices once, and the crash check a minute after Messenger starts saves its files off the main thread.
+- `Show Remove contact` no longer crashes Messenger when the person you picked isn't saved in your contacts, which is often the case for people in the row at the top of the chat list. Messenger had nothing to delete for them and fell over trying. Now nothing is touched and a message says they aren't saved in your contacts. Refs #346, #397, #207.
 
 ### Checks
 
