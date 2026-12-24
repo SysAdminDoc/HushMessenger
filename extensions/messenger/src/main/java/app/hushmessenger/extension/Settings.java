@@ -1873,7 +1873,19 @@ public final class Settings {
             hookFailedPrivately(GalleryPicker.CHAT_KEY, "Couldn't add the tray for what you pick", error);
         }
         chatTray = tray;
+        trayForced = tray && !stock;
         return tray;
+    }
+    /** Whether the chat composer's last tray is there only because {@link #galleryTray} said yes where Messenger said no. */
+    static volatile boolean trayForced;
+    /**
+     * #280: Messenger's gallery asks this before copying what you select there into the tray above the message box. The
+     * tray sends those copies with View once and HD only on accounts the server set the tray up for, so on a tray Paste
+     * a photo into the chat or Put gallery picks in the chat added, the gallery keeps its picks and sends them itself,
+     * the way it does with no tray. What you paste or pick in your gallery app still goes in the tray.
+     */
+    public static boolean trayMirrorsGallery() {
+        return !trayForced;
     }
     /**
      * The same handler asks this before anything else. With Put gallery picks in the chat on, a pick from the pick screen
