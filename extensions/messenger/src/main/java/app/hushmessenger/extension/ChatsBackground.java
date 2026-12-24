@@ -101,7 +101,11 @@ public final class ChatsBackground {
         return mode == Configuration.UI_MODE_NIGHT_YES;
     }
 
-    /** Reads the copy off the main thread, then lets the frame draw it. A copy that won't decode leaves the stock look. */
+    /**
+     * Reads the copy off the main thread, then lets the frame draw it. A copy that won't decode leaves the stock look.
+     * The answer goes through the main looper, not the frame: Messenger builds the frame before it attaches it, and a
+     * detached view holds its posts until it's attached, which a frame Messenger drops never is.
+     */
     private static void load(File copy, View frame, Backdrop backdrop) {
         Thread reader = new Thread(() -> {
             Bitmap read = null;
@@ -111,7 +115,7 @@ public final class ChatsBackground {
                 android.util.Log.w("HushMessenger", KEY + ": can't read the picture: " + error.getClass().getSimpleName());
             }
             Bitmap picture = read == null || read.getWidth() <= 0 || read.getHeight() <= 0 ? null : read;
-            frame.post(() -> {
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
                 if (picture == null) {
                     Settings.hookFailed(KEY, "Can't read your Chats background", new IllegalStateException("the picture didn't decode"));
                     return;

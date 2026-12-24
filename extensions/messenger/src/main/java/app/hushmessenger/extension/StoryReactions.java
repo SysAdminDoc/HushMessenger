@@ -4,6 +4,8 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.InputType;
 import android.util.Log;
 import android.util.TypedValue;
@@ -54,6 +56,8 @@ public final class StoryReactions {
     static final String FAILED = "story_reaction_pick_failed";
     private static final String SESSION = "com.facebook.auth.usersession.FbUserSession";
     private static final String TAG = "HushMessenger";
+    /** The row is filled before Messenger attaches it, and a detached view holds its posts until then, so posts go here. */
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final Set<String> said = ConcurrentHashMap.newKeySet();
     /** The session Messenger last filled a row with, so the + can have the row filled again. */
     static WeakReference<Object> lastSession = new WeakReference<>(null);
@@ -67,7 +71,7 @@ public final class StoryReactions {
             if (session != null) lastSession = new WeakReference<>(session);
             List<Object> list = emojiList(row);
             if (list != null) for (String pick : picks()) if (!list.contains(pick)) list.add(pick);
-            if (row instanceof View) ((View) row).post(() -> addPlus((View) row));
+            if (row instanceof View) MAIN.post(() -> addPlus((View) row));
         } catch (Throwable error) {
             Settings.hookFailed(KEY, "Can't add to the story reactions", error);
         }
@@ -257,7 +261,7 @@ public final class StoryReactions {
             if (!list.contains(pick)) list.add(pick);
             fill.setAccessible(true);
             fill.invoke(null, session, row);
-            row.post(() -> tap(row, pick));
+            MAIN.post(() -> tap(row, pick));
         } catch (Throwable error) {
             Settings.hookFailed(KEY, "Can't react with that emoji", error);
             Toast.makeText(row.getContext(), new SettingsText(row.getContext()).get(FAILED), Toast.LENGTH_SHORT).show();
