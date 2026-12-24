@@ -109,6 +109,8 @@ public class ToastLengthTest {
             check(cut, "auto_reply_wait_picked " + wait, words.get("auto_reply_wait_picked", words.get(AutoReply.WAIT + "_" + wait)));
         for (String pick : AutoReply.PICKS)
             check(cut, "auto_reply_wait_picked " + pick, words.get("auto_reply_wait_picked", words.get(AutoReply.PICK + "_" + pick)));
+        for (String volume : OwnChatSounds.VOLUMES)
+            check(cut, "own_chat_sounds_volume_picked " + volume, words.get("own_chat_sounds_volume_picked", words.get(OwnChatSounds.VOLUME + "_" + volume)));
         for (String size : TabIcons.SIZES)
             check(cut, "tab_icons_size_picked " + size, words.get("tab_icons_size_picked", words.percent(Integer.parseInt(size))));
         for (String dim : ChatsBackground.DIMS)

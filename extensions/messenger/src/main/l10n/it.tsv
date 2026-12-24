@@ -450,7 +450,7 @@ tab_icons_tab_mesetting	Il tuo profilo
 tab_icons_size	Dimensione delle icone
 tab_icons_size_help	Le tue immagini e le icone a contorno vengono disegnate a questa dimensione. %1$s riempie tutto lo spazio che Messenger dà a un'icona, e %2$s è più o meno grande come le icone di Messenger. Riavvia Messenger per vedere la modifica.
 tab_icons_size_picked	Icone al %1$s dopo il riavvio di Messenger
-own_chat_sounds_help	Invio suona mentre il tuo messaggio parte, Inviato quando è arrivato e Messaggio nell'app quando ne arriva uno con Messenger aperto. Visualizzato suona quando qualcuno vede il tuo messaggio e Sta scrivendo quando inizia a scrivere, entrambi solo nella chat che hai aperta e solo quando Messenger suonerebbe il suo. Scegli un file .ogg, .mp3, .m4a o .wav fino a %1$d MB per ognuno, oppure Nessun suono per lasciarlo in silenzio. Tutti suonano al volume dei suoni di sistema del telefono, come quelli di Messenger. Notifica di nuovo messaggio suona quando arriva una notifica di messaggio, al volume delle notifiche, da un canale tutto suo nelle impostazioni di notifica di Android.
+own_chat_sounds_help	Invio suona mentre il tuo messaggio parte, Inviato quando è arrivato e Messaggio nell'app quando ne arriva uno con Messenger aperto. Visualizzato suona quando qualcuno vede il tuo messaggio e Sta scrivendo quando inizia a scrivere, entrambi solo nella chat che hai aperta e solo quando Messenger suonerebbe il suo. Consegnato suona quando il tuo messaggio viene consegnato nella chat che hai aperta. Messenger non ha un suono per questo, quindi resta muto finché non ne scegli uno. Scegli un file .ogg, .mp3, .m4a o .wav fino a %1$d MB per ognuno, oppure Nessun suono per lasciarlo in silenzio. Notifica di nuovo messaggio suona quando arriva una notifica di messaggio, al volume delle notifiche, da un canale tutto suo nelle impostazioni di notifica di Android. Gli altri suonano al volume scelto qui sopra, quello di sistema del telefono se non lo cambi, e vale anche per i suoni di Messenger.
 own_chat_sounds_sound_send	Invio
 own_chat_sounds_sound_sent	Inviato
 own_chat_sounds_sound_in_app	Messaggio nell'app
@@ -458,6 +458,12 @@ own_chat_sounds_sound_seen	Visualizzato
 own_chat_sounds_sound_typing	Sta scrivendo
 own_chat_sounds_sound_new_message	Notifica di nuovo messaggio
 own_chat_sounds_channel	%1$s (il tuo suono)
+own_chat_sounds_sound_delivered	Consegnato
+own_chat_sounds_volume_title	Volume a cui suonano
+own_chat_sounds_volume_system	Volume di sistema
+own_chat_sounds_volume_notification	Volume notifiche
+own_chat_sounds_volume_media	Volume multimediale
+own_chat_sounds_volume_picked	Suoni della chat: %1$s
 own_chat_sounds_choose	Scegli
 own_chat_sounds_remove	Rimuovi
 own_chat_sounds_silent	Nessun suono

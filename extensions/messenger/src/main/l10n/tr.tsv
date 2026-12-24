@@ -450,7 +450,7 @@ tab_icons_tab_mesetting	Profilin
 tab_icons_size	Simge boyutu
 tab_icons_size_help	Resimlerin ve çizgi simgeler bu boyutta çizilir. %1$s, Messenger'ın bir simgeye ayırdığı alanın tamamını doldurur, %2$s ise aşağı yukarı Messenger'ın kendi simgeleri kadardır. Değişikliği görmek için Messenger'ı yeniden başlat.
 tab_icons_size_picked	Simgeler, Messenger yeniden başlayınca %1$s olur
-own_chat_sounds_help	Gönderiliyor mesajın giderken, Gönderildi mesaj ulaştığında, Uygulama içi mesaj ise Messenger açıkken bir mesaj geldiğinde çalar. Görüldü biri mesajını gördüğünde, Yazıyor ise yazmaya başladığında çalar. İkisi de yalnızca açık olan sohbette ve yalnızca Messenger kendi sesini çalacakken çalar. Herhangi biri için en fazla %1$d MB'lık bir .ogg, .mp3, .m4a veya .wav dosyası seç ya da sessiz kalması için Ses yok'u seç. Hepsi, Messenger'ınkiler gibi telefonun sistem ses seviyesinde çalar. Yeni mesaj bildirimi, bir mesaj bildirimi geldiğinde bildirim ses düzeyinde, Android bildirim ayarlarındaki kendi kanalından çalar.
+own_chat_sounds_help	Gönderiliyor mesajın giderken, Gönderildi mesaj ulaştığında, Uygulama içi mesaj ise Messenger açıkken bir mesaj geldiğinde çalar. Görüldü biri mesajını gördüğünde, Yazıyor ise yazmaya başladığında çalar. İkisi de yalnızca açık olan sohbette ve yalnızca Messenger kendi sesini çalacakken çalar. Teslim edildi, mesajın açık olan sohbette teslim edildiğinde çalar. Messenger'ın bunun için bir sesi yok, bu yüzden sen bir dosya seçene kadar sessiz kalır. Herhangi biri için en fazla %1$d MB'lık bir .ogg, .mp3, .m4a veya .wav dosyası seç ya da sessiz kalması için Ses yok'u seç. Yeni mesaj bildirimi, bir mesaj bildirimi geldiğinde bildirim ses düzeyinde, Android bildirim ayarlarındaki kendi kanalından çalar. Diğerleri yukarıda seçilen ses seviyesinde çalar. Değiştirmezsen bu telefonun sistem ses seviyesidir ve Messenger'ın kendi sesleri için de geçerlidir.
 own_chat_sounds_sound_send	Gönderiliyor
 own_chat_sounds_sound_sent	Gönderildi
 own_chat_sounds_sound_in_app	Uygulama içi mesaj
@@ -458,6 +458,12 @@ own_chat_sounds_sound_seen	Görüldü
 own_chat_sounds_sound_typing	Yazıyor
 own_chat_sounds_sound_new_message	Yeni mesaj bildirimi
 own_chat_sounds_channel	%1$s (senin sesin)
+own_chat_sounds_sound_delivered	Teslim edildi
+own_chat_sounds_volume_title	Çaldıkları ses seviyesi
+own_chat_sounds_volume_system	Sistem ses seviyesi
+own_chat_sounds_volume_notification	Bildirim ses seviyesi
+own_chat_sounds_volume_media	Medya ses seviyesi
+own_chat_sounds_volume_picked	Sohbet sesleri: %1$s
 own_chat_sounds_choose	Seç
 own_chat_sounds_remove	Kaldır
 own_chat_sounds_silent	Ses yok

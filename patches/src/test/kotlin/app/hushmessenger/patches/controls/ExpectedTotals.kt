@@ -47,9 +47,10 @@ internal object ExpectedTotals {
      * (#415), and one more hands an HD photo's JPEG quality to the extension (#324), and one holds back an Instant's
      * seen (#331), and two hand the reaction bar's Mailbox and encrypted senders over, so a reaction shows Seen (#287),
      * and one hands the log a voice message's clip from its chat's voice bubble (#239), and two take a photo's details
-     * out: the resizer's tag save, and the transcode config Send photos at original quality hooks too (#276).
+     * out: the resizer's tag save, and the transcode config Send photos at original quality hooks too (#276), and two
+     * more for the chat sounds: the stream a prepared sound plays on, and the open chat's delivery receipt (#224).
      */
-    const val HOOKS_591 = 421
+    const val HOOKS_591 = 423
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 381
+    const val DISCOVERY_FIXTURE_HOOKS = 383
 }

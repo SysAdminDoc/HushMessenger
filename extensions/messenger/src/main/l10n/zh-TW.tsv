@@ -450,7 +450,7 @@ tab_icons_tab_mesetting	你的個人檔案
 tab_icons_size	圖示大小
 tab_icons_size_help	你的圖片和線條圖示都會以這個大小繪製。%1$s 會填滿 Messenger 留給圖示的整個空間，%2$s 大約和 Messenger 原本的圖示一樣大。重新啟動 Messenger 後生效。
 tab_icons_size_picked	Messenger 重新啟動後圖示為 %1$s
-own_chat_sounds_help	「傳送中」在你的訊息送出時播放，「已傳送」在訊息送達時播放，「應用程式內訊息」則在 Messenger 開著時收到訊息時播放。「已讀」在對方看到你的訊息時播放，「輸入中」在對方開始輸入時播放，兩者都只在你開著的聊天室裡、而且只在 Messenger 本來會播放自己的音效時播放。可為任何一個選擇最大 %1$d MB 的 .ogg、.mp3、.m4a 或 .wav 檔案，或選「無音效」讓它保持安靜。所有音效都和 Messenger 的一樣，以手機的系統音量播放。新訊息通知會在訊息通知送達時，以通知音量從 Android 通知設定中它自己的頻道響起。
+own_chat_sounds_help	「傳送中」在你的訊息送出時播放，「已傳送」在訊息送達時播放，「應用程式內訊息」則在 Messenger 開著時收到訊息時播放。「已讀」在對方看到你的訊息時播放，「輸入中」在對方開始輸入時播放，兩者都只在你開著的聊天室裡、而且只在 Messenger 本來會播放自己的音效時播放。「已送達」在你的訊息於你開著的聊天室裡送達時播放。Messenger 沒有這個音效，所以在你選擇檔案之前不會出聲。可為任何一個選擇最大 %1$d MB 的 .ogg、.mp3、.m4a 或 .wav 檔案，或選「無音效」讓它保持安靜。新訊息通知會在訊息通知送達時，以通知音量從 Android 通知設定中它自己的頻道響起。其他音效都以上方選擇的音量播放，沒有更改時就是手機的系統音量，Messenger 自己的音效也一樣。
 own_chat_sounds_sound_send	傳送中
 own_chat_sounds_sound_sent	已傳送
 own_chat_sounds_sound_in_app	應用程式內訊息
@@ -458,6 +458,12 @@ own_chat_sounds_sound_seen	已讀
 own_chat_sounds_sound_typing	輸入中
 own_chat_sounds_sound_new_message	新訊息通知
 own_chat_sounds_channel	%1$s（你的音效）
+own_chat_sounds_sound_delivered	已送達
+own_chat_sounds_volume_title	播放音量
+own_chat_sounds_volume_system	系統音量
+own_chat_sounds_volume_notification	通知音量
+own_chat_sounds_volume_media	媒體音量
+own_chat_sounds_volume_picked	聊天音效：%1$s
 own_chat_sounds_choose	選擇
 own_chat_sounds_remove	移除
 own_chat_sounds_silent	無音效

@@ -75,6 +75,7 @@
 - `View stories anonymously` covers Instants too. Opening someone's Instant no longer tells them you saw it, and Messenger still marks it seen on your side. Refs #331.
 - With `Hide read receipts` on, reacting to a message from the reaction bar now sends the Seen the chat was holding back, the same as replying does. Most reactions went out a way the switch didn't see, so the chat stayed unread for the other person. Refs #287.
 - The message log keeps voice messages from end-to-end encrypted chats. Once you open the chat and its voice bubble shows, the clip is saved with the logged message, so you can still play it if it's unsent. Refs #239.
+- `Your own chat sounds` has a Delivered sound now. It plays when your message is delivered in the chat you have open. Messenger has no sound of its own for that, so Delivered stays quiet until you pick a file for it. Under the sounds you can also move the chat sounds from the system volume to the notification or media volume, and that counts for Messenger's own chat sounds as well as yours. The new-message notification keeps ringing at the notification volume from its own channel. Refs #224.
 
 ### Checks
 

@@ -284,6 +284,8 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     pinnedBarRecipe = resolvePinnedBar(classes, found.getValue(PINNED_BAR).singleOrNull())
     found.getValue(OPEN_CHAT_SOUND).addAll(findOpenChatSound(classes))
     found.getValue(OWN_CHAT_SOUNDS).addAll(findOwnChatSounds(classes))
+    found.getValue(OWN_CHAT_SOUNDS_PREPARED).addAll(findPreparedChatSounds(classes))
+    found.getValue(OWN_CHAT_SOUNDS_DELIVERED).addAll(findDeliveredChatSound(classes))
     found.getValue(NEARBY_SCANS).addAll(patchStage("Find nearby scans") { findNearbyScans(classes) })
     found.getValue(WIFI_IDENTITY).addAll(patchStage("Find Wi-Fi identity reads") { findWifiIdentityReads(classes) })
     found.getValue(PHONE_ID_SYNC).addAll(findPhoneIdSync(classes))

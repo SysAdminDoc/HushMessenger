@@ -320,6 +320,8 @@ internal val PROFILE_348119500 = ControlProfile(
         ),
         "original_video" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->A05(Lcom/facebook/msys/mci/TranscodeVideoCompletionCallback;Lcom/facebook/msys/mci/VideoEdits;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"),
         "own_chat_sounds" to setOf("LX/6u8;->A05(LX/6u8;FIIZ)Z"),
+        "own_chat_sounds_prepared" to setOf("LX/bqp;->run()V"),
+        "own_chat_sounds_delivered" to setOf("LX/W1g;->FUO(Landroid/content/Context;Landroid/content/Intent;LX/0zu;)V"),
         "passkey_login" to setOf(
             "LX/hqq;->isAvailableOnDevice()Z",
             "Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;->isAvailableOnDevice()Z",

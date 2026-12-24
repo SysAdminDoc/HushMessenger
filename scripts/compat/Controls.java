@@ -154,6 +154,8 @@ final class Controls {
         found.get("story_create_tile").addAll(storyCreateTile(classes));
         found.get("open_chat_sound").addAll(openChatSound(classes));
         found.get("own_chat_sounds").addAll(ownChatSounds(classes));
+        found.get("own_chat_sounds_prepared").addAll(preparedChatSounds(classes));
+        found.get("own_chat_sounds_delivered").addAll(deliveredChatSound(classes));
         found.get("story_hold").addAll(storyHold(classes));
         found.get("story_reaction_pick").addAll(storyReactionPick(classes));
         found.get("bubble_corners").addAll(bubbleCorners(classes));

@@ -285,6 +285,8 @@ internal fun MutableMethod.validateHook(hook: String) {
         STORY_CREATE_TILE -> validateStoryCreateTile()
         OPEN_CHAT_SOUND -> validateOpenChatSound()
         OWN_CHAT_SOUNDS -> validateOwnChatSounds()
+        OWN_CHAT_SOUNDS_PREPARED -> validatePreparedChatSounds()
+        OWN_CHAT_SOUNDS_DELIVERED -> validateDeliveredChatSound()
         STORY_HOLD -> validateStoryHold()
         STORY_REACTION_PICK -> validateStoryReactionPick()
         CHAT_PREVIEW -> validateChatPreview()
@@ -493,6 +495,8 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             PINNED_BAR -> method.injectPinnedBar()
             OPEN_CHAT_SOUND -> method.injectOpenChatSound()
             OWN_CHAT_SOUNDS -> method.injectOwnChatSounds()
+            OWN_CHAT_SOUNDS_PREPARED -> method.injectPreparedChatSounds()
+            OWN_CHAT_SOUNDS_DELIVERED -> method.injectDeliveredChatSound()
             STORY_HOLD -> method.injectStoryHold()
             STORY_REACTION_PICK -> method.injectStoryReactionPick()
             CHAT_PREVIEW -> method.injectChatPreview()
@@ -1241,7 +1245,7 @@ val openChatSoundPatch = controlPatch("open_chat_sound", "Sound in the open chat
 @Suppress("unused")
 val ownChatSoundsPatch = controlPatch("own_chat_sounds", "Your own chat sounds",
     "Plays sound files you pick instead of Messenger's send, sent and in-app message sounds, and you can change them any time without patching again. Messenger still decides when each one plays. Your new-message notification can ring with one of yours too.", "Notifications", OWN_CHAT_SOUNDS, QUIET_MODE,
-    manifest = { addMessageSound() })
+    OWN_CHAT_SOUNDS_PREPARED, OWN_CHAT_SOUNDS_DELIVERED, manifest = { addMessageSound() })
 @Suppress("unused")
 val avatarShapePatch = controlPatch("avatar_shape", "Square profile pictures",
     "Shows profile pictures as squares instead of circles, or as rounded squares with Round the corners on. Restart Messenger after changing it.", "Theme",

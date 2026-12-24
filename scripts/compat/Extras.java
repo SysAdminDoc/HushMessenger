@@ -1291,6 +1291,87 @@ final class Extras {
         return found.size() == 1 ? found : List.of();
     }
 
+    private static final String OWN_CHAT_STREAM = "Lapp/hushmessenger/extension/OwnChatSounds;->stream(II)I";
+    private static final String OWN_CHAT_DELIVERED = "Lapp/hushmessenger/extension/OwnChatSounds;->delivered()V";
+    private static final String LEGACY_STREAM = "Landroid/media/AudioAttributes$Builder;->setLegacyStreamType(I)Landroid/media/AudioAttributes$Builder;";
+    private static final String MAP_PUT = "Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;";
+
+    private static boolean callsRawSoundPlayer(Instruction i) {
+        if (i.getOpcode() != Opcode.INVOKE_STATIC && i.getOpcode() != Opcode.INVOKE_STATIC_RANGE) return false;
+        if (!(((ReferenceInstruction) i).getReference() instanceof MethodReference call) || !"Z".equals(call.getReturnType())) return false;
+        return typeNames(call.getParameterTypes()).equals(List.of(call.getDefiningClass(), "F", "I", "I", "Z"));
+    }
+
+    /**
+     * Mirrors preparedSoundSite in OwnChatSounds.kt for a stock build: an instance run()V with one call to a method of the
+     * sound method's outline, whose id and stream registers fit in four bits, then one setLegacyStreamType on that stream
+     * register, which nothing between the two writes.
+     */
+    static boolean preparedSoundSite(Method m) {
+        if (!"run".equals(m.getName()) || !"V".equals(m.getReturnType()) || !m.getParameterTypes().isEmpty() ||
+            AccessFlags.STATIC.isSet(m.getAccessFlags()) || m.getImplementation() == null) return false;
+        var code = instructions(m);
+        int call = -1, set = -1;
+        for (int i = 0; i < code.size(); i++) {
+            if (callsRawSoundPlayer(code.get(i))) {
+                if (call >= 0) return false;
+                call = i;
+            }
+            if (code.get(i).getOpcode() == Opcode.INVOKE_VIRTUAL && LEGACY_STREAM.equals(ref(code.get(i)))) {
+                if (set >= 0) return false;
+                set = i;
+            }
+            if (OWN_CHAT_STREAM.equals(ref(code.get(i)))) return false;
+        }
+        if (call < 0 || set < call) return false;
+        var arguments = callArgs(code.get(call));
+        if (arguments.size() != 5) return false;
+        int id = arguments.get(2), stream = arguments.get(3);
+        if (id > 15 || stream > 15 || id == stream) return false;
+        var setArguments = callArgs(code.get(set));
+        if (setArguments.size() != 2 || setArguments.get(1) != stream) return false;
+        for (int i = call + 1; i < set; i++) if (writes(code.get(i), stream)) return false;
+        return true;
+    }
+
+    /** own_chat_sounds_prepared: the sound player's one prepared sound. Mirrors findPreparedChatSounds. */
+    static List<Method> preparedChatSounds(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) if (preparedSoundSite(method)) found.add(method);
+        return found.size() == 1 ? found : List.of();
+    }
+
+    private static String loaded(Instruction i) {
+        return (i.getOpcode() == Opcode.CONST_STRING || i.getOpcode() == Opcode.CONST_STRING_JUMBO) &&
+            ((ReferenceInstruction) i).getReference() instanceof StringReference sr ? sr.getString() : null;
+    }
+
+    /**
+     * Mirrors deliveredSoundSite in OwnChatSounds.kt for a stock build: exactly one `const-string vA, "op"`, then
+     * `const-string vB, "delivery_receipt_rendered"`, then `Map.put` on vA and vB.
+     */
+    static boolean deliveredSoundSite(Method m) {
+        if (m.getImplementation() == null) return false;
+        var code = instructions(m);
+        int traces = 0;
+        for (int at = 0; at + 2 < code.size(); at++) {
+            if (OWN_CHAT_DELIVERED.equals(ref(code.get(at)))) return false;
+            if (!"op".equals(loaded(code.get(at))) || !"delivery_receipt_rendered".equals(loaded(code.get(at + 1)))) continue;
+            var put = code.get(at + 2);
+            if (put.getOpcode() != Opcode.INVOKE_INTERFACE || !MAP_PUT.equals(ref(put))) continue;
+            var arguments = callArgs(put);
+            if (arguments.size() == 3 && arguments.get(1) == register(code.get(at)) && arguments.get(2) == register(code.get(at + 1))) traces++;
+        }
+        return traces == 1;
+    }
+
+    /** own_chat_sounds_delivered: the open chat's one delivery receipt trace. Mirrors findDeliveredChatSound. */
+    static List<Method> deliveredChatSound(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) if (deliveredSoundSite(method)) found.add(method);
+        return found.size() == 1 ? found : List.of();
+    }
+
     private static final String MARK_THREADS_PARAMS = "Lcom/facebook/messaging/service/model/MarkThreadsParams;";
     private static final String MARK_THREADS_RESULT = "Lcom/facebook/fbservice/service/OperationResult;";
     private static final String MARK_THREAD_KEY = "Lcom/facebook/messaging/model/threadkey/ThreadKey;";

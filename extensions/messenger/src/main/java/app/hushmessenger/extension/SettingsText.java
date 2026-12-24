@@ -589,7 +589,7 @@ final class SettingsText {
         ENGLISH.put("chats_background_dim", "Dim the picture");
         ENGLISH.put("chats_background_dim_help", "Darker in dark mode and lighter in light mode, so names and messages stay easy to read. Restart Messenger to see the change.");
         ENGLISH.put("chats_background_dim_picked", "Picture dimmed %1$s once Messenger restarts");
-        ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. Every one plays at your phone's system sound volume, as Messenger's do. New message notification rings when a message notification comes in, at your notification volume, from a channel of its own in Android's notification settings.");
+        ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Delivered plays when your message is delivered in the chat you have open. Messenger has no sound for that, so it stays quiet until you pick one. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. New message notification rings when a message notification comes in, at your notification volume, from a channel of its own in Android's notification settings. The others play at the volume picked above, your phone's system volume unless you change it, and that counts for Messenger's own sounds too.");
         ENGLISH.put("own_chat_sounds_sound_send", "Sending");
         ENGLISH.put("own_chat_sounds_sound_sent", "Sent");
         ENGLISH.put("own_chat_sounds_sound_in_app", "In-app message");
@@ -597,6 +597,12 @@ final class SettingsText {
         ENGLISH.put("own_chat_sounds_sound_typing", "Typing");
         ENGLISH.put("own_chat_sounds_sound_new_message", "New message notification");
         ENGLISH.put("own_chat_sounds_channel", "%1$s (your sound)");
+        ENGLISH.put("own_chat_sounds_sound_delivered", "Delivered");
+        ENGLISH.put("own_chat_sounds_volume_title", "Volume they play at");
+        ENGLISH.put("own_chat_sounds_volume_system", "System volume");
+        ENGLISH.put("own_chat_sounds_volume_notification", "Notification volume");
+        ENGLISH.put("own_chat_sounds_volume_media", "Media volume");
+        ENGLISH.put("own_chat_sounds_volume_picked", "Chat sounds: %1$s");
         ENGLISH.put("own_chat_sounds_choose", "Choose");
         ENGLISH.put("own_chat_sounds_remove", "Remove");
         ENGLISH.put("own_chat_sounds_silent", "No sound");
