@@ -366,6 +366,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         PLUGIN_GATE -> validatePluginGate()
         SEARCH_QR -> validateSearchQr()
         BUBBLE_CORNERS -> validateBubbleCorners()
+        EXACT_TIME -> validateExactTime()
         else -> validateSwitch()
     }
 }
@@ -520,6 +521,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             PLUGIN_GATE -> method.injectPluginGate()
             SEARCH_QR -> method.injectSearchQr()
             BUBBLE_CORNERS -> method.injectBubbleCorners()
+            EXACT_TIME -> method.injectExactTime()
             CALL_RECORDING -> method.injectCallRecording()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
@@ -853,6 +855,9 @@ val hideSubtabsPatch = controlPatch("subtabs", "Hide inbox tabs", "Hides the All
 val inboxTypingPatch = controlPatch("inbox_typing", "Typing in your chat list",
     "Writes typing over a chat's last message in your list while the other person types, instead of only showing it once you're in the chat. Messenger carries this already and Meta's server keeps it off. Restart Messenger to see it start.",
     "Inbox", INBOX_TYPING)
+@Suppress("unused")
+val exactTimePatch = controlPatch("exact_time", "Exact times in your chat list",
+    "Shows the time each chat's last message came in your chat list, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date.", "Inbox", EXACT_TIME)
 @Suppress("unused")
 val keepSearchBarPatch = controlPatch("inbox_search_bar", "Keep the search bar",
     "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger after changing it. If Messenger never gave you the icon, nothing changes.", "Inbox")

@@ -1369,3 +1369,6 @@ chats_background_dim_picked	รูปภาพจะลดความเข้�
 # context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
 chats_background.title	พื้นหลังแชทของคุณเอง
 chats_background.description	วางรูปภาพที่คุณเลือกที่นี่ไว้หลังรายการแชท และลดความเข้มได้ตามต้องการเพื่อให้อ่านชื่อและข้อความได้ง่าย แท็บอื่นยังใช้พื้นหลังของ Messenger เริ่มต้น Messenger ใหม่เพื่อดูการเปลี่ยนแปลง
+# context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
+exact_time.title	เวลาที่แน่นอนในรายการแชท
+exact_time.description	แสดงเวลาที่ข้อความล่าสุดของแต่ละแชทมาถึงในรายการแชท เช่น 15:42 แทนการบอกว่าผ่านมานานเท่าไร แชทในสัปดาห์ที่ผ่านมาจะมีวันด้วย ส่วนแชทที่เก่ากว่าจะมีวันที่

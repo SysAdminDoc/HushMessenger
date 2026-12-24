@@ -1369,3 +1369,6 @@ chats_background_dim_picked	Ảnh được làm mờ %1$s sau khi Messenger kh�
 # context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
 chats_background.title	Hình nền Đoạn chat của riêng bạn
 chats_background.description	Đặt một ảnh bạn chọn ở đây phía sau danh sách đoạn chat, làm mờ tùy ý để tên và tin nhắn vẫn dễ đọc. Các tab khác giữ nền của Messenger. Khởi động lại Messenger để thấy thay đổi.
+# context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
+exact_time.title	Giờ chính xác trong danh sách đoạn chat
+exact_time.description	Hiển thị trong danh sách đoạn chat giờ tin nhắn cuối của mỗi đoạn chat đến, ví dụ 15:42, thay vì đã bao lâu trước. Đoạn chat trong tuần qua có thêm thứ, còn đoạn chat cũ hơn có thêm ngày.

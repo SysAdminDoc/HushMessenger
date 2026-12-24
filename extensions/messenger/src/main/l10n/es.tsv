@@ -1369,3 +1369,6 @@ chats_background_dim_picked	Imagen atenuada al %1$s cuando Messenger se reinicie
 # context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
 chats_background.title	Tu propio fondo de Chats
 chats_background.description	Pone una imagen que elijas aquí detrás de tu lista de chats, atenuada tanto como quieras para que los nombres y los mensajes se lean bien. Las demás pestañas mantienen el fondo de Messenger. Reinicia Messenger para ver el cambio.
+# context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
+exact_time.title	Hora exacta en tu lista de chats
+exact_time.description	Muestra en tu lista de chats la hora a la que llegó el último mensaje de cada chat, como 3:42 p. m., en vez de cuánto tiempo hace. Los chats de la última semana añaden el día y los más antiguos, la fecha.

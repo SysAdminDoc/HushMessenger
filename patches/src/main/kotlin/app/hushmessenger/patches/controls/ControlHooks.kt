@@ -383,6 +383,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(PLUGIN_GATE).addAll(findPluginGate(classes))
     found.getValue(SEARCH_QR).addAll(findSearchQr(classes))
     found.getValue(BUBBLE_CORNERS).addAll(findBubbleCorners(classes))
+    found.getValue(EXACT_TIME).addAll(findExactTime(classes))
     return found
 }
 

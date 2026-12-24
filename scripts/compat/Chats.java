@@ -491,6 +491,49 @@ final class Chats {
     }
 
     /**
+     * exact_time: MessengerThreadListTimestamp's one instance method from a ThreadSummary to a String, when it makes one
+     * static call that takes an object and a long read from the ThreadSummary, answers a String and has it moved right
+     * after. Mirrors ExactTime.kt.
+     */
+    static List<Method> exactTime(List<ClassDef> classes) {
+        String summary = "Lcom/facebook/messaging/model/threads/ThreadSummary;";
+        for (var cls : classes) {
+            if (!cls.getType().equals("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;")) continue;
+            Method writer = null;
+            int writers = 0;
+            for (var method : cls.getMethods()) {
+                var params = method.getParameterTypes().stream().map(Object::toString).toList();
+                if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) && method.getReturnType().equals("Ljava/lang/String;") &&
+                    params.equals(List.of(summary))) { writer = method; writers++; }
+            }
+            if (writers != 1 || writer.getImplementation() == null) return List.of();
+            var code = instructions(writer);
+            int sites = 0;
+            for (int i = 0; i + 1 < code.size(); i++) {
+                var call = code.get(i);
+                if (call.getOpcode() != Opcode.INVOKE_STATIC || !(call instanceof ReferenceInstruction ri) ||
+                    !(ri.getReference() instanceof MethodReference target)) continue;
+                var params = target.getParameterTypes().stream().map(Object::toString).toList();
+                if (!target.getReturnType().equals("Ljava/lang/String;") || target.getDefiningClass().equals("Lapp/hushmessenger/extension/ExactTime;") ||
+                    params.size() != 2 || !params.get(0).startsWith("L") ||
+                    !params.get(1).equals("J") || code.get(i + 1).getOpcode() != Opcode.MOVE_RESULT_OBJECT) continue;
+                var args = (FiveRegisterInstruction) call;
+                int time = args.getRegisterD();
+                if (args.getRegisterE() != time + 1) continue;
+                FieldReference field = null;
+                for (int j = i - 1; j >= 0 && field == null; j--) {
+                    var read = code.get(j);
+                    if (read.getOpcode() == Opcode.IGET_WIDE && ((TwoRegisterInstruction) read).getRegisterA() == time)
+                        field = (FieldReference) ((ReferenceInstruction) read).getReference();
+                }
+                if (field != null && field.getDefiningClass().equals(summary) && field.getType().equals("J")) sites++;
+            }
+            return sites == 1 ? List.of(writer) : List.of();
+        }
+        return List.of();
+    }
+
+    /**
      * bubble_corners: the corner holder's no-argument constructor, the class getBubbleCorners' tracer calls a picker on (an
      * instance call ending in five booleans, returning an object), when it fills exactly two int fields of its own class
      * straight from getDimensionPixelSize. Mirrors BubbleCorners.kt.

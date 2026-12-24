@@ -1369,3 +1369,6 @@ chats_background_dim_picked	Immagine attenuata al %1$s dopo il riavvio di Messen
 # context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
 chats_background.title	Il tuo sfondo per Chat
 chats_background.description	Mette un'immagine scelta qui dietro l'elenco delle chat, attenuata quanto vuoi perché nomi e messaggi restino leggibili. Le altre schede tengono lo sfondo di Messenger. Riavvia Messenger per vedere la modifica.
+# context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
+exact_time.title	Orario esatto nell'elenco delle chat
+exact_time.description	Mostra nell'elenco delle chat l'ora in cui è arrivato l'ultimo messaggio di ogni chat, ad esempio 15:42, invece di quanto tempo fa. Le chat dell'ultima settimana aggiungono il giorno, quelle più vecchie la data.

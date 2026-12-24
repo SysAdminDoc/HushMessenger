@@ -153,6 +153,7 @@ final class Controls {
         found.get("story_hold").addAll(storyHold(classes));
         found.get("story_reaction_pick").addAll(storyReactionPick(classes));
         found.get("bubble_corners").addAll(bubbleCorners(classes));
+        found.get("exact_time").addAll(exactTime(classes));
         found.get("inbox_typing").addAll(inboxTyping(classes));
         found.get("media_caption").addAll(mediaCaption(classes));
         found.get("media_caption_editor").addAll(mediaCaptionEditor(classes, found.get("media_caption")));

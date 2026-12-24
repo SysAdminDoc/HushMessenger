@@ -1369,3 +1369,6 @@ chats_background_dim_picked	Messenger 重新啟動後圖片調暗 %1$s
 # context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
 chats_background.title	自訂聊天背景
 chats_background.description	把你在這裡選的圖片放在聊天列表後面，並依你選的程度調暗，讓名字和訊息清楚好讀。其他分頁維持 Messenger 的背景。重新啟動 Messenger 即可看到變更。
+# context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
+exact_time.title	聊天清單顯示確切時間
+exact_time.description	在聊天清單中顯示每個聊天最後一則訊息送達的時間，例如下午3:42，而不是多久以前。最近一週的聊天會加上星期，更早的聊天會加上日期。

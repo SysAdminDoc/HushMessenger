@@ -1369,3 +1369,6 @@ chats_background_dim_picked	Resim, Messenger yeniden başlayınca %1$s soluklaş
 # context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
 chats_background.title	Kendi Sohbetler arka planın
 chats_background.description	Burada seçtiğin bir resmi sohbet listenin arkasına koyar ve adlar ile mesajlar kolay okunsun diye istediğin kadar soluklaştırır. Diğer sekmeler Messenger'ın arka planını korur. Değişikliği görmek için Messenger'ı yeniden başlat.
+# context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
+exact_time.title	Sohbet listende tam saat
+exact_time.description	Sohbet listende her sohbetin son mesajının geldiği saati, ne kadar önce geldiği yerine gösterir, örneğin 15:42. Son bir haftadaki sohbetlere gün, daha eskilere tarih eklenir.

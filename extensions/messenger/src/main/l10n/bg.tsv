@@ -1369,3 +1369,6 @@ chats_background_dim_picked	Изображението ще е затъмнен�
 # context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
 chats_background.title	Собствен фон на Чатове
 chats_background.description	Слага избрано тук изображение зад списъка с чатове, затъмнено колкото искате, за да се четат лесно имената и съобщенията. Другите раздели запазват фона на Messenger. Рестартирайте Messenger, за да видите промяната.
+# context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
+exact_time.title	Точен час в списъка с чатове
+exact_time.description	Показва в списъка с чатове часа, в който е дошло последното съобщение на всеки чат, например 15:42, вместо преди колко време е било. Чатовете от последната седмица добавят и деня, а по-старите датата.

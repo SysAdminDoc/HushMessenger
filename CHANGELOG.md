@@ -35,6 +35,7 @@
 - `Custom launcher icon` can put a picture of your own on Messenger's home screen icon. Pick a square .png or .jpg of 1 MB or less in its new `Your own picture` option and it fills the icon instead of the white or black style. Refs #327, #368.
 - New `Your own Chats background` switch under Theme. Pick a picture in HushMessenger's settings and it shows behind your chat list, dimmed by the amount you choose (black in dark mode, white in light) so names and messages stay readable. Other tabs keep Messenger's own background. Refs #326.
 - `Your own chat sounds` can change the new-message notification's sound too, picked in HushMessenger's settings with no repatch. It rings from a channel of its own that Android's notification settings list as the chat channel's name plus "(your sound)", and removing the pick goes back to Messenger's sound. Refs #393.
+- New `Exact times in your chat list` switch under Inbox. Each chat in your list shows the time its last message came, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date. Refs #372.
 
 ### Changed and fixed
 
