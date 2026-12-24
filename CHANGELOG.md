@@ -43,6 +43,7 @@
 
 - For developers, the TalkBack check now opens every category's page and the long list, not just three pages, and fails on any button or switch there without a name or smaller than a finger.
 - With `Mark chats read on this phone` or `Mark as read stays on this phone` on, a chat's "new messages" line in the chat list counts only what came in after you read it on this phone. One new message shows as that message again. Before, the line counted every message Messenger still had as unread, including the ones you'd already read here. Refs #395.
+- On accounts where Messenger holds back getting the preview ready while you press a chat, `Preview chats on long press` lets it through now. The first long press on a chat you haven't opened yet opens its preview instead of the plain menu. Refs #294, #335, #288.
 
 ## 0.34.0 (2026-12-23)
 

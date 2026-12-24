@@ -580,6 +580,8 @@ final class Chats {
     static final long CHAT_PREVIEW_FLAG = 0x101052d000046f9L;
     static final long CHAT_PREVIEW_ENCRYPTED_FLAG = 0x101055800004a84L;
     static final Set<Long> CHAT_PREVIEW_COLD_FLAGS = Set.of(0x2101052d000446fcL, 0x2101052d000846ffL);
+    /** The flag that keeps a press from readying the preview. Mirrors CHAT_PREVIEW_PRESS_FLAG in ChatPreview.kt. */
+    static final long CHAT_PREVIEW_PRESS_FLAG = 0x2101052d000246fbL;
 
     static boolean buildsChatPreview(Method method) {
         for (var i : instructions(method))
@@ -588,8 +590,12 @@ final class Chats {
     }
 
     static boolean readsChatPreviewFlag(Method method) {
+        return loadsChatPreviewFlag(method, CHAT_PREVIEW_FLAG);
+    }
+
+    static boolean loadsChatPreviewFlag(Method method, long flag) {
         for (var i : instructions(method))
-            if (i.getOpcode() == Opcode.CONST_WIDE && ((WideLiteralInstruction) i).getWideLiteral() == CHAT_PREVIEW_FLAG) return true;
+            if (i.getOpcode() == Opcode.CONST_WIDE && ((WideLiteralInstruction) i).getWideLiteral() == flag) return true;
         return false;
     }
 
@@ -598,16 +604,18 @@ final class Chats {
      * an optional check-cast to the check's interface, into a boolean (…J) check taking the pair last, invoke-static or
      * (after the cast) invoke-interface on the cast register, then move-result, with nothing jumping into the read. The
      * preview flag is loaded exactly once, and a later check of a pair still holding its flag (chatPreviewAskedAgain) has a
-     * load's read shape too. Returns the encrypted-chat reads, or -1 for any other shape.
+     * load's read shape too. The press tracker's check loads the press flag and nothing else. Returns the encrypted-chat
+     * reads, or -1 for any other shape.
      */
     static int chatPreviewReads(Method method) {
         var code = instructions(method);
         var targets = mediaTargets(method);
-        int previews = 0, encrypted = 0;
+        int previews = 0, encrypted = 0, presses = 0, others = 0;
         for (int at = 0; at < code.size(); at++) {
             if (code.get(at).getOpcode() != Opcode.CONST_WIDE) continue;
             long flag = ((WideLiteralInstruction) code.get(at)).getWideLiteral();
-            if (flag != CHAT_PREVIEW_FLAG && flag != CHAT_PREVIEW_ENCRYPTED_FLAG && !CHAT_PREVIEW_COLD_FLAGS.contains(flag)) continue;
+            if (flag != CHAT_PREVIEW_FLAG && flag != CHAT_PREVIEW_ENCRYPTED_FLAG && !CHAT_PREVIEW_COLD_FLAGS.contains(flag) &&
+                flag != CHAT_PREVIEW_PRESS_FLAG) continue;
             int pair = register(code.get(at));
             boolean cast = at + 1 < code.size() && code.get(at + 1).getOpcode() == Opcode.CHECK_CAST;
             int callAt = cast ? at + 2 : at + 1;
@@ -625,8 +633,10 @@ final class Chats {
                 return -1;
             for (int i = at + 1; i <= callAt + 1; i++) if (targets.contains(i)) return -1;
             if (chatPreviewAskedAgain(method, code, at, pair, callAt, targets) < 0) return -1;
-            if (flag == CHAT_PREVIEW_FLAG) previews++; else if (flag == CHAT_PREVIEW_ENCRYPTED_FLAG) encrypted++;
+            if (flag == CHAT_PREVIEW_FLAG) previews++; else if (flag == CHAT_PREVIEW_PRESS_FLAG) presses++; else others++;
+            if (flag == CHAT_PREVIEW_ENCRYPTED_FLAG) encrypted++;
         }
+        if (previews == 0 && presses > 0 && others == 0) return 0;
         return previews == 1 ? encrypted : -1;
     }
 
@@ -725,15 +735,28 @@ final class Chats {
     /**
      * chat_preview: every method that reads the preview flag, when the one method that new-instances
      * InboxThreadPreviewDialogFragment reads it too (586) or a reader invoke-statics it (587), every reader passes
-     * chatPreviewReads and at least one reads the encrypted-chat flag. Mirrors ChatPreview.kt.
+     * chatPreviewReads and at least one reads the encrypted-chat flag. A method that loads the press flag without the
+     * preview flag joins them when it invoke-statics a reader and passes chatPreviewReads, and refuses them all when it
+     * doesn't. Mirrors ChatPreview.kt.
      */
     static List<Method> chatPreview(List<ClassDef> classes) {
         Method builder = null;
         int builders = 0;
         var readers = new ArrayList<Method>();
+        var pressChecks = new ArrayList<Method>();
         for (var cls : classes) for (var method : cls.getMethods()) {
             if (buildsChatPreview(method)) { builder = method; builders++; }
             if (readsChatPreviewFlag(method)) readers.add(method);
+            else if (loadsChatPreviewFlag(method, CHAT_PREVIEW_PRESS_FLAG)) pressChecks.add(method);
+        }
+        var readerIds = new HashSet<String>();
+        for (var reader : readers) readerIds.add(hookId(reader));
+        for (var check : pressChecks) {
+            boolean handsOff = false;
+            for (var i : instructions(check))
+                if ((i.getOpcode() == Opcode.INVOKE_STATIC || i.getOpcode() == Opcode.INVOKE_STATIC_RANGE) &&
+                    readerIds.contains(((ReferenceInstruction) i).getReference().toString())) handsOff = true;
+            if (!handsOff || chatPreviewReads(check) < 0) return List.of();
         }
         if (builders != 1) return List.of();
         String built = hookId(builder);
@@ -754,6 +777,7 @@ final class Chats {
             encrypted += reads;
             if (seen.add(hookId(reader))) found.add(reader);
         }
+        for (var check : pressChecks) if (seen.add(hookId(check))) found.add(check);
         return encrypted > 0 ? found : List.of();
     }
 

@@ -102,6 +102,7 @@ hook chat_jump LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook chat_legacy LX/1uo;->onCreateAnimation(IZI)Landroid/view/animation/Animation;
 hook chat_menu_items LX/LaR;->CUp()Ljava/util/ArrayList;
 hook chat_preview LX/3DB;->A01(LX/2zJ;LX/3DB;)Ljava/lang/Object;
+hook chat_preview LX/3DB;->invoke()Ljava/lang/Object;
 hook chat_preview LX/3DC;->A00(ILjava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 hook chat_preview LX/3DM;->A07(ILjava/lang/Object;)Ljava/lang/Object;
 hook chat_preview_size Lcom/facebook/messaging/threadlist/threaditemmenu/preview/InboxThreadPreviewDialogFragment;->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;

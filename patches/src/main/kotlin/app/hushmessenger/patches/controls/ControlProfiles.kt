@@ -139,7 +139,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "chat_legacy" to setOf("LX/1uO;->onCreateAnimation(IZI)Landroid/view/animation/Animation;"),
         "chat_menu_items" to setOf("LX/M02;->CUl()Ljava/util/ArrayList;"),
         "chat_preview" to setOf(
-            "LX/3Cj;->A07(LX/2yt;LX/3Cj;)Ljava/lang/Object;",
+            "LX/3Cj;->A07(LX/2yt;LX/3Cj;)Ljava/lang/Object;", "LX/3Cj;->A0C(LX/3Cj;I)Ljava/lang/Object;",
             "LX/3Ck;->A01(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
             "LX/3Cu;->A09(Ljava/lang/Object;)Ljava/lang/Object;",
         ),
@@ -563,7 +563,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "chat_legacy" to setOf("LX/1uo;->onCreateAnimation(IZI)Landroid/view/animation/Animation;"),
         "chat_menu_items" to setOf("LX/LaR;->CUp()Ljava/util/ArrayList;"),
         "chat_preview" to setOf(
-            "LX/3DB;->A01(LX/2zJ;LX/3DB;)Ljava/lang/Object;",
+            "LX/3DB;->A01(LX/2zJ;LX/3DB;)Ljava/lang/Object;", "LX/3DB;->invoke()Ljava/lang/Object;",
             "LX/3DC;->A00(ILjava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
             "LX/3DM;->A07(ILjava/lang/Object;)Ljava/lang/Object;",
         ),
@@ -986,7 +986,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "chat_legacy" to setOf("LX/1uO;->onCreateAnimation(IZI)Landroid/view/animation/Animation;"),
         "chat_menu_items" to setOf("LX/M22;->CUl()Ljava/util/ArrayList;"),
         "chat_preview" to setOf(
-            "LX/3Ck;->A01(LX/2yt;LX/3Ck;)Ljava/lang/Object;",
+            "LX/3Ck;->A01(LX/2yt;LX/3Ck;)Ljava/lang/Object;", "LX/3Ck;->invoke()Ljava/lang/Object;",
             "LX/3Cl;->A00(ILjava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
             "LX/3Cv;->A07(ILjava/lang/Object;)Ljava/lang/Object;",
         ),
@@ -1410,7 +1410,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "chat_legacy" to setOf("LX/1uO;->onCreateAnimation(IZI)Landroid/view/animation/Animation;"),
         "chat_menu_items" to setOf("LX/M28;->CUl()Ljava/util/ArrayList;"),
         "chat_preview" to setOf(
-            "LX/3Ck;->A01(LX/2yt;LX/3Ck;)Ljava/lang/Object;",
+            "LX/3Ck;->A01(LX/2yt;LX/3Ck;)Ljava/lang/Object;", "LX/3Ck;->invoke()Ljava/lang/Object;",
             "LX/3Cl;->A00(ILjava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
             "LX/3Cv;->A07(ILjava/lang/Object;)Ljava/lang/Object;",
         ),
@@ -1833,7 +1833,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "chat_legacy" to setOf("LX/1uo;->onCreateAnimation(IZI)Landroid/view/animation/Animation;"),
         "chat_menu_items" to setOf("LX/LXz;->CUo()Ljava/util/ArrayList;"),
         "chat_preview" to setOf(
-            "LX/3DB;->A07(LX/2zJ;LX/3DB;)Ljava/lang/Object;",
+            "LX/3DB;->A07(LX/2zJ;LX/3DB;)Ljava/lang/Object;", "LX/3DB;->A0C(LX/3DB;I)Ljava/lang/Object;",
             "LX/3DC;->A01(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
             "LX/3DM;->A09(Ljava/lang/Object;)Ljava/lang/Object;",
         ),
@@ -2255,7 +2255,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "chat_legacy" to setOf("LX/1uO;->onCreateAnimation(IZI)Landroid/view/animation/Animation;"),
         "chat_menu_items" to setOf("LX/M02;->CUl()Ljava/util/ArrayList;"),
         "chat_preview" to setOf(
-            "LX/3Cj;->A07(LX/2yt;LX/3Cj;)Ljava/lang/Object;",
+            "LX/3Cj;->A07(LX/2yt;LX/3Cj;)Ljava/lang/Object;", "LX/3Cj;->A0C(LX/3Cj;I)Ljava/lang/Object;",
             "LX/3Ck;->A01(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
             "LX/3Cu;->A09(Ljava/lang/Object;)Ljava/lang/Object;",
         ),

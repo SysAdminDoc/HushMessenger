@@ -958,6 +958,23 @@ public final class Settings {
      */
     public static boolean chatPreviewCold(int stock) { return !enabled("chat_preview") && stock != 0; }
 
+    private static volatile boolean chatPreviewPressLogged;
+
+    /**
+     * Asked with Meta's answer, non-zero for yes, wherever the chat list asks the flag that keeps a press from readying
+     * the preview: the press tracker's check on touch-down and the press lambda that readies it. False lets the press
+     * ready the preview and start loading the chat, so the first long press on a chat opens its preview too (#294).
+     * Off, Pause and safe mode keep Meta's answer.
+     */
+    public static boolean chatPreviewPress(int stock) {
+        if (stock == 0 || !enabled("chat_preview")) return stock != 0;
+        if (!chatPreviewPressLogged) {
+            chatPreviewPressLogged = true;
+            android.util.Log.i("HushMessenger", "chat_preview: Messenger held back readying the preview on a press, let through");
+        }
+        return false;
+    }
+
     /**
      * Asked with Meta's answer wherever one of the chat list's four typing plugins reads its flag: the inbox loader,
      * the store, the teardown and the thread snippet. True runs them all, so a chat in the list says typing while the

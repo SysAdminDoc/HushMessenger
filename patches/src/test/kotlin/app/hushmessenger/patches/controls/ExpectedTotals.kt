@@ -30,9 +30,9 @@ internal object ExpectedTotals {
      * height (#249), and one hands the log an encrypted chat's looked-up media address (#239), and one hands the log
      * Messenger's queued lookup of an encrypted chat's new media (#70), and one quiets the chat heads notice before the
      * tray starts its service with it (#410), and one counts the chat list's new messages line from a read on this
-     * phone (#395).
+     * phone (#395), and one lets a press ready the chat preview (#294).
      */
-    const val HOOKS_591 = 383
+    const val HOOKS_591 = 384
     /** The complete synthetic discovery fixture, one method per expected hook. */
     const val DISCOVERY_FIXTURE_HOOKS = 349
 }
