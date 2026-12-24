@@ -591,6 +591,7 @@ public class CrashGuardTest {
                 android.widget.Button action = root.findViewWithTag("resume_safe_mode");
                 assertNotNull("Safe mode must provide its advertised recovery action", action);
                 assertEquals(android.view.View.VISIBLE, action.getVisibility());
+                assertTrue("Settings open on the Pause page, where the action is", action.isShown());
                 assertEquals(paused ? "Clear safe mode" : "Resume", action.getText().toString());
                 action.performClick();
                 assertFalse(CrashGuard.isSafeMode());

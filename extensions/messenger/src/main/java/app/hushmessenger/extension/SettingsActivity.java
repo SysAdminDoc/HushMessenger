@@ -427,6 +427,8 @@ public final class SettingsActivity extends Activity {
             homeScroll = state.getInt("home_scroll");
         } else {
             page = SettingsReopen.page(openedFor());
+            // Safe mode has every change paused, and its Resume button is on the Pause page, so settings open there.
+            if ("home".equals(page) && CrashGuard.isSafeMode()) page = "pause";
         }
         listView = sectionStore().getBoolean(LIST_VIEW, false);
         // The list of open sections older versions kept here, which any launch could once add to.
