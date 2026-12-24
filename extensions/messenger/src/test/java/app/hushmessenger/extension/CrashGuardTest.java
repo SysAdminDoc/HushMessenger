@@ -59,6 +59,23 @@ public class CrashGuardTest {
         assertEquals("0", CrashGuard.read(new File(dir, CrashGuard.CRASH_STREAK)));
     }
 
+    // The minute is timed on the main looper, and the file writes that end it run off it, so Messenger's UI never waits.
+    @Test public void theMinutePassingClearsTheRecordOffTheMainThread() throws InterruptedException {
+        CrashGuard.onProcessStart(RuntimeEnvironment.getApplication());
+        File record = new File(dir, CrashGuard.START_RECORD);
+        org.robolectric.shadows.ShadowLooper main = Shadows.shadowOf(android.os.Looper.getMainLooper());
+        main.idleFor(java.time.Duration.ofMillis(CrashGuard.WINDOW_MS - 1));
+        assertTrue("Still inside the minute", record.exists());
+        synchronized (CrashGuard.class) {
+            main.idleFor(java.time.Duration.ofMillis(1));
+            assertTrue("The main looper doesn't wait for the writes", record.exists());
+        }
+        long deadline = System.currentTimeMillis() + 10_000;
+        while (record.exists() && System.currentTimeMillis() < deadline) Thread.sleep(10);
+        assertFalse(record.exists());
+        assertEquals("0", CrashGuard.read(new File(dir, CrashGuard.CRASH_STREAK)));
+    }
+
     @Test public void parseCountHandlesEdgeCases() {
         assertEquals(0, CrashGuard.parseCount(null));
         assertEquals(0, CrashGuard.parseCount(""));

@@ -1448,33 +1448,51 @@ public final class Settings {
         return Integer.parseInt(thinRingPicked()) / 100f;
     }
 
+    /** What ringPath draws with, kept per drawing thread so a ring that animates makes no new objects each frame. */
+    private static final class RingScratch {
+        final Path outline = new Path();
+        final Path part = new Path();
+        final RectF corner = new RectF();
+        final PathMeasure measure = new PathMeasure();
+    }
+
+    private static final ThreadLocal<RingScratch> RING_SCRATCH = new ThreadLocal<RingScratch>() {
+        @Override protected RingScratch initialValue() { return new RingScratch(); }
+    };
+
     /**
      * The square (or rounded square) outline of an arc's box, clockwise from its top middle the way angles run from 270,
      * cut to the part an arc from start through sweep degrees would cover. Angles map to the same share of the outline.
+     * The path is this thread's own and the next call on it reuses it, so draw it before asking for another.
      */
     static Path ringPath(RectF box, float start, float sweep, float corner) {
         float left = box.left, top = box.top, right = box.right, bottom = box.bottom, r = corner;
-        Path outline = new Path();
+        RingScratch scratch = RING_SCRATCH.get();
+        Path outline = scratch.outline;
+        RectF arc = scratch.corner;
+        outline.rewind();
         outline.moveTo(box.centerX(), top);
         outline.lineTo(right - r, top);
-        if (r > 0) outline.arcTo(new RectF(right - 2 * r, top, right, top + 2 * r), 270, 90, false);
+        if (r > 0) { arc.set(right - 2 * r, top, right, top + 2 * r); outline.arcTo(arc, 270, 90, false); }
         outline.lineTo(right, bottom - r);
-        if (r > 0) outline.arcTo(new RectF(right - 2 * r, bottom - 2 * r, right, bottom), 0, 90, false);
+        if (r > 0) { arc.set(right - 2 * r, bottom - 2 * r, right, bottom); outline.arcTo(arc, 0, 90, false); }
         outline.lineTo(left + r, bottom);
-        if (r > 0) outline.arcTo(new RectF(left, bottom - 2 * r, left + 2 * r, bottom), 90, 90, false);
+        if (r > 0) { arc.set(left, bottom - 2 * r, left + 2 * r, bottom); outline.arcTo(arc, 90, 90, false); }
         outline.lineTo(left, top + r);
-        if (r > 0) outline.arcTo(new RectF(left, top, left + 2 * r, top + 2 * r), 180, 90, false);
+        if (r > 0) { arc.set(left, top, left + 2 * r, top + 2 * r); outline.arcTo(arc, 180, 90, false); }
         outline.close();
         if (Math.abs(sweep) >= 360f) return outline;
         if (sweep < 0) {
             start += sweep;
             sweep = -sweep;
         }
-        PathMeasure measure = new PathMeasure(outline, true);
+        PathMeasure measure = scratch.measure;
+        measure.setPath(outline, true);
         float length = measure.getLength();
         float from = ((start - 270f) % 360f + 360f) % 360f / 360f * length;
         float to = from + sweep / 360f * length;
-        Path part = new Path();
+        Path part = scratch.part;
+        part.rewind();
         measure.getSegment(from, Math.min(to, length), part, true);
         // Past the top middle it carries on from where the outline started.
         if (to > length) measure.getSegment(0f, to - length, part, false);
@@ -3534,25 +3552,41 @@ public final class Settings {
         }
     }
 
+    /** Each menu holder class's text field and item view field, looked up once, or NO_MENU_FIELDS for other holders. */
+    private static final ConcurrentHashMap<Class<?>, java.lang.reflect.Field[]> MENU_HOLDER_FIELDS = new ConcurrentHashMap<>();
+    private static final java.lang.reflect.Field[] NO_MENU_FIELDS = new java.lang.reflect.Field[0];
+
+    static java.lang.reflect.Field[] menuHolderFields(Class<?> holder) {
+        java.lang.reflect.Field[] known = MENU_HOLDER_FIELDS.get(holder);
+        if (known != null) return known;
+        java.lang.reflect.Field[] found = NO_MENU_FIELDS;
+        // The binder serves several holder types. Only the text row has this field; the others aren't failures.
+        try {
+            java.lang.reflect.Field text = holder.getDeclaredField("A06");
+            java.lang.reflect.Field view = null;
+            for (Class<?> c = holder; c != null && view == null; c = c.getSuperclass()) {
+                try { view = c.getDeclaredField("A0I"); }
+                catch (NoSuchFieldException ignored) {}
+            }
+            text.setAccessible(true);
+            if (view != null) view.setAccessible(true);
+            found = view != null ? new java.lang.reflect.Field[] {text, view} : new java.lang.reflect.Field[] {text};
+        } catch (NoSuchFieldException otherHolder) { }
+        MENU_HOLDER_FIELDS.put(holder, found);
+        return found;
+    }
+
     public static void handleMenuItemBound(Object viewHolder) {
         if (viewHolder == null) return;
         try {
-            java.lang.reflect.Field textField;
-            // The binder serves several holder types. Only the text row has this field; the others aren't failures.
-            try { textField = viewHolder.getClass().getDeclaredField("A06"); }
-            catch (NoSuchFieldException otherHolder) { return; }
-            textField.setAccessible(true);
-            Object tv = textField.get(viewHolder);
+            // Every row bound runs this, so the fields come from the cache instead of a lookup (and a thrown miss) each time.
+            java.lang.reflect.Field[] fields = menuHolderFields(viewHolder.getClass());
+            if (fields.length == 0) return;
+            Object tv = fields[0].get(viewHolder);
             if (!(tv instanceof android.widget.TextView)) return;
             if (MenuRowClick.ours((android.widget.TextView) tv) == null) return;
-            java.lang.reflect.Field viewField = null;
-            for (Class<?> c = viewHolder.getClass(); c != null; c = c.getSuperclass()) {
-                try { viewField = c.getDeclaredField("A0I"); break; }
-                catch (NoSuchFieldException ignored) {}
-            }
-            if (viewField == null) return;
-            viewField.setAccessible(true);
-            android.view.View itemView = (android.view.View) viewField.get(viewHolder);
+            if (fields.length < 2) return;
+            android.view.View itemView = (android.view.View) fields[1].get(viewHolder);
             if (itemView == null) return;
             android.view.View.OnClickListener stock = clickListenerOf(itemView);
             if (stock instanceof MenuRowClick) return;

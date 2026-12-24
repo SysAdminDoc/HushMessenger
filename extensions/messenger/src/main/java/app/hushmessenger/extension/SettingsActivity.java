@@ -371,9 +371,11 @@ public final class SettingsActivity extends Activity {
         // Other apps can start the app drawer entry with any extras, so a launch that didn't name this screen keeps only
         // a page and a section. The sheets below open only for Messenger's own launches.
         if (!SettingsEntry.fromInside(getIntent())) setIntent(SettingsEntry.trimmed(getIntent()));
-        // On a Root Mount install this screen can be the first thing in the process, before any hook.
+        // On a Root Mount install this screen can be the first thing in the process, before any hook. Then the start
+        // below has just read Settings, so they aren't read a second time.
+        boolean readBefore = Settings.preferences != null;
         HostScreens.start(this);
-        Settings.initialize(this);
+        if (readBefore || Settings.preferences == null) Settings.initialize(this);
         DrawerIconWait.opened(this);
         syncDrawerIcon(this);
         boolean light = SettingsTheme.light(this);

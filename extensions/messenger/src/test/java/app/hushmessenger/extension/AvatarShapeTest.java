@@ -196,6 +196,11 @@ public class AvatarShapeTest {
         Path rounded = Settings.ringPath(box, 270, 400, 10);
         assertTrue(run(rounded), run(rounded).startsWith("50,0 to 50,0 over "));
         assertEquals(320 + 20 * Math.PI, length(rounded), 1);
+        // A ring that animates asks every frame, and each answer reuses the last one's path, starting it over.
+        Path half = Settings.ringPath(box, 270, 180, 10);
+        assertSame(half, Settings.ringPath(box, 270, 90, 0));
+        assertEquals("50,0 to 100,50 over 100", run(half));
+        assertSame(rounded, Settings.ringPath(box, 270, 360, 0));
 
         Settings.avatarShape = -1;
         Settings.preferences.edit().putBoolean(Settings.AVATAR_ROUNDED, true).commit();

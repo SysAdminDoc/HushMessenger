@@ -207,6 +207,9 @@ public class HostScreensTest {
             item.performClick();
             assertEquals(1, stockTaps[0]);
             assertNull(Shadows.shadowOf(screen.get()).getNextStartedActivity());
+            // Every bind after the first reads the holder's fields from the cache.
+            assertSame(Settings.menuHolderFields(MenuRowHolder.class), Settings.menuHolderFields(MenuRowHolder.class));
+            assertEquals(2, Settings.menuHolderFields(MenuRowHolder.class).length);
         }
     }
 
@@ -216,6 +219,7 @@ public class HostScreensTest {
         Settings.handleMenuItemBound(new Object());
         Settings.handleMenuItemBound(null);
         assertNull(Settings.hookErrors.get("menu_row"));
+        assertEquals(0, Settings.menuHolderFields(Object.class).length);
     }
 
     /** Settings start from a hook's first use, the way they do when SettingsProvider never ran. */
