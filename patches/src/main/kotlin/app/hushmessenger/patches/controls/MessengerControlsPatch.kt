@@ -1011,6 +1011,11 @@ val quietModePatch = controlPatch("quiet_mode", "Quiet mode",
 val notificationChatListPatch = controlPatch("notification_chat_list", "Open the chat list from notifications",
     "Tapping a message notification opens Messenger on your chat list instead of the chat, so the chat doesn't open and isn't marked Seen until you pick it. Messenger starts over on the chat list, so a screen you left open in it closes. Reply and the notification's other buttons work as before.", "Notifications",
     QUIET_MODE)
+/** No hook of its own: it runs last in Quiet mode's block in the messaging notification poster, behind its own gate. */
+@Suppress("unused")
+val chatGroupsPatch = controlPatch("chat_groups", "Group chat notifications",
+    "Chats from different people go up as one Messenger notification that expands to show each chat, instead of a notification each. Every chat still rings the way it does now, and Reply works on each one.", "Notifications",
+    QUIET_MODE)
 @Suppress("unused")
 val carMessagesPatch = controlPatch("car_messages", "Android Auto messages",
     "Lets Android Auto read your Messenger messages out loud and send the replies you speak, through its own messaging screen. Android Auto only shows apps installed from the Play Store. Unknown sources in its developer settings opens that up on a desktop head unit, and a real car can still leave Messenger out. Playing a message aloud marks the chat read and shows Seen, even with Hide read receipts on.", "Notifications",

@@ -614,6 +614,7 @@ final class SettingsText {
         ENGLISH.put("quiet_mode_how_long_hint", "Messages and calls still arrive. Your phone just stays quiet about them.");
         ENGLISH.put("quiet_mode_end", "End the break");
         ENGLISH.put("quiet_mode_channel", "Quiet mode");
+        ENGLISH.put("chat_groups_count", "%1$d chats");
         ENGLISH.put("tab_badges_keep_chats", "Keep the Chats badge");
         ENGLISH.put("tab_badges_keep_people", "Keep the People badge");
         ENGLISH.put("tab_badges_keep_notifications", "Keep the Notifications badge");

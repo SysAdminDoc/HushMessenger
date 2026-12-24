@@ -473,6 +473,7 @@ quiet_mode_how_long	Per quanto?
 quiet_mode_how_long_hint	Messaggi e chiamate arrivano comunque. Il telefono semplicemente non fa rumore.
 quiet_mode_end	Termina la pausa
 quiet_mode_channel	Modalità silenziosa
+chat_groups_count	%1$d chat
 tab_badges_keep_chats	Mantieni il badge di Chat
 tab_badges_keep_people	Mantieni il badge di Persone
 tab_badges_keep_notifications	Mantieni il badge di Notifiche
@@ -1085,6 +1086,8 @@ quiet_mode.title	Modalità silenziosa
 quiet_mode.description	Una pausa da Messenger. Scegli 15 minuti, un'ora, due ore, otto ore o finché non la termini tu, e per tutto quel tempo niente di Messenger fa suoni o vibra. Messaggi e chiamate arrivano comunque e aspettano nella tendina delle notifiche, quindi non perdi niente mentre sei lontano. Ogni notte, lì sotto, fa lo stesso tra due orari che scegli. Chi è nel tuo elenco di Contatti speciali passa comunque, che ti scriva o ti chiami.
 notification_chat_list.title	Apri l'elenco delle chat dalle notifiche
 notification_chat_list.description	Toccare la notifica di un messaggio apre Messenger sull'elenco delle chat invece che sulla chat, così la chat non si apre e non risulta Visualizzato finché non la scegli dall'elenco. Messenger riparte dall'elenco delle chat, quindi una schermata che avevi lasciato aperta si chiude. Rispondi e gli altri pulsanti della notifica funzionano come prima.
+chat_groups.title	Raggruppa le notifiche delle chat
+chat_groups.description	Le chat di persone diverse arrivano come un'unica notifica di Messenger che si espande per mostrare ogni chat, invece di una notifica per ciascuna. Ogni chat suona come adesso e Rispondi funziona su ognuna.
 car_messages.title	Messaggi su Android Auto
 car_messages.description	Permette ad Android Auto di leggere ad alta voce i tuoi messaggi e inviare le risposte che detti, nella sua schermata dei messaggi. Android Auto mostra solo le app del Play Store. Origini sconosciute nelle sue impostazioni sviluppatore lo sblocca su un'unità principale desktop, e un'auto vera può comunque lasciare fuori Messenger. Ascoltare un messaggio ad alta voce segna la chat come letta e mostra Visualizzato, anche con Nascondi le conferme di lettura attivo.
 quiet_chat_head_notice.title	Silenzia l'avviso delle chat heads

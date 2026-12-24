@@ -473,6 +473,7 @@ quiet_mode_how_long	¿Cuánto tiempo?
 quiet_mode_how_long_hint	Los mensajes y las llamadas siguen llegando. Tu teléfono solo se queda callado.
 quiet_mode_end	Terminar el descanso
 quiet_mode_channel	Modo silencio
+chat_groups_count	%1$d chats
 tab_badges_keep_chats	Mantener el indicador de Chats
 tab_badges_keep_people	Mantener el indicador de Personas
 tab_badges_keep_notifications	Mantener el indicador de Notificaciones
@@ -1085,6 +1086,8 @@ quiet_mode.title	Modo silencio
 quiet_mode.description	Un descanso de Messenger. Elige 15 minutos, una hora, dos horas, ocho horas o hasta que lo termines tú, y durante ese tiempo nada de Messenger suena ni vibra. Los mensajes y las llamadas siguen llegando y esperan en la barra de notificaciones, así que no se pierde nada mientras estás fuera. Cada noche, justo debajo, hace lo mismo entre dos horas que elijas. Quien esté en tu lista de Contactos especiales sigue pasando, tanto si te escribe como si te llama.
 notification_chat_list.title	Abrir la lista de chats desde las notificaciones
 notification_chat_list.description	Al tocar una notificación de mensaje, Messenger se abre en tu lista de chats en lugar del chat, así que el chat no se abre ni se marca como Visto hasta que lo elijas de la lista. Messenger empieza de nuevo en la lista de chats, así que se cierra la pantalla que hayas dejado abierta en él. Responder y los demás botones de la notificación funcionan como antes.
+chat_groups.title	Agrupar las notificaciones de chats
+chat_groups.description	Los chats de distintas personas aparecen como una sola notificación de Messenger que se expande para mostrar cada chat, en vez de una notificación por cada uno. Cada chat sigue sonando como ahora y Responder funciona en cada uno.
 car_messages.title	Mensajes en Android Auto
 car_messages.description	Permite que Android Auto lea tus mensajes en voz alta y envíe las respuestas que dictes, en su propia pantalla de mensajes. Android Auto solo muestra apps de Play Store. Activar Fuentes desconocidas en sus ajustes para desarrolladores lo permite en una Desktop Head Unit, aunque en un vehículo real Messenger puede seguir sin aparecer. Reproducir un mensaje en voz alta marca el chat como leído y muestra Visto, aunque Ocultar confirmaciones de lectura esté activado.
 quiet_chat_head_notice.title	Silenciar el aviso de burbujas de chat

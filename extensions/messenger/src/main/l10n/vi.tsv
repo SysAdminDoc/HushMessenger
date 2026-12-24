@@ -473,6 +473,7 @@ quiet_mode_how_long	Trong bao lâu?
 quiet_mode_how_long_hint	Tin nhắn và cuộc gọi vẫn đến. Điện thoại chỉ không phát ra tiếng.
 quiet_mode_end	Dừng nghỉ
 quiet_mode_channel	Chế độ im lặng
+chat_groups_count	%1$d đoạn chat
 tab_badges_keep_chats	Giữ huy hiệu cuộc trò chuyện
 tab_badges_keep_people	Giữ huy hiệu liên hệ
 tab_badges_keep_notifications	Giữ huy hiệu thông báo
@@ -1085,6 +1086,8 @@ quiet_mode.title	Chế độ im lặng
 quiet_mode.description	Một quãng nghỉ khỏi Messenger. Chọn 15 phút, một giờ, hai giờ, tám giờ hoặc đến khi bạn tự kết thúc, và trong khoảng đó Messenger không phát âm thanh hay rung. Tin nhắn và cuộc gọi vẫn đến và chờ trong khay thông báo, nên bạn không bỏ sót gì khi đang nghỉ. Mỗi đêm, ngay bên dưới, làm điều tương tự giữa hai giờ bạn chọn. Người trong danh sách Liên hệ đặc biệt vẫn đến được với bạn, dù họ nhắn tin hay gọi.
 notification_chat_list.title	Mở danh sách chat từ thông báo
 notification_chat_list.description	Khi chạm vào thông báo tin nhắn, Messenger sẽ mở danh sách chat thay vì mở phòng chat đó, nên phòng chat không mở ra và không bị đánh dấu là đã đọc cho đến khi bạn tự chọn nó trong danh sách. Messenger mở lại từ danh sách chat, nên màn hình bạn đang để mở trong ứng dụng sẽ đóng lại. Nút Trả lời và các nút khác trong thông báo vẫn hoạt động như trước.
+chat_groups.title	Nhóm thông báo đoạn chat
+chat_groups.description	Đoạn chat từ nhiều người hiện thành một thông báo Messenger có thể mở rộng để xem từng đoạn chat, thay vì mỗi đoạn chat một thông báo. Mỗi đoạn chat vẫn đổ chuông như hiện nay, và Trả lời vẫn dùng được ở từng đoạn chat.
 car_messages.title	Tin nhắn trên Android Auto
 car_messages.description	Cho phép Android Auto đọc to tin nhắn của bạn và gửi câu trả lời bạn nói, trên màn hình nhắn tin của Android Auto. Android Auto chỉ hiển thị ứng dụng cài từ Play Store. Nguồn không xác định trong phần cài đặt dành cho nhà phát triển của nó mở được giới hạn này trên desktop head unit, còn xe thật vẫn có thể không hiện Messenger. Khi phát to một tin nhắn, phòng chat sẽ được đánh dấu là đã đọc và hiển thị trạng thái đã đọc cho người khác, kể cả khi bật Ẩn thông báo đã đọc.
 quiet_chat_head_notice.title	Làm im thông báo bong bóng chat
