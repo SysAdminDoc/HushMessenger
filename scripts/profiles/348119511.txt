@@ -182,6 +182,7 @@ hook hidden_chat_tap LX/LaR;->FMc(I)V
 hook hide_call_bar LX/75O;->GWa(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6kp;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V
 hook hide_call_bar LX/91P;->A03(Landroid/content/Context;LX/0Wj;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91O;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;LX/BT7;Lcom/google/common/collect/ImmutableList$Builder;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZZZZ)Ljava/lang/Object;
 hook hide_call_games LX/AbC;->A00()Z
+hook hide_call_invite Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;->G74(LX/iuk;)V
 hook hide_call_lists LX/91O;->A00(LX/0Wj;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91O;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;
 hook hide_call_lists LX/XoR;->A00(LX/XoR;)V
 hook hide_customize LX/Laq;->A02()Z

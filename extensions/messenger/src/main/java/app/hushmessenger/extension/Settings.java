@@ -3756,5 +3756,23 @@ public final class Settings {
     /** Whether Quiet the chat heads notice is on. */
     public static boolean quietChatHeadNotice() { return enabled("quiet_chat_head_notice"); }
 
+    /** Whether Hide Add people in calls is on. */
+    public static boolean hideCallInvite() { return enabled("hide_call_invite"); }
+
+    private static volatile boolean callInviteLogged;
+
+    /**
+     * #304: asked with Messenger's answer to whether a connected call shows the button at the top right of the call
+     * screen, which 591 only ever fills with Add people. Off, Pause and safe mode keep Messenger's answer.
+     */
+    public static boolean callInviteShown(int stock) {
+        if (stock == 0 || !hideCallInvite()) return stock != 0;
+        if (!callInviteLogged) {
+            callInviteLogged = true;
+            android.util.Log.i("HushMessenger", "hide_call_invite: the call's Add people button stays off the call screen");
+        }
+        return false;
+    }
+
     private Settings() { }
 }

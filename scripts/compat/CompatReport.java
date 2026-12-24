@@ -276,6 +276,7 @@ public class CompatReport {
         PATCHES.put("Hide Add friend", List.of("hide_call_bar"));
         PATCHES.put("Ask before a call", List.of("hide_call_bar", "call_button_built", "profile_menu_call"));
         PATCHES.put("Hide games in calls", List.of("hide_call_games"));
+        PATCHES.put("Hide Add people in calls", List.of("hide_call_invite"));
         PATCHES.put("Allow screenshots", List.of("allow_screenshot", "screenshot_viewers"));
         PATCHES.put("Block screenshots in chats", List.of("secure_chat"));
         PATCHES.put("Invisible buttons", List.of("invisible_buttons"));

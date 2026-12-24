@@ -1360,4 +1360,64 @@ final class Extras {
         }
         return found.size() == 1 ? found : List.of();
     }
+
+    static final String ACTIVE_CALL_CONTROLS = "Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;";
+    static final String CALL_HEADER_BUTTON = "Lcom/facebook/resources/ui/FbImageButton;";
+
+    /** The call screen's header button field an iget-object reads, or null. Mirrors headerButtonField in HideCallInvite.kt. */
+    private static FieldReference headerButtonField(Instruction instruction) {
+        return instruction.getOpcode() == Opcode.IGET_OBJECT && instruction instanceof ReferenceInstruction ri
+            && ri.getReference() instanceof FieldReference field && ACTIVE_CALL_CONTROLS.equals(field.getDefiningClass())
+            && CALL_HEADER_BUTTON.equals(field.getType()) ? field : null;
+    }
+
+    private static boolean callOf(Instruction instruction, String id) {
+        return instruction.getOpcode() == Opcode.INVOKE_VIRTUAL && instruction instanceof ReferenceInstruction ri && id.equals(ri.getReference().toString());
+    }
+
+    /** The header button flag read's index and register, or null. Mirrors callInviteSite in HideCallInvite.kt. */
+    private static int[] callInviteSite(Method method) {
+        if (!ACTIVE_CALL_CONTROLS.equals(method.getDefiningClass()) || AccessFlags.STATIC.isSet(method.getAccessFlags())
+            || method.getImplementation() == null) return null;
+        var code = instructions(method);
+        var sites = new ArrayList<int[]>();
+        for (int at = 0; at + 6 < code.size(); at++) {
+            if (code.get(at).getOpcode() != Opcode.IGET_BOOLEAN) continue;
+            int shown = ((TwoRegisterInstruction) code.get(at)).getRegisterA();
+            var field = headerButtonField(code.get(at + 1));
+            if (field == null) continue;
+            int button = ((TwoRegisterInstruction) code.get(at + 1)).getRegisterA();
+            if (code.get(at + 2).getOpcode() != Opcode.IF_EQZ || ((OneRegisterInstruction) code.get(at + 2)).getRegisterA() != button) continue;
+            if (code.get(at + 3).getOpcode() != Opcode.IF_NEZ || ((OneRegisterInstruction) code.get(at + 3)).getRegisterA() != shown) continue;
+            var gone = code.get(at + 4);
+            if (!(gone.getOpcode() == Opcode.CONST_4 || gone.getOpcode() == Opcode.CONST_16 || gone.getOpcode() == Opcode.CONST)
+                || ((NarrowLiteralInstruction) gone).getWideLiteral() != 8L) continue;
+            if (!callOf(code.get(at + 5), "Landroid/view/View;->setVisibility(I)V")) continue;
+            var call = (FiveRegisterInstruction) code.get(at + 5);
+            if (call.getRegisterC() != button || call.getRegisterD() != ((OneRegisterInstruction) gone).getRegisterA()) continue;
+            if (code.get(at + 6).getOpcode() != Opcode.IF_EQZ || ((OneRegisterInstruction) code.get(at + 6)).getRegisterA() != shown) continue;
+            boolean icon = false;
+            for (int read = 0; read < code.size() && !icon; read++) {
+                if (!field.equals(headerButtonField(code.get(read)))) continue;
+                int holder = ((TwoRegisterInstruction) code.get(read)).getRegisterA();
+                for (int next = read + 1; next < Math.min(code.size(), read + 4); next++)
+                    if (callOf(code.get(next), "Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V")
+                        && ((FiveRegisterInstruction) code.get(next)).getRegisterC() == holder) icon = true;
+            }
+            if (icon) sites.add(new int[] {at, shown});
+        }
+        return sites.size() == 1 ? sites.get(0) : null;
+    }
+
+    /** hide_call_invite: the call screen's render, where it reads whether to show the header button. Mirrors findHideCallInvite and validateHideCallInvite in HideCallInvite.kt. */
+    static List<Method> hideCallInvite(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            if (!ACTIVE_CALL_CONTROLS.equals(cls.getType())) continue;
+            for (var method : cls.getMethods()) if (callInviteSite(method) != null) found.add(method);
+        }
+        if (found.size() != 1) return List.of();
+        var site = callInviteSite(found.get(0));
+        return site[1] <= 15 && !Media.mediaTargets(found.get(0)).contains(site[0] + 1) ? found : List.of();
+    }
 }

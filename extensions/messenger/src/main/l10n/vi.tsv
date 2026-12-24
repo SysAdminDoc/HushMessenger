@@ -1106,6 +1106,9 @@ call_confirm.description	Khi bấm nút gọi thoại hoặc gọi video, bạn 
 # context: hide_call_games, the Calls switch that takes Messenger's in-call games out of video calls (the call menu and the things you can share in a call)
 hide_call_games.title	Ẩn trò chơi trong cuộc gọi
 hide_call_games.description	Gỡ trò chơi khỏi cuộc gọi video để không ai lỡ bắt đầu một trò. Trò chơi biến mất khỏi menu của cuộc gọi và khỏi danh sách những thứ bạn có thể chia sẻ trong cuộc gọi. Thay đổi có hiệu lực từ cuộc gọi tiếp theo.
+# context: hide_call_invite, the Calls switch that hides the Add people button (Messenger's label, an icon with "Add people to call" for screen readers) at the top right of a connected call's screen
+hide_call_invite.title	Ẩn nút Thêm người trong cuộc gọi
+hide_call_invite.description	Gỡ nút Thêm người ở góc trên bên phải màn hình cuộc gọi, để không ai bị kéo vào cuộc gọi chỉ vì một lần lỡ chạm. Mọi thứ khác trên màn hình cuộc gọi vẫn giữ nguyên. Thay đổi có hiệu lực từ cuộc gọi tiếp theo.
 original_photo.title	Gửi ảnh với chất lượng gốc
 original_photo.description	Khi bật HD, hãy gửi ảnh JPEG với kích thước đầy đủ, không còn thu nhỏ nữa. Thông tin vị trí sẽ vẫn bị xóa. Ảnh lớn hơn 20 MB vẫn sẽ bị thu nhỏ.
 original_video.title	Gửi video mà không mã hóa lại

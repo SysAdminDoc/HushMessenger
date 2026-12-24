@@ -831,6 +831,7 @@ final class Controls {
         found.get("unread_badge").addAll(unreadBadge(classes));
         found.get("confirm_strangers").addAll(confirmStrangers(classes));
         found.get("hide_call_games").addAll(callGames(classes));
+        found.get("hide_call_invite").addAll(hideCallInvite(classes));
         found.get("bubble_keyboard").addAll(bubbleKeyboard(classes));
         for (var selectAll : selectAllChats(classes).entrySet()) found.get(selectAll.getKey()).addAll(selectAll.getValue());
         // The patches refuse these hooks without a free local register, mostly for the scratch v0 their edits write. Last,

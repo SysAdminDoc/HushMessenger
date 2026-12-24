@@ -182,6 +182,7 @@ hook hidden_chat_tap LX/M02;->FMW(I)V
 hook hide_call_bar LX/73Q;->GWF(Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/messaging/send/trigger/NavigationTrigger;LX/6ir;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Ljava/lang/String;Z)V
 hook hide_call_bar LX/90c;->invoke()Ljava/lang/Object;
 hook hide_call_games LX/AaP;->A00()Z
+hook hide_call_invite Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;->G6t(LX/SRg;)V
 hook hide_call_lists LX/90b;->A00(LX/0Wk;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/90b;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;
 hook hide_call_lists LX/RQM;->A00(LX/RQM;)V
 hook hide_customize LX/M0R;->A02()Z

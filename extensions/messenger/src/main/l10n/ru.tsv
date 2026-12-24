@@ -1106,6 +1106,9 @@ call_confirm.description	При нажатии кнопки аудио- или �
 # context: hide_call_games, the Calls switch that takes Messenger's in-call games out of video calls (the call menu and the things you can share in a call)
 hide_call_games.title	Скрыть игры в звонках
 hide_call_games.description	Убирает игры из видеозвонков, чтобы никто не запустил игру случайно. Они пропадают из меню звонка и из списка того, чем можно поделиться в звонке. Изменение действует со следующего звонка.
+# context: hide_call_invite, the Calls switch that hides the Add people button (Messenger's label, an icon with "Add people to call" for screen readers) at the top right of a connected call's screen
+hide_call_invite.title	Скрыть «Добавить людей» в звонках
+hide_call_invite.description	Убирает кнопку «Добавить людей» из правого верхнего угла экрана звонка, чтобы никого не добавили в звонок случайным нажатием. Всё остальное на экране звонка остаётся на своих местах. Изменение действует со следующего звонка.
 original_photo.title	Отправлять фото в исходном качестве
 original_photo.description	При включённом HD отправляет фото JPEG в полном размере, а не уменьшенную копию. Местоположение всё равно удаляется. Фото больше 20 МБ всё равно уменьшаются.
 original_video.title	Отправлять видео без перекодирования

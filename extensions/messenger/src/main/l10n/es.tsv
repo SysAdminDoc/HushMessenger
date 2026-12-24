@@ -1106,6 +1106,9 @@ call_confirm.description	Tocar un botón de llamada de voz o videollamada pregun
 # context: hide_call_games, the Calls switch that takes Messenger's in-call games out of video calls (the call menu and the things you can share in a call)
 hide_call_games.title	Ocultar juegos en las llamadas
 hide_call_games.description	Quita los juegos de las videollamadas, para que nadie empiece uno sin querer. Desaparecen del menú de la llamada y de la lista de cosas que puedes compartir en una llamada. El cambio se aplica desde tu próxima llamada.
+# context: hide_call_invite, the Calls switch that hides the Add people button (Messenger's label, an icon with "Add people to call" for screen readers) at the top right of a connected call's screen
+hide_call_invite.title	Ocultar Agregar personas en las llamadas
+hide_call_invite.description	Quita el botón Agregar personas de la esquina superior derecha de la pantalla de la llamada, para que nadie termine en una llamada por un toque sin querer. Todo lo demás en la pantalla de la llamada se queda donde estaba. El cambio se aplica desde tu próxima llamada.
 original_photo.title	Enviar fotos en calidad original
 original_photo.description	Con HD activado, envía las fotos JPEG a su tamaño completo, no una copia más pequeña. La ubicación se sigue quitando. Las fotos de más de 20 MB se siguen reduciendo.
 original_video.title	Enviar videos sin recodificar

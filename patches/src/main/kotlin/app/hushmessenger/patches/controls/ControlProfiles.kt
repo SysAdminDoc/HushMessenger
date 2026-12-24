@@ -210,6 +210,7 @@ internal val PROFILE_348119500 = ControlProfile(
             "LX/90c;->invoke()Ljava/lang/Object;",
         ),
         "hide_call_games" to setOf("LX/AaP;->A00()Z"),
+        "hide_call_invite" to setOf("Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;->G6t(LX/SRg;)V"),
         "hide_call_lists" to setOf(
             "LX/90b;->A00(LX/0Wk;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/90b;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/RQM;->A00(LX/RQM;)V",
@@ -633,6 +634,7 @@ internal val PROFILE_348119478 = ControlProfile(
             "LX/91P;->A03(Landroid/content/Context;LX/0Wj;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91O;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;LX/BT7;Lcom/google/common/collect/ImmutableList\$Builder;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZZZZ)Ljava/lang/Object;",
         ),
         "hide_call_games" to setOf("LX/AbC;->A00()Z"),
+        "hide_call_invite" to setOf("Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;->G74(LX/iuk;)V"),
         "hide_call_lists" to setOf(
             "LX/91O;->A00(LX/0Wj;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91O;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/XoR;->A00(LX/XoR;)V",
@@ -1057,6 +1059,7 @@ internal val PROFILE_348119480 = ControlProfile(
             "LX/91x;->A03(Landroid/content/Context;LX/0Wk;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91w;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;LX/DtH;Lcom/google/common/collect/ImmutableList\$Builder;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZZZZ)Ljava/lang/Object;",
         ),
         "hide_call_games" to setOf("LX/Abk;->A00()Z"),
+        "hide_call_invite" to setOf("Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;->G6t(LX/SSy;)V"),
         "hide_call_lists" to setOf(
             "LX/91w;->A00(LX/0Wk;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91w;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/RRo;->A00(LX/RRo;)V",
@@ -1481,6 +1484,7 @@ internal val PROFILE_348119485 = ControlProfile(
             "LX/920;->A03(Landroid/content/Context;LX/0Wk;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91z;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;LX/DtM;Lcom/google/common/collect/ImmutableList\$Builder;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZZZZ)Ljava/lang/Object;",
         ),
         "hide_call_games" to setOf("LX/Abn;->A00()Z"),
+        "hide_call_invite" to setOf("Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;->G6t(LX/SSs;)V"),
         "hide_call_lists" to setOf(
             "LX/91z;->A00(LX/0Wk;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91z;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/RRk;->A00(LX/RRk;)V",
@@ -1903,6 +1907,7 @@ internal val PROFILE_348119494 = ControlProfile(
             "LX/8zg;->invoke()Ljava/lang/Object;",
         ),
         "hide_call_games" to setOf("LX/AZT;->A00()Z"),
+        "hide_call_invite" to setOf("Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;->G73(LX/iuS;)V"),
         "hide_call_lists" to setOf(
             "LX/8zf;->A00(LX/0Wj;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8zf;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/XnG;->A00(LX/XnG;)V",
@@ -2326,6 +2331,7 @@ internal val PROFILE_348119501 = ControlProfile(
             "LX/90j;->invoke()Ljava/lang/Object;",
         ),
         "hide_call_games" to setOf("LX/AaW;->A00()Z"),
+        "hide_call_invite" to setOf("Lcom/facebook/messaging/rtc/incall/impl/active/ActiveCallControls;->G6t(LX/SRS;)V"),
         "hide_call_lists" to setOf(
             "LX/90i;->A00(LX/0Wk;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/90i;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/common/collect/ImmutableList;",
             "LX/RQB;->A00(LX/RQB;)V",

@@ -20,6 +20,7 @@
 - Settings are in Polish now. Pick `Polski` under the settings language, or settings follow Messenger when it's in Polish. Counts use the Polish word for 2 to 4 (and 22 to 24), so it reads `3 funkcje włączone` rather than the form for 5 and up. Refs #416.
 - `Translate messages` under Conversations shows a message written in another language in your phone's language, with the original words under it. Your phone's own translator does the work, the same one `Live captions on calls` uses, so nothing is sent anywhere and there's no key to set up. A language your phone can't translate stays as it is. Android 13 and newer. Refs #390, #391.
 - New `Open the chat list from notifications` switch under Notifications. Tapping a message notification opens Messenger on your chat list instead of the chat, so you can look at it with a long press first and nothing shows as Seen until you open it. Refs #400.
+- New `Hide Add people in calls` switch under Calls. It takes the Add people button off the top right of the call screen, so a stray tap doesn't pull someone into a private call. The rest of the call screen stays as it was. Refs #304.
 
 ### Changed and fixed
 

@@ -352,6 +352,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         SELECT_ALL_STATE -> validateSelectAllState()
         SELECT_ALL_BAR -> validateSelectAllBar()
         SELECT_ALL_CLICK -> validateSelectAllClick()
+        HIDE_CALL_INVITE -> validateHideCallInvite()
         else -> validateSwitch()
     }
 }
@@ -534,6 +535,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             SELECT_ALL_STATE -> method.injectSelectAllState()
             SELECT_ALL_BAR -> method.injectSelectAllBar()
             SELECT_ALL_CLICK -> method.injectSelectAllClick()
+            HIDE_CALL_INVITE -> method.injectHideCallInvite()
             else -> if (hook in pluginGates) method.injectPluginGate(key) else method.injectFeatureSwitch(key)
         }
     }
@@ -1037,6 +1039,9 @@ val callConfirmPatch = controlPatch("call_confirm", "Ask before a call",
 @Suppress("unused")
 val hideCallGamesPatch = controlPatch("hide_call_games", "Hide games in calls",
     "Takes the games out of video calls, so nobody starts one by accident. They leave the call's menu and the list of things you can share in a call. Your next call picks up the change.", "Calls")
+@Suppress("unused")
+val hideCallInvitePatch = controlPatch("hide_call_invite", "Hide Add people in calls",
+    "Takes the Add people button off the top right of the call screen, so nobody gets pulled into a call by a stray tap. Everything else on the call screen stays where it was. Your next call picks up the change.", "Calls", HIDE_CALL_INVITE)
 @Suppress("unused")
 val systemCameraPatch = controlPatch("system_camera", "Use the phone's camera app",
     "The camera button in a chat opens your phone's own camera app. The photo then opens in Messenger's editor, ready to send. Its Ask photo or video option records videos too.", "Photos and videos",

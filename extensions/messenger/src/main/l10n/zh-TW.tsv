@@ -1106,6 +1106,9 @@ call_confirm.description	點按語音或視訊通話按鈕時會先詢問，避�
 # context: hide_call_games, the Calls switch that takes Messenger's in-call games out of video calls (the call menu and the things you can share in a call)
 hide_call_games.title	隱藏通話中的遊戲
 hide_call_games.description	移除視訊通話中的遊戲，避免有人不小心開始玩。遊戲會從通話選單和通話中可分享的項目清單中消失。變更從下一次通話開始生效。
+# context: hide_call_invite, the Calls switch that hides the Add people button (Messenger's label, an icon with "Add people to call" for screen readers) at the top right of a connected call's screen
+hide_call_invite.title	隱藏通話中的「新增成員」
+hide_call_invite.description	移除通話畫面右上角的「新增成員」按鈕，避免誤觸就把別人拉進通話。通話畫面上的其他功能都維持原樣。變更從下一次通話開始生效。
 original_photo.title	以原始畫質傳送相片
 original_photo.description	啟用 HD 時，以完整尺寸傳送 JPEG 相片，不再縮小。仍會移除位置資訊。超過 20 MB 的相片仍會縮小。
 original_video.title	傳送影片時不重新編碼
