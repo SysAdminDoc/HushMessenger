@@ -66,6 +66,7 @@
 - `Restore old emoji drawer` no longer shows two rows of buttons on accounts that got both parts of Meta's redesign. It turned off only the first part, and the drawer then drew its old row and the new one together. Both parts go off now. Refs #348.
 - `Send Instants from your gallery` opens your gallery straight from the shutter again. The camera took a photo first, sent it, and the photo you picked never went out. Now nothing is taken, the photo you pick is sent as the Instant, and backing out of the gallery sends nothing. Refs #375.
 - `Open web links externally` now covers link preview cards too, like the video card an X post shares as. Those took a second route in Messenger that opened its own browser even with the switch on. Refs #358.
+- Facebook links follow your link choices. Messenger handed them straight to the Facebook app, past `Open web links externally` and past Android's Open supported links setting for Facebook. Now a Facebook link goes where your other web links go when that switch is on, and opens in Messenger when Facebook's Open supported links is off. Refs #415.
 
 ### Checks
 

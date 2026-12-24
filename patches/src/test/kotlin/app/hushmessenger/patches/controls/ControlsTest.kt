@@ -773,4 +773,59 @@ class ControlsTest {
         assertFailsWith<PatchException> { changed.injectBrowserReason() }
         assertEquals(before, changed.implementation!!.instructions.toList())
     }
+
+    /**
+     * 591's chat link opener cut down to its two Facebook app routes: the video handler, which asks the launcher and
+     * jumps to its launch on a yes, and the generic one, which falls through to its launch and jumps past it on a no.
+     */
+    private fun facebookRoutes(second: String = "A03", answer: Int = 0, branch: String = "if-eqz", padding: Int = 0) = fixtureMethod(
+        "LX/8ad;->A0F(Landroid/content/Context;Landroid/net/Uri;LX/hQk;LX/RVV;)V", """
+        invoke-virtual {p2, p3}, LX/hQk;->A03(LX/RVV;)Z
+        move-result v3
+        if-nez v3, :video
+        return-void
+        :video
+        new-instance v4, LX/hBe;
+        invoke-direct {v4}, LX/hBe;-><init>()V
+        const-string v1, "FacebookVideosLinkHandler#createPlatformParams:1"
+        invoke-virtual {p2, p3}, LX/hQk;->$second(LX/RVV;)Z
+        move-result v$answer
+        $branch v0, :browser
+        ${"nop\n".repeat(padding)}new-instance v4, LX/hBe;
+        invoke-direct {v4}, LX/hBe;-><init>()V
+        const-string v1, "LinkHandlingHelper#launchFacebookApp:1"
+        return-void
+        :browser
+        return-void
+    """.trimIndent(), registers = 9, flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)
+
+    // #415: both routes' yes goes through the extension before Messenger acts on it, and nothing else moves.
+    @Test fun eachFacebookAppRouteAsksTheExtensionFirst() {
+        val routes = facebookRoutes()
+        val stock = routes.implementation!!.instructions.toList()
+        assertEquals(listOf(routes.hookId()), mirroredControls(listOf(fixtureClass("LX/8ad;", listOf(routes))))
+            .getValue(FACEBOOK_APP).map { it.hookId() })
+        assertEquals(listOf(8, 1), routes.facebookAppAnswers())
+        routes.injectFacebookApp()
+        val code = routes.implementation!!.instructions.toList()
+        for ((at, register) in listOf(2 to 3, 11 to 0)) {
+            assertEquals("$SETTINGS->facebookAppTakes(Z)Z", (code[at] as ReferenceInstruction).reference.toString())
+            assertEquals(register, (code[at] as FiveRegisterInstruction).registerC)
+            assertEquals(Opcode.MOVE_RESULT, code[at + 1].opcode)
+            assertEquals(register, (code[at + 1] as OneRegisterInstruction).registerA)
+        }
+        assertEquals(listOf(Opcode.IF_NEZ, Opcode.IF_EQZ), listOf(code[4].opcode, code[13].opcode))
+        // The video yes still lands on its launch, the generic no still skips its own.
+        assertEquals(listOf(6, 18), listOf(code.branchTarget(4), code.branchTarget(13)))
+        assertStockKept(stock, code.filterIndexed { i, _ -> i !in setOf(2, 3, 11, 12) }, "Facebook routes")
+        // Another launcher call, a branch on another register, a no side that reaches the launch and an ask too far
+        // from its launch are all refused before anything changes.
+        for (changed in listOf(facebookRoutes(second = "A04"), facebookRoutes(answer = 2), facebookRoutes(branch = "if-nez"),
+            facebookRoutes(padding = 40))) {
+            val before = changed.implementation!!.instructions.toList()
+            assertTrue(mirroredControls(listOf(fixtureClass("LX/8ad;", listOf(changed)))).getValue(FACEBOOK_APP).isEmpty())
+            assertFailsWith<PatchException> { changed.injectFacebookApp() }
+            assertEquals(before, changed.implementation!!.instructions.toList())
+        }
+    }
 }

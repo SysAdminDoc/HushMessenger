@@ -206,6 +206,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         "subtabs" -> validateSubtabs()
         "browser" -> validateBrowserPreference()
         BROWSER_REASON -> browserReasonAnswer()
+        FACEBOOK_APP -> facebookAppAnswers()
         "people_jewel" -> validatePeopleSection()
         "people_tab" -> validatePeopleTab()
         "people_search" -> validatePeopleSearch()
@@ -389,6 +390,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             "subtabs" -> method.injectSubtabs()
             "browser" -> method.injectBrowserPreference()
             BROWSER_REASON -> method.injectBrowserReason()
+            FACEBOOK_APP -> method.injectFacebookApp()
             "people_jewel" -> method.injectPeopleSection()
             "people_tab" -> method.injectPeopleTab()
             "people_search" -> method.injectPeopleSearch()
@@ -995,7 +997,7 @@ val hideEventPromptsPatch = controlPatch("event_prompts", "Hide event prompts", 
 @Suppress("unused")
 val suppressTypingPatch = controlPatch("typing", "Hide typing indicator", "Stops Messenger from showing others when you're typing, even in end-to-end encrypted chats.", "Conversations", "typing", "typing_mailbox")
 @Suppress("unused")
-val externalBrowserPatch = controlPatch("external_browser", "Open web links externally", "Opens web links (http and https) in your default browser instead of inside Messenger. Other link types work as before.", "Links and bubbles", "browser", BROWSER_REASON)
+val externalBrowserPatch = controlPatch("external_browser", "Open web links externally", "Opens web links (http and https) in your default browser instead of inside Messenger. Other link types work as before.", "Links and bubbles", "browser", BROWSER_REASON, FACEBOOK_APP)
 @Suppress("unused")
 val linkPlayerPatch = controlPatch("link_player", "Play video links in the chat",
     "Plays a shared YouTube, TikTok, Instagram or Facebook video in a window over the chat instead of sending you to the app or the browser. The video comes from the site's own player, so nothing is downloaded and the window keeps no cookies. Shortened links (youtu.be aside), Facebook stories and anything that isn't a video page open the way they always did.",

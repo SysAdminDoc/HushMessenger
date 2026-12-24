@@ -460,6 +460,13 @@ final class Controls {
                     strings.contains("no_capability") && strings.contains("user_prefers_external") && browserReasonProved(method)) {
                     found.get("browser_reason").add(method);
                 }
+                // facebook_app (#415): the link openers that hand a link to the Facebook app by name, each route named,
+                // when every route proves the shape facebookAppAnswers in ControlHooks.kt takes.
+                if (!paramTypes.isEmpty() && "Landroid/content/Context;".equals(paramTypes.get(0))
+                        && paramTypes.contains("Landroid/net/Uri;")
+                        && strings.stream().anyMatch(FACEBOOK_APP_TAGS::contains) && facebookAppProved(method)) {
+                    found.get("facebook_app").add(method);
+                }
 
                 // link_player: the message handler's opener, then the launcher's two own void entries, one of them
                 // static on every tested build, Instagram's link launcher, and the Bloks open-URL action whose one
@@ -960,5 +967,45 @@ final class Controls {
         if (uri > 15) return false;
         for (var i : code) if (i instanceof OneRegisterInstruction o && o.getRegisterA() == uri && i.getOpcode().setsRegister()) return false;
         return true;
+    }
+
+    static final Set<String> FACEBOOK_APP_TAGS = Set.of(
+        "LinkHandlingHelper#launchFacebookApp:1", "FacebookVideosLinkHandler#createPlatformParams:1", "FacebookLinksHelper#launchFb4a:1");
+
+    /** The launcher's "does the Facebook app take this destination" call: one object argument, a boolean answer. */
+    static boolean asksFacebookApp(Instruction i) {
+        return i.getOpcode() == Opcode.INVOKE_VIRTUAL && i instanceof ReferenceInstruction r && r.getReference() instanceof MethodReference m &&
+            "Z".equals(m.getReturnType()) && m.getParameterTypes().size() == 1 && m.getParameterTypes().get(0).toString().startsWith("L");
+    }
+
+    /**
+     * Each route's name has the launcher's call at most 40 instructions before it, then its move-result into a four-bit
+     * register, then an if-eqz or if-nez on it that nothing jumps onto, whose yes side runs straight into the name; every
+     * route asks the same call. Mirrors facebookAppAnswersOrNull in ControlHooks.kt.
+     */
+    static boolean facebookAppProved(Method m) {
+        var code = instructions(m);
+        var landings = mediaTargets(m);
+        var asked = new HashSet<String>();
+        boolean any = false;
+        for (int tag = 0; tag < code.size(); tag++) {
+            if (!(code.get(tag) instanceof ReferenceInstruction t && t.getReference() instanceof StringReference s &&
+                FACEBOOK_APP_TAGS.contains(s.getString()))) continue;
+            any = true;
+            int call = -1;
+            for (int i = tag - 1; i >= Math.max(0, tag - 40); i--) if (asksFacebookApp(code.get(i))) { call = i; break; }
+            if (call < 0 || call + 2 >= code.size()) return false;
+            if (code.get(call + 1).getOpcode() != Opcode.MOVE_RESULT || !(code.get(call + 2) instanceof OneRegisterInstruction branch)) return false;
+            int result = ((OneRegisterInstruction) code.get(call + 1)).getRegisterA();
+            if (result > 15 || branch.getRegisterA() != result || landings.contains(call + 2)) return false;
+            int yes;
+            if (code.get(call + 2).getOpcode() == Opcode.IF_EQZ) yes = call + 3;
+            else if (code.get(call + 2).getOpcode() == Opcode.IF_NEZ) yes = mediaTarget(code, call + 2);
+            else return false;
+            if (yes < call + 3 || yes > tag) return false;
+            for (int i = yes; i < tag; i++) if (code.get(i) instanceof OffsetInstruction || !code.get(i).getOpcode().canContinue()) return false;
+            asked.add(((ReferenceInstruction) code.get(call)).getReference().toString());
+        }
+        return any && asked.size() == 1;
     }
 }

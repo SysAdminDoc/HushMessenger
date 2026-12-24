@@ -3311,6 +3311,46 @@ public final class Settings {
         return ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) || original;
     }
 
+    /**
+     * #415: Messenger hands a tapped Facebook link to the Facebook app by name once that app's launcher says it takes the
+     * link, which skips the browser check `Open web links externally` answers and the app choice Android keeps for
+     * facebook.com links. {@code answer} is the launcher's yes. With the switch on, or with Facebook's "Open supported links"
+     * turned off in Android, the yes becomes a no, so the link goes on to Messenger's browser path like any other link.
+     */
+    public static boolean facebookAppTakes(boolean answer) {
+        if (!answer || !running()) return answer;
+        String why = enabled("external_browser") ? "Open web links externally is on"
+            : facebookLinksTurnedOff(appContext) ? "Facebook's Open supported links is off in Android" : null;
+        if (why == null) return true;
+        android.util.Log.i("HushMessenger", "facebook_app: kept a Facebook link out of the Facebook app, " + why);
+        return false;
+    }
+
+    /**
+     * Whether "Open supported links" is off in Android for every Facebook app on the phone (Android 12 and up). A
+     * re-signed Facebook isn't verified for facebook.com, but its links are still allowed until someone turns them off,
+     * so a patched Facebook keeps getting its links. Anything unknown answers no.
+     */
+    static boolean facebookLinksTurnedOff(Context context) {
+        if (context == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false;
+        try {
+            android.content.pm.verify.domain.DomainVerificationManager links =
+                context.getSystemService(android.content.pm.verify.domain.DomainVerificationManager.class);
+            if (links == null) return false;
+            boolean seen = false;
+            for (String app : new String[] {"com.facebook.katana", "com.facebook.wakizashi"}) {
+                android.content.pm.verify.domain.DomainVerificationUserState state;
+                try { state = links.getDomainVerificationUserState(app); } catch (PackageManager.NameNotFoundException absent) { continue; }
+                if (state == null) continue;
+                if (state.isLinkHandlingAllowed()) return false;
+                seen = true;
+            }
+            return seen;
+        } catch (RuntimeException unknown) {
+            return false;
+        }
+    }
+
     private static Object legacyDrawerKey;
 
     /** Replaced by the menu patch with constructors from the validated host build. */

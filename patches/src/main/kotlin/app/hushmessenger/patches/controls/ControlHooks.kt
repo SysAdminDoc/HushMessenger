@@ -613,6 +613,11 @@ private class ControlScan(
         if (ret == "Ljava/lang/String;" && cls.type == MESSENGER_BROWSER_LAUNCHER && !AccessFlags.STATIC.isSet(method.accessFlags) &&
             params.size == 3 && params[0] == "Landroid/net/Uri;" && params[1] == BUBBLE_SESSION &&
             strings.containsAll(setOf(BROWSER_NO_CAPABILITY, USER_PREFERS_EXTERNAL))) add(BROWSER_REASON)
+        // #415: the link openers that hand a link to the Facebook app by name, each route named, when every route proves.
+        // Every 591 site takes the Context first and the link's Uri, so that cheap check runs before the strings.
+        if (params.firstOrNull()?.toString() == "Landroid/content/Context;" &&
+            params.any { it.toString() == "Landroid/net/Uri;" } &&
+            strings.any { it in FACEBOOK_APP_TAGS } && method.facebookAppAnswersOrNull() != null) add(FACEBOOK_APP)
         if (ret == "Z" && AccessFlags.STATIC.isSet(method.accessFlags) && method.isPeopleSectionShape() &&
             refs.any { it.toString() in peopleJewelKeys } && refs.any { it.toString() == activeProfile.preferenceGetter }) add("people_jewel")
         if (AccessFlags.STATIC.isSet(method.accessFlags) && ret == "V" && params == listOf(cls.type) && cls.type in peopleTabHandlers &&
@@ -1142,6 +1147,67 @@ internal fun MutableMethod.injectBrowserReason() {
     val at = browserReasonAnswer()
     val answer = (getInstruction(at) as OneRegisterInstruction).registerA
     addInstructions(at + 1, "invoke-static {v$answer, p1}, $SETTINGS->preferExternalBrowser(ZLandroid/net/Uri;)Z\nmove-result v$answer")
+}
+
+internal const val FACEBOOK_APP = "facebook_app"
+
+/** The names Messenger's link openers give a hand-off to the Facebook app, one per route (#415). */
+internal val FACEBOOK_APP_TAGS = setOf(
+    "LinkHandlingHelper#launchFacebookApp:1", "FacebookVideosLinkHandler#createPlatformParams:1", "FacebookLinksHelper#launchFb4a:1",
+)
+
+/** How far before its name a route asks the Facebook app's launcher. 591's video route logs a failure in between. */
+private const val FACEBOOK_APP_REACH = 40
+
+/** The launcher's "does the Facebook app take this destination" call: one object argument, a boolean answer. */
+private fun Instruction.asksFacebookApp(): Boolean {
+    val method = (this as? ReferenceInstruction)?.reference as? DexMethodReference ?: return false
+    return opcode == Opcode.INVOKE_VIRTUAL && method.returnType == "Z" && method.parameterTypes.size == 1 &&
+        method.parameterTypes[0].toString().startsWith("L")
+}
+
+/**
+ * #415: a tapped Facebook link asks the Facebook app's launcher whether the app takes the link and, on a yes, opens the
+ * Facebook app by name. Neither `Open web links externally` nor the app Android picks for facebook.com links is asked.
+ * Each route names its launch with one of [FACEBOOK_APP_TAGS]. The yes it acts on is the nearest launcher call before
+ * the name, its move-result into a four-bit register, then an if-eqz or if-nez on that register (nothing jumps onto
+ * it) whose yes side runs straight into the name. Every route of a method asks the same launcher call. Returns the
+ * move-results' indexes, last first, so inserting after one keeps the others where they are; null when it doesn't hold.
+ */
+internal fun Method.facebookAppAnswersOrNull(): List<Int>? {
+    val code = implementation?.instructions?.toList() ?: return null
+    val tags = code.indices.filter { i -> ((code[i] as? ReferenceInstruction)?.reference as? StringReference)?.string in FACEBOOK_APP_TAGS }
+    if (tags.isEmpty()) return null
+    val landings = jumpTargets()
+    val asked = mutableSetOf<String>()
+    val answers = tags.map { tag ->
+        val call = (tag - 1 downTo maxOf(0, tag - FACEBOOK_APP_REACH)).firstOrNull { code[it].asksFacebookApp() } ?: return null
+        val result = code.getOrNull(call + 1) as? OneRegisterInstruction ?: return null
+        val branch = code.getOrNull(call + 2) as? OneRegisterInstruction ?: return null
+        if (code[call + 1].opcode != Opcode.MOVE_RESULT || result.registerA > 15 || branch.registerA != result.registerA ||
+            (call + 2) in landings) return null
+        val yes = when (code[call + 2].opcode) {
+            Opcode.IF_EQZ -> call + 3
+            Opcode.IF_NEZ -> code.branchTarget(call + 2)
+            else -> return null
+        }
+        if (yes < call + 3 || yes > tag || (yes until tag).any { code[it] is OffsetInstruction || !code[it].opcode.canContinue() }) return null
+        asked += ((code[call] as ReferenceInstruction).reference as DexMethodReference).toString()
+        call + 1
+    }
+    if (asked.size != 1) return null
+    return answers.distinct().sortedDescending()
+}
+
+internal fun Method.facebookAppAnswers(): List<Int> = facebookAppAnswersOrNull()
+    ?: throw PatchException("Messenger controls: the Facebook app hand-off no longer matches the tested build")
+
+/** Each yes goes through the extension, which keeps it only when the person's own choices send the link to Facebook. */
+internal fun MutableMethod.injectFacebookApp() {
+    for (at in facebookAppAnswers()) {
+        val answer = (getInstruction(at) as OneRegisterInstruction).registerA
+        addInstructions(at + 1, "invoke-static {v$answer}, $SETTINGS->facebookAppTakes(Z)Z\nmove-result v$answer")
+    }
 }
 
 /** Instruction index a branch lands on, or -1 when it doesn't start an instruction. */

@@ -145,6 +145,8 @@ hook facebook LX/ZUi;->A05()Z
 hook facebook LX/bNV;->A02()Z
 hook facebook LX/krC;->A04()Z
 hook facebook LX/krG;->A08()Z
+hook facebook_app LX/8Zh;->A0F(Landroid/content/Context;Landroid/net/Uri;Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/5lz;)V
+hook facebook_app LX/RT3;->A01(Landroid/content/Context;Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/linkhandling/logger/model/DeepLinkLauncherSource;)Z
 hook facebook_badge Lcom/facebook/messaging/inbox/tab/plugins/core/tabtoolbarbutton/facebookbutton/facebooktoolbarbutton/FacebookButtonTabButtonImplementation;->A02()LX/2Zl;
 hook facebook_profile LX/LY0;->A00()Z
 hook facebook_profile LX/LY9;->A02()Z

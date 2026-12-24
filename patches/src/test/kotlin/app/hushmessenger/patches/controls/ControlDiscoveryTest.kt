@@ -111,6 +111,18 @@ class ControlDiscoveryTest {
                         else -> "const-string v0, \"Unknown ViewHolder\"\nreturn-void"
                     }
                     "browser" -> "const/4 v0, 0x0\nreturn v0"
+                    FACEBOOK_APP -> """
+                        invoke-virtual {p3, p4}, LX/hQk;->A03(LX/RVV;)Z
+                        move-result v0
+                        if-eqz v0, :browser
+                        new-instance v1, LX/hBe;
+                        const-string v1, "FacebookLinksHelper#launchFb4a:1"
+                        const/4 v0, 0x1
+                        return v0
+                        :browser
+                        const/4 v0, 0x0
+                        return v0
+                    """.trimIndent()
                     BROWSER_REASON -> """
                         const-string v0, "$BROWSER_NO_CAPABILITY"
                         new-instance v1, LX/RGl;
