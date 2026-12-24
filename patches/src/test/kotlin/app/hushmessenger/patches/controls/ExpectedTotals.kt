@@ -34,9 +34,10 @@ internal object ExpectedTotals {
      * (#304), and two ask before Call again on a call bubble calls back (#310), and one starts the next voice message
      * when one finishes (#309), and two keep a voice message playing once its screen closes (#308), and three take the
      * quick reaction button off the message box (#329), and one hands Jump to the chat's read point (#312), and two
-     * answer Messenger's plugin gate and the search bar's QR code check (#207).
+     * answer Messenger's plugin gate and the search bar's QR code check (#207), and two add Select all to Delete
+     * messages: the circle tap's call and the Delete bar's event handler (#207).
      */
-    const val HOOKS_591 = 396
+    const val HOOKS_591 = 398
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 361
+    const val DISCOVERY_FIXTURE_HOOKS = 363
 }

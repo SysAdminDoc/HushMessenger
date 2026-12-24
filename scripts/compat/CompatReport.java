@@ -185,7 +185,7 @@ public class CompatReport {
         PATCHES.put("Hide chat menu items", List.of("chat_menu_items"));
         PATCHES.put("Hide profile menu items", List.of("profile_menu_items"));
         PATCHES.put("Show Remove contact", List.of("remove_contact"));
-        PATCHES.put("Unsend several messages", List.of("unsend_more"));
+        PATCHES.put("Unsend several messages", List.of("unsend_more", "unsend_more_picking"));
         PATCHES.put("Hide Facebook shortcuts", List.of("facebook", "facebook_profile", "facebook_profile_header"));
         PATCHES.put("Hide Meta AI", List.of("ai_menu", "ai_fab", "muse_fab", "ai_toolbar", "ai_tab", "ai_muse_tab", "ai_search", "ai_search_chip", "ai_mentions", "ai_commands", "ai_search_hint", "ai_search_screen_hint", "ai_mention_rows", "ai_summary", "tab_config", "search_sections", "search_items"));
         PATCHES.put("Hide Chat Moments", List.of("moments"));

@@ -433,6 +433,10 @@ internal val PROFILE_348119500 = ControlProfile(
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
             "Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A20()V",
         ),
+        "unsend_more_picking" to setOf(
+            "LX/94Y;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9D;LX/755;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
+            "LX/BBY;->A00(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/faK;LX/SYp;Z)V",
+        ),
         "unsent_clear" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "unsent_indicator" to setOf(
             "LX/6o4;->DeG(I)Ljava/lang/String;", "LX/6os;->DeG(I)Ljava/lang/String;",
@@ -868,6 +872,10 @@ internal val PROFILE_348119478 = ControlProfile(
             "LX/DTU;->FAp(Ljava/lang/String;Z)V", "LX/DTU;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
             "Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A1v()V",
+        ),
+        "unsend_more_picking" to setOf(
+            "LX/95L;->EAY(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/PmA;LX/773;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
+            "LX/R0U;->A00(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Vh6;LX/PbW;Z)V",
         ),
         "unsent_clear" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "unsent_indicator" to setOf(
@@ -1306,6 +1314,10 @@ internal val PROFILE_348119480 = ControlProfile(
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
             "Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A1z()V",
         ),
+        "unsend_more_picking" to setOf(
+            "LX/95t;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9o;LX/76e;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
+            "LX/BDZ;->A00(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/fag;LX/Sa7;Z)V",
+        ),
         "unsent_clear" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "unsent_indicator" to setOf(
             "LX/6pd;->DeG(I)Ljava/lang/String;", "LX/6qR;->DeG(I)Ljava/lang/String;",
@@ -1743,6 +1755,10 @@ internal val PROFILE_348119485 = ControlProfile(
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
             "Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A1z()V",
         ),
+        "unsend_more_picking" to setOf(
+            "LX/95w;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9p;LX/76c;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
+            "LX/BDd;->A00(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/fac;LX/Sa0;Z)V",
+        ),
         "unsent_clear" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "unsent_indicator" to setOf(
             "LX/6pb;->DeG(I)Ljava/lang/String;", "LX/6qP;->DeG(I)Ljava/lang/String;",
@@ -2177,6 +2193,10 @@ internal val PROFILE_348119494 = ControlProfile(
             "LX/DQc;->FAo(Ljava/lang/String;Z)V", "LX/DQc;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
             "Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A1w()V",
+        ),
+        "unsend_more_picking" to setOf(
+            "LX/93c;->EAX(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/Pk7;LX/75E;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
+            "LX/QyT;->A00(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Vfm;LX/PZM;Z)V",
         ),
         "unsent_clear" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "unsent_indicator" to setOf(
@@ -2613,6 +2633,10 @@ internal val PROFILE_348119501 = ControlProfile(
             "LX/DVf;->FAj(Ljava/lang/String;Z)V", "LX/DVf;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
             "Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A20()V",
+        ),
+        "unsend_more_picking" to setOf(
+            "LX/94f;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9F;LX/756;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
+            "LX/BBf;->A00(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/faI;LX/SYa;Z)V",
         ),
         "unsent_clear" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "unsent_indicator" to setOf(

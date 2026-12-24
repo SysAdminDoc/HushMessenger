@@ -378,6 +378,7 @@ final class SettingsText {
         ENGLISH.put("unsend_more_no_text", "Photo, sticker or file");
         ENGLISH.put("unsend_more_done", "Unsent %1$d of %2$d");
         ENGLISH.put("unsend_more_stopped", "Stopped. Unsent %1$d of %2$d");
+        ENGLISH.put("unsend_more_nothing", "No messages to select");
         ENGLISH.put("special_contacts_track", "Track this person");
         ENGLISH.put("special_contacts_untrack", "Stop tracking");
         ENGLISH.put("special_contacts_tracked", "Tracking this person now");

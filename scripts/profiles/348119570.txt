@@ -378,6 +378,8 @@ hook unsend_more LX/DY3;->FAj(Ljava/lang/String;Z)V
 hook unsend_more LX/DY3;->onSuccess()V
 hook unsend_more Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V
 hook unsend_more Lcom/facebook/messaging/dialog/ConfirmActionDialogFragment;->A1z()V
+hook unsend_more_picking LX/95t;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9o;LX/76e;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V
+hook unsend_more_picking LX/BDZ;->A00(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/fag;LX/Sa7;Z)V
 hook unsent_clear Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V
 hook unsent_indicator LX/6pd;->DeG(I)Ljava/lang/String;
 hook unsent_indicator LX/6qR;->DeG(I)Ljava/lang/String;

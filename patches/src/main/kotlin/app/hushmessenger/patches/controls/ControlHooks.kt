@@ -342,6 +342,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     messageLogContract = resolveMessageLogContract(classes)
     quietChatContract = resolveQuietChatContract(classes, messageLogContract)
     found.getValue(UNSEND_MORE).addAll(findUnsendMore(classes, messageLogContract))
+    found.getValue(UNSEND_MORE_PICKING).addAll(findUnsendPicking(classes))
     readReceiptThreadFields = resolveReadReceiptThreadFields(classes)
     val (markReadBar, markReadClick) = findMarkReadButton(classes)
     found.getValue(MARK_READ_BAR).addAll(markReadBar)

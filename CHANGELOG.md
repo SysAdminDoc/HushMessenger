@@ -29,6 +29,7 @@
 - `Jump to the first message or a date` can take you to the first message you hadn't read yet. Long press the chat's name or the arrow and pick `The first unread message`, which shows up whenever the open chat had something unread when you opened it. Refs #312.
 - New `Hide QR code` switch under Inbox. It takes the QR code button out of your chat list's top bar and search bar, and the QR code out of the side menu and your profile. Refs #207.
 - New `Hide the Get started tip` switch under Inbox. It takes the Get started prompt off an empty chat list. Refs #207.
+- `Unsend several messages` covers Messenger's newer Delete too. On accounts where holding a message and tapping Delete puts a circle on every message, a Select all chip sits above the Delete button. It ticks every message the chat has loaded, so Delete counts them all, and once they're all ticked it reads Unselect all. Refs #207.
 
 ### Changed and fixed
 

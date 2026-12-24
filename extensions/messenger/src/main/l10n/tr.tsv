@@ -236,6 +236,8 @@ unsend_more_no_text	Fotoğraf, çıkartma veya dosya
 unsend_more_done	%1$d/%2$d geri alındı
 # context: unsend_more_stopped, the toast when an unsend failed or got no answer and the rest were left alone. Same numbers, same length.
 unsend_more_stopped	Durduruldu. %1$d/%2$d geri alındı
+# context: unsend_more_nothing, the toast when Select all in Messenger's Delete messages picking mode finds no messages in the chat. Keep it under 28 characters.
+unsend_more_nothing	Seçilecek mesaj yok
 special_contacts_track	Bu kişiyi takip et
 special_contacts_untrack	Takibi bırak
 special_contacts_tracked	Bu kişi artık takipte
@@ -1079,9 +1081,9 @@ disappearing_swipe.title	Kaybolan mesajlarda kaydırmayı yok say
 disappearing_swipe.description	Bir sohbetin altında yukarı kaydırmak artık kaybolan mesajları açmaz. Kaydırma her zamanki gibi çalışır ve onları yine sohbetin ayarlarından açabilirsin.
 message_actions.title	Mesaj işlemlerini özelleştir
 message_actions.description	Bir mesaja basılı tuttuğunda çıkan işlemlerin sırasını seç ve kullanmadıklarını gizle, gönderdiğin ve aldığın mesajlar için ayrı ayrı. İlk birkaçı mesajın altındaki satırda, kalanı Diğer altında görünür. Bir mesaja bir kez basılı tut, işlemleri aşağıda görünür.
-# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend and Select all labels.
+# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend, Delete, Delete messages and Select all labels.
 unsend_more.title	Birkaç mesajın gönderimini geri al
-unsend_more.description	Gönderdiğin bir mesaja basılı tutunca açılan Gönderimi geri al penceresine Daha fazla seç düğmesi ekler. Sohbetin yüklediği mesajlarını Tümünü seç ile listeler ve seçtiklerinin gönderimini, Gönderimi geri al'ın tek mesaj için yaptığı gibi birbiri ardına geri alır. Daha eski mesajlara ulaşmak için önce sohbette yukarı kaydır.
+unsend_more.description	Gönderdiğin bir mesaja basılı tutunca açılan Gönderimi geri al penceresine Daha fazla seç düğmesi ekler. Sohbetin yüklediği mesajlarını Tümünü seç ile listeler ve seçtiklerinin gönderimini, Gönderimi geri al'ın tek mesaj için yaptığı gibi birbiri ardına geri alır. Bir mesaja basılı tutunca Sil çıkıyorsa, Mesajları sil ekranında da Tümünü seç olur. Daha eski mesajlara ulaşmak için önce sohbette yukarı kaydır.
 auto_reply.title	Otomatik yanıt
 auto_reply.description	Seçtiğin kelimeleri içeren bir mesajı, kelimeleri boş bırakırsan da her mesajı aşağıda yazdığın bir yanıtla cevaplar. Yanıtlar Messenger'ın kendi bildirim yanıtıyla gider, şifreli sohbetlerde de çalışır ve başka bir bekleme süresi seçmedikçe her sohbete beş dakikada bir gönderilir. Gruplara izin vermezsen yalnızca birebir sohbetlerde çalışır. Kaybolan mesajları açık olan bir sohbete Messenger bildirim yanıtı sunmaz, bu yüzden o sohbet yanıtlanmaz.
 text_style.title	Kalın ve italik metin

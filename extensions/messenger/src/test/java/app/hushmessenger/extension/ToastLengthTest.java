@@ -52,6 +52,7 @@ public class ToastLengthTest {
         "chat_jump_unread_found", "chat_jump_unread_none",
         "page_reset_none",
         "settings_lock_failed", "settings_lock_set", "settings_lock_changed",
+        UnsendPicking.NOTHING,
     };
 
     @Test public void everyToastFitsOnTwoLinesInEveryLanguage() {
@@ -75,6 +76,8 @@ public class ToastLengthTest {
         check(cut, "auto_reply_saved", words.get("auto_reply_saved", 12));
         // The log's kept media is held to a few dozen megabytes, so three figures is more than it gets to.
         check(cut, "message_log_space_freed", words.get("message_log_space_freed", words.megabytes(999_900_000L)));
+        check(cut, UnsendMore.DONE, words.get(UnsendMore.DONE, 148, 150));
+        check(cut, UnsendMore.STOPPED, words.get(UnsendMore.STOPPED, 148, 150));
         check(cut, "call_recording_saved", words.get("call_recording_saved", "Recordings/" + CallRecording.FOLDER));
         check(cut, "save_voice_menu_saved", words.get("save_voice_menu_saved", "Recordings/" + VoiceMessages.FOLDER));
         check(cut, "call_captions_picked", words.get("call_captions_picked", CallCaptions.name("zh-TW")));

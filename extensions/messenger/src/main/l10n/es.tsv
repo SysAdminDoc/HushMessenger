@@ -236,6 +236,8 @@ unsend_more_no_text	Foto, sticker o archivo
 unsend_more_done	Anulados %1$d de %2$d
 # context: unsend_more_stopped, the toast when an unsend failed or got no answer and the rest were left alone. Same numbers, same length.
 unsend_more_stopped	Detenido. Anulados %1$d de %2$d
+# context: unsend_more_nothing, the toast when Select all in Messenger's Delete messages picking mode finds no messages in the chat. Keep it under 28 characters.
+unsend_more_nothing	No hay mensajes para elegir
 special_contacts_track	Rastrear a esta persona
 special_contacts_untrack	Dejar de rastrear
 special_contacts_tracked	Ahora rastreas a esta persona
@@ -1079,9 +1081,9 @@ disappearing_swipe.title	Sin deslizar arriba en temporales
 disappearing_swipe.description	Deslizar hacia arriba en la parte inferior de un chat ya no activa los mensajes temporales. El desplazamiento funciona como siempre, y puedes seguir activándolos en los ajustes del chat.
 message_actions.title	Personalizar las acciones de los mensajes
 message_actions.description	Elige el orden de las acciones que aparecen al mantener presionado un mensaje y oculta las que no uses, por separado para los mensajes que enviaste y los que recibiste. Las primeras aparecen en la fila debajo del mensaje y el resto en Más. Mantén presionado un mensaje una vez y sus acciones aparecerán abajo.
-# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend and Select all labels.
+# context: unsend_more, the Chat menu switch that adds a Pick more button to the Unsend dialog you get by holding a message you sent. Use Messenger's own Unsend, Delete, Delete messages and Select all labels.
 unsend_more.title	Anular el envío de varios mensajes
-unsend_more.description	Agrega un botón Elegir más al cuadro de Anular envío que aparece al mantener presionado un mensaje que enviaste. Muestra los mensajes tuyos que el chat ya cargó, con Seleccionar todos, y anula el envío de los que elijas uno tras otro, igual que Anular envío hace con uno. Primero desplázate hacia arriba en el chat para llegar a los más antiguos.
+unsend_more.description	Agrega un botón Elegir más al cuadro de Anular envío que aparece al mantener presionado un mensaje que enviaste. Muestra los mensajes tuyos que el chat ya cargó, con Seleccionar todos, y anula el envío de los que elijas uno tras otro, igual que Anular envío hace con uno. Donde al mantener presionado un mensaje aparece Eliminar, el modo Eliminar mensajes también tiene Seleccionar todos. Primero desplázate hacia arriba en el chat para llegar a los más antiguos.
 auto_reply.title	Respuesta automática
 auto_reply.description	Responde a un mensaje con una respuesta que escribes abajo cuando contiene las palabras que elijas, o a cualquier mensaje si dejas las palabras vacías. Las respuestas se envían con la opción de responder desde la notificación de Messenger, también en chats cifrados, una vez cada cinco minutos por chat, a menos que elijas otra espera abajo. Solo en chats individuales, a menos que permitas los grupos. En un chat con mensajes temporales activados, Messenger no ofrece responder desde la notificación, así que ese chat no recibe respuesta.
 text_style.title	Texto en negrita y cursiva

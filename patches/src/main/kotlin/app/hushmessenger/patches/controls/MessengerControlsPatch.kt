@@ -142,6 +142,7 @@ internal fun resetDiscovery() {
     saveVoiceMenuRecipe = null
     removeContactRecipe = null
     unsendMoreRecipe = null
+    unsendPickingRecipe = null
     selectAllRecipe = null
     autoReplyPictureRecipe = null
     scheduledSendRecipe = null
@@ -292,6 +293,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         PROFILE_MENU_ITEMS -> validateProfileMenuItems()
         REMOVE_CONTACT -> validateRemoveContact()
         UNSEND_MORE -> validateUnsendMore()
+        UNSEND_MORE_PICKING -> validateUnsendPicking()
         PROFILE_MENU_CALL -> validateProfileMenuCall()
         CALL_AGAIN_BUTTON -> validateCallAgain()
         LANDSCAPE_LOCK -> validatePortraitLock()
@@ -455,6 +457,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             PROFILE_MENU_ITEMS -> method.injectProfileMenuItems()
             REMOVE_CONTACT -> method.injectRemoveContact()
             UNSEND_MORE -> method.injectUnsendMore()
+            UNSEND_MORE_PICKING -> method.injectUnsendPicking()
             PROFILE_MENU_CALL -> method.injectProfileMenuCall()
             CALL_AGAIN_BUTTON -> method.injectCallAgain()
             NEARBY_SCANS -> method.injectNearbyScans()
@@ -702,8 +705,14 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 val recipe = unsendMoreRecipe ?: throw PatchException("Messenger controls: the Unsend several messages recipe is missing")
                 val host = mutableClassDefBy(UNSEND_MORE_HOST)
                 // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
-                val built = unsendMoreBuilders(recipe) { id -> host.methods.singleOrNull { it.hookId() == id } }
+                val shipped = { id: String -> host.methods.singleOrNull { it.hookId() == id } }
+                // #207: Delete messages' Select all fills its own host's stubs, from the circle tap's call.
+                val picking = unsendPickingRecipe ?: throw PatchException("Messenger controls: the Delete messages Select all recipe is missing")
+                val pickingHost = mutableClassDefBy(UNSEND_PICKING_HOST)
+                val pickingBuilt = unsendPickingBuilders(picking) { id -> pickingHost.methods.singleOrNull { it.hookId() == id } }
+                val built = unsendMoreBuilders(recipe, shipped)
                 injectControl(key, methods)
+                for ((old, new) in pickingBuilt) pickingHost.replaceDirectMethod(old, new)
                 for ((old, new) in built) host.replaceDirectMethod(old, new)
             } else if (key == "keep_unsent" || key == HIDDEN_WORDS || key == TRANSLATE_MESSAGES) {
                 // Built before the first edit, so a row class without the helper's getters stops the patch with Messenger
@@ -979,8 +988,8 @@ val messageActionsPatch = controlPatch("message_actions", "Customize message act
     MESSAGE_ACTIONS, MESSAGE_ACTIONS_MORE)
 @Suppress("unused")
 val unsendMorePatch = controlPatch("unsend_more", "Unsend several messages",
-    "Adds a Pick more button to the Unsend dialog you get by holding a message you sent. It lists your messages the chat has loaded, with Select all, and unsends the ones you pick one after another, the same way Unsend does for one. Scroll up in the chat first to reach older ones.", "Chat menu",
-    UNSEND_MORE)
+    "Adds a Pick more button to the Unsend dialog you get by holding a message you sent. It lists your messages the chat has loaded, with Select all, and unsends the ones you pick one after another, the same way Unsend does for one. Where holding a message offers Delete instead, Delete messages gets a Select all button too. Scroll up in the chat first to reach older ones.", "Chat menu",
+    UNSEND_MORE, UNSEND_MORE_PICKING)
 @Suppress("unused")
 val mediaCaptionPatch = controlPatch("media_caption", "Put your words above the photo",
     "Type something, attach a photo or video, and your words go out first, as their own message above it, instead of underneath. Mentions still work. With nothing typed, nothing changes.", "Photos and videos", MEDIA_CAPTION, MEDIA_CAPTION_EDITOR, MEDIA_CAPTION_CHAT, MEDIA_CAPTION_DIRECT, MEDIA_CAPTION_RESULT,

@@ -2171,6 +2171,66 @@ final class Menus {
         return bodies.size() == 1 && text != null ? List.of(bodies.iterator().next(), text) : null;
     }
 
+    // unsend_more_picking: Delete messages' Select all (#207). Mirrors UnsendPicking.kt.
+    static final String UP_ENTER = "Lcom/facebook/xapp/messaging/composer/replacement/event/EnterBulkDeleteEvent;";
+    static final String UP_EXIT = "Lcom/facebook/xapp/messaging/message/multiselect/event/ExitBulkDeleteEvent;";
+    static final String UP_EVENT = "Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;";
+    static final String UP_THREAD_KEY = "Lcom/facebook/messaging/model/threadkey/ThreadKey;";
+
+    private static boolean upInstance(Method m) {
+        int flags = m.getAccessFlags();
+        return !AccessFlags.STATIC.isSet(flags) && !AccessFlags.PRIVATE.isSet(flags) && !AccessFlags.ABSTRACT.isSet(flags) &&
+            m.getImplementation() != null && "V".equals(m.getReturnType()) && !"<init>".equals(m.getName());
+    }
+
+    /** The call Delete and a circle tap make: (ThreadKey, sink, message, Z), one EnterBulkDeleteEvent handed to the sink, the id read. */
+    static boolean unsendPickSite(Method m) {
+        if (!upInstance(m)) return false;
+        var p = params(m);
+        if (p.size() != 4 || !UP_THREAD_KEY.equals(p.get(0)) || !"Z".equals(p.get(3)) || !p.get(1).startsWith("L") || !p.get(2).startsWith("L"))
+            return false;
+        int sink = m.getImplementation().getRegisterCount() - 3;
+        int enters = 0, told = 0;
+        boolean readsId = false;
+        for (var i : instructions(m)) {
+            var ref = i instanceof ReferenceInstruction r ? r.getReference() : null;
+            if (i.getOpcode() == Opcode.NEW_INSTANCE && ref instanceof TypeReference t && UP_ENTER.equals(t.getType())) enters++;
+            if (i.getOpcode() != Opcode.INVOKE_INTERFACE || !(ref instanceof MethodReference call)) continue;
+            var takes = new ArrayList<String>();
+            for (var t : call.getParameterTypes()) takes.add(t.toString());
+            if (p.get(1).equals(call.getDefiningClass()) && takes.equals(List.of(UP_EVENT)) && i instanceof FiveRegisterInstruction f &&
+                f.getRegisterC() == sink) told++;
+            if (p.get(2).equals(call.getDefiningClass()) && "getId".equals(call.getName()) && takes.isEmpty() &&
+                "Ljava/lang/String;".equals(call.getReturnType())) readsId = true;
+        }
+        return enters == 1 && told == 1 && readsId && !contactJumpTargets(m).contains(0);
+    }
+
+    /** The Delete bar's event handler: four parameters ending in the ComposerEvent, checked against Enter and Exit. */
+    static boolean unsendPickingEventSite(Method m) {
+        if (!upInstance(m)) return false;
+        var p = params(m);
+        if (p.size() != 4 || !UP_EVENT.equals(p.get(3)) || p.stream().anyMatch(t -> t.length() == 1)) return false;
+        boolean enter = false, exit = false;
+        for (var i : instructions(m)) {
+            if (i.getOpcode() != Opcode.INSTANCE_OF || !(((ReferenceInstruction) i).getReference() instanceof TypeReference t)) continue;
+            if (UP_ENTER.equals(t.getType())) enter = true;
+            if (UP_EXIT.equals(t.getType())) exit = true;
+        }
+        return enter && exit && !contactJumpTargets(m).contains(0);
+    }
+
+    /** unsend_more_picking: the circle tap's call and the Delete bar's handler, each exactly once, or neither. */
+    static List<Method> unsendPicking(List<ClassDef> classes) {
+        var picks = new ArrayList<Method>();
+        var events = new ArrayList<Method>();
+        for (var c : classes) for (var m : c.getMethods()) {
+            if (unsendPickSite(m)) picks.add(m);
+            if (unsendPickingEventSite(m)) events.add(m);
+        }
+        return picks.size() == 1 && events.size() == 1 ? List.of(picks.get(0), events.get(0)) : List.of();
+    }
+
     /**
      * unsend_more: the dialog's onCreate, the confirm dialog's middle button handler and the unsend callback's success and
      * failure methods, taken only when the whole recipe resolves with every piece the extension's stubs name public.
