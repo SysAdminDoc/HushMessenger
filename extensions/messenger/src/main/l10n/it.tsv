@@ -283,6 +283,20 @@ scheduled_messages_exact	Consenti orario esatto
 scheduled_messages_exact_help	Android può inviarli con qualche minuto di ritardo finché non consenti Sveglie e promemoria per Messenger.
 scheduled_messages_exact_missing	Consentilo nelle impostazioni app di Android
 scheduled_messages_unsupported	Questa versione di Messenger non può ancora inviarli. La tua scelta è salvata.
+# context: chat_export_row, the row Export chat adds to the menu you get when you press and hold a chat in the chat list. It saves that chat's messages to a text file.
+chat_export_row	Esporta chat
+# context: chat_export_saved, the toast after Export chat saved the chat's text file. Download/Messenger is the folder's real name and stays as it is.
+chat_export_saved	Salvato in Download/Messenger
+# context: chat_export_empty, the toast when Export chat found no messages with words saved on this phone for that chat, so no file was made
+chat_export_empty	Nessun messaggio salvato in questa chat
+# context: chat_export_failed, the toast when Export chat couldn't read the chat or write its file
+chat_export_failed	Impossibile esportare questa chat
+# context: chat_export_header, the second line of the exported text file, under the chat's name. %1$s is the date and time the file was made.
+chat_export_header	Esportata il %1$s dai messaggi che Messenger ha salvato su questo telefono. Foto e altri messaggi senza testo non sono inclusi.
+# context: chat_export_cut, a line in the exported text file when the chat was too long and only the newest messages went in. %1$d is how many.
+chat_export_cut	In questo file entrano solo i %1$d messaggi più recenti.
+# context: chat_export_unnamed, the exported text file's first line when the chat has no name Messenger gave us
+chat_export_unnamed	Chat
 message_actions_sent	Messaggi che hai inviato
 message_actions_got	Messaggi che hai ricevuto
 message_actions_empty_sent	Tieni premuto un messaggio che hai inviato e le sue azioni compaiono qui.
@@ -1007,6 +1021,8 @@ special_contacts.title	Contatti speciali
 special_contacts.description	Aggiunge Segui questa persona al menu che compare quando tieni premuta una chat con una persona. HushMessenger tiene poi una cronologia di quando si connette, si disconnette, ti scrive e cambia nome, da quello che Messenger ti mostra già. La cronologia resta su questo telefono, e puoi leggerla nelle impostazioni di HushMessenger.
 scheduled_messages.title	Messaggi programmati
 scheduled_messages.description	Aggiunge Programma un messaggio al menu che compare tenendo premuta una chat. Scrivi il messaggio e scegli giorno e ora, e HushMessenger lo invia da questo telefono in quel momento, con la risposta dalle notifiche di Messenger stesso, quindi funziona anche nelle chat crittografate. Il telefono deve essere acceso, e puoi vedere o annullare quelli in attesa nelle impostazioni di HushMessenger.
+chat_export.title	Esporta chat
+chat_export.description	Aggiunge Esporta chat al menu che si apre tenendo premuta una chat. Salva in un file di testo in Download/Messenger i messaggi con testo che Messenger tiene già su questo telefono per quella chat. Non scarica né scorre nulla, quindi i messaggi più vecchi che il telefono non ha mai tenuto non sono nel file. Android 10 o successivo.
 chat_menu_items.title	Nascondi voci del menu della chat
 chat_menu_items.description	Nasconde le voci che scegli dal menu che compare quando tieni premuta una chat nell'elenco. Tieni premuta una chat qualsiasi una volta e le voci di quel menu compaiono sotto questo interruttore, pronte da scegliere.
 profile_menu_items.title	Nascondi voci del menu del profilo

@@ -275,6 +275,20 @@ scheduled_messages_exact	Zezwól na dokładny czas
 scheduled_messages_exact_help	Android może wysyłać je z kilkuminutowym opóźnieniem, dopóki Messenger nie dostanie zgody na Alarmy i przypomnienia.
 scheduled_messages_exact_missing	Zezwól na to w ustawieniach aplikacji Androida
 scheduled_messages_unsupported	Ta wersja Messengera jeszcze nie umie ich wysyłać. Twój wybór jest zapisany.
+# context: chat_export_row, the row Export chat adds to the menu you get when you press and hold a chat in the chat list. It saves that chat's messages to a text file.
+chat_export_row	Eksportuj czat
+# context: chat_export_saved, the toast after Export chat saved the chat's text file. Download/Messenger is the folder's real name and stays as it is.
+chat_export_saved	Zapisano w Download/Messenger
+# context: chat_export_empty, the toast when Export chat found no messages with words saved on this phone for that chat, so no file was made
+chat_export_empty	Brak zapisanych wiadomości w tym czacie
+# context: chat_export_failed, the toast when Export chat couldn't read the chat or write its file
+chat_export_failed	Nie udało się wyeksportować tego czatu
+# context: chat_export_header, the second line of the exported text file, under the chat's name. %1$s is the date and time the file was made.
+chat_export_header	Wyeksportowano %1$s z wiadomości zapisanych przez Messengera na tym telefonie. Zdjęć i innych wiadomości bez tekstu tu nie ma.
+# context: chat_export_cut, a line in the exported text file when the chat was too long and only the newest messages went in. %1$d is how many.
+chat_export_cut	W tym pliku zmieściło się tylko %1$d najnowszych wiadomości.
+# context: chat_export_unnamed, the exported text file's first line when the chat has no name Messenger gave us
+chat_export_unnamed	Czat
 message_actions_sent	Wysłane wiadomości
 message_actions_got	Otrzymane wiadomości
 message_actions_empty_sent	Przytrzymaj wysłaną wiadomość, a jej opcje pojawią się tutaj.
@@ -990,6 +1004,8 @@ special_contacts.title	Specjalne kontakty
 special_contacts.description	Dodaje Śledź tę osobę do menu, które otwierasz przytrzymaniem czatu z jedną osobą. HushMessenger prowadzi wtedy historię tego, kiedy ta osoba jest online, wychodzi, pisze do Ciebie i zmienia nazwę, na podstawie tego, co Messenger już Ci pokazuje. Historia zostaje na tym telefonie, a przeczytasz ją w ustawieniach HushMessenger.
 scheduled_messages.title	Zaplanowane wiadomości
 scheduled_messages.description	Dodaje Zaplanuj wiadomość do menu, które otwierasz przytrzymaniem czatu. Napisz wiadomość i wybierz dzień i godzinę, a HushMessenger wyśle ją wtedy z tego telefonu przez odpowiedź z powiadomienia Messengera, więc działa to też w czatach szyfrowanych. Telefon musi być włączony, a to, co czeka, zobaczysz albo anulujesz w ustawieniach HushMessenger.
+chat_export.title	Eksportuj czat
+chat_export.description	Dodaje Eksportuj czat do menu, które otwierasz przytrzymaniem czatu. Zapisuje wiadomości z tekstem, które Messenger już trzyma na tym telefonie dla tego czatu, do pliku tekstowego w Download/Messenger. Nic nie jest pobierane ani przewijane, więc starszych wiadomości, których telefon nigdy nie zachował, w pliku nie ma. Android 10 lub nowszy.
 chat_menu_items.title	Ukryj pozycje menu czatu
 chat_menu_items.description	Ukrywa wybrane pozycje z menu, które otwierasz przytrzymaniem czatu na liście czatów. Przytrzymaj raz dowolny czat, a pozycje tego menu pojawią się pod tym przełącznikiem do wybrania.
 profile_menu_items.title	Ukryj pozycje menu profilu

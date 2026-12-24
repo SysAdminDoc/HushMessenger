@@ -283,6 +283,20 @@ scheduled_messages_exact	允許準時傳送
 scheduled_messages_exact_help	在你為 Messenger 允許「鬧鐘與提醒」之前，Android 可能會晚幾分鐘才傳送。
 scheduled_messages_exact_missing	請在 Android 的應用程式設定中允許
 scheduled_messages_unsupported	這個 Messenger 版本還無法傳送。你的選擇已儲存。
+# context: chat_export_row, the row Export chat adds to the menu you get when you press and hold a chat in the chat list. It saves that chat's messages to a text file.
+chat_export_row	匯出聊天
+# context: chat_export_saved, the toast after Export chat saved the chat's text file. Download/Messenger is the folder's real name and stays as it is.
+chat_export_saved	已儲存到 Download/Messenger
+# context: chat_export_empty, the toast when Export chat found no messages with words saved on this phone for that chat, so no file was made
+chat_export_empty	這個聊天沒有已儲存的訊息
+# context: chat_export_failed, the toast when Export chat couldn't read the chat or write its file
+chat_export_failed	無法匯出這個聊天
+# context: chat_export_header, the second line of the exported text file, under the chat's name. %1$s is the date and time the file was made.
+chat_export_header	於 %1$s 從 Messenger 儲存在這支手機上的訊息匯出。不包含相片和其他沒有文字的訊息。
+# context: chat_export_cut, a line in the exported text file when the chat was too long and only the newest messages went in. %1$d is how many.
+chat_export_cut	這個檔案只放得下最新的 %1$d 則訊息。
+# context: chat_export_unnamed, the exported text file's first line when the chat has no name Messenger gave us
+chat_export_unnamed	聊天
 message_actions_sent	你傳送的訊息
 message_actions_got	你收到的訊息
 message_actions_empty_sent	按住一則你傳送的訊息，它的動作就會顯示在這裡。
@@ -1007,6 +1021,8 @@ special_contacts.title	特別聯絡人
 special_contacts.description	在長按與單一對象的聊天室所顯示的選單中加入「追蹤這個人」。HushMessenger 會根據 Messenger 原本就顯示給你的資訊，記錄對方何時上線、離線、正在對你輸入及更改名稱。紀錄只保存在這支手機上，你可以在 HushMessenger 設定中查看。
 scheduled_messages.title	排定的訊息
 scheduled_messages.description	在長按聊天室所顯示的選單中加入「排定訊息」。寫好訊息並選擇日期和時間，HushMessenger 就會在那時透過 Messenger 本身的通知回覆功能從這支手機傳送，因此加密聊天室也能使用。手機必須保持開機，你可以在 HushMessenger 設定中查看或取消等待中的訊息。
+chat_export.title	匯出聊天
+chat_export.description	在長按聊天時出現的選單中加入「匯出聊天」。把 Messenger 已經存在這支手機上、該聊天中有文字的訊息，存成 Download/Messenger 裡的文字檔。不會為此下載或捲動任何內容，所以手機從未保存的舊訊息不會出現在檔案裡。需要 Android 10 以上。
 chat_menu_items.title	隱藏聊天室選單項目
 chat_menu_items.description	從長按聊天清單中的聊天室所顯示的選單裡，隱藏你選擇的項目。先按住任一聊天室一次，該選單的項目就會顯示在這個開關下方供你選擇。
 profile_menu_items.title	隱藏個人檔案選單項目

@@ -423,6 +423,13 @@ final class SettingsText {
         ENGLISH.put("scheduled_messages_exact_help", "Android can send these a few minutes late until Alarms and reminders is allowed for Messenger.");
         ENGLISH.put("scheduled_messages_exact_missing", "Allow it in Android's app settings");
         ENGLISH.put("scheduled_messages_unsupported", "This Messenger version can't send them yet. Your choice is saved.");
+        ENGLISH.put("chat_export_row", "Export chat");
+        ENGLISH.put("chat_export_saved", "Saved in Download/Messenger");
+        ENGLISH.put("chat_export_empty", "No saved messages in this chat");
+        ENGLISH.put("chat_export_failed", "Couldn't export this chat");
+        ENGLISH.put("chat_export_header", "Exported %1$s from the messages Messenger saved on this phone. Photos and other messages without words aren't included.");
+        ENGLISH.put("chat_export_cut", "Only the newest %1$d messages fit in this file.");
+        ENGLISH.put("chat_export_unnamed", "Chat");
         ENGLISH.put("message_actions_sent", "Messages you sent");
         ENGLISH.put("message_actions_got", "Messages you got");
         ENGLISH.put("message_actions_empty_sent", "Press and hold a message you sent, and its actions show up here.");

@@ -283,6 +283,20 @@ scheduled_messages_exact	Tam zamanlamaya izin ver
 scheduled_messages_exact_help	Messenger için Alarmlar ve hatırlatıcılar izni verilene kadar Android bunları birkaç dakika geç gönderebilir.
 scheduled_messages_exact_missing	Android uygulama ayarlarından izin ver
 scheduled_messages_unsupported	Bu Messenger sürümü bunları henüz gönderemiyor. Seçimin kaydedildi.
+# context: chat_export_row, the row Export chat adds to the menu you get when you press and hold a chat in the chat list. It saves that chat's messages to a text file.
+chat_export_row	Sohbeti dışa aktar
+# context: chat_export_saved, the toast after Export chat saved the chat's text file. Download/Messenger is the folder's real name and stays as it is.
+chat_export_saved	Download/Messenger klasörüne kaydedildi
+# context: chat_export_empty, the toast when Export chat found no messages with words saved on this phone for that chat, so no file was made
+chat_export_empty	Bu sohbette kayıtlı mesaj yok
+# context: chat_export_failed, the toast when Export chat couldn't read the chat or write its file
+chat_export_failed	Bu sohbet dışa aktarılamadı
+# context: chat_export_header, the second line of the exported text file, under the chat's name. %1$s is the date and time the file was made.
+chat_export_header	%1$s tarihinde Messenger'ın bu telefona kaydettiği mesajlardan dışa aktarıldı. Fotoğraflar ve yazı içermeyen diğer mesajlar dahil değil.
+# context: chat_export_cut, a line in the exported text file when the chat was too long and only the newest messages went in. %1$d is how many.
+chat_export_cut	Bu dosyaya yalnızca en yeni %1$d mesaj sığar.
+# context: chat_export_unnamed, the exported text file's first line when the chat has no name Messenger gave us
+chat_export_unnamed	Sohbet
 message_actions_sent	Gönderdiğin mesajlar
 message_actions_got	Aldığın mesajlar
 message_actions_empty_sent	Gönderdiğin bir mesaja basılı tuttuğunda işlemleri burada görünür.
@@ -1007,6 +1021,8 @@ special_contacts.title	Özel kişiler
 special_contacts.description	Tek kişiyle olan bir sohbete basılı tuttuğunda açılan menüye Bu kişiyi takip et seçeneğini ekler. HushMessenger, Messenger'ın sana zaten gösterdiklerinden bu kişinin ne zaman çevrimiçi olduğunu, çevrimdışı olduğunu, sana yazdığını ve adını değiştirdiğini kaydeder. Geçmiş bu telefonda kalır ve onu HushMessenger ayarlarından okuyabilirsin.
 scheduled_messages.title	Planlanmış mesajlar
 scheduled_messages.description	Bir sohbete basılı tuttuğunda açılan menüye Mesaj planla'yı ekler. Mesajı yaz, bir gün ve saat seç, HushMessenger da o zaman mesajı bu telefondan Messenger'ın kendi bildirimden yanıtla özelliğiyle gönderir, böylece şifreli sohbetlerde de çalışır. Telefonun açık olması gerekir, bekleyenleri HushMessenger ayarlarında görebilir veya iptal edebilirsin.
+chat_export.title	Sohbeti dışa aktar
+chat_export.description	Bir sohbete basılı tuttuğunuzda açılan menüye Sohbeti dışa aktar'ı ekler. Messenger'ın bu telefonda o sohbet için zaten sakladığı yazılı mesajları Download/Messenger içinde bir metin dosyasına kaydeder. Bunun için hiçbir şey indirilmez ya da kaydırılmaz, bu yüzden telefonunuzun hiç saklamadığı eski mesajlar dosyada olmaz. Android 10 veya üstü.
 chat_menu_items.title	Sohbet menüsü öğelerini gizle
 chat_menu_items.description	Sohbet listende bir sohbete basılı tuttuğunda açılan menüden seçtiğin öğeleri gizler. Herhangi bir sohbete bir kez basılı tut, o menünün öğeleri seçmen için bu anahtarın altında görünür.
 profile_menu_items.title	Profil menüsü öğelerini gizle

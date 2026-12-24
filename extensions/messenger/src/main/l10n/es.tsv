@@ -283,6 +283,20 @@ scheduled_messages_exact	Permitir hora exacta
 scheduled_messages_exact_help	Android puede enviarlos unos minutos tarde hasta que permitas Alarmas y recordatorios para Messenger.
 scheduled_messages_exact_missing	Permítelo en los ajustes de apps de Android
 scheduled_messages_unsupported	Esta versión de Messenger todavía no puede enviarlos. Tu elección se guardó.
+# context: chat_export_row, the row Export chat adds to the menu you get when you press and hold a chat in the chat list. It saves that chat's messages to a text file.
+chat_export_row	Exportar chat
+# context: chat_export_saved, the toast after Export chat saved the chat's text file. Download/Messenger is the folder's real name and stays as it is.
+chat_export_saved	Guardado en Download/Messenger
+# context: chat_export_empty, the toast when Export chat found no messages with words saved on this phone for that chat, so no file was made
+chat_export_empty	No hay mensajes guardados de este chat
+# context: chat_export_failed, the toast when Export chat couldn't read the chat or write its file
+chat_export_failed	No se pudo exportar este chat
+# context: chat_export_header, the second line of the exported text file, under the chat's name. %1$s is the date and time the file was made.
+chat_export_header	Exportado el %1$s de los mensajes que Messenger guardó en este teléfono. No incluye fotos ni otros mensajes sin palabras.
+# context: chat_export_cut, a line in the exported text file when the chat was too long and only the newest messages went in. %1$d is how many.
+chat_export_cut	En este archivo solo caben los %1$d mensajes más recientes.
+# context: chat_export_unnamed, the exported text file's first line when the chat has no name Messenger gave us
+chat_export_unnamed	Chat
 message_actions_sent	Mensajes que enviaste
 message_actions_got	Mensajes que recibiste
 message_actions_empty_sent	Mantén presionado un mensaje que enviaste y sus acciones aparecerán aquí.
@@ -1007,6 +1021,8 @@ special_contacts.title	Contactos especiales
 special_contacts.description	Añade Rastrear a esta persona al menú que aparece al mantener presionado un chat con una persona. Luego HushMessenger guarda un historial de cuándo se conecta, se desconecta, te escribe y cambia su nombre, a partir de lo que Messenger ya te muestra. El historial se queda en este teléfono, y puedes leerlo en los ajustes de HushMessenger.
 scheduled_messages.title	Mensajes programados
 scheduled_messages.description	Añade Programar un mensaje al menú que aparece al mantener presionado un chat. Escribe el mensaje y elige un día y una hora, y HushMessenger lo envía desde este teléfono en ese momento, con la propia respuesta desde la notificación de Messenger, así que también funciona en chats cifrados. El teléfono tiene que estar encendido, y puedes ver o cancelar lo que está pendiente en los ajustes de HushMessenger.
+chat_export.title	Exportar chat
+chat_export.description	Añade Exportar chat al menú que aparece al mantener presionado un chat. Guarda en un archivo de texto en Download/Messenger los mensajes con palabras que Messenger ya tiene en este teléfono para ese chat. No se descarga ni se desplaza nada para ello, así que los mensajes antiguos que tu teléfono nunca guardó no están en el archivo. Android 10 o posterior.
 chat_menu_items.title	Ocultar elementos del menú del chat
 chat_menu_items.description	Oculta los elementos que elijas del menú que aparece al mantener presionado un chat en tu lista de chats. Mantén presionado cualquier chat una vez y los elementos de ese menú aparecerán debajo de este interruptor para que los elijas.
 profile_menu_items.title	Ocultar elementos del menú de perfil

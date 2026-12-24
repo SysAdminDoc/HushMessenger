@@ -283,6 +283,20 @@ scheduled_messages_exact	Cho phép đúng giờ
 scheduled_messages_exact_help	Android có thể gửi trễ vài phút cho đến khi bạn cho phép Chuông báo và lời nhắc cho Messenger.
 scheduled_messages_exact_missing	Hãy cho phép trong cài đặt ứng dụng Android
 scheduled_messages_unsupported	Phiên bản Messenger này chưa gửi được. Lựa chọn của bạn đã được lưu.
+# context: chat_export_row, the row Export chat adds to the menu you get when you press and hold a chat in the chat list. It saves that chat's messages to a text file.
+chat_export_row	Xuất đoạn chat
+# context: chat_export_saved, the toast after Export chat saved the chat's text file. Download/Messenger is the folder's real name and stays as it is.
+chat_export_saved	Đã lưu vào Download/Messenger
+# context: chat_export_empty, the toast when Export chat found no messages with words saved on this phone for that chat, so no file was made
+chat_export_empty	Không có tin nhắn đã lưu trong đoạn chat này
+# context: chat_export_failed, the toast when Export chat couldn't read the chat or write its file
+chat_export_failed	Không xuất được đoạn chat này
+# context: chat_export_header, the second line of the exported text file, under the chat's name. %1$s is the date and time the file was made.
+chat_export_header	Xuất lúc %1$s từ các tin nhắn Messenger đã lưu trên điện thoại này. Không gồm ảnh và các tin nhắn khác không có chữ.
+# context: chat_export_cut, a line in the exported text file when the chat was too long and only the newest messages went in. %1$d is how many.
+chat_export_cut	Tệp này chỉ chứa %1$d tin nhắn mới nhất.
+# context: chat_export_unnamed, the exported text file's first line when the chat has no name Messenger gave us
+chat_export_unnamed	Đoạn chat
 message_actions_sent	Tin nhắn bạn gửi
 message_actions_got	Tin nhắn bạn nhận
 message_actions_empty_sent	Nhấn giữ một tin nhắn bạn gửi, các thao tác của nó sẽ hiện ở đây.
@@ -1007,6 +1021,8 @@ special_contacts.title	Liên hệ đặc biệt
 special_contacts.description	Thêm mục Theo dõi người này vào menu hiển thị khi nhấn giữ phòng chat với một người. Sau đó HushMessenger lưu lịch sử khi người đó trực tuyến, ngoại tuyến, nhập tin cho bạn và đổi tên, dựa trên những gì Messenger vốn đã hiển thị cho bạn. Lịch sử chỉ lưu trên điện thoại này, và bạn có thể xem trong cài đặt HushMessenger.
 scheduled_messages.title	Tin nhắn hẹn giờ
 scheduled_messages.description	Thêm Hẹn giờ gửi tin vào menu hiện ra khi bạn nhấn giữ một phòng chat. Viết tin, chọn ngày và giờ, rồi HushMessenger sẽ gửi tin từ điện thoại này vào lúc đó qua tính năng trả lời từ thông báo của chính Messenger, nên cả phòng chat mã hóa cũng dùng được. Điện thoại phải bật, và bạn có thể xem hoặc hủy các tin đang chờ trong cài đặt HushMessenger.
+chat_export.title	Xuất đoạn chat
+chat_export.description	Thêm Xuất đoạn chat vào menu hiện ra khi bạn nhấn giữ một đoạn chat. Lưu các tin nhắn có chữ mà Messenger đã giữ trên điện thoại này cho đoạn chat đó vào một tệp văn bản trong Download/Messenger. Không tải xuống hay cuộn gì cả, nên tin nhắn cũ mà điện thoại chưa từng giữ sẽ không có trong tệp. Android 10 trở lên.
 chat_menu_items.title	Ẩn mục trong menu phòng chat
 chat_menu_items.description	Ẩn các mục bạn chọn khỏi menu hiện ra khi nhấn giữ một phòng chat trong danh sách trò chuyện. Nhấn giữ một phòng chat bất kỳ một lần, các mục của menu đó sẽ hiện bên dưới công tắc này để bạn chọn.
 profile_menu_items.title	Ẩn mục trong menu hồ sơ

@@ -283,6 +283,20 @@ scheduled_messages_exact	Разрешить точное время
 scheduled_messages_exact_help	Android может отправлять их с опозданием на несколько минут, пока для Messenger не разрешено «Будильники и напоминания».
 scheduled_messages_exact_missing	Разрешите это в настройках приложений Android
 scheduled_messages_unsupported	Эта версия Messenger пока не может их отправлять. Ваш выбор сохранён.
+# context: chat_export_row, the row Export chat adds to the menu you get when you press and hold a chat in the chat list. It saves that chat's messages to a text file.
+chat_export_row	Экспорт чата
+# context: chat_export_saved, the toast after Export chat saved the chat's text file. Download/Messenger is the folder's real name and stays as it is.
+chat_export_saved	Сохранено в Download/Messenger
+# context: chat_export_empty, the toast when Export chat found no messages with words saved on this phone for that chat, so no file was made
+chat_export_empty	В этом чате нет сохранённых сообщений
+# context: chat_export_failed, the toast when Export chat couldn't read the chat or write its file
+chat_export_failed	Не удалось экспортировать чат
+# context: chat_export_header, the second line of the exported text file, under the chat's name. %1$s is the date and time the file was made.
+chat_export_header	Экспортировано %1$s из сообщений, которые Messenger сохранил на этом телефоне. Фото и другие сообщения без текста не включены.
+# context: chat_export_cut, a line in the exported text file when the chat was too long and only the newest messages went in. %1$d is how many.
+chat_export_cut	В этот файл помещаются только последние %1$d сообщений.
+# context: chat_export_unnamed, the exported text file's first line when the chat has no name Messenger gave us
+chat_export_unnamed	Чат
 message_actions_sent	Отправленные вами сообщения
 message_actions_got	Полученные сообщения
 message_actions_empty_sent	Нажмите и удерживайте отправленное вами сообщение, и его действия появятся здесь.
@@ -1007,6 +1021,8 @@ special_contacts.title	Особые контакты
 special_contacts.description	Добавляет «Отслеживать этого человека» в меню, которое появляется при нажатии и удержании чата с одним человеком. Затем HushMessenger ведёт историю того, когда человек появляется в сети, выходит из сети, печатает вам и меняет имя, по тому, что Messenger и так вам показывает. История хранится на этом телефоне, и её можно посмотреть в настройках HushMessenger.
 scheduled_messages.title	Запланированные сообщения
 scheduled_messages.description	Добавляет «Запланировать сообщение» в меню, которое открывается, если нажать и удерживать чат. Напишите сообщение, выберите день и время, и HushMessenger отправит его с этого телефона в это время через собственный ответ Messenger из уведомления, поэтому зашифрованные чаты тоже работают. Телефон должен быть включён, а увидеть или отменить ожидающие сообщения можно в настройках HushMessenger.
+chat_export.title	Экспорт чата
+chat_export.description	Добавляет «Экспорт чата» в меню, которое открывается, если нажать и удерживать чат. Сохраняет сообщения с текстом, которые Messenger уже хранит на этом телефоне для этого чата, в текстовый файл в Download/Messenger. Ничего не загружается и не прокручивается, поэтому старых сообщений, которых нет на телефоне, в файле не будет. Android 10 или новее.
 chat_menu_items.title	Скрыть пункты меню чата
 chat_menu_items.description	Скрывает выбранные вами пункты меню, которое появляется при нажатии и удержании чата в списке чатов. Нажмите и удерживайте любой чат один раз, и пункты этого меню появятся под этим переключателем, чтобы вы могли их выбрать.
 profile_menu_items.title	Скрыть пункты меню профиля
