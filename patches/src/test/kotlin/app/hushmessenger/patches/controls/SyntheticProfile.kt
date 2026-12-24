@@ -232,6 +232,7 @@ internal val syntheticHooks: Map<String, Set<String>> = mapOf(
     HIDE_CALL_LISTS to setOf(SYNTHETIC_BUSINESS_CALLS, SYNTHETIC_NEW_MESSAGE_CALLS),
     "chat_fragment" to setOf("LX/1hl;-><init>()V"),
     CHAT_JUMP to setOf(SYNTHETIC_CHAT_JUMP),
+    CHAT_READ_STATE to setOf(SYNTHETIC_CHAT_READ_STATE),
     SECURE_CHAT to setOf(SYNTHETIC_CHAT_JUMP),
     INVISIBLE_BUTTONS to setOf(SYNTHETIC_CHAT_JUMP),
     IOS_BARS to setOf(SYNTHETIC_CHAT_JUMP),

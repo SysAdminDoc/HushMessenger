@@ -110,6 +110,7 @@ hook chat_preview LX/3Cv;->A07(ILjava/lang/Object;)Ljava/lang/Object;
 hook chat_preview_size Lcom/facebook/messaging/threadlist/threaditemmenu/preview/InboxThreadPreviewDialogFragment;->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
 hook chat_promotions LX/KGN;->A0D()Z
 hook chat_promotions LX/KGN;->A0E()Z
+hook chat_read_state LX/5qQ;-><init>(LX/5q1;)V
 hook community_inbox LX/2FX;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 hook confirm_strangers LX/75Y;->A0L(LX/75Y;)V
 hook delivery_receipt LX/J9Z;->A02(Lcom/facebook/auth/usersession/FbUserSession;LX/JTM;Lcom/google/common/base/Optional;Ljava/lang/String;)V

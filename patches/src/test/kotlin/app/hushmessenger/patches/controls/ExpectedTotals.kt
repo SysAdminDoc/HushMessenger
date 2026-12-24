@@ -33,9 +33,9 @@ internal object ExpectedTotals {
      * phone (#395), and one lets a press ready the chat preview (#294), and one keeps Add people off the call screen
      * (#304), and two ask before Call again on a call bubble calls back (#310), and one starts the next voice message
      * when one finishes (#309), and two keep a voice message playing once its screen closes (#308), and three take the
-     * quick reaction button off the message box (#329).
+     * quick reaction button off the message box (#329), and one hands Jump to the chat's read point (#312).
      */
-    const val HOOKS_591 = 393
+    const val HOOKS_591 = 394
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 358
+    const val DISCOVERY_FIXTURE_HOOKS = 359
 }

@@ -1875,6 +1875,50 @@ final class Chats {
         return found;
     }
 
+    static final String READ_WATERMARK_MARK = ", initialLastReadWatermarkTimeStampMs=";
+
+    /** chat_read_state: each message list constructor filling the read point the toString prints. Mirrors findChatReadState in ChatReadState.kt. */
+    static List<Method> chatReadState(List<ClassDef> classes) {
+        var fields = new LinkedHashSet<String>();
+        for (var cls : classes) for (var m : cls.getMethods()) {
+            if (!m.getName().equals("toString") || AccessFlags.STATIC.isSet(m.getAccessFlags()) || !m.getParameterTypes().isEmpty()) continue;
+            var code = instructions(m);
+            int label = -1;
+            for (int i = 0; i < code.size() && label < 0; i++)
+                if (code.get(i) instanceof ReferenceInstruction r && r.getReference() instanceof StringReference s && READ_WATERMARK_MARK.equals(s.getString())) label = i;
+            if (label < 0) continue;
+            for (int i = label + 1; i < Math.min(code.size(), label + 5); i++) {
+                if (code.get(i).getOpcode() != Opcode.IGET_WIDE) continue;
+                var f = (FieldReference) ((ReferenceInstruction) code.get(i)).getReference();
+                if (f.getDefiningClass().equals(m.getDefiningClass()) && f.getType().equals("J")) fields.add(fieldId(f));
+                break;
+            }
+        }
+        if (fields.size() != 1) return new ArrayList<>();
+        var field = fields.iterator().next();
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            if (!cls.getType().equals(field.substring(0, field.indexOf("->")))) continue;
+            for (var m : cls.getMethods()) {
+                if (!m.getName().equals("<init>") || m.getImplementation() == null) continue;
+                boolean fills = false;
+                int returns = 0;
+                for (var i : instructions(m)) {
+                    if (i.getOpcode() == Opcode.IPUT_WIDE && fieldId((FieldReference) ((ReferenceInstruction) i).getReference()).equals(field)) fills = true;
+                    if (i.getOpcode() == Opcode.RETURN_VOID) returns++;
+                }
+                if (!fills) continue;
+                // validateChatReadState: one return-void, and this sits at v2 to v15 so v0 and v1 hold the long.
+                int words = 1;
+                for (var p : m.getParameterTypes()) words += p.toString().equals("J") || p.toString().equals("D") ? 2 : 1;
+                int self = m.getImplementation().getRegisterCount() - words;
+                if (returns != 1 || self < 2 || self > 15) return new ArrayList<>();
+                found.add(m);
+            }
+        }
+        return found;
+    }
+
     static final String HOT_LIKE_MARK = "AnimateHotLikeShortcut";
 
     /** A Litho piece's one render: instance, named render, one parameter, an object back. */

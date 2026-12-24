@@ -156,6 +156,7 @@ internal fun resetDiscovery() {
     activeStringTables = emptyMap()
     viewOnceGate = null
     vitoCircleField = ""
+    chatReadField = ""
     tileShapeSetter = ""
     shareStoryRow = ""
     screenshotViewerRefusal = null
@@ -357,6 +358,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         SELECT_ALL_CLICK -> validateSelectAllClick()
         HIDE_CALL_INVITE -> validateHideCallInvite()
         QUICK_REACTION -> validateQuickReaction()
+        CHAT_READ_STATE -> validateChatReadState()
         else -> validateSwitch()
     }
 }
@@ -505,6 +507,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             STORY_ROW_SIZE -> method.injectStoryRowSize()
             CHAT_BAR_PLUS -> method.injectChatBarPlus()
             QUICK_REACTION -> method.injectQuickReaction()
+            CHAT_READ_STATE -> method.injectChatReadState()
             CALL_RECORDING -> method.injectCallRecording()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
@@ -1031,8 +1034,8 @@ val localChatSearchPatch = controlPatch("local_chat_search", "Search saved messa
     manifest = { addLocalSearch() })
 @Suppress("unused")
 val chatJumpPatch = controlPatch("chat_jump", "Jump to the first message or a date",
-    "Long press a chat's name at the top of the chat to jump to its first message or to a day you pick. An arrow at the bottom left of a chat goes to its first message, and a long press on the arrow asks for a day. Tapping one of the dates between the messages opens the same day picker on that day. Messenger loads a chat a page at a time, so it scrolls back with a count on screen until it gets there, and Cancel stops it. It can only go as far back as Messenger can load.", "Conversations",
-    CHAT_JUMP)
+    "Long press a chat's name at the top of the chat to jump to its first message or to a day you pick. An arrow at the bottom left of a chat goes to its first message, and a long press on the arrow asks for a day. Tapping one of the dates between the messages opens the same day picker on that day. Messenger loads a chat a page at a time, so it scrolls back with a count on screen until it gets there, and Cancel stops it. It can only go as far back as Messenger can load. When the chat has messages you hadn't read, the long press also offers the first of them.", "Conversations",
+    CHAT_JUMP, CHAT_READ_STATE)
 @Suppress("unused")
 val allowLandscapePatch = controlPatch("landscape", "Allow landscape",
     "Lets Messenger turn sideways with your phone, for a wider keyboard and bigger photos and videos. It follows your phone's auto-rotate setting. Calls, the camera, payments and a few other screens stay upright. Restart Messenger after you change it.", "Theme",

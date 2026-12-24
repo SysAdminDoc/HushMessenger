@@ -273,7 +273,7 @@ public class CompatReport {
         PATCHES.put("Android Auto messages", List.of("car_messages", "car_extension_gate"));
         PATCHES.put("Quiet the chat heads notice", List.of("quiet_chat_head_notice"));
         PATCHES.put("Search saved messages", List.of("local_chat_search"));
-        PATCHES.put("Jump to the first message or a date", List.of("chat_jump"));
+        PATCHES.put("Jump to the first message or a date", List.of("chat_jump", "chat_read_state"));
         PATCHES.put("Allow landscape", List.of("landscape_lock", "landscape_media"));
         PATCHES.put("Record calls", List.of("call_recording"));
         PATCHES.put("Live captions on calls", List.of("call_recording"));

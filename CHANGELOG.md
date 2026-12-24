@@ -26,6 +26,7 @@
 - New `Group chat notifications` switch under Notifications. Chats from different people go up as one Messenger notification that expands to show each chat, instead of one notification per chat. Each chat still rings the way it does now, and Reply works on each one. Refs #317.
 - New `Notify for message requests` switch under Notifications. Messages from people you aren't friends with notify you like your other chats, so a buyer's first message doesn't wait unseen in Message requests. Spam still doesn't notify, and end-to-end encrypted chats aren't covered. The chat stays in Message requests until you accept it. Refs #316.
 - New `Hide the quick reaction button` switch under Conversations. It takes the like (or the emoji or sticker your chat uses instead) off the end of the message box, so a stray tap can't send it. Start typing and Send shows up there as usual. Refs #329.
+- `Jump to the first message or a date` can take you to the first message you hadn't read yet. Long press the chat's name or the arrow and pick `The first unread message`, which shows up whenever the open chat had something unread when you opened it. Refs #312.
 
 ### Changed and fixed
 

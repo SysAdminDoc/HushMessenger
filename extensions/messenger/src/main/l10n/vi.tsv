@@ -1097,7 +1097,7 @@ local_chat_search.description	Thêm một nút vào kết quả tìm kiếm tron
 translate_messages.title	Dịch tin nhắn
 translate_messages.description	Hiển thị tin nhắn viết bằng ngôn ngữ khác bằng ngôn ngữ của điện thoại, kèm nguyên văn bên dưới. Điện thoại tự dịch nên không có gì được gửi đi đâu, và ngôn ngữ mà điện thoại không có bản dịch sẽ giữ nguyên. Tin nhắn đã hiện trên màn hình trước khi bản dịch xong sẽ đổi vào lần tới đoạn chat vẽ lại nó, ví dụ sau khi bạn cuộn đi rồi quay lại.
 chat_jump.title	Chuyển đến tin nhắn đầu tiên hoặc một ngày
-chat_jump.description	Nhấn giữ tên đoạn chat ở trên cùng để chuyển đến tin nhắn đầu tiên hoặc một ngày bạn chọn. Mũi tên ở góc dưới bên trái đoạn chat đưa bạn đến tin nhắn đầu tiên, nhấn giữ mũi tên để chọn một ngày. Messenger chỉ tải đoạn chat từng trang, nên nó cuộn ngược lại và hiện số lượng trên màn hình cho đến khi tới nơi, bấm Hủy để dừng. Nó chỉ lùi được tới mức Messenger tải được.
+chat_jump.description	Nhấn giữ tên đoạn chat ở trên cùng để chuyển đến tin nhắn đầu tiên hoặc một ngày bạn chọn. Mũi tên ở góc dưới bên trái đoạn chat đưa bạn đến tin nhắn đầu tiên, nhấn giữ mũi tên để chọn một ngày. Messenger chỉ tải đoạn chat từng trang, nên nó cuộn ngược lại và hiện số lượng trên màn hình cho đến khi tới nơi, bấm Hủy để dừng. Nó chỉ lùi được tới mức Messenger tải được. Khi đoạn chat có tin nhắn bạn chưa đọc, nhấn giữ cũng cho chọn tin nhắn đầu tiên trong số đó.
 pinned_bar.title	Hiện tin nhắn đã ghim
 pinned_bar.description	Hiện một thanh dưới tên đoạn chat với tin nhắn đã ghim mới nhất, trong các đoạn chat được mã hóa đầu cuối. Nhấn vào thanh để chuyển đến tin nhắn đó.
 landscape.title	Cho phép xoay ngang
