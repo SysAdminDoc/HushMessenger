@@ -1,6 +1,7 @@
 package app.hushmessenger.patches.controls
 
 import app.hushmessenger.patches.MessengerTarget
+import app.hushmessenger.patches.coexist.lowDensityWarning
 import app.hushmessenger.patches.coexist.validateVersionCode
 import app.hushmessenger.patches.messengerClasses
 import app.morphe.patcher.patch.Patch
@@ -71,6 +72,7 @@ internal fun Document.addSettingsEntry() {
 internal val settingsResources = patch(description = "Install HushMessenger settings") {
     execute {
         validateVersionCode(packageMetadata.versionCode)
+        lowDensityWarning(packageMetadata.versionCode)?.let { java.util.logging.Logger.getLogger("").warning(it) }
         nativeBubbleActivityVerified = document("AndroidManifest.xml").use {
             it.requireNativeBubbleRoutesAbsent()
             it.hasNativeBubbleActivity()

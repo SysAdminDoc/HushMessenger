@@ -163,6 +163,23 @@ internal fun validateVersionCode(versionCode: String, versions: Map<String, List
 }
 
 /**
+ * The 591 builds that carry Messenger's icons for one low screen density only (#370). They patch and run fine, but on a
+ * phone's usual 400 dpi or so Android stretches every bitmap icon, so the tab bar and top bar look blurry. Pixel sizes
+ * from the README's build table: 120-160 dpi and 213-240 dpi.
+ */
+internal val LOW_DENSITY_BUILDS: Map<Int, String> = mapOf(
+    348119550 to "120-160", 348119571 to "120-160", 348119515 to "213-240", 348119572 to "213-240",
+)
+
+/** The patch log's warning for a low-density build, or null for every other build. */
+internal fun lowDensityWarning(versionCode: String): String? {
+    val dpi = LOW_DENSITY_BUILDS[versionCode.toIntOrNull()] ?: return null
+    return "This Messenger build (version code $versionCode) only has icons for $dpi dpi screens, so on most phones " +
+        "they'll look blurry. It patches fine, but for sharp icons patch an all-density build instead: " +
+        "348119480, 348119513 or 348119570, or 348119580 for 32-bit phones."
+}
+
+/**
  * Rename declarations, requests and guarded components together. Removing a declaration would
  * let Messenger install but leave its signature-protected receivers and services unprotected.
  */
