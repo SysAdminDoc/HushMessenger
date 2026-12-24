@@ -68,7 +68,8 @@ public final class TabIcons {
         PLAIN.put("calls", SettingsIcons.PHONE);
         PLAIN.put("metaai", SettingsIcons.AI);
         PLAIN.put("muse", SettingsIcons.AI);
-        PLAIN.put("jewel", SettingsIcons.FEED);
+        // Messenger 591 calls its jewel tab Notifications, with a bell (#186).
+        PLAIN.put("jewel", SettingsIcons.NOTIFICATIONS);
         PLAIN.put("more", SettingsIcons.MENU);
         PLAIN.put("mesetting", SettingsIcons.SETTINGS);
         PLAIN.put("search", SettingsIcons.SEARCH);

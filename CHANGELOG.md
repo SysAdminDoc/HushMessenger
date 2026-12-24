@@ -18,6 +18,7 @@
 ### Changed and fixed
 
 - The Record button stays on top of anything the call screen adds after it, like a video call's picture, which could cover it and take its taps. Refs #303.
+- `Your own tab icons` calls Messenger's third tab Notifications now and gives it a bell. It said Facebook and drew a feed icon there, since that tab used to be Facebook's. Refs #186.
 - **Tooling:** The release walk opens each listed device's own Messenger before patching and passes over one that opens on its login screen, saying why, so a signed-out phone or emulator no longer fails the walk six minutes in.
 - With `Jump to the first message or a date` on, tapping a date between the messages opens the day picker again. Messenger 591 puts the date in the same row as the message under it, and that row was left alone because messages take taps of their own.
 - HushMessenger's settings look like HushGram's now. The main page lists the categories in groups (Privacy, Content, Media and storage, Look, App), each with a colored icon, and a tap opens that category on a page of its own. Back takes you to the main page. The cards are raised with no outline, the page is black on the dark look, and the switches are green when on. Search finds settings in every category from the main page.

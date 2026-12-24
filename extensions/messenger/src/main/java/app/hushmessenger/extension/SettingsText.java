@@ -543,7 +543,7 @@ final class SettingsText {
         ENGLISH.put("tab_icons_tab_closefriends", "Friends (Instants)");
         ENGLISH.put("tab_icons_tab_calls", "Calls");
         ENGLISH.put("tab_icons_tab_metaai", "Meta AI");
-        ENGLISH.put("tab_icons_tab_jewel", "Facebook");
+        ENGLISH.put("tab_icons_tab_jewel", "Notifications");
         ENGLISH.put("tab_icons_tab_more", "Menu");
         ENGLISH.put("tab_icons_tab_mesetting", "Your profile");
         ENGLISH.put("tab_icons_size", "Icon size");
