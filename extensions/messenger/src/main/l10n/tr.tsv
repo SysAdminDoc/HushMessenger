@@ -707,7 +707,6 @@ system_camera_ask	Fotoğraf mı video mu sor
 system_camera_ask_help	Kamera düğmesi önce fotoğraf mı video mu istediğini sorar, sonra bunun için kamera uygulamanı açar.
 gallery_missing	Galeri uygulaması bulunamadı.
 gallery_failed	Galerin seçimi tamamlayamadı. Tekrar dene.
-instant_gallery_shutter	Fotoğrafını göndermek için deklanşöre dokun.
 message_log_clear	Kaydı temizle
 message_log_close	Kapat
 message_log_title	Mesaj kaydı

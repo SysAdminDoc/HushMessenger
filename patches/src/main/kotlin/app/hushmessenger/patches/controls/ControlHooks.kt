@@ -140,7 +140,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     callButtonShapes, summaryPillHandlers, homeHeaders, composerResults, cameraLaunches, chatCameraFactories,
     captureLaunchers, launcherStarts, cameraUriChecks, internalFileOpens, galleryItemsShapes, galleryHandlerShapes,
     inboundCopies, tempFolderChecks, configHolders, playoutSwitches, playoutWriters, recordHandovers, recentMediaDetectors,
-    attributionUploads, instantCaptures, pinLimitLoaders, sharedFlagReaders, aiMentionShapes, imagineYourselfReaders, headerRenders, logBars,
+    attributionUploads, instantCaptures, instantSenderShapes, pinLimitLoaders, sharedFlagReaders, aiMentionShapes, imagineYourselfReaders, headerRenders, logBars,
     ringMountClasses, roundingPrinterClasses, legacyRoundings, tileShapeFlags, messageTextColumns,
     profileMenuBuilders, profileCallRows, recoveryCodeRows, noteLimitMethods, statusLimitMethods, contactMenuRows, contactDeleteCallbacks, unsendFailures, unsendChecks,
     searchResultSources, searchSectionTypes, aiChatLaunchers,

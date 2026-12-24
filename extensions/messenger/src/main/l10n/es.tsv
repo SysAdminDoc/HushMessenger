@@ -707,7 +707,6 @@ system_camera_ask	Preguntar foto o video
 system_camera_ask_help	El botón de cámara pregunta si quieres una foto o un video y luego abre tu app de cámara para eso.
 gallery_missing	No hay app de galería para elegir fotos.
 gallery_failed	La galería no terminó. Inténtalo de nuevo.
-instant_gallery_shutter	Toca el obturador para enviar tu foto.
 message_log_clear	Borrar registro
 message_log_close	Cerrar
 message_log_title	Registro de mensajes

@@ -207,7 +207,8 @@ hook inbox_typing LX/2TV;->A0E(LX/2TV;)Z
 hook inbox_typing LX/2nS;->DgF(LX/0KD;Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/3HX;
 hook inbox_typing LX/2nm;->A03(Ljava/util/List;)V
 hook instant_gallery LX/UsA;->A00(LX/34A;LX/Of1;LX/UMU;LX/Wxn;JZZZ)LX/WrA;
-hook instant_gallery LX/Xw2;->FSU(LX/34A;)V
+hook instant_gallery LX/Xvw;->A09(LX/UMU;LX/Xac;Z)V
+hook instant_gallery LX/Xvw;->A0A(Landroid/graphics/Bitmap;LX/Xac;)Z
 hook instants_button LX/24H;->A0I(LX/24H;)V
 hook instants_button LX/Vng;->A0Y(LX/Vng;)V
 hook invisible_buttons LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V

@@ -707,7 +707,6 @@ system_camera_ask	詢問拍照或錄影
 system_camera_ask_help	相機按鈕會先詢問要拍照還是錄影，再開啟你的相機應用程式。
 gallery_missing	找不到可挑選相片的相簿應用程式。
 gallery_failed	無法開啟相簿應用程式。請再試一次。
-instant_gallery_shutter	點按快門即可傳送你的相片。
 message_log_clear	清除紀錄
 message_log_close	關閉
 message_log_title	訊息紀錄

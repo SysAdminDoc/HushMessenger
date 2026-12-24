@@ -703,7 +703,6 @@ system_camera_ask	Pytaj o zdjęcie albo film
 system_camera_ask_help	Przycisk aparatu pyta, czy chcesz zdjęcie, czy film, a potem otwiera do tego Twoją aplikację aparatu.
 gallery_missing	Nie znaleziono galerii, która umie wybierać zdjęcia.
 gallery_failed	Galeria nie dokończyła wyboru. Spróbuj ponownie.
-instant_gallery_shutter	Stuknij spust migawki, żeby wysłać zdjęcie.
 message_log_clear	Wyczyść dziennik
 message_log_close	Zamknij
 message_log_title	Dziennik wiadomości

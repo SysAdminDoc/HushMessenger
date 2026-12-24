@@ -707,7 +707,6 @@ system_camera_ask	Chiedi foto o video
 system_camera_ask_help	Il pulsante della fotocamera ti chiede se vuoi una foto o un video, poi apre la tua app fotocamera per farlo.
 gallery_missing	Nessuna app galleria trovata che possa scegliere foto.
 gallery_failed	La galleria non ha finito. Riprova.
-instant_gallery_shutter	Tocca l'otturatore per inviare la foto.
 message_log_clear	Cancella il registro
 message_log_close	Chiudi
 message_log_title	Registro dei messaggi

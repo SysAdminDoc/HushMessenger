@@ -206,7 +206,8 @@ hook inbox_typing LX/282;->A01()V
 hook inbox_typing LX/2Tv;->A0E(LX/2Tv;)Z
 hook inbox_typing LX/2ns;->DgN(LX/0KD;Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/3I0;
 hook inbox_typing LX/2oC;->A03(Ljava/util/List;)V
-hook instant_gallery LX/Ugb;->FSY(LX/34a;)V
+hook instant_gallery LX/UgV;->A0A(LX/NyC;LX/UKK;Z)V
+hook instant_gallery LX/UgV;->A0B(Landroid/graphics/Bitmap;LX/UKK;)Z
 hook instant_gallery LX/Uh0;->A00(LX/34a;LX/UYO;LX/NyC;LX/Tja;JZZZ)LX/TcN;
 hook instants_button LX/24h;->A0I(LX/24h;)V
 hook instants_button LX/g4o;->A0b(LX/g4o;)V

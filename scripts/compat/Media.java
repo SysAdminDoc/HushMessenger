@@ -2555,38 +2555,74 @@ final class Media {
     static final String INSTANT_PHOTO_COPY = "photo_copy";
 
     /**
-     * The Instants capture callbacks and the frame builder their helpers call, when every one proves where Send Instants
-     * from your gallery hooks it: the callback with three locals for the entry check and nothing landing on its first
-     * instruction, the builder with 1 to 4 photo reads, none a landing. Nothing when a builder isn't in the dex. Mirrors
-     * findInstantGallery and validateInstantGallery in InstantGallery.kt.
+     * The Instants shutter, the sender and the frame builder their capture listener's helper calls, when every one proves
+     * where Send Instants from your gallery hooks it: the shutter and the sender with two locals for the entry check and
+     * nothing landing on their first instruction, the builder with 1 to 4 photo reads, none a landing. The listener is
+     * the class of the capture callbacks, which must all name one. Nothing when any of the three isn't in the dex.
+     * Mirrors findInstantGallery, findInstantSites and validateInstantGallery in InstantGallery.kt.
      */
     static List<Method> instantGallery(List<ClassDef> classes) {
-        var captures = new ArrayList<Method>();
-        var builders = new ArrayList<String>();
+        var anchors = new LinkedHashSet<String>();
+        String builder = null;
         for (var cls : classes) for (var m : cls.getMethods()) {
             var helper = instantHelperCall(m);
             if (helper == null) continue;
             for (var h : cls.getMethods()) {
                 if (!hookId(h).equals(helper)) continue;
-                var builder = instantBuilderCall(h);
-                if (builder == null) continue;
-                captures.add(m);
-                if (!builders.contains(builder)) builders.add(builder);
+                var built = instantBuilderCall(h);
+                if (built == null) continue;
+                anchors.add(cls.getType() + " " + helper);
+                builder = built;
                 break;
             }
         }
-        if (captures.isEmpty()) return List.of();
-        var found = new ArrayList<Method>(captures);
-        int resolved = 0;
-        for (var cls : classes) {
-            boolean owner = false;
-            for (var id : builders) if (id.startsWith(cls.getType() + "->")) owner = true;
-            if (!owner) continue;
-            for (var m : cls.getMethods()) if (builders.contains(hookId(m))) { found.add(m); resolved++; }
+        if (anchors.size() != 1) return List.of();
+        String listener = anchors.iterator().next().split(" ")[0], helper = anchors.iterator().next().split(" ")[1];
+        Method frame = null, sender = null, shutter = null;
+        int senders = 0, shutters = 0;
+        for (var cls : classes) for (var m : cls.getMethods()) {
+            if (hookId(m).equals(builder)) frame = m;
+            if (instantSender(m) && !listener.equals(m.getDefiningClass()) && buildsInstantListener(m, listener) && callsInstantHelper(m, helper)) {
+                sender = m;
+                senders++;
+            }
         }
-        if (resolved != builders.size()) return List.of();
+        if (frame == null || senders != 1) return List.of();
+        String operation = sender.getParameterTypes().get(1).toString();
+        for (var cls : classes) {
+            if (!cls.getType().equals(sender.getDefiningClass())) continue;
+            for (var m : cls.getMethods()) {
+                if (hookId(m).equals(hookId(sender)) || AccessFlags.STATIC.isSet(m.getAccessFlags()) || !"V".equals(m.getReturnType()) ||
+                    !instantParams(m).contains(operation) || !buildsInstantListener(m, listener) || callsInstantHelper(m, helper)) continue;
+                shutter = m;
+                shutters++;
+            }
+        }
+        if (shutters != 1) return List.of();
+        var found = List.of(shutter, sender, frame);
         for (var m : found) if (!instantProved(m)) return List.of();
         return found;
+    }
+
+    /** An instance method taking a Bitmap and an object and answering a boolean, the Instants sender's shape. */
+    static boolean instantSender(Method m) {
+        var params = instantParams(m);
+        return !AccessFlags.STATIC.isSet(m.getAccessFlags()) && "Z".equals(m.getReturnType()) && m.getImplementation() != null &&
+            params.size() == 2 && "Landroid/graphics/Bitmap;".equals(params.get(0)) && params.get(1).startsWith("L");
+    }
+
+    static boolean buildsInstantListener(Method m, String listener) {
+        if (m.getImplementation() == null) return false;
+        for (var i : m.getImplementation().getInstructions())
+            if (i.getOpcode() == Opcode.NEW_INSTANCE && listener.equals(((ReferenceInstruction) i).getReference().toString())) return true;
+        return false;
+    }
+
+    static boolean callsInstantHelper(Method m, String helper) {
+        if (m.getImplementation() == null) return false;
+        for (var i : m.getImplementation().getInstructions())
+            if (INSTANT_STATIC_CALLS.contains(i.getOpcode()) && helper.equals(((ReferenceInstruction) i).getReference().toString())) return true;
+        return false;
     }
 
     static List<String> instantParams(Method m) {
@@ -2707,7 +2743,12 @@ final class Media {
             for (int at : reads) if (landings.contains(at) || at >= size) return false;
             return true;
         }
-        return instantHelperCall(m) != null && m.getImplementation().getRegisterCount() - 2 >= 3 && !landings.contains(0);
+        var params = instantParams(m);
+        boolean shutter = "V".equals(m.getReturnType()) && params.stream().anyMatch(p -> p.startsWith("L"));
+        if (!instantSender(m) && !shutter) return false;
+        int words = 1;
+        for (var p : params) words += "J".equals(p) || "D".equals(p) ? 2 : 1;
+        return m.getImplementation().getRegisterCount() - words >= 2 && !landings.contains(0);
     }
 
     static final String COROUTINE_STEP = "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;";

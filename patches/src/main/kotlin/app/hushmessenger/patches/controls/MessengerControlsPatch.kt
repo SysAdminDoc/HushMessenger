@@ -548,7 +548,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             ORIGINAL_VIDEO -> method.injectOriginalVideo()
             SYSTEM_CAMERA -> method.injectSystemCamera()
             EXTERNAL_GALLERY -> method.injectExternalGallery()
-            INSTANT_GALLERY -> method.injectInstantGallery()
+            INSTANT_GALLERY -> method.injectInstantGallery(selectedMethods)
             VIEW_ONCE_ANYWHERE -> method.injectViewOnceAnywhere()
             APPEAR_OFFLINE, AVAILABILITY_SETTING -> method.injectAppearOffline()
             SPECIAL_CONTACTS -> method.injectSpecialContacts()

@@ -707,7 +707,6 @@ system_camera_ask	ถามว่าจะถ่ายรูปหรือว�
 system_camera_ask_help	ปุ่มกล้องจะถามก่อนว่าคุณต้องการถ่ายรูปหรือวิดีโอ แล้วจึงเปิดแอปกล้องของคุณ
 gallery_missing	ไม่พบแอปคลังภาพที่สามารถเลือกรูปภาพได้
 gallery_failed	แอปคลังภาพไม่สามารถทำการเลือกรูปภาพให้เสร็จสิ้นได้ โปรดลองอีกครั้ง
-instant_gallery_shutter	แตะปุ่มชัตเตอร์เพื่อส่งรูปของคุณ
 message_log_clear	ล้างประวัติ
 message_log_close	ปิด
 message_log_title	ประวัติข้อความ

@@ -707,7 +707,6 @@ system_camera_ask	Hỏi chụp ảnh hay quay video
 system_camera_ask_help	Nút máy ảnh hỏi bạn muốn chụp ảnh hay quay video, rồi mở ứng dụng máy ảnh cho việc đó.
 gallery_missing	Không tìm thấy ứng dụng thư viện để chọn ảnh.
 gallery_failed	Không thể mở ứng dụng thư viện. Vui lòng thử lại.
-instant_gallery_shutter	Chạm nút chụp để gửi ảnh của bạn.
 message_log_clear	Xóa nhật ký
 message_log_close	Đóng
 message_log_title	Nhật ký tin nhắn

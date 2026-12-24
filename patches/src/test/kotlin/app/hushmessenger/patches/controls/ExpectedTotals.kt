@@ -40,9 +40,10 @@ internal object ExpectedTotals {
      * extension right after Messenger writes it (#372), and three give the Status screen the longer note limit: its text
      * box and the two places its view model builds the screen state (#405), and five read Litho's visible rect in its
      * mounting views, so a tile of the smaller stories row mounts its name (#240), and one answers the second flag of
-     * the redesigned emoji drawer (#348).
+     * the redesigned emoji drawer (#348), and one more for Send Instants from your gallery, which now holds the shutter
+     * and gates the photo's sender where it used to answer at the capture callback (#375).
      */
-    const val HOOKS_591 = 410
+    const val HOOKS_591 = 411
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 371
+    const val DISCOVERY_FIXTURE_HOOKS = 372
 }
