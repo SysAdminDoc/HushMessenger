@@ -605,7 +605,8 @@ final class Chats {
     /**
      * bubble_corners: the corner holder's no-argument constructor, the class getBubbleCorners' tracer calls a picker on (an
      * instance call ending in five booleans, returning an object), when it fills exactly two int fields of its own class
-     * straight from getDimensionPixelSize. Mirrors BubbleCorners.kt.
+     * straight from getDimensionPixelSize, returns once and keeps three locals below this, the room the hook takes.
+     * Mirrors findBubbleCorners and validateBubbleCorners in BubbleCorners.kt.
      */
     static List<Method> bubbleCorners(List<ClassDef> classes) {
         var holders = new LinkedHashSet<String>();
@@ -629,6 +630,8 @@ final class Chats {
             for (var method : cls.getMethods()) if (method.getName().equals("<init>") && method.getParameterTypes().isEmpty()) { constructor = method; constructors++; }
             if (constructors != 1 || constructor.getImplementation() == null) return List.of();
             var code = instructions(constructor);
+            int self = constructor.getImplementation().getRegisterCount() - 1;
+            if (code.stream().filter(i -> i.getOpcode() == Opcode.RETURN_VOID).count() != 1 || self < 3 || self > 15) return List.of();
             var radii = new ArrayList<String>();
             for (int i = 2; i < code.size(); i++) {
                 if (code.get(i).getOpcode() != Opcode.IPUT) continue;
