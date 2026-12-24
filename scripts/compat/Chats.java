@@ -1874,4 +1874,69 @@ final class Chats {
         found.put("select_all_click", List.of(clicks.get(0)));
         return found;
     }
+
+    static final String HOT_LIKE_MARK = "AnimateHotLikeShortcut";
+
+    /** A Litho piece's one render: instance, named render, one parameter, an object back. */
+    static Method pieceRender(ClassDef cls) {
+        Method found = null;
+        for (var m : cls.getMethods()) {
+            if (!m.getName().equals("render") || AccessFlags.STATIC.isSet(m.getAccessFlags()) || m.getParameterTypes().size() != 1
+                || !m.getReturnType().startsWith("L")) continue;
+            if (found != null) return null;
+            found = m;
+        }
+        return found;
+    }
+
+    static boolean makes(Method m, String type) {
+        for (var i : instructions(m))
+            if (i.getOpcode() == Opcode.NEW_INSTANCE && ((TypeReference) ((ReferenceInstruction) i).getReference()).getType().equals(type)) return true;
+        return false;
+    }
+
+    /** quick_reaction: the render of the like and of each piece its builder class makes. Mirrors findQuickReaction in QuickReaction.kt. */
+    static List<Method> quickReaction(List<ClassDef> classes) {
+        var byType = new HashMap<String, ClassDef>();
+        for (var cls : classes) byType.put(cls.getType(), cls);
+        var likes = new LinkedHashSet<String>();
+        for (var cls : classes) for (var m : cls.getMethods())
+            for (var i : instructions(m))
+                if (i instanceof ReferenceInstruction r && r.getReference() instanceof StringReference s && HOT_LIKE_MARK.equals(s.getString()))
+                    likes.add(m.getDefiningClass());
+        if (likes.size() != 1) return new ArrayList<>();
+        var like = byType.get(likes.iterator().next());
+        var likeRender = like == null ? null : pieceRender(like);
+        if (likeRender == null) return new ArrayList<>();
+        var builderClasses = new LinkedHashSet<ClassDef>();
+        for (var cls : classes) for (var m : cls.getMethods())
+            if (AccessFlags.STATIC.isSet(m.getAccessFlags()) && m.getReturnType().equals(like.getType()) && makes(m, like.getType())) builderClasses.add(cls);
+        if (builderClasses.size() != 1) return new ArrayList<>();
+        var builders = builderClasses.iterator().next();
+        var likeParams = likeRender.getParameterTypes().stream().map(Object::toString).toList();
+        var pieces = new ArrayList<ClassDef>();
+        for (var b : builders.getMethods()) {
+            if (!AccessFlags.STATIC.isSet(b.getAccessFlags())) continue;
+            var piece = byType.get(b.getReturnType());
+            if (piece == null || !Objects.equals(piece.getSuperclass(), like.getSuperclass()) || !makes(b, piece.getType())) continue;
+            var render = pieceRender(piece);
+            if (render == null || !render.getParameterTypes().stream().map(Object::toString).toList().equals(likeParams)
+                || !render.getReturnType().equals(likeRender.getReturnType())) continue;
+            if (pieces.stream().noneMatch(p -> p.getType().equals(piece.getType()))) pieces.add(piece);
+        }
+        pieces.sort(Comparator.comparingInt(p -> p.getType().equals(like.getType()) ? 0 : 1));
+        if (pieces.stream().noneMatch(p -> p.getType().equals(like.getType()))) return new ArrayList<>();
+        for (var cls : classes) {
+            if (cls.getType().equals(builders.getType())) continue;
+            for (var m : cls.getMethods()) for (var p : pieces) if (makes(m, p.getType())) return new ArrayList<>();
+        }
+        var found = new ArrayList<Method>();
+        // validateQuickReaction: a local for the answer (NEEDS_A_LOCAL) and nothing branching back to the start.
+        for (var p : pieces) {
+            var render = pieceRender(p);
+            if (mediaTargets(render).contains(0)) return new ArrayList<>();
+            found.add(render);
+        }
+        return found;
+    }
 }

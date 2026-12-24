@@ -1104,6 +1104,8 @@ landscape.title	Cho phép xoay ngang
 landscape.description	Cho phép Messenger xoay ngang theo điện thoại, để bàn phím rộng hơn và ảnh, video lớn hơn. Nó làm theo cài đặt tự động xoay của điện thoại. Cuộc gọi, máy ảnh, thanh toán và một vài màn hình khác vẫn giữ dọc. Hãy khởi động lại Messenger sau khi thay đổi.
 chat_bar_plus.title	Đưa nút trên thanh chat vào menu +
 chat_bar_plus.description	Chỉ còn + bên cạnh hộp tin nhắn. Các nút máy ảnh, thư viện và micrô trở thành các dòng trong menu mà + mở ra, và vẫn hoạt động như cũ. Cần Android 10 hoặc mới hơn.
+quick_reaction.title	Ẩn nút bày tỏ cảm xúc nhanh
+quick_reaction.description	Bỏ nút thích, hoặc biểu tượng cảm xúc mà đoạn chat của bạn dùng thay thế, khỏi cuối hộp tin nhắn, để một lần chạm nhầm không thể gửi nó đi. Khi bạn bắt đầu nhập, nút Gửi vẫn hiện ở đó như bình thường.
 call_recording.title	Ghi âm cuộc gọi
 call_recording.description	Thêm nút Ghi âm trên Messenger trong khi gọi. Cuộc gọi được lưu thành một tệp âm thanh trong Recordings/Messenger Calls trên điện thoại (Music/Messenger Calls trên Android 10 và 11). Khi bật, cuộc gọi dùng đường âm thanh thông thường của Android thay vì của Messenger, và cần khởi động lại Messenger sau khi thay đổi. Messenger không báo cho những người khác, và luật về ghi âm khác nhau tùy nơi, vì vậy hãy hỏi ý kiến mọi người trước.
 call_captions.title	Phụ đề trực tiếp khi gọi

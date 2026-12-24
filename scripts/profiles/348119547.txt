@@ -291,6 +291,9 @@ hook pinned_chats Lcom/facebook/messaging/modularsync/networkfetcher/MessengerMs
 hook profile_menu_call LX/9d6;->F0L(Landroid/content/Context;Landroid/view/View;LX/PbW;)Z
 hook profile_menu_call LX/9d7;->F0L(Landroid/content/Context;Landroid/view/View;LX/PbW;)Z
 hook profile_menu_items LX/9gl;->A06(Landroid/view/View;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/PbW;Lcom/google/common/collect/ImmutableList;)V
+hook quick_reaction LX/9WE;->render(LX/2Kw;)LX/1Hm;
+hook quick_reaction LX/9yw;->render(LX/2Kw;)LX/1Hm;
+hook quick_reaction LX/QN9;->render(LX/2Kw;)LX/1Hm;
 hook quiet_call_notification Lcom/facebook/rtc/notification/RtcNotificationForegroundService;->A00(Landroid/app/Notification;Landroid/content/Context;LX/Aqn;LX/BEl;LX/Ap5;Lcom/facebook/rtc/notification/RtcNotificationForegroundService;LX/PJ2;Ljava/lang/Integer;Ljava/lang/String;IZZZ)V
 hook quiet_call_ring LX/Ann;->run()V
 hook quiet_chat_head_notice LX/69L;->A02(Lcom/facebook/auth/usersession/FbUserSession;I)Ljava/lang/Integer;

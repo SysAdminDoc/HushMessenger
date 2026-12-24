@@ -1104,6 +1104,8 @@ landscape.title	Yatay moda izin ver
 landscape.description	Daha geniş bir klavye ve daha büyük fotoğraf ve videolar için Messenger'ın telefonunla birlikte yan dönmesini sağlar. Telefonunun otomatik döndürme ayarına uyar. Aramalar, kamera, ödemeler ve birkaç ekran daha dik kalır. Değiştirdikten sonra Messenger'ı yeniden başlat.
 chat_bar_plus.title	Sohbet çubuğu düğmeleri + menüsünde
 chat_bar_plus.description	Mesaj kutusunun yanında yalnızca + kalır. Kamera, galeri ve mikrofon düğmeleri + ile açılan menüde satır olur ve oradan aynı şekilde çalışır. Android 10 veya sonrası gerekir.
+quick_reaction.title	Hızlı tepki düğmesini gizle
+quick_reaction.description	Beğeniyi ya da sohbetinin onun yerine kullandığı emojiyi mesaj kutusunun sonundan kaldırır, böylece yanlışlıkla bir dokunuş onu gönderemez. Yazmaya başladığında Gönder her zamanki gibi orada görünür.
 call_recording.title	Aramaları kaydet
 call_recording.description	Arama sırasında Messenger'ın üstüne bir Kaydı başlat düğmesi ekler. Arama, telefonundaki Recordings/Messenger Calls klasörüne tek bir ses dosyası olarak kaydedilir (Android 10 ve 11'de Music/Messenger Calls). Bu açıkken aramalar Messenger'ın kendi ses yolu yerine Android'in normal ses yolunu kullanır ve değiştirdikten sonra Messenger'ın yeniden başlatılması gerekir. Messenger diğer kişilere haber vermez ve kayıtla ilgili yasalar yerden yere değişir, bu yüzden önce herkesin onayını al.
 call_captions.title	Aramalarda canlı altyazı

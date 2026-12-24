@@ -336,6 +336,9 @@ internal val PROFILE_348119500 = ControlProfile(
             "LX/9cK;->F0E(Landroid/content/Context;Landroid/view/View;LX/SYp;)Z",
         ),
         "profile_menu_items" to setOf("LX/9fy;->A06(Landroid/view/View;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/SYp;Lcom/google/common/collect/ImmutableList;)V"),
+        "quick_reaction" to setOf(
+            "LX/9VR;->render(LX/2KW;)LX/1HM;", "LX/9y9;->render(LX/2KW;)LX/1HM;", "LX/Awu;->render(LX/2KW;)LX/1HM;",
+        ),
         "quiet_call_notification" to setOf("Lcom/facebook/rtc/notification/RtcNotificationForegroundService;->A00(Landroid/app/Notification;Landroid/content/Context;LX/Aq8;LX/BDt;LX/AoI;Lcom/facebook/rtc/notification/RtcNotificationForegroundService;LX/PRu;Ljava/lang/Integer;Ljava/lang/String;IZZZ)V"),
         "quiet_call_ring" to setOf("LX/An0;->run()V"),
         "quiet_chat_head_notice" to setOf("LX/67N;->A02(Lcom/facebook/auth/usersession/FbUserSession;I)Ljava/lang/Integer;"),
@@ -766,6 +769,9 @@ internal val PROFILE_348119478 = ControlProfile(
             "LX/9d7;->F0L(Landroid/content/Context;Landroid/view/View;LX/PbW;)Z",
         ),
         "profile_menu_items" to setOf("LX/9gl;->A06(Landroid/view/View;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/PbW;Lcom/google/common/collect/ImmutableList;)V"),
+        "quick_reaction" to setOf(
+            "LX/9WE;->render(LX/2Kw;)LX/1Hm;", "LX/9yw;->render(LX/2Kw;)LX/1Hm;", "LX/QN9;->render(LX/2Kw;)LX/1Hm;",
+        ),
         "quiet_call_notification" to setOf("Lcom/facebook/rtc/notification/RtcNotificationForegroundService;->A00(Landroid/app/Notification;Landroid/content/Context;LX/Aqn;LX/BEl;LX/Ap5;Lcom/facebook/rtc/notification/RtcNotificationForegroundService;LX/PJ2;Ljava/lang/Integer;Ljava/lang/String;IZZZ)V"),
         "quiet_call_ring" to setOf("LX/Ann;->run()V"),
         "quiet_chat_head_notice" to setOf("LX/69L;->A02(Lcom/facebook/auth/usersession/FbUserSession;I)Ljava/lang/Integer;"),
@@ -1197,6 +1203,9 @@ internal val PROFILE_348119480 = ControlProfile(
             "LX/9df;->F0E(Landroid/content/Context;Landroid/view/View;LX/Sa7;)Z",
         ),
         "profile_menu_items" to setOf("LX/9hJ;->A06(Landroid/view/View;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/Sa7;Lcom/google/common/collect/ImmutableList;)V"),
+        "quick_reaction" to setOf(
+            "LX/9Wm;->render(LX/2KW;)LX/1HM;", "LX/9zU;->render(LX/2KW;)LX/1HM;", "LX/AyS;->render(LX/2KW;)LX/1HM;",
+        ),
         "quiet_call_notification" to setOf("Lcom/facebook/rtc/notification/RtcNotificationForegroundService;->A00(Landroid/app/Notification;Landroid/content/Context;LX/ArT;LX/BG3;LX/Apd;Lcom/facebook/rtc/notification/RtcNotificationForegroundService;LX/PTU;Ljava/lang/Integer;Ljava/lang/String;IZZZ)V"),
         "quiet_call_ring" to setOf("LX/AoL;->run()V"),
         "quiet_chat_head_notice" to setOf("LX/68w;->A02(Lcom/facebook/auth/usersession/FbUserSession;I)Ljava/lang/Integer;"),
@@ -1628,6 +1637,9 @@ internal val PROFILE_348119485 = ControlProfile(
             "LX/9di;->F0E(Landroid/content/Context;Landroid/view/View;LX/Sa0;)Z",
         ),
         "profile_menu_items" to setOf("LX/9hM;->A06(Landroid/view/View;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/Sa0;Lcom/google/common/collect/ImmutableList;)V"),
+        "quick_reaction" to setOf(
+            "LX/9Wp;->render(LX/2KW;)LX/1HM;", "LX/9zX;->render(LX/2KW;)LX/1HM;", "LX/AyV;->render(LX/2KW;)LX/1HM;",
+        ),
         "quiet_call_notification" to setOf("Lcom/facebook/rtc/notification/RtcNotificationForegroundService;->A00(Landroid/app/Notification;Landroid/content/Context;LX/ArW;LX/BG7;LX/Apg;Lcom/facebook/rtc/notification/RtcNotificationForegroundService;LX/PTb;Ljava/lang/Integer;Ljava/lang/String;IZZZ)V"),
         "quiet_call_ring" to setOf("LX/AoO;->run()V"),
         "quiet_chat_head_notice" to setOf("LX/68u;->A02(Lcom/facebook/auth/usersession/FbUserSession;I)Ljava/lang/Integer;"),
@@ -2057,6 +2069,9 @@ internal val PROFILE_348119494 = ControlProfile(
             "LX/9bO;->F0K(Landroid/content/Context;Landroid/view/View;LX/PZM;)Z",
         ),
         "profile_menu_items" to setOf("LX/9f2;->A06(Landroid/view/View;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/PZM;Lcom/google/common/collect/ImmutableList;)V"),
+        "quick_reaction" to setOf(
+            "LX/9UV;->render(LX/2Kw;)LX/1Hm;", "LX/9xD;->render(LX/2Kw;)LX/1Hm;", "LX/QL6;->render(LX/2Kw;)LX/1Hm;",
+        ),
         "quiet_call_notification" to setOf("Lcom/facebook/rtc/notification/RtcNotificationForegroundService;->A00(Landroid/app/Notification;Landroid/content/Context;LX/Ap3;LX/BC0;LX/AnM;Lcom/facebook/rtc/notification/RtcNotificationForegroundService;LX/PGs;Ljava/lang/Integer;Ljava/lang/String;IZZZ)V"),
         "quiet_call_ring" to setOf("LX/Am4;->run()V"),
         "quiet_chat_head_notice" to setOf("LX/67W;->A02(Lcom/facebook/auth/usersession/FbUserSession;I)Ljava/lang/Integer;"),
@@ -2487,6 +2502,9 @@ internal val PROFILE_348119501 = ControlProfile(
             "LX/9cR;->F0E(Landroid/content/Context;Landroid/view/View;LX/SYa;)Z",
         ),
         "profile_menu_items" to setOf("LX/9g5;->A06(Landroid/view/View;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/SYa;Lcom/google/common/collect/ImmutableList;)V"),
+        "quick_reaction" to setOf(
+            "LX/9VY;->render(LX/2KW;)LX/1HM;", "LX/9yG;->render(LX/2KW;)LX/1HM;", "LX/Awz;->render(LX/2KW;)LX/1HM;",
+        ),
         "quiet_call_notification" to setOf("Lcom/facebook/rtc/notification/RtcNotificationForegroundService;->A00(Landroid/app/Notification;Landroid/content/Context;LX/AqF;LX/BE0;LX/AoP;Lcom/facebook/rtc/notification/RtcNotificationForegroundService;LX/PRw;Ljava/lang/Integer;Ljava/lang/String;IZZZ)V"),
         "quiet_call_ring" to setOf("LX/An7;->run()V"),
         "quiet_chat_head_notice" to setOf("LX/67O;->A02(Lcom/facebook/auth/usersession/FbUserSession;I)Ljava/lang/Integer;"),

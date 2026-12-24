@@ -25,6 +25,7 @@
 - New `Keep voice messages playing` switch under Photos and videos. A voice message you're playing keeps going after you leave the chat or Messenger, and a notification gives you Pause and Stop. It still stops at its end, when you pause it in the chat, or when another app starts playing sound. Refs #308.
 - New `Group chat notifications` switch under Notifications. Chats from different people go up as one Messenger notification that expands to show each chat, instead of one notification per chat. Each chat still rings the way it does now, and Reply works on each one. Refs #317.
 - New `Notify for message requests` switch under Notifications. Messages from people you aren't friends with notify you like your other chats, so a buyer's first message doesn't wait unseen in Message requests. Spam still doesn't notify, and end-to-end encrypted chats aren't covered. The chat stays in Message requests until you accept it. Refs #316.
+- New `Hide the quick reaction button` switch under Conversations. It takes the like (or the emoji or sticker your chat uses instead) off the end of the message box, so a stray tap can't send it. Start typing and Send shows up there as usual. Refs #329.
 
 ### Changed and fixed
 

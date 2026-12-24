@@ -307,6 +307,7 @@ public class CompatReport {
         PATCHES.put("Keep chat pop-ups", List.of("chat_channel_keep", "chat_channel_raise"));
         PATCHES.put("Fix videos in chat heads", List.of("chat_head_video", "groot_texture_view"));
         PATCHES.put("Chat bar buttons in the + menu", List.of("chat_bar_plus", "chat_bar_plus_menu"));
+        PATCHES.put("Hide the quick reaction button", List.of("quick_reaction"));
         PATCHES.put("Mark as read stays on this phone", List.of("mark_read_locally", "local_read", "unread_badge", "unread_count_line"));
         PATCHES.put("Ask before messaging people you don't know", List.of("confirm_strangers"));
     }
@@ -1281,7 +1282,7 @@ public class CompatReport {
         "ai_search_chip", "ai_summary", "allow_screenshot", "analytics_uploads", "attribution_uploads", "bubbles", "call_recording", "delta_unsent",
         "disappearing_swipe", "external_gallery", "facebook", "facebook_profile", "font_by_name", "font_repository", "growth_active_status", "growth_notes", "growth_story_card", "instant_gallery", "instants_button", "keep_unsent", "link_player",
         "mqtt_telemetry", "nearby_scans", "original_photo", "passkey_login", "people_story", "phone_id_sync", "people_tab", "recent_media", "remove_contact", "stories", "system_camera",
-        "tab_badges", "typing", "unsent_indicator", "unsent_recall", "voice_keep_playing");
+        "tab_badges", "typing", "unsent_indicator", "unsent_recall", "voice_keep_playing", "quick_reaction");
 
     /** More registers than the parameters take, as ControlHooks.kt's validateScratch asks. */
     static boolean hasLocal(Method method) {

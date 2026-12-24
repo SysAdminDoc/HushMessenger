@@ -119,6 +119,7 @@ final class Controls {
         found.get("save_voice_menu").addAll(saveVoiceMenu(classes));
         found.get("voice_autoplay").addAll(voiceAutoplay(classes));
         found.get("voice_keep_playing").addAll(voiceKeepPlaying(classes));
+        found.get("quick_reaction").addAll(quickReaction(classes));
         found.get("message_actions").addAll(messageActions(classes));
         found.get("message_actions_more").addAll(messageActionsMore(classes));
         found.get("hide_read_receipts").addAll(chatSeenBroadcasts(classes));

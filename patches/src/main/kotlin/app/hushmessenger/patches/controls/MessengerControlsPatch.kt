@@ -356,6 +356,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         SELECT_ALL_BAR -> validateSelectAllBar()
         SELECT_ALL_CLICK -> validateSelectAllClick()
         HIDE_CALL_INVITE -> validateHideCallInvite()
+        QUICK_REACTION -> validateQuickReaction()
         else -> validateSwitch()
     }
 }
@@ -503,6 +504,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             REFRESH_RATE -> method.injectRefreshRate()
             STORY_ROW_SIZE -> method.injectStoryRowSize()
             CHAT_BAR_PLUS -> method.injectChatBarPlus()
+            QUICK_REACTION -> method.injectQuickReaction()
             CALL_RECORDING -> method.injectCallRecording()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
@@ -1038,6 +1040,9 @@ val allowLandscapePatch = controlPatch("landscape", "Allow landscape",
 @Suppress("unused")
 val chatBarPlusPatch = controlPatch("chat_bar_plus", "Chat bar buttons in the + menu",
     "Move the camera, gallery and mic buttons into the + menu.", "Conversations", CHAT_BAR_PLUS, CHAT_BAR_PLUS_MENU)
+@Suppress("unused")
+val quickReactionPatch = controlPatch("quick_reaction", "Hide the quick reaction button",
+    "Takes the like, or the emoji your chat uses instead, off the end of the message box, so a slip of the thumb can't send it. Start typing and Send shows up there as usual.", "Conversations", QUICK_REACTION)
 @Suppress("unused")
 val callRecordingPatch = controlPatch("call_recording", "Record calls",
     "Adds a Record button over Messenger during a call. The call goes into one sound file in Recordings/Messenger Calls on your phone (Music/Messenger Calls on Android 10 and 11). While it's on, calls use Android's regular audio path instead of Messenger's own, and Messenger needs a restart after you change it. Messenger doesn't tell the other people, and recording laws differ from place to place, so get everyone's OK first.", "Calls")

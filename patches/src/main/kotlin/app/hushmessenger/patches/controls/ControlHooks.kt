@@ -150,6 +150,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     callAgainTaps,
     voiceEndSenders,
     voicePauses,
+    hotLikeMarks,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
@@ -371,6 +372,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(SELECT_ALL_STATE).addAll(selectState)
     found.getValue(SELECT_ALL_BAR).addAll(selectBar)
     found.getValue(SELECT_ALL_CLICK).addAll(selectClick)
+    found.getValue(QUICK_REACTION).addAll(findQuickReaction(classes))
     return found
 }
 
