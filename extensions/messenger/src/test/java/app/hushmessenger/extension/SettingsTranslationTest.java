@@ -88,11 +88,13 @@ public class SettingsTranslationTest {
         List<String> problems = new ArrayList<>();
         for (String id : english.keySet()) if (!table.containsKey(id)) problems.add("missing " + id);
         for (Map.Entry<String, String> entry : table.entrySet()) {
-            String source = english.get(entry.getKey());
+            // A language with a third plural form (2 to 4 in Polish) gives it as the _many id's _few twin.
+            String id = SettingsText.pluralSource(entry.getKey());
+            String source = english.get(id);
             if (source == null) problems.add("unknown " + entry.getKey());
             else if (entry.getValue().trim().isEmpty()) problems.add("empty " + entry.getKey());
             // Control rows are shown as is; only text ids go through get(), which runs String.format on them.
-            else if (!SettingsText.ENGLISH.containsKey(entry.getKey())) continue;
+            else if (!SettingsText.ENGLISH.containsKey(id)) continue;
             else if (!placeholders(source).equals(placeholders(entry.getValue()))) problems.add("placeholders differ in " + entry.getKey());
             else {
                 // A stray % that isn't %% passes the placeholder list but crashes the screen.
@@ -259,7 +261,7 @@ public class SettingsTranslationTest {
             View root = screen.get().getWindow().getDecorView();
             assertTrue(((android.widget.RadioButton) root.findViewWithTag(SettingsLanguageRow.FOLLOW)).isChecked());
             // Every shipped table is offered, named in its own language.
-            for (String tag : new String[] {"bg", "es", "it", "ru", "th", "tr", "vi", "zh-TW"}) {
+            for (String tag : new String[] {"bg", "es", "it", "pl", "ru", "th", "tr", "vi", "zh-TW"}) {
                 assertTrue(tag, SettingsTranslations.LOCALES.containsKey(tag));
                 assertNotNull(tag, root.findViewWithTag(SettingsText.PICKED_LANGUAGE + "_" + tag));
             }
@@ -315,6 +317,27 @@ public class SettingsTranslationTest {
         for (String tag : new String[] {"it", "it-IT", "it-CH", "it-SM", "it-US"})
             assertEquals(tag, "Controlli", new SettingsText(Locale.forLanguageTag(tag)).get("controls"));
         assertEquals("Controls", new SettingsText(Locale.forLanguageTag("en-IT")).get("controls"));
+    }
+
+    @Test public void polishReachesEveryPolishTag() {
+        for (String tag : new String[] {"pl", "pl-PL", "pl-US", "pl-PL-u-nu-latn"})
+            assertEquals(tag, "Połączenia", new SettingsText(Locale.forLanguageTag(tag)).get("calls"));
+        assertEquals("Calls", new SettingsText(Locale.forLanguageTag("en-PL")).get("calls"));
+    }
+
+    /** Polish counts 2 to 4 (and 22 to 24, never 12 to 14) in a third form; Russian and Bulgarian tables word around it. */
+    @Test public void aTableWithAFewFormUsesItForTheNumbersThatTakeIt() {
+        SettingsText polish = new SettingsText(Locale.forLanguageTag("pl"));
+        Map<String, String> table = SettingsTranslations.LOCALES.get("pl");
+        String one = table.get("enabled_one"), few = table.get("enabled_few"), many = table.get("enabled_many");
+        assertEquals(String.format(Locale.ROOT, one, 1), polish.count("enabled", 1));
+        for (int n : new int[] {2, 3, 4, 22, 34, 102}) assertEquals(n + "", String.format(Locale.ROOT, few, n), polish.count("enabled", n));
+        for (int n : new int[] {0, 5, 11, 12, 14, 21, 25, 111}) assertEquals(n + "", String.format(Locale.ROOT, many, n), polish.count("enabled", n));
+        assertEquals("enabled_few", polish.plural("enabled", 3));
+        // A table without a _few row keeps its _many one.
+        SettingsText russian = new SettingsText(Locale.forLanguageTag("ru"));
+        assertEquals(String.format(Locale.ROOT, SettingsTranslations.LOCALES.get("ru").get("enabled_many"), 3), russian.count("enabled", 3));
+        assertEquals("3 controls enabled", new SettingsText(Locale.US).count("enabled", 3));
     }
 
     @Test public void russianReachesEveryRussianTag() {

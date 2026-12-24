@@ -26,7 +26,7 @@ final class SettingsText {
 
     /** The languages the settings can be picked into, each tag with its name in its own language. */
     static final String[][] LANGUAGES = {
-        {"en", "English"}, {"bg", "Български"}, {"es", "Español"}, {"it", "Italiano"}, {"ru", "Русский"},
+        {"en", "English"}, {"bg", "Български"}, {"es", "Español"}, {"it", "Italiano"}, {"pl", "Polski"}, {"ru", "Русский"},
         {"th", "ไทย"}, {"tr", "Türkçe"}, {"vi", "Tiếng Việt"}, {"zh-TW", "繁體中文"}};
 
     /** The picked language, or null to follow Messenger's. A tag no longer offered counts as no pick. */
@@ -86,11 +86,26 @@ final class SettingsText {
             return String.format(locale, base(id), arguments);
         } catch (IllegalFormatException brokenTranslation) {
             // A translated placeholder that doesn't format mustn't take the screen down; the English one does.
-            return String.format(locale, english(id), arguments);
+            return String.format(locale, english(pluralSource(id)), arguments);
         }
     }
 
-    String count(String id, int count) { return get(id + (count == 1 ? "_one" : "_many"), count); }
+    String count(String id, int count) { return get(plural(id, count), count); }
+
+    /**
+     * Which of [id]'s forms [count] takes: _one for exactly one, _few where this language counts some numbers apart (2
+     * to 4 in Polish, never 12 to 14) and its table gives that form, and _many for the rest. A table without a _few row
+     * words its _many one to fit any number, the way the Russian table puts the count after a colon.
+     */
+    String plural(String id, int count) {
+        if (count == 1) return id + "_one";
+        if (translated.containsKey(id + "_few") && "few".equals(android.icu.text.PluralRules.forLocale(locale).select(count)))
+            return id + "_few";
+        return id + "_many";
+    }
+
+    /** The English id a plural form translates: a _few row stands in for the _many one. */
+    static String pluralSource(String id) { return id.endsWith("_few") ? id.substring(0, id.length() - 4) + "_many" : id; }
 
     String number(int count) { return String.format(locale, "%d", count); }
 
@@ -1118,7 +1133,7 @@ final class SettingsText {
 
     /** The id's text in this locale's table, or its English. */
     String base(String id) {
-        String english = english(id);
+        String english = english(pluralSource(id));
         String local = translated.get(id);
         return local != null ? local : english;
     }

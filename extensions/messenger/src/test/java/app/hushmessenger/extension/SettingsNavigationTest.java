@@ -561,7 +561,7 @@ public class SettingsNavigationTest {
     // words for it show whole, wrapping under large text rather than being cut.
     @Test @Config(sdk = 36) @GraphicsMode(GraphicsMode.Mode.NATIVE)
     public void openMessengerShowsWholeInEveryLanguage() {
-        for (String language : new String[] {"en", "bg", "es", "it", "ru", "th", "tr", "vi", "zh-rTW"}) {
+        for (String language : new String[] {"en", "bg", "es", "it", "pl", "ru", "th", "tr", "vi", "zh-rTW"}) {
             RuntimeEnvironment.setQualifiers(language + "-w411dp-h891dp-xxhdpi");
             try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
                 View root = screen.get().getWindow().getDecorView();

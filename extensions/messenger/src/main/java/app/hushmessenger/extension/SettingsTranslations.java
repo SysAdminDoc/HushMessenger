@@ -36,6 +36,8 @@ final class SettingsTranslations {
         add("it", SettingsTextIt.TEXT);
         // Russian is written the same everywhere, so one table covers ru-RU, ru-UA and any other region.
         add("ru", SettingsTextRu.TEXT);
+        // Polish is written the same everywhere, so one table covers pl-PL and any other region (#416).
+        add("pl", SettingsTextPl.TEXT);
     }
 
     /** Refuses a table that gives one id twice, since the later line would quietly replace the earlier one. */

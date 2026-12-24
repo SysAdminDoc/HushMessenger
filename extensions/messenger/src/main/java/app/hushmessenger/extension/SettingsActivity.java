@@ -2927,7 +2927,7 @@ public final class SettingsActivity extends Activity {
         searching = !terms.isEmpty();
         boolean none = visible == 0 && homeFound.isEmpty();
         searchStatus.setText(controlRows.isEmpty() ? text.get("none_installed") :
-            none ? text.get("no_matches") : text.get(controlRows.size() == 1 ? "results_one" : "results_many", visible, controlRows.size()));
+            none ? text.get("no_matches") : text.get(text.plural("results", controlRows.size()), visible, controlRows.size()));
         // With nothing installed, the status line already explains what to do.
         emptyState.setVisibility(none && !controlRows.isEmpty() ? View.VISIBLE : View.GONE);
         applyMode();
