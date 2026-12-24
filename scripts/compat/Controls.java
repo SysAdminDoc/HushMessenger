@@ -168,6 +168,7 @@ final class Controls {
         found.get("media_caption_result").addAll(mediaCaptionResult(classes, found.get("media_caption_editor"), stringTables));
         found.get("media_caption_chip").addAll(mediaCaptionChip(classes));
         found.get("media_caption_chip_send").addAll(mediaCaptionChipSend(classes, found.get("media_caption_chip")));
+        found.get("media_caption_gallery").addAll(mediaCaptionGallery(classes));
         found.get("chat_preview").addAll(chatPreview(classes));
         found.get("chat_preview_size").addAll(chatPreviewSize(classes));
         found.get("chat_bar_plus_menu").addAll(chatBarPlusMenu(classes));

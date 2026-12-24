@@ -243,6 +243,7 @@ hook media_caption_chip LX/99f;->EAQ(Lcom/facebook/xapp/messaging/capability/vec
 hook media_caption_chip_send LX/SNw;->invoke()Ljava/lang/Object;
 hook media_caption_direct LX/RGp;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;)V
 hook media_caption_editor LX/741;->A0W(Lcom/facebook/messaging/model/messages/Message;)V
+hook media_caption_gallery LX/Pql;->A05(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91k;LX/SV4;LX/c9D;LX/755;LX/AJb;LX/AJa;LX/93x;LX/74V;LX/8Ee;LX/Aq5;LX/AEA;LX/BOv;Ljava/lang/String;Lkotlin/jvm/functions/Function1;IZZZZ)V
 hook media_caption_result LX/741;->onActivityResult(IILandroid/content/Intent;)V
 hook menu_blur LX/0B9;->onStart()V
 hook menu_blur Lcom/facebook/xapp/messaging/reactions/sendbar/fragment/ReactionsBarFragment;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V

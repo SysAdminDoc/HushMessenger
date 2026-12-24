@@ -79,6 +79,7 @@
 - The message log keeps voice messages from end-to-end encrypted chats. Once you open the chat and its voice bubble shows, the clip is saved with the logged message, so you can still play it if it's unsent. Refs #239.
 - `Your own chat sounds` has a Delivered sound now. It plays when your message is delivered in the chat you have open. Messenger has no sound of its own for that, so Delivered stays quiet until you pick a file for it. Under the sounds you can also move the chat sounds from the system volume to the notification or media volume, and that counts for Messenger's own chat sounds as well as yours. The new-message notification keeps ringing at the notification volume from its own channel. Refs #224.
 - `Your own tab icons` lets you pick a picture for the Instants pencil in the middle of the bar too. It was the one tab that kept its plain icon. Refs #383.
+- `Put your words above the photo` covers the gallery tray under the message box too, whether you send from the tray or tap a photo into the box first. In end-to-end encrypted chats Messenger hung your words under the photo as its caption, and in other chats it sent them after the photo. Now the words go out first as their own message. Refs #195.
 
 ### Checks
 

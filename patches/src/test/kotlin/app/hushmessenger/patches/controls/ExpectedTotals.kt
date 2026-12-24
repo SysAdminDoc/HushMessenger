@@ -49,9 +49,10 @@ internal object ExpectedTotals {
      * and one hands the log a voice message's clip from its chat's voice bubble (#239), and two take a photo's details
      * out: the resizer's tag save, and the transcode config Send photos at original quality hooks too (#276), and two
      * more for the chat sounds: the stream a prepared sound plays on, and the open chat's delivery receipt (#224), and
-     * one keeps typed emoticons as text at Messenger's table of typed faces (#306).
+     * one keeps typed emoticons as text at Messenger's table of typed faces (#306), and one sends the gallery tray's
+     * words ahead of its photos (#195).
      */
-    const val HOOKS_591 = 424
+    const val HOOKS_591 = 425
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 384
+    const val DISCOVERY_FIXTURE_HOOKS = 385
 }

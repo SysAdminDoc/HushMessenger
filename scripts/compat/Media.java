@@ -714,6 +714,92 @@ final class Media {
         return found;
     }
 
+    static final Set<String> GALLERY_MEDIA_LISTS = Set.of("Lcom/google/common/collect/ImmutableList;", "Ljava/util/List;");
+    static final Set<Opcode> GALLERY_WALK_INVOKES = EnumSet.of(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_INTERFACE, Opcode.INVOKE_STATIC,
+        Opcode.INVOKE_DIRECT, Opcode.INVOKE_SUPER, Opcode.INVOKE_VIRTUAL_RANGE, Opcode.INVOKE_INTERFACE_RANGE, Opcode.INVOKE_STATIC_RANGE,
+        Opcode.INVOKE_DIRECT_RANGE, Opcode.INVOKE_SUPER_RANGE);
+    static final Set<Opcode> GALLERY_WALK_WRITES = EnumSet.of(Opcode.MOVE_RESULT, Opcode.MOVE_RESULT_OBJECT, Opcode.CONST_4, Opcode.CONST_16,
+        Opcode.CONST, Opcode.CONST_HIGH16);
+
+    /**
+     * The gallery tray's own send (#195): a static void that reads getText() off one of its own parameters once (an
+     * interface call with that one argument), trims it through one static CharSequence call into a register below v16
+     * right after a call answering an ImmutableList or a List, posts through one distinct static void (bus,
+     * ComposerEvent) whose bus type is exactly one of its parameters, never writes that parameter's register before the
+     * hook right after the trim, has nothing branching onto the hook, and writes two registers below v16 other than the
+     * words' before reading them right after it. Mirrors MediaCaption.kt's mediaCaptionGallerySite.
+     */
+    static boolean captionGallerySend(Method method) {
+        if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) || !"V".equals(method.getReturnType()) || method.getImplementation() == null) return false;
+        var shape = method.getParameterTypes().stream().map(Object::toString).toList();
+        var code = instructions(method);
+        int read = -1;
+        for (int i = 0; i < code.size(); i++) {
+            var call = captionCall(code.get(i));
+            var op = code.get(i).getOpcode();
+            if (call != null && (op == Opcode.INVOKE_INTERFACE || op == Opcode.INVOKE_INTERFACE_RANGE) && "getText".equals(call.getName()) &&
+                call.getParameterTypes().isEmpty() && "Ljava/lang/CharSequence;".equals(call.getReturnType()) && shape.contains(call.getDefiningClass())) {
+                if (read >= 0) return false;
+                read = i;
+            }
+        }
+        if (read < 2 || read + 3 >= code.size()) return false;
+        String holder = captionCall(code.get(read)).getDefiningClass();
+        if (shape.stream().filter(holder::equals).count() != 1 ||
+            !captionRegisters(code.get(read)).equals(List.of(parameterRegister(method, shape.indexOf(holder))))) return false;
+        var got = code.get(read + 1);
+        var trim = code.get(read + 2);
+        var trimmed = code.get(read + 3);
+        if (got.getOpcode() != Opcode.MOVE_RESULT_OBJECT || trimmed.getOpcode() != Opcode.MOVE_RESULT_OBJECT || !captionStaticCall(trim)) return false;
+        var trimCall = captionCall(trim);
+        if (trimCall == null || !captionShape(trimCall).equals(List.of("Ljava/lang/CharSequence;")) ||
+            !"Ljava/lang/CharSequence;".equals(trimCall.getReturnType()) || !captionRegisters(trim).equals(List.of(register(got)))) return false;
+        int text = register(trimmed);
+        var listed = code.get(read - 1);
+        var lister = captionCall(code.get(read - 2));
+        if (listed.getOpcode() != Opcode.MOVE_RESULT_OBJECT || lister == null || !GALLERY_MEDIA_LISTS.contains(lister.getReturnType())) return false;
+        int media = register(listed);
+        if (text > 15 || media == register(got) || media == text) return false;
+        var posts = new LinkedHashMap<String, MethodReference>();
+        for (var i : code) {
+            var called = captionCall(i);
+            if (captionStaticCall(i) && called != null && "V".equals(called.getReturnType()) && captionShape(called).size() == 2 &&
+                COMPOSER_EVENT.equals(captionShape(called).get(1))) posts.put(captionId(called), called);
+        }
+        if (posts.size() != 1) return false;
+        String busType = captionShape(posts.values().iterator().next()).get(0);
+        if (shape.stream().filter(busType::equals).count() != 1) return false;
+        int bus = parameterRegister(method, shape.indexOf(busType));
+        int at = read + 4;
+        for (int i = 0; i < at; i++) if (writes(code.get(i), bus)) return false;
+        if (mediaTargets(method).contains(at)) return false;
+        var seen = new HashSet<Integer>();
+        var dead = new ArrayList<Integer>();
+        for (int i = at; i < Math.min(code.size(), at + 8); i++) {
+            var instruction = code.get(i);
+            if (GALLERY_WALK_INVOKES.contains(instruction.getOpcode())) seen.addAll(captionRegisters(instruction));
+            else if (GALLERY_WALK_WRITES.contains(instruction.getOpcode())) {
+                int written = register(instruction);
+                if (!seen.contains(written) && !dead.contains(written)) dead.add(written);
+            } else break;
+        }
+        return dead.stream().filter(r -> r < 16 && r != text).count() >= 2;
+    }
+
+    /** media_caption_gallery: the gallery send, in a build whose SendTextEvent has the constructor the helper calls. Mirrors MediaCaption.kt. */
+    static List<Method> mediaCaptionGallery(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        boolean constructor = false;
+        for (var cls : classes) {
+            if (!cls.getType().equals(SEND_TEXT_EVENT)) continue;
+            for (var m : cls.getMethods()) if ((SEND_TEXT_EVENT + "->" + m.getName() + "(" + m.getParameterTypes().stream().map(Object::toString)
+                .collect(Collectors.joining()) + ")" + m.getReturnType()).equals(SEND_TEXT_EVENT_INIT)) constructor = true;
+        }
+        if (!constructor) return found;
+        for (var cls : classes) for (var m : cls.getMethods()) if (captionGallerySend(m)) found.add(m);
+        return found;
+    }
+
     static boolean mediaWrites(Instruction i, int r) {
         return writes(i, r);
     }

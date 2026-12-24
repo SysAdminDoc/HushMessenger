@@ -282,6 +282,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "media_caption_chip_send" to setOf("LX/SNw;->invoke()Ljava/lang/Object;"),
         "media_caption_direct" to setOf("LX/RGp;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;)V"),
         "media_caption_editor" to setOf("LX/741;->A0W(Lcom/facebook/messaging/model/messages/Message;)V"),
+        "media_caption_gallery" to setOf("LX/Pql;->A05(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91k;LX/SV4;LX/c9D;LX/755;LX/AJb;LX/AJa;LX/93x;LX/74V;LX/8Ee;LX/Aq5;LX/AEA;LX/BOv;Ljava/lang/String;Lkotlin/jvm/functions/Function1;IZZZZ)V"),
         "media_caption_result" to setOf("LX/741;->onActivityResult(IILandroid/content/Intent;)V"),
         "menu_blur" to setOf(
             "LX/0B9;->onStart()V",

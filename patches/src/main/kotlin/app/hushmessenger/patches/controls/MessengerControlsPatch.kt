@@ -301,6 +301,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         MEDIA_CAPTION_RESULT -> validateMediaCaptionResult()
         MEDIA_CAPTION_CHIP -> validateMediaCaptionChip()
         MEDIA_CAPTION_CHIP_SEND -> validateMediaCaptionChipSend()
+        MEDIA_CAPTION_GALLERY -> validateMediaCaptionGallery()
         CHAT_MENU_ITEMS -> validateChatMenuItems()
         PROFILE_MENU_ITEMS -> validateProfileMenuItems()
         REMOVE_CONTACT -> validateRemoveContact()
@@ -512,6 +513,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             MEDIA_CAPTION_RESULT -> method.injectMediaCaptionResult()
             MEDIA_CAPTION_CHIP -> method.injectMediaCaptionChip()
             MEDIA_CAPTION_CHIP_SEND -> method.injectMediaCaptionChipSend()
+            MEDIA_CAPTION_GALLERY -> method.injectMediaCaptionGallery()
             LANDSCAPE_LOCK -> method.injectPortraitLock()
             LANDSCAPE_MEDIA -> method.injectMediaOrientation()
             BLOCKED_LIST_PICTURES -> method.injectBlockedListPictures()
@@ -798,7 +800,14 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                         ?: throw PatchException("Messenger controls: the batch send of the editor's result changed in $host")
                     mutableClassDefBy(host) to mediaCaptionChipSendHelper(host, site)
                 }
-                val added = helpers + editorHelpers + chipHelpers + chipSendHelpers
+                // The gallery tray's own send (#195) gets the helper that sends the words ahead of its photos, built from
+                // the send before its hook moves anything.
+                val galleryHelpers = methods[MEDIA_CAPTION_GALLERY].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
+                    val site = sends.singleOrNull()?.mediaCaptionGallerySite()
+                        ?: throw PatchException("Messenger controls: the gallery's send changed in $host")
+                    mutableClassDefBy(host) to mediaCaptionGalleryHelper(host, site)
+                }
+                val added = helpers + editorHelpers + chipHelpers + chipSendHelpers + galleryHelpers
                 for ((host, helper) in added) host.checkMediaCaptionHelper(helper.name)
                 injectControl(key, methods)
                 for ((host, helper) in added) host.addMediaCaptionHelper(helper)
@@ -1052,7 +1061,7 @@ val unsendMorePatch = controlPatch("unsend_more", "Unsend several messages",
 @Suppress("unused")
 val mediaCaptionPatch = controlPatch("media_caption", "Put your words above the photo",
     "Type something, attach a photo or video, and your words go out first, as their own message above it, instead of underneath. Mentions still work. With nothing typed, nothing changes.", "Photos and videos", MEDIA_CAPTION, MEDIA_CAPTION_EDITOR, MEDIA_CAPTION_CHAT, MEDIA_CAPTION_DIRECT, MEDIA_CAPTION_RESULT,
-    MEDIA_CAPTION_CHIP, MEDIA_CAPTION_CHIP_SEND)
+    MEDIA_CAPTION_CHIP, MEDIA_CAPTION_CHIP_SEND, MEDIA_CAPTION_GALLERY)
 @Suppress("unused")
 val hideRecentMediaPatch = controlPatch("recent_media", "Hide the recent photo card",
     "Stops the card above the message box that offers to send the screenshot, photo or video you just took. You can still send it from the gallery.", "Photos and videos")
