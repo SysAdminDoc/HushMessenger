@@ -933,6 +933,13 @@ chat_jump_unread	Първото непрочетено съобщение
 chat_jump_unread_seeking	Търсене на първото непрочетено съобщение
 chat_jump_unread_found	Ето първото ви непрочетено съобщение
 chat_jump_unread_none	Няма непрочетени съобщения в този чат
+# context: story_reaction_pick_title to story_reaction_pick_failed, the box that + opens to send a story reaction with any emoji: its title, the field's hint, its two buttons, the +'s spoken name, and the toast when the reaction couldn't go out
+story_reaction_pick_title	Реагирайте с всяко емоджи
+story_reaction_pick_hint	Въведете или поставете емоджи
+story_reaction_pick_send	Изпращане
+story_reaction_pick_cancel	Отказ
+story_reaction_pick_button	Реакция с друго емоджи
+story_reaction_pick_failed	Реакцията не можа да бъде изпратена
 chat_page_buttons	Бутони за страница нагоре и надолу
 chat_page_buttons_help	Слага два бутона над стрелката, които местят чата с по един екран нагоре или надолу, за да четете назад дълъг чат, без да плъзгате отново и отново.
 chat_page_up	Страница нагоре
@@ -1052,6 +1059,9 @@ chat_animation.title	Плъзгащо отваряне на чатовете
 chat_animation.description	Плъзга чата отстрани, когато го отворите, и обратно, когато се върнете. Чат главите и балончетата не се засягат.
 story_hold.title	Задържане на историите в края
 story_hold.description	Оставя историята на екрана, когато свърши, вместо да преминава към следващата, така че продължавате с докосване или плъзгане. И снимките, и видеоклиповете чакат, а последната история остава отворена, докато не я затворите.
+# context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
+story_reaction_pick.title	Реакция с всяко емоджи в историите
+story_reaction_pick.description	Добавя + в края на реда с емоджита под историята. Докоснете го, въведете или поставете което и да е емоджи и то се изпраща като ваша реакция. Последните няколко избрани остават в реда.
 ai_stickers.title	Скриване на инструментите за ИИ стикери
 ai_stickers.description	Скрива бутоните Генериране и Генериране на ИИ стикер, раздела с ИИ стикери и предложенията за ИИ стикери. Персонализираните и музикалните стикери в менюто Генериране изчезват заедно с тях.
 avatar_stickers.title	Скриване на стикерите с аватари

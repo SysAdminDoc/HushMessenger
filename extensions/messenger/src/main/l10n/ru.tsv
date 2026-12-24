@@ -933,6 +933,13 @@ chat_jump_unread	Первое непрочитанное сообщение
 chat_jump_unread_seeking	Ищем первое непрочитанное сообщение
 chat_jump_unread_found	Вот ваше первое непрочитанное сообщение
 chat_jump_unread_none	В этом чате нет непрочитанных сообщений
+# context: story_reaction_pick_title to story_reaction_pick_failed, the box that + opens to send a story reaction with any emoji: its title, the field's hint, its two buttons, the +'s spoken name, and the toast when the reaction couldn't go out
+story_reaction_pick_title	Реакция любым эмодзи
+story_reaction_pick_hint	Введите или вставьте эмодзи
+story_reaction_pick_send	Отправить
+story_reaction_pick_cancel	Отмена
+story_reaction_pick_button	Реакция другим эмодзи
+story_reaction_pick_failed	Не удалось отправить реакцию
 chat_page_buttons	Кнопки прокрутки на страницу вверх и вниз
 chat_page_buttons_help	Добавляет над стрелкой две кнопки, которые прокручивают чат на экран вверх или вниз, чтобы читать длинный чат без бесконечных свайпов.
 chat_page_up	На страницу вверх
@@ -1052,6 +1059,9 @@ chat_animation.title	Выдвигать чаты сбоку
 chat_animation.description	Чат выезжает сбоку, когда вы его открываете, и уезжает обратно, когда вы возвращаетесь. Всплывающие чаты и всплывающие окна не затрагиваются.
 story_hold.title	Останавливать истории в конце
 story_hold.description	Оставляет историю на экране, когда она заканчивается, вместо перехода к следующей, так что дальше вы идёте нажатием или свайпом. Ждут и фото, и видео, а последняя история остаётся открытой, пока вы её не закроете.
+# context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
+story_reaction_pick.title	Реакции на истории любым эмодзи
+story_reaction_pick.description	Добавляет + в конец ряда эмодзи под историей. Нажмите его, введите или вставьте любой эмодзи, и он отправится как ваша реакция. Последние выбранные остаются в ряду.
 ai_stickers.title	Скрыть инструменты ИИ-стикеров
 ai_stickers.description	Скрывает кнопки «Создать» и «Создать ИИ-стикер», вкладку ИИ-стикеров и подсказки ИИ-стикеров. Свои и музыкальные стикеры в меню «Создать» исчезают вместе с ними.
 avatar_stickers.title	Скрыть стикеры с аватаром

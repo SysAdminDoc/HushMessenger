@@ -285,6 +285,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(PASSKEY_LOGIN).addAll(findPasskeyLogin(classes))
     found.getValue(RECOVERY_CODE_ROW).addAll(findRecoveryCodeRow(classes))
     found.getValue(STORY_HOLD).addAll(findStoryHold(classes))
+    found.getValue(STORY_REACTION_PICK).addAll(findStoryReactionPick(classes))
     found.getValue(CHAT_PREVIEW).addAll(findChatPreview(classes))
     found.getValue(CHAT_PREVIEW_SIZE).addAll(findChatPreviewSize(classes))
     found.getValue(CHAT_BAR_PLUS_MENU).addAll(findChatBarPlusMenu(classes))

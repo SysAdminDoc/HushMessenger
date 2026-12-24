@@ -1122,6 +1122,12 @@ final class SettingsText {
         ENGLISH.put("chat_jump_unread_seeking", "Finding the first unread message");
         ENGLISH.put("chat_jump_unread_found", "Here's your first unread message");
         ENGLISH.put("chat_jump_unread_none", "Nothing unread in this chat");
+        ENGLISH.put("story_reaction_pick_title", "React with any emoji");
+        ENGLISH.put("story_reaction_pick_hint", "Type or paste an emoji");
+        ENGLISH.put("story_reaction_pick_send", "Send");
+        ENGLISH.put("story_reaction_pick_cancel", "Cancel");
+        ENGLISH.put("story_reaction_pick_button", "React with another emoji");
+        ENGLISH.put("story_reaction_pick_failed", "Couldn't send that reaction");
         ENGLISH.put("chat_page_buttons", "Page up and page down buttons");
         ENGLISH.put("chat_page_buttons_help", "Puts two buttons over the arrow that move the chat a screen up or down at a time, for reading back through a long chat without swiping over and over.");
         ENGLISH.put("chat_page_up", "Page up");

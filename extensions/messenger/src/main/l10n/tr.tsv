@@ -933,6 +933,13 @@ chat_jump_unread	Okunmamış ilk mesaj
 chat_jump_unread_seeking	Okunmamış ilk mesaj aranıyor
 chat_jump_unread_found	Okunmamış ilk mesajın burada
 chat_jump_unread_none	Bu sohbette okunmamış mesaj yok
+# context: story_reaction_pick_title to story_reaction_pick_failed, the box that + opens to send a story reaction with any emoji: its title, the field's hint, its two buttons, the +'s spoken name, and the toast when the reaction couldn't go out
+story_reaction_pick_title	İstediğin emojiyle tepki ver
+story_reaction_pick_hint	Bir emoji yaz ya da yapıştır
+story_reaction_pick_send	Gönder
+story_reaction_pick_cancel	İptal
+story_reaction_pick_button	Başka bir emojiyle tepki ver
+story_reaction_pick_failed	Bu tepki gönderilemedi
 chat_page_buttons	Sayfa yukarı ve sayfa aşağı düğmeleri
 chat_page_buttons_help	Okun üstüne, sohbeti her seferinde bir ekran yukarı veya aşağı kaydıran iki düğme koyar. Uzun bir sohbeti tekrar tekrar kaydırmadan geriye doğru okumak için.
 chat_page_up	Sayfa yukarı
@@ -1052,6 +1059,9 @@ chat_animation.title	Sohbetleri kaydırarak aç ve kapat
 chat_animation.description	Bir sohbeti açtığında onu yandan kaydırarak getirir, geri döndüğünde kaydırarak çıkarır. Sohbet balonları ve baloncuklar etkilenmez.
 story_hold.title	Hikayeleri sonda beklet
 story_hold.description	Bir hikaye bittiğinde bir sonrakine geçmek yerine onu ekranda tutar, böylece bir dokunuş veya kaydırmayla devam edersin. Fotoğraflar da videolar da bekler ve son hikaye sen kapatana kadar açık kalır.
+# context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
+story_reaction_pick.title	Hikayelere istediğin emojiyle tepki ver
+story_reaction_pick.description	Bir hikayenin altındaki emoji sırasının sonuna bir + ekler. Ona dokun, istediğin emojiyi yaz ya da yapıştır, tepkin olarak gönderilsin. Son seçtiğin birkaç emoji sırada kalır.
 ai_stickers.title	Yapay zeka çıkartma araçlarını gizle
 ai_stickers.description	Oluştur ve Yapay zeka çıkartması oluştur düğmelerini, yapay zeka çıkartma sekmesini ve yapay zeka çıkartma önerilerini gizler. Oluştur menüsündeki özel çıkartmalar ve müzik çıkartmaları da onlarla birlikte gider.
 avatar_stickers.title	Avatar çıkartmalarını gizle

@@ -52,7 +52,7 @@ public class ToastLengthTest {
         "chat_jump_unread_found", "chat_jump_unread_none",
         "page_reset_none",
         "settings_lock_failed", "settings_lock_set", "settings_lock_changed",
-        UnsendPicking.NOTHING,
+        UnsendPicking.NOTHING, StoryReactions.FAILED,
     };
 
     @Test public void everyToastFitsOnTwoLinesInEveryLanguage() {

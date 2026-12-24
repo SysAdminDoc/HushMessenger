@@ -933,6 +933,13 @@ chat_jump_unread	El primer mensaje sin leer
 chat_jump_unread_seeking	Buscando el primer mensaje sin leer
 chat_jump_unread_found	Este es tu primer mensaje sin leer
 chat_jump_unread_none	No hay nada sin leer en este chat
+# context: story_reaction_pick_title to story_reaction_pick_failed, the box that + opens to send a story reaction with any emoji: its title, the field's hint, its two buttons, the +'s spoken name, and the toast when the reaction couldn't go out
+story_reaction_pick_title	Reacciona con cualquier emoji
+story_reaction_pick_hint	Escribe o pega un emoji
+story_reaction_pick_send	Enviar
+story_reaction_pick_cancel	Cancelar
+story_reaction_pick_button	Reaccionar con otro emoji
+story_reaction_pick_failed	No se pudo enviar esa reacción
 chat_page_buttons	Botones de página arriba y página abajo
 chat_page_buttons_help	Pone dos botones sobre la flecha que mueven el chat una pantalla hacia arriba o hacia abajo cada vez, para releer un chat largo sin deslizar una y otra vez.
 chat_page_up	Página arriba
@@ -1052,6 +1059,9 @@ chat_animation.title	Deslizar chats al abrir y cerrar
 chat_animation.description	Desliza un chat desde un lado al abrirlo y hacia fuera al volver. No afecta a las burbujas de chat ni a las burbujas de Android.
 story_hold.title	Detener las historias al final
 story_hold.description	Mantiene una historia en pantalla cuando termina en lugar de pasar a la siguiente, así que sigues con un toque o deslizando. Las fotos y los videos esperan, y la última historia se queda abierta hasta que la cierres.
+# context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
+story_reaction_pick.title	Reaccionar a historias con cualquier emoji
+story_reaction_pick.description	Agrega un + al final de la fila de emojis debajo de una historia. Tócalo, escribe o pega cualquier emoji y se envía como tu reacción. Los últimos que elegiste se quedan en la fila.
 ai_stickers.title	Ocultar stickers con IA
 ai_stickers.description	Oculta los botones Generar y Generar sticker con IA, la pestaña de stickers con IA y las sugerencias de stickers con IA. Los stickers personalizados y de música del menú Generar también desaparecen.
 avatar_stickers.title	Ocultar stickers de avatar

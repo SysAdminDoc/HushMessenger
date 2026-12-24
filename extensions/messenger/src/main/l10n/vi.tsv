@@ -933,6 +933,13 @@ chat_jump_unread	Tin nhắn chưa đọc đầu tiên
 chat_jump_unread_seeking	Đang tìm tin nhắn chưa đọc đầu tiên
 chat_jump_unread_found	Đây là tin nhắn chưa đọc đầu tiên của bạn
 chat_jump_unread_none	Không có tin nhắn chưa đọc trong đoạn chat này
+# context: story_reaction_pick_title to story_reaction_pick_failed, the box that + opens to send a story reaction with any emoji: its title, the field's hint, its two buttons, the +'s spoken name, and the toast when the reaction couldn't go out
+story_reaction_pick_title	Bày tỏ cảm xúc bằng biểu tượng bất kỳ
+story_reaction_pick_hint	Nhập hoặc dán một biểu tượng cảm xúc
+story_reaction_pick_send	Gửi
+story_reaction_pick_cancel	Hủy
+story_reaction_pick_button	Bày tỏ cảm xúc bằng biểu tượng khác
+story_reaction_pick_failed	Không gửi được cảm xúc đó
 chat_page_buttons	Nút lên một trang và xuống một trang
 chat_page_buttons_help	Thêm hai nút phía trên mũi tên để cuộn đoạn chat lên hoặc xuống mỗi lần một màn hình, giúp đọc lại đoạn chat dài mà không phải vuốt đi vuốt lại.
 chat_page_up	Lên một trang
@@ -1052,6 +1059,9 @@ chat_animation.title	Mở và đóng phòng chat bằng hiệu ứng trượt
 chat_animation.description	Trượt vào từ cạnh bên khi mở phòng chat và trượt ra khi quay lại. Bong bóng chat và bong bóng thông báo không bị ảnh hưởng.
 story_hold.title	Dừng lại khi kết thúc tin
 story_hold.description	Giữ lại trên màn hình sau khi tin kết thúc, không tự động chuyển sang tin tiếp theo, cho phép bạn nhấn hoặc vuốt trước khi tiếp tục. Cả ảnh và video đều sẽ chờ thao tác, và tin cuối cùng cũng sẽ được giữ mở cho đến khi bạn đóng nó.
+# context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
+story_reaction_pick.title	Bày tỏ cảm xúc với tin bằng biểu tượng cảm xúc bất kỳ
+story_reaction_pick.description	Thêm nút + vào cuối hàng biểu tượng cảm xúc bên dưới tin. Nhấn vào đó, nhập hoặc dán biểu tượng cảm xúc bất kỳ và nó sẽ được gửi làm cảm xúc của bạn. Vài biểu tượng bạn chọn gần nhất sẽ ở lại trong hàng.
 ai_stickers.title	Ẩn công cụ nhãn dán AI
 ai_stickers.description	Ẩn các nút 'Tạo' và 'Tạo nhãn dán AI', tab nhãn dán AI và gợi ý nhãn dán AI. Nhãn dán tùy chỉnh và âm nhạc trong menu 'Tạo' cũng sẽ bị ẩn.
 avatar_stickers.title	Ẩn nhãn dán hình đại diện ảo (Avatar)

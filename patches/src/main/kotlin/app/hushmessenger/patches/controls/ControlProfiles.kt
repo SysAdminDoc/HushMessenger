@@ -395,6 +395,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "stories" to setOf("LX/25Q;->A00()Z"),
         "story_create_tile" to setOf("LX/2mS;->A03(LX/25i;LX/3QL;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;)Lcom/google/common/collect/ImmutableList;"),
         "story_hold" to setOf("LX/SlB;->F33()V"),
+        "story_reaction_pick" to setOf("Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;->A04(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;)V"),
         "story_ring" to setOf(
             "LX/4iq;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4oo;->draw(Landroid/graphics/Canvas;)V",
@@ -835,6 +836,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "stories" to setOf("LX/25q;->A00()Z"),
         "story_create_tile" to setOf("LX/2ms;->A00(LX/268;LX/3RN;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;)Lcom/google/common/collect/ImmutableList;"),
         "story_hold" to setOf("LX/ZDo;->F3B()V"),
+        "story_reaction_pick" to setOf("Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;->A04(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;)V"),
         "story_ring" to setOf(
             "LX/4lM;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4rK;->draw(Landroid/graphics/Canvas;)V",
@@ -1276,6 +1278,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "stories" to setOf("LX/25Q;->A00()Z"),
         "story_create_tile" to setOf("LX/2mS;->A00(LX/25i;LX/3Qh;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;)Lcom/google/common/collect/ImmutableList;"),
         "story_hold" to setOf("LX/SmR;->F33()V"),
+        "story_reaction_pick" to setOf("Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;->A04(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;)V"),
         "story_ring" to setOf(
             "LX/4kV;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4qT;->draw(Landroid/graphics/Canvas;)V",
@@ -1717,6 +1720,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "stories" to setOf("LX/25Q;->A00()Z"),
         "story_create_tile" to setOf("LX/2mS;->A00(LX/25i;LX/3Qj;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;)Lcom/google/common/collect/ImmutableList;"),
         "story_hold" to setOf("LX/SmJ;->F33()V"),
+        "story_reaction_pick" to setOf("Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;->A04(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;)V"),
         "story_ring" to setOf(
             "LX/4kT;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4qR;->draw(Landroid/graphics/Canvas;)V",
@@ -2156,6 +2160,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "stories" to setOf("LX/25q;->A00()Z"),
         "story_create_tile" to setOf("LX/2ms;->A03(LX/268;LX/3Qx;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;)Lcom/google/common/collect/ImmutableList;"),
         "story_hold" to setOf("LX/ZCj;->F3A()V"),
+        "story_reaction_pick" to setOf("Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;->A04(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;)V"),
         "story_ring" to setOf(
             "LX/4jU;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4pS;->draw(Landroid/graphics/Canvas;)V",
@@ -2596,6 +2601,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "stories" to setOf("LX/25Q;->A00()Z"),
         "story_create_tile" to setOf("LX/2mS;->A03(LX/25i;LX/3QL;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;)Lcom/google/common/collect/ImmutableList;"),
         "story_hold" to setOf("LX/Skx;->F33()V"),
+        "story_reaction_pick" to setOf("Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;->A04(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;)V"),
         "story_ring" to setOf(
             "LX/4io;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4om;->draw(Landroid/graphics/Canvas;)V",

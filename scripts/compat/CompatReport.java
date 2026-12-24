@@ -205,6 +205,7 @@ public class CompatReport {
         PATCHES.put("Swipe between tabs", List.of("tab_swipe"));
         PATCHES.put("See-through tab bar", List.of("floating_pill"));
         PATCHES.put("Hold stories at the end", List.of("story_hold"));
+        PATCHES.put("React to stories with any emoji", List.of("story_reaction_pick"));
         PATCHES.put("Hide AI sticker tools", List.of("ai_stickers", "ai_sticker_cell", "ai_sticker_grid"));
         PATCHES.put("Hide avatar stickers", List.of("avatar_stickers", "avatar_tabs"));
         PATCHES.put("Restore old emoji drawer", List.of("emoji_drawer"));

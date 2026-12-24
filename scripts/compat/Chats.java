@@ -461,6 +461,35 @@ final class Chats {
     static final String STORY_FINISHED = "story_playback_finished";
     static final String MONTAGE_VIEWER = "Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;";
 
+    static final String STORY_REACTION_ROW = "Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;";
+
+    /**
+     * story_reaction_pick: the story reaction row's one static (FbUserSession, row)V method, when it calls a List's
+     * iterator, with nothing jumping to its first instruction. Mirrors StoryReactionPick.kt.
+     */
+    static List<Method> storyReactionPick(List<ClassDef> classes) {
+        for (var cls : classes) {
+            if (!cls.getType().equals(STORY_REACTION_ROW)) continue;
+            Method fill = null;
+            int fills = 0;
+            for (var method : cls.getMethods()) {
+                if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) || !"V".equals(method.getReturnType()) ||
+                    !method.getParameterTypes().stream().map(Object::toString).toList().equals(
+                        List.of("Lcom/facebook/auth/usersession/FbUserSession;", STORY_REACTION_ROW))) continue;
+                fill = method;
+                fills++;
+            }
+            if (fills != 1 || fill.getImplementation() == null || mediaTargets(fill).contains(0)) return List.of();
+            for (var instruction : instructions(fill)) {
+                if (instruction.getOpcode() == Opcode.INVOKE_INTERFACE && instruction instanceof ReferenceInstruction ri &&
+                    ri.getReference() instanceof MethodReference target && target.getDefiningClass().equals("Ljava/util/List;") &&
+                    target.getName().equals("iterator")) return List.of(fill);
+            }
+            return List.of();
+        }
+        return List.of();
+    }
+
     /**
      * story_hold: the app's only story_playback_finished logger, a public instance ()V whose one hand-off is an
      * invoke-virtual or invoke-interface {callback, this} of a (page)V method, right after an if-eqz on the callback and

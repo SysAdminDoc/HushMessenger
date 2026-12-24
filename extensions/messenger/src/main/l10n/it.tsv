@@ -933,6 +933,13 @@ chat_jump_unread	Il primo messaggio non letto
 chat_jump_unread_seeking	Cerco il primo messaggio non letto
 chat_jump_unread_found	Ecco il tuo primo messaggio non letto
 chat_jump_unread_none	Nessun messaggio non letto in questa chat
+# context: story_reaction_pick_title to story_reaction_pick_failed, the box that + opens to send a story reaction with any emoji: its title, the field's hint, its two buttons, the +'s spoken name, and the toast when the reaction couldn't go out
+story_reaction_pick_title	Reagisci con qualsiasi emoji
+story_reaction_pick_hint	Scrivi o incolla un'emoji
+story_reaction_pick_send	Invia
+story_reaction_pick_cancel	Annulla
+story_reaction_pick_button	Reagisci con un'altra emoji
+story_reaction_pick_failed	Impossibile inviare la reazione
 chat_page_buttons	Pulsanti pagina su e pagina giù
 chat_page_buttons_help	Mette due pulsanti sopra la freccia che spostano la chat di una schermata in su o in giù alla volta, per rileggere una chat lunga senza scorrere di continuo.
 chat_page_up	Pagina su
@@ -1052,6 +1059,9 @@ chat_animation.title	Fai scorrere le chat dentro e fuori
 chat_animation.description	Fa entrare una chat di lato quando la apri e uscire quando torni indietro. Le bolle di chat e le bolle di Android non cambiano.
 story_hold.title	Ferma le storie alla fine
 story_hold.description	Tiene una storia sullo schermo quando finisce invece di passare alla successiva, così vai avanti con un tocco o uno scorrimento. Foto e video aspettano entrambi, e l'ultima storia resta aperta finché non la chiudi.
+# context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
+story_reaction_pick.title	Reagisci alle storie con qualsiasi emoji
+story_reaction_pick.description	Aggiunge un + alla fine della fila di emoji sotto una storia. Toccalo, scrivi o incolla qualsiasi emoji e viene inviata come tua reazione. Le ultime che hai scelto restano nella fila.
 ai_stickers.title	Nascondi gli strumenti per sticker AI
 ai_stickers.description	Nasconde i pulsanti Genera e Genera sticker AI, la scheda degli sticker AI e i suggerimenti di sticker AI. Se ne vanno con loro anche gli sticker personalizzati e musicali nel menu Genera.
 avatar_stickers.title	Nascondi gli sticker avatar

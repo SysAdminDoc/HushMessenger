@@ -151,6 +151,7 @@ final class Controls {
         found.get("open_chat_sound").addAll(openChatSound(classes));
         found.get("own_chat_sounds").addAll(ownChatSounds(classes));
         found.get("story_hold").addAll(storyHold(classes));
+        found.get("story_reaction_pick").addAll(storyReactionPick(classes));
         found.get("inbox_typing").addAll(inboxTyping(classes));
         found.get("media_caption").addAll(mediaCaption(classes));
         found.get("media_caption_editor").addAll(mediaCaptionEditor(classes, found.get("media_caption")));

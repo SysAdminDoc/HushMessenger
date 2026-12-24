@@ -933,6 +933,13 @@ chat_jump_unread	ข้อความแรกที่ยังไม่ได
 chat_jump_unread_seeking	กำลังค้นหาข้อความแรกที่ยังไม่ได้อ่าน
 chat_jump_unread_found	นี่คือข้อความแรกที่คุณยังไม่ได้อ่าน
 chat_jump_unread_none	ไม่มีข้อความที่ยังไม่ได้อ่านในแชทนี้
+# context: story_reaction_pick_title to story_reaction_pick_failed, the box that + opens to send a story reaction with any emoji: its title, the field's hint, its two buttons, the +'s spoken name, and the toast when the reaction couldn't go out
+story_reaction_pick_title	แสดงความรู้สึกด้วยอิโมจิใดก็ได้
+story_reaction_pick_hint	พิมพ์หรือวางอิโมจิ
+story_reaction_pick_send	ส่ง
+story_reaction_pick_cancel	ยกเลิก
+story_reaction_pick_button	แสดงความรู้สึกด้วยอิโมจิอื่น
+story_reaction_pick_failed	ส่งความรู้สึกนั้นไม่ได้
 chat_page_buttons	ปุ่มเลื่อนขึ้นและเลื่อนลงทีละหน้า
 chat_page_buttons_help	เพิ่มปุ่มสองปุ่มเหนือลูกศรที่เลื่อนแชทขึ้นหรือลงทีละหนึ่งหน้าจอ ให้อ่านย้อนแชทยาวๆ ได้โดยไม่ต้องปัดซ้ำไปซ้ำมา
 chat_page_up	เลื่อนขึ้นหนึ่งหน้า
@@ -1052,6 +1059,9 @@ chat_animation.title	เปิดและปิดแชทด้วยกา�
 chat_animation.description	เลื่อนแชทเข้ามาจากด้านข้างเมื่อเปิด และเลื่อนออกเมื่อออกจากแชท
 story_hold.title	หยุดสตอรี่ไว้เมื่อเล่นจบ
 story_hold.description	สตอรี่จะหยุดค้างไว้ที่หน้าจอเมื่อเล่นจบ (ทั้งรูปภาพและวิดีโอ) จนกว่าคุณจะแตะหรือปัดไปยังสตอรี่ถัดไป สตอรี่สุดท้ายจะเปิดค้างไว้จนกว่าคุณจะปิด (ทดลอง)
+# context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
+story_reaction_pick.title	แสดงความรู้สึกต่อสตอรี่ด้วยอิโมจิใดก็ได้
+story_reaction_pick.description	เพิ่มปุ่ม + ที่ท้ายแถวอิโมจิใต้สตอรี่ แตะปุ่มนั้น พิมพ์หรือวางอิโมจิใดก็ได้ แล้วอิโมจินั้นจะถูกส่งเป็นความรู้สึกของคุณ อิโมจิที่คุณเลือกล่าสุดจะอยู่ในแถวนั้นต่อ
 ai_stickers.title	ซ่อนเครื่องมือสติกเกอร์ AI
 ai_stickers.description	ซ่อนแท็บสติกเกอร์ที่สร้างด้วย AI คำแนะนำสติกเกอร์ AI และปุ่มสร้างสติกเกอร์ในแป้นพิมพ์สติกเกอร์
 avatar_stickers.title	ซ่อนสติกเกอร์อวาตาร์

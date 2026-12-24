@@ -343,6 +343,7 @@ hook special_contacts Lcom/facebook/presence/model/PresenceItem;-><init>(Lcom/fa
 hook stories LX/25q;->A00()Z
 hook story_create_tile LX/2ms;->A03(LX/268;LX/3Qx;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableList;)Lcom/google/common/collect/ImmutableList;
 hook story_hold LX/ZCj;->F3A()V
+hook story_reaction_pick Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;->A04(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;)V
 hook story_ring LX/4jU;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;
 hook story_ring LX/4pS;->draw(Landroid/graphics/Canvas;)V
 hook story_row_size Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V

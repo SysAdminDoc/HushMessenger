@@ -278,6 +278,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         OPEN_CHAT_SOUND -> validateOpenChatSound()
         OWN_CHAT_SOUNDS -> validateOwnChatSounds()
         STORY_HOLD -> validateStoryHold()
+        STORY_REACTION_PICK -> validateStoryReactionPick()
         CHAT_PREVIEW -> validateChatPreview()
         CHAT_PREVIEW_SIZE -> validateChatPreviewSize()
         CHAT_BAR_PLUS_MENU -> validateChatBarPlusMenu()
@@ -473,6 +474,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             OPEN_CHAT_SOUND -> method.injectOpenChatSound()
             OWN_CHAT_SOUNDS -> method.injectOwnChatSounds()
             STORY_HOLD -> method.injectStoryHold()
+            STORY_REACTION_PICK -> method.injectStoryReactionPick()
             CHAT_PREVIEW -> method.injectChatPreview()
             CHAT_PREVIEW_SIZE -> method.injectChatPreviewSize()
             CHAT_BAR_PLUS_MENU -> method.injectChatBarPlusMenu()
@@ -938,6 +940,10 @@ val seeThroughTabBarPatch = controlPatch("see_through_tab_bar", "See-through tab
     "Tab bar", FLOATING_PILL)
 @Suppress("unused")
 val holdStoriesPatch = controlPatch("story_hold", "Hold stories at the end", "Keeps a story on screen when it ends instead of moving on to the next one, so you go on with a tap or a swipe. Photos and videos both wait, and the last story stays open until you close it.", "Navigation")
+
+@Suppress("unused")
+val storyReactionPickPatch = controlPatch("story_reaction_pick", "React to stories with any emoji",
+    "Adds a + at the end of the emoji row under a story. Tap it, type or paste any emoji, and it goes out as your reaction. The last few you picked stay in the row.", "Navigation", STORY_REACTION_PICK)
 @Suppress("unused")
 val hideAiStickersPatch = controlPatch("ai_stickers", "Hide AI sticker tools", "Hides the Generate and Generate AI sticker buttons, the AI sticker tab and AI sticker suggestions. Custom and music stickers in the Generate menu go with it.", "Stickers", "ai_stickers", "ai_sticker_cell", "ai_sticker_grid")
 @Suppress("unused")
