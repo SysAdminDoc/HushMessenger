@@ -351,6 +351,11 @@ hook story_hold LX/SmJ;->F33()V
 hook story_reaction_pick Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;->A04(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/montage/viewer/reaction/MontageViewerReactionsComposerScrollView;)V
 hook story_ring LX/4kT;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;
 hook story_ring LX/4qR;->draw(Landroid/graphics/Canvas;)V
+hook story_row_mount Lcom/facebook/litho/BaseMountingView;->A04()V
+hook story_row_mount Lcom/facebook/litho/BaseMountingView;->A0A(Lcom/facebook/litho/BaseMountingView;LX/1zG;ZZ)V
+hook story_row_mount Lcom/facebook/litho/BaseMountingView;->A0C(LX/1zG;)V
+hook story_row_mount Lcom/facebook/litho/BaseMountingView;->A0x()Z
+hook story_row_mount Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V
 hook story_row_size Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V
 hook subtabs LX/2Sm;->run()V
 hook suggested_replies LX/76P;->A06(LX/76P;)Z

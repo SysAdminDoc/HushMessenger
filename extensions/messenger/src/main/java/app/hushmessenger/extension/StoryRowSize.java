@@ -1,6 +1,7 @@
 package app.hushmessenger.extension;
 
 import android.app.Activity;
+import android.graphics.Rect;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
@@ -377,6 +378,35 @@ public final class StoryRowSize {
                 restore(detached);
             }
         });
+    }
+
+    /**
+     * Runs in place of View.getLocalVisibleRect wherever Litho reads what of a view is on screen, to decide which of its
+     * parts to mount. Android's answer keeps an ancestor's scale in the rect, so a tile of the row this drew at 75% reads
+     * as only its top-left 75%, and the names under the faces, below that line, were never mounted (#240). Under a row
+     * this sized the rect goes back to the tile's own units; anywhere else it stays Android's answer.
+     */
+    public static boolean visibleRect(View view, Rect rect) {
+        boolean visible = view.getLocalVisibleRect(rect);
+        if (!visible || sized.isEmpty()) return visible;
+        try {
+            float scaleX = 1f, scaleY = 1f;
+            boolean underRow = false;
+            View at = view;
+            for (int depth = 0; at != null && depth < DEPTH; depth++) {
+                scaleX *= at.getScaleX();
+                scaleY *= at.getScaleY();
+                if (sized.containsKey(at)) underRow = true;
+                at = at.getParent() instanceof View ? (View) at.getParent() : null;
+            }
+            if (underRow && scaleX > 0f && scaleY > 0f && (scaleX != 1f || scaleY != 1f)) {
+                rect.set((int) Math.floor(rect.left / scaleX), (int) Math.floor(rect.top / scaleY),
+                    (int) Math.ceil(rect.right / scaleX), (int) Math.ceil(rect.bottom / scaleY));
+            }
+        } catch (RuntimeException error) {
+            Settings.hookFailedPrivately(KEY, "Can't show the names under the stories row", error);
+        }
+        return visible;
     }
 
     /** Puts [list] and its holder back the way Messenger had them. */

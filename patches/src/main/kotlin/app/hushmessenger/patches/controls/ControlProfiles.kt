@@ -407,6 +407,12 @@ internal val PROFILE_348119500 = ControlProfile(
             "LX/4iq;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4oo;->draw(Landroid/graphics/Canvas;)V",
         ),
+        "story_row_mount" to setOf(
+            "Lcom/facebook/litho/BaseMountingView;->A04()V",
+            "Lcom/facebook/litho/BaseMountingView;->A0A(Lcom/facebook/litho/BaseMountingView;LX/1zG;ZZ)V",
+            "Lcom/facebook/litho/BaseMountingView;->A0C(LX/1zG;)V", "Lcom/facebook/litho/BaseMountingView;->A0x()Z",
+            "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
+        ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
         "subtabs" to setOf("LX/2Sm;->run()V"),
         "suggested_replies" to setOf("LX/74s;->A06(LX/74s;)Z", "LX/75n;->A05(LX/75n;)Z", "LX/KEN;->A06()Z"),
@@ -854,6 +860,12 @@ internal val PROFILE_348119478 = ControlProfile(
         "story_ring" to setOf(
             "LX/4lM;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4rK;->draw(Landroid/graphics/Canvas;)V",
+        ),
+        "story_row_mount" to setOf(
+            "Lcom/facebook/litho/BaseMountingView;->A04()V",
+            "Lcom/facebook/litho/BaseMountingView;->A0A(Lcom/facebook/litho/BaseMountingView;LX/1zg;ZZ)V",
+            "Lcom/facebook/litho/BaseMountingView;->A0C(LX/1zg;)V", "Lcom/facebook/litho/BaseMountingView;->A0x()Z",
+            "Lcom/facebook/litho/LithoView;->A18(LX/1zg;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
         "subtabs" to setOf("LX/2TC;->run()V"),
@@ -1304,6 +1316,12 @@ internal val PROFILE_348119480 = ControlProfile(
             "LX/4kV;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4qT;->draw(Landroid/graphics/Canvas;)V",
         ),
+        "story_row_mount" to setOf(
+            "Lcom/facebook/litho/BaseMountingView;->A04()V",
+            "Lcom/facebook/litho/BaseMountingView;->A0A(Lcom/facebook/litho/BaseMountingView;LX/1zG;ZZ)V",
+            "Lcom/facebook/litho/BaseMountingView;->A0C(LX/1zG;)V", "Lcom/facebook/litho/BaseMountingView;->A0x()Z",
+            "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
+        ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
         "subtabs" to setOf("LX/2Sm;->run()V"),
         "suggested_replies" to setOf("LX/76R;->A06(LX/76R;)Z", "LX/77M;->A05(LX/77M;)Z", "LX/KGX;->A06()Z"),
@@ -1753,6 +1771,12 @@ internal val PROFILE_348119485 = ControlProfile(
             "LX/4kT;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4qR;->draw(Landroid/graphics/Canvas;)V",
         ),
+        "story_row_mount" to setOf(
+            "Lcom/facebook/litho/BaseMountingView;->A04()V",
+            "Lcom/facebook/litho/BaseMountingView;->A0A(Lcom/facebook/litho/BaseMountingView;LX/1zG;ZZ)V",
+            "Lcom/facebook/litho/BaseMountingView;->A0C(LX/1zG;)V", "Lcom/facebook/litho/BaseMountingView;->A0x()Z",
+            "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
+        ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
         "subtabs" to setOf("LX/2Sm;->run()V"),
         "suggested_replies" to setOf("LX/76P;->A06(LX/76P;)Z", "LX/77K;->A05(LX/77K;)Z", "LX/KGV;->A06()Z"),
@@ -2199,6 +2223,12 @@ internal val PROFILE_348119494 = ControlProfile(
         "story_ring" to setOf(
             "LX/4jU;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4pS;->draw(Landroid/graphics/Canvas;)V",
+        ),
+        "story_row_mount" to setOf(
+            "Lcom/facebook/litho/BaseMountingView;->A04()V",
+            "Lcom/facebook/litho/BaseMountingView;->A0A(Lcom/facebook/litho/BaseMountingView;LX/1zg;ZZ)V",
+            "Lcom/facebook/litho/BaseMountingView;->A0C(LX/1zg;)V", "Lcom/facebook/litho/BaseMountingView;->A0x()Z",
+            "Lcom/facebook/litho/LithoView;->A18(LX/1zg;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
         "subtabs" to setOf("LX/2TC;->run()V"),
@@ -2647,6 +2677,12 @@ internal val PROFILE_348119501 = ControlProfile(
         "story_ring" to setOf(
             "LX/4io;->onCreateMountContent(Landroid/content/Context;)Ljava/lang/Object;",
             "LX/4om;->draw(Landroid/graphics/Canvas;)V",
+        ),
+        "story_row_mount" to setOf(
+            "Lcom/facebook/litho/BaseMountingView;->A04()V",
+            "Lcom/facebook/litho/BaseMountingView;->A0A(Lcom/facebook/litho/BaseMountingView;LX/1zG;ZZ)V",
+            "Lcom/facebook/litho/BaseMountingView;->A0C(LX/1zG;)V", "Lcom/facebook/litho/BaseMountingView;->A0x()Z",
+            "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
         "subtabs" to setOf("LX/2Sm;->run()V"),

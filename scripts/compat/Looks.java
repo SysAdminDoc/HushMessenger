@@ -926,4 +926,33 @@ final class Looks {
         }
         return found.size() == 1 ? found : List.of();
     }
+
+    private static final Set<String> LITHO_MOUNTING_VIEWS = Set.of("Lcom/facebook/litho/BaseMountingView;", "Lcom/facebook/litho/LithoView;");
+
+    /** Mirrors isLocalVisibleRectRead in StoryRowMount.kt: View.getLocalVisibleRect(Rect) on a view, through View or Litho. */
+    static boolean isLocalVisibleRectRead(Instruction i) {
+        if (i.getOpcode() != Opcode.INVOKE_VIRTUAL || !(i instanceof FiveRegisterInstruction f) || f.getRegisterCount() != 2) return false;
+        if (!(((ReferenceInstruction) i).getReference() instanceof MethodReference m)) return false;
+        return "getLocalVisibleRect".equals(m.getName()) && "Z".equals(m.getReturnType())
+            && m.getParameterTypes().size() == 1 && "Landroid/graphics/Rect;".equals(m.getParameterTypes().get(0).toString())
+            && ("Landroid/view/View;".equals(m.getDefiningClass()) || LITHO_MOUNTING_VIEWS.contains(m.getDefiningClass()));
+    }
+
+    /** story_row_mount: every method of Litho's mounting views that reads its visible rect. Mirrors findStoryRowMount. */
+    static List<Method> storyRowMount(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            if (!LITHO_MOUNTING_VIEWS.contains(cls.getType())) continue;
+            for (var method : cls.getMethods()) {
+                if (method.getImplementation() == null) continue;
+                for (var i : method.getImplementation().getInstructions()) {
+                    if (isLocalVisibleRectRead(i)) {
+                        found.add(method);
+                        break;
+                    }
+                }
+            }
+        }
+        return found;
+    }
 }

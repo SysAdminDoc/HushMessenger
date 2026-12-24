@@ -839,6 +839,7 @@ final class Controls {
         found.get("call_again_button").addAll(callAgainButtons(classes, stringTables));
         found.get("refresh_rate").addAll(refreshRate(classes));
         found.get("story_row_size").addAll(refreshRate(classes));
+        found.get("story_row_mount").addAll(storyRowMount(classes));
         found.get("mark_read_locally").addAll(markReadLocally(classes));
         found.get("unread_badge").addAll(unreadBadge(classes));
         found.get("confirm_strangers").addAll(confirmStrangers(classes));

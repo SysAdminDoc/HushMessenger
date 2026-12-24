@@ -356,6 +356,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         BUBBLE_KEYBOARD -> validateBubbleKeyboard()
         REFRESH_RATE -> validateRefreshRate()
         STORY_ROW_SIZE -> validateStoryRowSize()
+        STORY_ROW_MOUNT -> validateStoryRowMount()
         MARK_READ_LOCALLY -> validateMarkReadLocally()
         CONFIRM_STRANGERS -> validateConfirmStrangers()
         SELECT_ALL_STATE -> validateSelectAllState()
@@ -517,6 +518,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             IOS_BARS -> method.injectIosBars()
             REFRESH_RATE -> method.injectRefreshRate()
             STORY_ROW_SIZE -> method.injectStoryRowSize()
+            STORY_ROW_MOUNT -> method.injectStoryRowMount()
             CHAT_BAR_PLUS -> method.injectChatBarPlus()
             QUICK_REACTION -> method.injectQuickReaction()
             CHAT_READ_STATE -> method.injectChatReadState()
@@ -1274,7 +1276,7 @@ val refreshRatePatch = controlPatch("refresh_rate", "Screen refresh rate",
 @Suppress("unused")
 val storyRowSizePatch = controlPatch("story_row_size", "Smaller stories row",
     "Draws the row of stories and notes above your chats smaller, by the size you pick in HushMessenger's settings, so more of it fits across the screen.",
-    "Theme", STORY_ROW_SIZE)
+    "Theme", STORY_ROW_SIZE, STORY_ROW_MOUNT)
 private var anonymousStoriesApplied = false
 
 private val anonymousStoriesResources = patch(description = "Record HushMessenger capability: anonymous_stories") {
