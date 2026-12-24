@@ -35,9 +35,11 @@ public final class OwnChatSounds {
     static final String KEY = "own_chat_sounds";
     /**
      * The sounds the settings page offers: out, through, one coming in, then the two Messenger plays in the open chat,
-     * your message seen and the other person typing. New ones go at the end, since a sound's place is how it's known.
+     * your message seen and the other person typing, then the new-message notification (#393), which rings through a
+     * channel of HushMessenger's rather than this player ([MessageSound]). New ones go at the end, since a sound's place
+     * is how it's known.
      */
-    static final String[] SOUNDS = {"send", "sent", "in_app", "seen", "typing"};
+    static final String[] SOUNDS = {"send", "sent", "in_app", "seen", "typing", MessageSound.SOUND};
     /** Messenger's raw resources these sounds are, Seen's two being the one-to-one and the group chat one. */
     private static final String[] RESOURCES = {"sound_send", "sound_sent", "in_app_notification", "sound_seen", "group_read", "sound_typing"};
     /** Which of {@link #SOUNDS} each of {@link #RESOURCES} is. */

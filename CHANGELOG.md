@@ -34,6 +34,7 @@
 - New `Round chat bubbles` and `Square chat bubbles` switches under Theme. Round gives every message bubble full round corners, even for messages sent one after another, and Square draws them with nearly square corners like LINE or KakaoTalk. Refs #299.
 - `Custom launcher icon` can put a picture of your own on Messenger's home screen icon. Pick a square .png or .jpg of 1 MB or less in its new `Your own picture` option and it fills the icon instead of the white or black style. Refs #327, #368.
 - New `Your own Chats background` switch under Theme. Pick a picture in HushMessenger's settings and it shows behind your chat list, dimmed by the amount you choose (black in dark mode, white in light) so names and messages stay readable. Other tabs keep Messenger's own background. Refs #326.
+- `Your own chat sounds` can change the new-message notification's sound too, picked in HushMessenger's settings with no repatch. It rings from a channel of its own that Android's notification settings list as the chat channel's name plus "(your sound)", and removing the pick goes back to Messenger's sound. Refs #393.
 
 ### Changed and fixed
 

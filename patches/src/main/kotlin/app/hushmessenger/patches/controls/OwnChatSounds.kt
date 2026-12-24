@@ -12,6 +12,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import org.w3c.dom.Document
+import org.w3c.dom.Element
 
 /**
  * #224: the send, sent and in-app message sounds, picked in settings instead of at patch time.
@@ -35,6 +37,25 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
  * new-message sound goes out through a Uri on another path, which this leaves alone.
  */
 internal const val OWN_CHAT_SOUNDS = "own_chat_sounds"
+internal const val SOUND_PROVIDER = "app.hushmessenger.extension.SoundProvider"
+/** The sound provider's authority is the package name plus this, the way the extension builds the sound's address. */
+internal const val SOUND_AUTHORITY_SUFFIX = ".hush.sound"
+
+/**
+ * #393: declares the provider that hands Android the new-message sound picked in settings, since a notification
+ * channel plays its sound from an address the system opens itself. The new-message notification reaches the extension
+ * through Quiet mode's call in the messaging notification poster, which this control shares. The authority follows the
+ * manifest's package name, and the clone patch moves it like Messenger's own when it runs later.
+ */
+internal fun Document.addMessageSound() {
+    val application = getElementsByTagName("application").item(0) as? Element
+        ?: throw PatchException("Messenger controls: expected one application")
+    val packageName = documentElement.getAttribute("package").ifEmpty { throw PatchException("Messenger controls: the manifest has no package") }
+    application.appendChild(createElement("provider").also { node ->
+        listOf("name" to SOUND_PROVIDER, "authorities" to packageName + SOUND_AUTHORITY_SUFFIX, "exported" to "false",
+            "grantUriPermissions" to "true").forEach { (name, value) -> node.setAttribute("android:$name", value) }
+    })
+}
 internal const val OWN_CHAT_SOUNDS_CALL =
     "Lapp/hushmessenger/extension/OwnChatSounds;->rawSound(Landroid/content/res/Resources;I)Landroid/content/res/AssetFileDescriptor;"
 private const val RAW_SOUND_OPEN = "Landroid/content/res/Resources;->openRawResourceFd(I)Landroid/content/res/AssetFileDescriptor;"

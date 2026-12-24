@@ -434,12 +434,14 @@ tab_icons_tab_mesetting	Profilin
 tab_icons_size	Simge boyutu
 tab_icons_size_help	Resimlerin ve çizgi simgeler bu boyutta çizilir. %1$s, Messenger'ın bir simgeye ayırdığı alanın tamamını doldurur, %2$s ise aşağı yukarı Messenger'ın kendi simgeleri kadardır. Değişikliği görmek için Messenger'ı yeniden başlat.
 tab_icons_size_picked	Simgeler, Messenger yeniden başlayınca %1$s olur
-own_chat_sounds_help	Gönderiliyor mesajın giderken, Gönderildi mesaj ulaştığında, Uygulama içi mesaj ise Messenger açıkken bir mesaj geldiğinde çalar. Görüldü biri mesajını gördüğünde, Yazıyor ise yazmaya başladığında çalar. İkisi de yalnızca açık olan sohbette ve yalnızca Messenger kendi sesini çalacakken çalar. Herhangi biri için en fazla %1$d MB'lık bir .ogg, .mp3, .m4a veya .wav dosyası seç ya da sessiz kalması için Ses yok'u seç. Hepsi, Messenger'ınkiler gibi telefonun sistem ses seviyesinde çalar.
+own_chat_sounds_help	Gönderiliyor mesajın giderken, Gönderildi mesaj ulaştığında, Uygulama içi mesaj ise Messenger açıkken bir mesaj geldiğinde çalar. Görüldü biri mesajını gördüğünde, Yazıyor ise yazmaya başladığında çalar. İkisi de yalnızca açık olan sohbette ve yalnızca Messenger kendi sesini çalacakken çalar. Herhangi biri için en fazla %1$d MB'lık bir .ogg, .mp3, .m4a veya .wav dosyası seç ya da sessiz kalması için Ses yok'u seç. Hepsi, Messenger'ınkiler gibi telefonun sistem ses seviyesinde çalar. Yeni mesaj bildirimi, bir mesaj bildirimi geldiğinde bildirim ses düzeyinde, Android bildirim ayarlarındaki kendi kanalından çalar.
 own_chat_sounds_sound_send	Gönderiliyor
 own_chat_sounds_sound_sent	Gönderildi
 own_chat_sounds_sound_in_app	Uygulama içi mesaj
 own_chat_sounds_sound_seen	Görüldü
 own_chat_sounds_sound_typing	Yazıyor
+own_chat_sounds_sound_new_message	Yeni mesaj bildirimi
+own_chat_sounds_channel	%1$s (senin sesin)
 own_chat_sounds_choose	Seç
 own_chat_sounds_remove	Kaldır
 own_chat_sounds_silent	Ses yok
@@ -1224,7 +1226,7 @@ request_notify.description	Arkadaşın olmayan kişilerden gelen mesajlar, Mesaj
 open_chat_sound.title	Açık sohbette ses
 open_chat_sound.description	Açık olan sohbetine bir mesaj geldiğinde Messenger'ın uygulama içi mesaj sesini çalar. Messenger bunu beğeniler ve çıkartmalar için zaten yapıyor. Telefon sessizdeyse ya da Messenger'ın kendi uygulama içi sesler ayarı kapalıysa yine ses çıkmaz.
 own_chat_sounds.title	Kendi sohbet seslerin
-own_chat_sounds.description	Mesaj gönderirken, mesaj ulaştığında, Messenger açıkken yeni bir mesaj geldiğinde ve açık olan sohbette biri mesajını gördüğünde ya da yazmaya başladığında Messenger'ın sesleri yerine senin seçtiğin ses dosyalarını çalar. Onları aşağıdan seç ya da istediğini kapat. Dokunmadıkların Messenger'ın kendi sesi olarak kalır ve her birinin ne zaman çalacağına yine Messenger karar verir.
+own_chat_sounds.description	Mesaj gönderirken, mesaj ulaştığında, Messenger açıkken yeni bir mesaj geldiğinde ve açık olan sohbette biri mesajını gördüğünde ya da yazmaya başladığında Messenger'ın sesleri yerine senin seçtiğin ses dosyalarını çalar. Onları aşağıdan seç ya da istediğini kapat. Dokunmadıkların Messenger'ın kendi sesi olarak kalır ve her birinin ne zaman çalacağına yine Messenger karar verir. Yeni mesaj bildirimi de Android bildirim ayarlarındaki kendi kanalından senin seslerinden biriyle çalabilir.
 passkey_login.title	Geçiş anahtarıyla girişi atla
 passkey_login.description	Giriş yaparken bu telefondaki geçiş anahtarı artık sunulmaz, böylece Facebook girişi oturum açtığın başka bir cihazdan onaylamanı ister, geçiş anahtarı olmayan bir hesapta yaptığı gibi. Yamalı bir Messenger, Facebook'un geçiş anahtarı kontrolünü geçemez ve bazı girişlerin tarayıcı kontrolünde dönüp durmasının nedeni bu. Açıkken Messenger şifreli yedeklemeleri için de geçiş anahtarı kullanamaz, bu yüzden bir giriş takılmadıkça kapalı bırak. Oturum açmadan bu ayarlara ulaşmak için Messenger'ın ana ekran simgesine uzun bas.
 recovery_code_row.title	40 karakterlik kod seçeneğini göster

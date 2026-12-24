@@ -581,12 +581,14 @@ final class SettingsText {
         ENGLISH.put("chats_background_dim", "Dim the picture");
         ENGLISH.put("chats_background_dim_help", "Darker in dark mode and lighter in light mode, so names and messages stay easy to read. Restart Messenger to see the change.");
         ENGLISH.put("chats_background_dim_picked", "Picture dimmed %1$s once Messenger restarts");
-        ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. Every one plays at your phone's system sound volume, as Messenger's do.");
+        ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. Every one plays at your phone's system sound volume, as Messenger's do. New message notification rings when a message notification comes in, at your notification volume, from a channel of its own in Android's notification settings.");
         ENGLISH.put("own_chat_sounds_sound_send", "Sending");
         ENGLISH.put("own_chat_sounds_sound_sent", "Sent");
         ENGLISH.put("own_chat_sounds_sound_in_app", "In-app message");
         ENGLISH.put("own_chat_sounds_sound_seen", "Seen");
         ENGLISH.put("own_chat_sounds_sound_typing", "Typing");
+        ENGLISH.put("own_chat_sounds_sound_new_message", "New message notification");
+        ENGLISH.put("own_chat_sounds_channel", "%1$s (your sound)");
         ENGLISH.put("own_chat_sounds_choose", "Choose");
         ENGLISH.put("own_chat_sounds_remove", "Remove");
         ENGLISH.put("own_chat_sounds_silent", "No sound");

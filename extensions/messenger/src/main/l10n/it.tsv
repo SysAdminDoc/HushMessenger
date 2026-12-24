@@ -434,12 +434,14 @@ tab_icons_tab_mesetting	Il tuo profilo
 tab_icons_size	Dimensione delle icone
 tab_icons_size_help	Le tue immagini e le icone a contorno vengono disegnate a questa dimensione. %1$s riempie tutto lo spazio che Messenger dà a un'icona, e %2$s è più o meno grande come le icone di Messenger. Riavvia Messenger per vedere la modifica.
 tab_icons_size_picked	Icone al %1$s dopo il riavvio di Messenger
-own_chat_sounds_help	Invio suona mentre il tuo messaggio parte, Inviato quando è arrivato e Messaggio nell'app quando ne arriva uno con Messenger aperto. Visualizzato suona quando qualcuno vede il tuo messaggio e Sta scrivendo quando inizia a scrivere, entrambi solo nella chat che hai aperta e solo quando Messenger suonerebbe il suo. Scegli un file .ogg, .mp3, .m4a o .wav fino a %1$d MB per ognuno, oppure Nessun suono per lasciarlo in silenzio. Tutti suonano al volume dei suoni di sistema del telefono, come quelli di Messenger.
+own_chat_sounds_help	Invio suona mentre il tuo messaggio parte, Inviato quando è arrivato e Messaggio nell'app quando ne arriva uno con Messenger aperto. Visualizzato suona quando qualcuno vede il tuo messaggio e Sta scrivendo quando inizia a scrivere, entrambi solo nella chat che hai aperta e solo quando Messenger suonerebbe il suo. Scegli un file .ogg, .mp3, .m4a o .wav fino a %1$d MB per ognuno, oppure Nessun suono per lasciarlo in silenzio. Tutti suonano al volume dei suoni di sistema del telefono, come quelli di Messenger. Notifica di nuovo messaggio suona quando arriva una notifica di messaggio, al volume delle notifiche, da un canale tutto suo nelle impostazioni di notifica di Android.
 own_chat_sounds_sound_send	Invio
 own_chat_sounds_sound_sent	Inviato
 own_chat_sounds_sound_in_app	Messaggio nell'app
 own_chat_sounds_sound_seen	Visualizzato
 own_chat_sounds_sound_typing	Sta scrivendo
+own_chat_sounds_sound_new_message	Notifica di nuovo messaggio
+own_chat_sounds_channel	%1$s (il tuo suono)
 own_chat_sounds_choose	Scegli
 own_chat_sounds_remove	Rimuovi
 own_chat_sounds_silent	Nessun suono
@@ -1224,7 +1226,7 @@ request_notify.description	I messaggi di persone che non sono tue amiche ti avvi
 open_chat_sound.title	Suono nella chat aperta
 open_chat_sound.description	Riproduce il suono dei messaggi nell'app di Messenger quando arriva un messaggio nella chat che hai aperta. Messenger lo fa già per i Mi piace e gli sticker. Un telefono in silenzioso o l'interruttore Suoni nell'app di Messenger lo tengono comunque in silenzio.
 own_chat_sounds.title	I tuoi suoni della chat
-own_chat_sounds.description	Riproduce i file audio che scegli al posto dei suoni di Messenger quando invii un messaggio, quando è stato consegnato, per un nuovo messaggio mentre Messenger è aperto e quando qualcuno vede il tuo messaggio o inizia a scrivere nella chat che hai aperta. Sceglili qui sotto o spegni quelli che vuoi. Quelli che lasci stare restano quelli di Messenger, e Messenger decide comunque quando suona ciascuno.
+own_chat_sounds.description	Riproduce i file audio che scegli al posto dei suoni di Messenger quando invii un messaggio, quando è stato consegnato, per un nuovo messaggio mentre Messenger è aperto e quando qualcuno vede il tuo messaggio o inizia a scrivere nella chat che hai aperta. Sceglili qui sotto o spegni quelli che vuoi. Quelli che lasci stare restano quelli di Messenger, e Messenger decide comunque quando suona ciascuno. Anche la notifica di nuovo messaggio può suonare con uno dei tuoi, da un canale tutto suo nelle impostazioni di notifica di Android.
 passkey_login.title	Salta l'accesso con passkey
 passkey_login.description	L'accesso non propone più una passkey da questo telefono, quindi Facebook ripiega sull'approvazione dell'accesso da un altro dispositivo connesso, come fa per un account senza passkey. Un Messenger patchato non può superare il controllo della passkey di Facebook, ed è questo che fa girare alcuni accessi intorno al controllo del browser ancora e ancora. Mentre è attivo, Messenger non può usare una passkey nemmeno per i backup crittografati, quindi lascialo disattivato a meno che un accesso non sia bloccato. Tieni premuta l'icona di Messenger nella schermata Home per raggiungere queste impostazioni senza accedere.
 recovery_code_row.title	Mostra il codice di 40 caratteri

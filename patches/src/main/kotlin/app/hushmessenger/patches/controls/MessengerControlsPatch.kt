@@ -1198,7 +1198,8 @@ val openChatSoundPatch = controlPatch("open_chat_sound", "Sound in the open chat
     "Plays Messenger's in-app message sound when a message comes into the chat you have open. Messenger already does that for likes and stickers. A silent phone or Messenger's own In-app sounds switch still keeps it quiet.", "Notifications", OPEN_CHAT_SOUND)
 @Suppress("unused")
 val ownChatSoundsPatch = controlPatch("own_chat_sounds", "Your own chat sounds",
-    "Plays sound files you pick instead of Messenger's send, sent and in-app message sounds, and you can change them any time without patching again. Messenger still decides when each one plays.", "Notifications", OWN_CHAT_SOUNDS)
+    "Plays sound files you pick instead of Messenger's send, sent and in-app message sounds, and you can change them any time without patching again. Messenger still decides when each one plays. Your new-message notification can ring with one of yours too.", "Notifications", OWN_CHAT_SOUNDS, QUIET_MODE,
+    manifest = { addMessageSound() })
 @Suppress("unused")
 val avatarShapePatch = controlPatch("avatar_shape", "Square profile pictures",
     "Shows profile pictures as squares instead of circles, or as rounded squares with Round the corners on. Restart Messenger after changing it.", "Theme",

@@ -15,6 +15,8 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
 
 /** 588's sound player, the one class whose static sound method plays the send, sent and in-app message sounds. */
 private const val OCX_PLAYER = "LX/AhH;"
@@ -72,6 +74,19 @@ private fun MutableMethod.ocxCode() = implementation!!.instructions.toList()
 private fun Instruction.ocxReference() = (this as? ReferenceInstruction)?.reference?.toString()
 
 class OwnChatSoundsTest {
+    // #393: the new-message sound rings from a channel whose sound address only this provider can open.
+    @Test fun theManifestGetsTheSoundProviderUnderMessengersPackage() {
+        val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(
+            "<manifest package=\"com.facebook.orca\"><application/></manifest>".byteInputStream())
+        document.addMessageSound()
+        val provider = document.getElementsByTagName("provider").item(0) as Element
+        assertEquals(SOUND_PROVIDER, provider.getAttribute("android:name"))
+        assertEquals("com.facebook.orca$SOUND_AUTHORITY_SUFFIX", provider.getAttribute("android:authorities"))
+        assertEquals("false", provider.getAttribute("android:exported"))
+        assertEquals("true", provider.getAttribute("android:grantUriPermissions"))
+        assertEquals("application", provider.parentNode.nodeName)
+    }
+
     private fun hook(method: MutableMethod) = injectControl(OWN_CHAT_SOUNDS, mapOf(OWN_CHAT_SOUNDS to listOf(method)))
 
     @Test fun theFinderAndItsMirrorTakeThePlayer() {
