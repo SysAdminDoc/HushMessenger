@@ -139,7 +139,7 @@ class MediaCaptionGalleryTest {
         )
         for ((case, classes) in cases) {
             assertTrue(found(classes).isEmpty(), case)
-            assertTrue(CompatMirror.controls(classes).getValue(MEDIA_CAPTION_GALLERY).isEmpty(), case)
+            assertTrue(CompatMirror.controls(classes)[MEDIA_CAPTION_GALLERY].orEmpty().isEmpty(), case)
             assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(MEDIA_CAPTION_GALLERY)) }
         }
     }
