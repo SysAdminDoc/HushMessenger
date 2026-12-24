@@ -473,6 +473,12 @@ final class Controls {
                         && strings.stream().anyMatch(FACEBOOK_APP_TAGS::contains) && facebookAppProved(method)) {
                     found.get("facebook_app").add(method);
                 }
+                // emoticon_table (#306): the String to String lookup asking its own class's static (String, int) to short
+                // table that loads ":trans:" and "(:", the shape isEmoticonTable in KeepEmoticons.kt takes.
+                if ("Ljava/lang/String;".equals(method.getReturnType()) && paramTypes.equals(List.of("Ljava/lang/String;"))
+                        && isEmoticonTable(cls, method)) {
+                    found.get("emoticon_table").add(method);
+                }
 
                 // link_player: the message handler's opener, then the launcher's two own void entries, one of them
                 // static on every tested build, Instagram's link launcher, and the Bloks open-URL action whose one
@@ -1019,5 +1025,40 @@ final class Controls {
             asked.add(((ReferenceInstruction) code.get(call)).getReference().toString());
         }
         return any && asked.size() == 1;
+    }
+
+    /**
+     * Mirrors isEmoticonTable in KeepEmoticons.kt: both faces in the method itself (591's 478, 480 and 485 builds), or in
+     * one (String, int) to short lookup on the same class (its 494, 500 and 501 builds).
+     */
+    static boolean isEmoticonTable(ClassDef cls, Method method) {
+        if (method.getImplementation() == null) return false;
+        Set<String> own = new HashSet<>();
+        for (var instruction : method.getImplementation().getInstructions()) {
+            if (instruction instanceof ReferenceInstruction ref && ref.getReference() instanceof StringReference s) own.add(s.getString());
+        }
+        if (own.contains(":trans:") && own.contains("(:")) return true;
+        List<String> lookup = List.of("Ljava/lang/String;", "I");
+        Set<String> names = new HashSet<>();
+        for (var instruction : method.getImplementation().getInstructions()) {
+            if (!(instruction instanceof ReferenceInstruction ref) || !(ref.getReference() instanceof MethodReference call)) continue;
+            if (cls.getType().equals(call.getDefiningClass()) && "S".equals(call.getReturnType())
+                    && call.getParameterTypes().stream().map(Object::toString).toList().equals(lookup)) names.add(call.getName());
+        }
+        if (names.size() != 1) return false;
+        String name = names.iterator().next();
+        Method index = null;
+        for (var m : cls.getMethods()) {
+            if (!name.equals(m.getName()) || !AccessFlags.STATIC.isSet(m.getAccessFlags()) || !"S".equals(m.getReturnType())
+                    || !m.getParameterTypes().stream().map(Object::toString).toList().equals(lookup)) continue;
+            if (index != null) return false;
+            index = m;
+        }
+        if (index == null || index.getImplementation() == null) return false;
+        Set<String> faces = new HashSet<>();
+        for (var instruction : index.getImplementation().getInstructions()) {
+            if (instruction instanceof ReferenceInstruction ref && ref.getReference() instanceof StringReference s) faces.add(s.getString());
+        }
+        return faces.contains(":trans:") && faces.contains("(:");
     }
 }

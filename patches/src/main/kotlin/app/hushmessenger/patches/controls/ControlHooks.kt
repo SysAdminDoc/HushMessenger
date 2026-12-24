@@ -624,6 +624,9 @@ private class ControlScan(
         if (params.firstOrNull()?.toString() == "Landroid/content/Context;" &&
             params.any { it.toString() == "Landroid/net/Uri;" } &&
             strings.any { it in FACEBOOK_APP_TAGS } && method.facebookAppAnswersOrNull() != null) add(FACEBOOK_APP)
+        // #306: the typed-face table, the one String to String lookup asking its own class's (String, int) face numbers.
+        if (ret == "Ljava/lang/String;" && params.size == 1 && params[0].toString() == "Ljava/lang/String;" &&
+            method.isEmoticonTable(cls)) add(EMOTICON_TABLE)
         if (ret == "Z" && AccessFlags.STATIC.isSet(method.accessFlags) && method.isPeopleSectionShape() &&
             refs.any { it.toString() in peopleJewelKeys } && refs.any { it.toString() == activeProfile.preferenceGetter }) add("people_jewel")
         if (AccessFlags.STATIC.isSet(method.accessFlags) && ret == "V" && params == listOf(cls.type) && cls.type in peopleTabHandlers &&

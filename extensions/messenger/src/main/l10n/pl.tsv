@@ -1123,6 +1123,8 @@ translate_messages.title	Tłumacz wiadomości
 translate_messages.description	Pokazuje wiadomości napisane w innym języku w języku telefonu, z oryginalnymi słowami pod spodem. Telefon tłumaczy sam, więc nic nie jest nigdzie wysyłane, a język, którego telefon nie umie przetłumaczyć, zostaje bez zmian. Wiadomość widoczna na ekranie, zanim tłumaczenie będzie gotowe, zmieni się, gdy czat narysuje ją ponownie, na przykład gdy przewiniesz czat i wrócisz.
 chat_jump.title	Skok do pierwszej wiadomości lub daty
 chat_jump.description	Przytrzymaj nazwę czatu u góry, żeby przejść do jego pierwszej wiadomości albo do wybranego dnia. Strzałka w lewym dolnym rogu czatu przenosi do pierwszej wiadomości, a przytrzymanie strzałki pyta o dzień. Stuknięcie jednej z dat między wiadomościami otwiera ten sam wybór dnia na tym dniu. Messenger wczytuje czat stronami, więc przewija wstecz z licznikiem na ekranie, aż dotrze na miejsce, a Anuluj to zatrzymuje. Dociera tylko tak daleko, jak Messenger potrafi wczytać.
+keep_emoticons.title	Zostaw wpisane emotikony jako tekst
+keep_emoticons.description	Messenger rysuje :) :( :/ :D ;) :P i podobne jako emoji, w polu wiadomości i w czatach. Z tym przełącznikiem zostają na Twoim telefonie tak, jak je wpisano. Wysyłany jest zawsze tekst, więc aplikacja drugiej osoby i tak rysuje go po swojemu.
 pinned_bar.title	Pokaż przypięte wiadomości
 pinned_bar.description	Pokazuje pod nazwą czatu pasek z najnowszą przypiętą wiadomością, w czatach z szyfrowaniem end-to-end. Stuknij go, żeby przejść do wiadomości.
 landscape.title	Zezwalaj na poziomo

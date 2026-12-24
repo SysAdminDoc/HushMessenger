@@ -39,6 +39,7 @@
 - `Export chat` is a new switch under Chat menu, and it starts off. Press and hold a chat in your list and tap Export chat, and the messages your phone already keeps for that chat go into a text file in Download/Messenger, oldest first, each under its time and who sent it. Nothing is downloaded or scrolled for it, so older messages your phone never kept aren't in the file, and photos and other messages without words are left out. It needs Android 10 or newer. Refs #352.
 - `Remove photo details` is a new switch under Photos and videos. It takes where and when a photo was taken, and which camera took it, out of the photos you send, and the photo still shows the right way up. Small photos that Messenger would send untouched get saved again first, the way bigger ones already are. It starts off. Refs #276.
 - `Hide Instants tab` is a new switch under Tab bar, and it starts off. Some accounts get an Instants tab in the middle of the bar at the bottom, a pencil that opens the Instants camera, and this takes it away after a restart. It wins over `Show Instants tab`. Refs #383.
+- `Keep typed emoticons as text` is a new switch under Conversations, and it starts off. Messenger draws :) :( :/ :D ;) :P and the like as emoji in the message box and in your chats. With this on they stay the way you typed them, on your phone. What you send was always the text, so the other person's app still shows it its own way. Refs #306.
 
 ### Changed and fixed
 

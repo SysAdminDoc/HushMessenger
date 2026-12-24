@@ -113,6 +113,12 @@ class ControlDiscoveryTest {
                         else -> "const-string v0, \"Unknown ViewHolder\"\nreturn-void"
                     }
                     "browser" -> "const/4 v0, 0x0\nreturn v0"
+                    EMOTICON_TABLE -> """
+                        invoke-static {p1, v0}, $EMOTICON_INDEX_ID
+                        move-result v0
+                        const/4 v0, 0x0
+                        return-object v0
+                    """.trimIndent()
                     FACEBOOK_APP -> """
                         invoke-virtual {p3, p4}, LX/hQk;->A03(LX/RVV;)Z
                         move-result v0
@@ -152,6 +158,7 @@ class ControlDiscoveryTest {
                     "new-instance v0, LX/TxV;\nconst/4 v0, 0x0\nreturn-object v0"))
                 // The chat fragment also takes the result a pasted photo goes in as.
                 "LX/1hl;" -> listOf(pasteResultMethod())
+                "LX/2kG;" -> listOf(emoticonIndex())
                 else -> emptyList()
             }
             fixtureClass(type, grouped + extra, originals[type],
