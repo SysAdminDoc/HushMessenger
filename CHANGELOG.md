@@ -31,6 +31,7 @@
 - New `Hide the Get started tip` switch under Inbox. It takes the Get started prompt off an empty chat list. Refs #207.
 - `Unsend several messages` covers Messenger's newer Delete too. On accounts where holding a message and tapping Delete puts a circle on every message, a Select all chip sits above the Delete button. It ticks every message the chat has loaded, so Delete counts them all, and once they're all ticked it reads Unselect all. Refs #207.
 - New `React to stories with any emoji` switch under Navigation. It puts a + at the end of the emoji row under a story, so you can react with any emoji you type or paste, and your last few picks stay in the row. Refs #359.
+- New `Round chat bubbles` and `Square chat bubbles` switches under Theme. Round gives every message bubble full round corners, even for messages sent one after another, and Square draws them with nearly square corners like LINE or KakaoTalk. Refs #299.
 
 ### Changed and fixed
 

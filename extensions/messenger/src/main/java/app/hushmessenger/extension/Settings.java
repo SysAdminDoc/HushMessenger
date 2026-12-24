@@ -809,7 +809,8 @@ public final class Settings {
         Boolean held = "meta_ai".equals(key) ? metaAiTab : "emoji_drawer".equals(key) ? oldEmojiDrawer
             : SEARCH_BAR.equals(key) ? keptSearchBar : LANDSCAPE.equals(key) ? landscape : OwnFont.KEY.equals(key) ? customFont
             : FLOATING_TAB_BAR.equals(key) ? floatingBar : TAB_BAR_SCROLL_AWAY.equals(key) ? scrollAwayBar
-            : BOTTOM_TABS.contains(key) ? bottomTabs.get(key) : PluginGate.held.get(key);
+            : BOTTOM_TABS.contains(key) ? bottomTabs.get(key) : BubbleCorners.KEYS.contains(key) ? BubbleCorners.held.get(key)
+            : PluginGate.held.get(key);
         return held == null || held == wouldUse(key) ? null : held;
     }
 

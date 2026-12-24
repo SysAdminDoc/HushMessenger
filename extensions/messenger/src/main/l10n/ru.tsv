@@ -1233,6 +1233,11 @@ material_you.title	Тема Material You
 material_you.description	Окрашивает тёмную тему Messenger в цвета ваших обоев на Android 12 и новее и в постоянный синий на Android 11. Сначала включите тёмную тему в Messenger. Светлая тема сохраняет свои цвета, если не включить «Акцент в светлой теме».
 avatar_shape.title	Квадратные фото профиля
 avatar_shape.description	Показывает фото профиля людей квадратами вместо кругов. Включите ниже «Скруглить углы», чтобы квадраты были со скруглёнными углами. Перезапустите Messenger, чтобы увидеть изменение.
+# context: round_bubbles and square_bubbles, two look switches for the corners of message bubbles in a chat (not chat heads). LINE and KakaoTalk are app names: keep them.
+round_bubbles.title	Круглые облачка сообщений
+round_bubbles.description	Делает все углы облачков сообщений полностью круглыми, чтобы у сообщений, отправленных подряд, не было более острых углов там, где они соприкасаются. Перезапустите Messenger, чтобы увидеть изменение.
+square_bubbles.title	Квадратные облачка сообщений
+square_bubbles.description	Рисует облачка сообщений с почти квадратными углами, как в LINE или KakaoTalk. Важнее, чем «Круглые облачка сообщений», если включены оба. Перезапустите Messenger, чтобы увидеть изменение.
 thin_story_rings.title	Тонкие кольца историй
 thin_story_rings.description	Рисует цветное кольцо вокруг фото профиля с историей тоньше, с шириной, которую вы выберете ниже, чтобы оно занимало меньше места.
 story_row_size.title	Уменьшенный ряд историй

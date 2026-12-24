@@ -364,6 +364,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         CHAT_READ_STATE -> validateChatReadState()
         PLUGIN_GATE -> validatePluginGate()
         SEARCH_QR -> validateSearchQr()
+        BUBBLE_CORNERS -> validateBubbleCorners()
         else -> validateSwitch()
     }
 }
@@ -517,6 +518,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             CHAT_READ_STATE -> method.injectChatReadState()
             PLUGIN_GATE -> method.injectPluginGate()
             SEARCH_QR -> method.injectSearchQr()
+            BUBBLE_CORNERS -> method.injectBubbleCorners()
             CALL_RECORDING -> method.injectCallRecording()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
@@ -1200,6 +1202,12 @@ val ownChatSoundsPatch = controlPatch("own_chat_sounds", "Your own chat sounds",
 val avatarShapePatch = controlPatch("avatar_shape", "Square profile pictures",
     "Shows profile pictures as squares instead of circles, or as rounded squares with Round the corners on. Restart Messenger after changing it.", "Theme",
     AVATAR_SHAPE, STORY_RING)
+@Suppress("unused")
+val roundBubblesPatch = controlPatch("round_bubbles", "Round chat bubbles",
+    "Gives every message bubble full round corners, so messages sent one after another don't get tighter corners where they meet. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
+@Suppress("unused")
+val squareBubblesPatch = controlPatch("square_bubbles", "Square chat bubbles",
+    "Draws message bubbles with nearly square corners, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
 @Suppress("unused")
 val thinStoryRingsPatch = controlPatch("thin_story_rings", "Thin story rings",
     "Draws the colored ring around a profile picture with a story thinner, at a width you pick in HushMessenger settings, so it takes less room.", "Theme", STORY_RING)

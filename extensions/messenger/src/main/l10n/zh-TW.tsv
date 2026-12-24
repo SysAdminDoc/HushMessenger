@@ -1233,6 +1233,11 @@ material_you.title	Material You 主題
 material_you.description	在 Android 12 以上版本中，依桌布配色為 Messenger 深色模式上色；在 Android 11 中則使用固定藍色。請先在 Messenger 中啟用深色模式。除非開啟「淺色模式強調色」，否則淺色模式保持原本的顏色。
 avatar_shape.title	方形大頭貼照
 avatar_shape.description	以方形取代圓形顯示用戶的大頭貼照。開啟下方的「圓角」可改為圓角方形。重新啟動 Messenger 後生效。
+# context: round_bubbles and square_bubbles, two look switches for the corners of message bubbles in a chat (not chat heads). LINE and KakaoTalk are app names: keep them.
+round_bubbles.title	圓角訊息泡泡
+round_bubbles.description	讓每個訊息泡泡都使用完整的圓角，連續傳送的訊息在相接處也不會變成較窄的角。重新啟動 Messenger 後生效。
+square_bubbles.title	方角訊息泡泡
+square_bubbles.description	把訊息泡泡畫成接近方形的角，就像 LINE 或 KakaoTalk。兩者都開啟時，以「方角訊息泡泡」為準。重新啟動 Messenger 後生效。
 thin_story_rings.title	細限時動態外框
 thin_story_rings.description	將有限時動態的大頭貼周圍的彩色外框畫得更細，粗細依你在下方選的，讓它占用更少空間。
 story_row_size.title	縮小限時動態列

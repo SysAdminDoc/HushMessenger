@@ -154,6 +154,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     readWatermarkPrinters,
     pluginGateTags,
     qrSearchButtons,
+    bubbleCornerTracers,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
@@ -381,6 +382,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(CHAT_READ_STATE).addAll(findChatReadState(classes))
     found.getValue(PLUGIN_GATE).addAll(findPluginGate(classes))
     found.getValue(SEARCH_QR).addAll(findSearchQr(classes))
+    found.getValue(BUBBLE_CORNERS).addAll(findBubbleCorners(classes))
     return found
 }
 

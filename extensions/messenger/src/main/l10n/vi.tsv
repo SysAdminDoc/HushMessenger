@@ -1233,6 +1233,11 @@ material_you.title	Chủ đề Material You
 material_you.description	Trong Android 12 trở lên, tô màu chế độ tối của Messenger theo bảng màu hình nền; trong Android 11, sử dụng màu xanh lam cố định. Vui lòng bật chế độ tối trong Messenger trước. Chế độ sáng giữ nguyên màu trừ khi bạn bật Màu nhấn cho chế độ sáng.
 avatar_shape.title	Ảnh đại diện hình vuông
 avatar_shape.description	Hiển thị ảnh đại diện của người dùng bằng hình vuông thay vì hình tròn. Bật 'Góc bo tròn' bên dưới để đổi thành hình vuông bo tròn. Có hiệu lực sau khi khởi động lại Messenger.
+# context: round_bubbles and square_bubbles, two look switches for the corners of message bubbles in a chat (not chat heads). LINE and KakaoTalk are app names: keep them.
+round_bubbles.title	Bong bóng tin nhắn bo tròn
+round_bubbles.description	Bo tròn hoàn toàn mọi góc của bong bóng tin nhắn, để các tin nhắn gửi liên tiếp không bị góc hẹp hơn ở chỗ chúng chạm nhau. Có hiệu lực sau khi khởi động lại Messenger.
+square_bubbles.title	Bong bóng tin nhắn vuông
+square_bubbles.description	Vẽ bong bóng tin nhắn với góc gần như vuông, giống LINE hoặc KakaoTalk. Được ưu tiên hơn Bong bóng tin nhắn bo tròn khi cả hai đều bật. Có hiệu lực sau khi khởi động lại Messenger.
 thin_story_rings.title	Vòng tin mỏng
 thin_story_rings.description	Vẽ vòng màu quanh ảnh đại diện có tin mỏng hơn, theo độ dày bạn chọn bên dưới, để chiếm ít chỗ hơn.
 story_row_size.title	Thanh tin nhỏ hơn

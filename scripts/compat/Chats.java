@@ -491,6 +491,48 @@ final class Chats {
     }
 
     /**
+     * bubble_corners: the corner holder's no-argument constructor, the class getBubbleCorners' tracer calls a picker on (an
+     * instance call ending in five booleans, returning an object), when it fills exactly two int fields of its own class
+     * straight from getDimensionPixelSize. Mirrors BubbleCorners.kt.
+     */
+    static List<Method> bubbleCorners(List<ClassDef> classes) {
+        var holders = new LinkedHashSet<String>();
+        for (var cls : classes) for (var method : cls.getMethods()) {
+            if (!literals(method).contains("getBubbleCorners")) continue;
+            for (var instruction : instructions(method)) {
+                var op = instruction.getOpcode();
+                if ((op != Opcode.INVOKE_VIRTUAL && op != Opcode.INVOKE_VIRTUAL_RANGE) || !(instruction instanceof ReferenceInstruction ri) ||
+                    !(ri.getReference() instanceof MethodReference target)) continue;
+                var params = target.getParameterTypes().stream().map(Object::toString).toList();
+                if (params.size() >= 5 && params.subList(params.size() - 5, params.size()).stream().allMatch("Z"::equals) &&
+                    target.getReturnType().startsWith("L")) holders.add(target.getDefiningClass());
+            }
+        }
+        if (holders.size() != 1) return List.of();
+        String holder = holders.iterator().next();
+        for (var cls : classes) {
+            if (!cls.getType().equals(holder)) continue;
+            Method constructor = null;
+            int constructors = 0;
+            for (var method : cls.getMethods()) if (method.getName().equals("<init>") && method.getParameterTypes().isEmpty()) { constructor = method; constructors++; }
+            if (constructors != 1 || constructor.getImplementation() == null) return List.of();
+            var code = instructions(constructor);
+            var radii = new ArrayList<String>();
+            for (int i = 2; i < code.size(); i++) {
+                if (code.get(i).getOpcode() != Opcode.IPUT) continue;
+                var field = (FieldReference) ((ReferenceInstruction) code.get(i)).getReference();
+                if (!field.getDefiningClass().equals(holder) || !field.getType().equals("I") || code.get(i - 1).getOpcode() != Opcode.MOVE_RESULT ||
+                    ((OneRegisterInstruction) code.get(i - 1)).getRegisterA() != ((TwoRegisterInstruction) code.get(i)).getRegisterA() ||
+                    !(code.get(i - 2) instanceof ReferenceInstruction call) || !(call.getReference() instanceof MethodReference read) ||
+                    !read.getName().equals("getDimensionPixelSize") || !read.getDefiningClass().equals("Landroid/content/res/Resources;")) continue;
+                radii.add(field.getName());
+            }
+            return radii.size() == 2 && !radii.get(0).equals(radii.get(1)) ? List.of(constructor) : List.of();
+        }
+        return List.of();
+    }
+
+    /**
      * story_hold: the app's only story_playback_finished logger, a public instance ()V whose one hand-off is an
      * invoke-virtual or invoke-interface {callback, this} of a (page)V method, right after an if-eqz on the callback and
      * right before return-void, with nothing jumping straight to it and a local other than the callback to spare. The

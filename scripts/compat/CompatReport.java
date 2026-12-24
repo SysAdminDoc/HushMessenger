@@ -297,6 +297,8 @@ public class CompatReport {
         PATCHES.put("Mark as read button", List.of("mark_read_bar", "mark_read_click"));
         PATCHES.put("Keep unsent messages", List.of("keep_unsent", "unsent_indicator", "delta_unsent", "unsent_recall", "unsent_clear"));
         PATCHES.put("Square profile pictures", List.of("avatar_shape", "story_ring"));
+        PATCHES.put("Round chat bubbles", List.of("bubble_corners"));
+        PATCHES.put("Square chat bubbles", List.of("bubble_corners"));
         PATCHES.put("Thin story rings", List.of("story_ring"));
         PATCHES.put("Your own home header", List.of("home_header"));
         PATCHES.put("Hide the new message button", List.of("message_log_button"));

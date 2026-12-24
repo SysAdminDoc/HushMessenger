@@ -1233,6 +1233,11 @@ material_you.title	Tema Material You
 material_you.description	Colora la modalità scura di Messenger con i colori dello sfondo su Android 12 e versioni successive, e con un blu fisso su Android 11. Prima attiva la modalità scura in Messenger. La modalità chiara tiene i suoi colori a meno che tu non attivi Accento in modalità chiara.
 avatar_shape.title	Immagini del profilo quadrate
 avatar_shape.description	Mostra le immagini del profilo delle persone come quadrati invece che cerchi. Attiva Arrotonda gli angoli qui sotto per quadrati arrotondati. Riavvia Messenger per vedere la modifica.
+# context: round_bubbles and square_bubbles, two look switches for the corners of message bubbles in a chat (not chat heads). LINE and KakaoTalk are app names: keep them.
+round_bubbles.title	Fumetti dei messaggi arrotondati
+round_bubbles.description	Dà a ogni fumetto dei messaggi angoli completamente arrotondati, così i messaggi inviati uno dopo l'altro non hanno angoli più stretti dove si toccano. Riavvia Messenger per vedere la modifica.
+square_bubbles.title	Fumetti dei messaggi quadrati
+square_bubbles.description	Disegna i fumetti dei messaggi con angoli quasi squadrati, come LINE o KakaoTalk. Ha la precedenza su Fumetti dei messaggi arrotondati quando sono attivi entrambi. Riavvia Messenger per vedere la modifica.
 thin_story_rings.title	Anelli delle storie sottili
 thin_story_rings.description	Disegna più sottile l'anello colorato intorno a un'immagine del profilo con una storia, con la larghezza che scegli qui sotto, così occupa meno spazio.
 story_row_size.title	Fila delle storie più piccola

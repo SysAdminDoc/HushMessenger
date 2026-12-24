@@ -1233,6 +1233,11 @@ material_you.title	ธีม Material You
 material_you.description	ในโหมดมืดบน Android 12 ขึ้นไป Messenger จะใช้สีคู่โทนจากวอลเปเปอร์ของคุณ และมีสวิตช์ "โหมดมืดดำสนิท (Pure black)" รวมถึงสามารถปรับแต่งสีเองได้
 avatar_shape.title	รูปโปรไฟล์ทรงสี่เหลี่ยม
 avatar_shape.description	แสดงรูปโปรไฟล์เป็นสี่เหลี่ยมแทนวงกลม และวงแหวนสตอรี่จะโค้งตามทรงสี่เหลี่ยม สามารถเปิดตัวเลือกมนมุมได้ เริ่มต้น Messenger ใหม่หลังจากเปลี่ยน
+# context: round_bubbles and square_bubbles, two look switches for the corners of message bubbles in a chat (not chat heads). LINE and KakaoTalk are app names: keep them.
+round_bubbles.title	บับเบิลข้อความทรงมน
+round_bubbles.description	ทำให้บับเบิลข้อความทุกอันมีมุมมนเต็มที่ ข้อความที่ส่งต่อกันจึงไม่มีมุมที่แคบลงตรงจุดที่ชนกัน มีผลหลังจากเริ่มต้น Messenger ใหม่
+square_bubbles.title	บับเบิลข้อความทรงเหลี่ยม
+square_bubbles.description	วาดบับเบิลข้อความให้มีมุมเกือบเป็นเหลี่ยม เหมือน LINE หรือ KakaoTalk ถ้าเปิดทั้งสองอย่าง อันนี้จะใช้แทนบับเบิลข้อความทรงมน มีผลหลังจากเริ่มต้น Messenger ใหม่
 thin_story_rings.title	วงแหวนสตอรี่แบบบาง
 thin_story_rings.description	วาดวงแหวนสีรอบรูปโปรไฟล์ที่มีสตอรี่ให้บางลงตามความกว้างที่คุณเลือกด้านล่าง เพื่อให้ใช้พื้นที่น้อยลง
 story_row_size.title	แถวสตอรี่ขนาดเล็กลง

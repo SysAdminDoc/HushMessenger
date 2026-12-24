@@ -1233,6 +1233,11 @@ material_you.title	Material You teması
 material_you.description	Messenger'ın karanlık modunu Android 12 ve sonrasında duvar kağıdı renklerinle, Android 11'de sabit bir maviyle renklendirir. Önce Messenger'da karanlık modu aç. Açık mod, 'Açık modda vurgu rengi' seçeneğini açmadıkça kendi renklerini korur.
 avatar_shape.title	Kare profil resimleri
 avatar_shape.description	Kişilerin profil resimlerini daire yerine kare olarak gösterir. Yuvarlatılmış kareler için aşağıdaki 'Köşeleri yuvarlat' seçeneğini aç. Değişikliği görmek için Messenger'ı yeniden başlat.
+# context: round_bubbles and square_bubbles, two look switches for the corners of message bubbles in a chat (not chat heads). LINE and KakaoTalk are app names: keep them.
+round_bubbles.title	Yuvarlak mesaj balonları
+round_bubbles.description	Her mesaj balonuna tamamen yuvarlak köşeler verir, böylece art arda gönderilen mesajlar birleştikleri yerde daha dar köşeler almaz. Değişikliği görmek için Messenger'ı yeniden başlat.
+square_bubbles.title	Köşeli mesaj balonları
+square_bubbles.description	Mesaj balonlarını LINE veya KakaoTalk'taki gibi neredeyse köşeli çizer. İkisi de açıksa Yuvarlak mesaj balonları yerine bu geçerli olur. Değişikliği görmek için Messenger'ı yeniden başlat.
 thin_story_rings.title	İnce hikaye halkaları
 thin_story_rings.description	Hikayesi olan bir profil resminin etrafındaki renkli halkayı aşağıda seçtiğin kalınlıkta daha ince çizer, böylece daha az yer kaplar.
 story_row_size.title	Daha küçük hikaye satırı

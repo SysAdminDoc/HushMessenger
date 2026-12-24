@@ -1233,6 +1233,11 @@ material_you.title	Тема Material You
 material_you.description	Оцветява тъмния режим на Messenger с цветовете на тапета ви на Android 12 и по-нов и с фиксирано синьо на Android 11. Първо включете тъмния режим в Messenger. Светлият режим запазва цветовете си, освен ако не включите Акцент в светлия режим.
 avatar_shape.title	Квадратни профилни снимки
 avatar_shape.description	Показва профилните снимки на хората като квадрати вместо кръгове. Включете Заоблени ъгли по-долу за квадрати със заоблени ъгли. Рестартирайте Messenger, за да видите промяната.
+# context: round_bubbles and square_bubbles, two look switches for the corners of message bubbles in a chat (not chat heads). LINE and KakaoTalk are app names: keep them.
+round_bubbles.title	Заоблени балончета на съобщенията
+round_bubbles.description	Дава на всяко балонче със съобщение пълни заоблени ъгли, така че съобщенията, изпратени едно след друго, не получават по-тесни ъгли там, където се срещат. Рестартирайте Messenger, за да видите промяната.
+square_bubbles.title	Квадратни балончета на съобщенията
+square_bubbles.description	Рисува балончетата на съобщенията с почти квадратни ъгли, като в LINE или KakaoTalk. Има предимство пред „Заоблени балончета на съобщенията“, когато и двете са включени. Рестартирайте Messenger, за да видите промяната.
 thin_story_rings.title	Тънки кръгове на историите
 thin_story_rings.description	Рисува цветния кръг около профилна снимка с история по-тънък, с дебелината, която изберете по-долу, за да заема по-малко място.
 story_row_size.title	По-малък ред с истории
