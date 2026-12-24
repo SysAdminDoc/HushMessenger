@@ -27,9 +27,12 @@
 - New `Notify for message requests` switch under Notifications. Messages from people you aren't friends with notify you like your other chats, so a buyer's first message doesn't wait unseen in Message requests. Spam still doesn't notify, and end-to-end encrypted chats aren't covered. The chat stays in Message requests until you accept it. Refs #316.
 - New `Hide the quick reaction button` switch under Conversations. It takes the like (or the emoji or sticker your chat uses instead) off the end of the message box, so a stray tap can't send it. Start typing and Send shows up there as usual. Refs #329.
 - `Jump to the first message or a date` can take you to the first message you hadn't read yet. Long press the chat's name or the arrow and pick `The first unread message`, which shows up whenever the open chat had something unread when you opened it. Refs #312.
+- New `Hide QR code` switch under Inbox. It takes the QR code button out of your chat list's top bar and search bar, and the QR code out of the side menu and your profile. Refs #207.
+- New `Hide the Get started tip` switch under Inbox. It takes the Get started prompt off an empty chat list. Refs #207.
 
 ### Changed and fixed
 
+- `Show People tab` works on accounts where Meta switched the People tab off. The tab used to disappear again right after it was added. Refs #207.
 - The Record button stays on top of anything the call screen adds after it, like a video call's picture, which could cover it and take its taps. Refs #303.
 - `Your own tab icons` calls Messenger's third tab Notifications now and gives it a bell. It said Facebook and drew a feed icon there, since that tab used to be Facebook's. Refs #186.
 - `Frosted` under `See-through tab bar` blurs the chats behind the floating bar again. On 591 it could pick up a plain dark layer right behind the bar instead, and the pill came out solid gray. Refs #296, #277.

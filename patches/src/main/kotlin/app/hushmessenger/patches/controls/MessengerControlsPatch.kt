@@ -359,6 +359,8 @@ internal fun MutableMethod.validateHook(hook: String) {
         HIDE_CALL_INVITE -> validateHideCallInvite()
         QUICK_REACTION -> validateQuickReaction()
         CHAT_READ_STATE -> validateChatReadState()
+        PLUGIN_GATE -> validatePluginGate()
+        SEARCH_QR -> validateSearchQr()
         else -> validateSwitch()
     }
 }
@@ -508,6 +510,8 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             CHAT_BAR_PLUS -> method.injectChatBarPlus()
             QUICK_REACTION -> method.injectQuickReaction()
             CHAT_READ_STATE -> method.injectChatReadState()
+            PLUGIN_GATE -> method.injectPluginGate()
+            SEARCH_QR -> method.injectSearchQr()
             CALL_RECORDING -> method.injectCallRecording()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
@@ -818,6 +822,12 @@ val hideGrowthPatch = controlPatch("growth", "Hide growth prompts", "Hides promp
 @Suppress("unused")
 val hideInboxPromotionsPatch = controlPatch("inbox_promotions", "Hide inbox promotions", "Hides promotion banners in your chat list.", "Inbox")
 @Suppress("unused")
+val hideQrCodePatch = controlPatch("qr_code", "Hide QR code",
+    "Takes the QR code button out of your chat list's top bar and search bar, and the QR code out of the side menu and your profile. Restart Messenger to see it go.", "Inbox", PLUGIN_GATE, SEARCH_QR)
+@Suppress("unused")
+val hideGetStartedTipPatch = controlPatch("get_started_tip", "Hide the Get started tip",
+    "Takes the Get started title and the Tap to send a message line off an empty chat list. Restart Messenger to see it go.", "Inbox", PLUGIN_GATE)
+@Suppress("unused")
 val hideStoriesPatch = controlPatch("stories", "Hide stories and notes", "Hides the row of stories and notes above your chats, and the story rings around profile pictures.", "Inbox",
     "stories", STORY_RING)
 @Suppress("unused")
@@ -883,7 +893,7 @@ val hideReelsBadgePatch = controlPatch("reels_badge", "Hide Reels badge", "Hides
 @Suppress("unused")
 val hidePeopleTabPatch = controlPatch("tab_people", "Hide People tab", "Hides the People tab in the bar at the bottom. Restart Messenger to see the tab go.", "Tab bar", TAB_PEOPLE, TAB_CONFIG)
 @Suppress("unused")
-val showPeopleTabPatch = controlPatch("tab_people_show", "Show People tab", "Puts the People tab back in the bar at the bottom, right after Chats, on accounts where Messenger took it away. Restart Messenger to see the tab.", "Tab bar", TAB_CONFIG)
+val showPeopleTabPatch = controlPatch("tab_people_show", "Show People tab", "Puts the People tab back in the bar at the bottom, right after Chats, on accounts where Messenger took it away. Restart Messenger to see the tab.", "Tab bar", TAB_CONFIG, PLUGIN_GATE)
 @Suppress("unused")
 val showSettingsTabPatch = controlPatch("tab_settings_show", "Show settings tab", "Puts Messenger's own settings tab at the end of the bar at the bottom, with your picture on it, so your account settings are one tap away. Restart Messenger to see the tab.", "Tab bar", TAB_CONFIG)
 @Suppress("unused")

@@ -166,6 +166,8 @@ public class CompatReport {
         PATCHES.put("Hide joined community chats", List.of("community_inbox"));
         PATCHES.put("Hide growth prompts", List.of("growth", "growth_active_status", "growth_notes", "growth_story_card"));
         PATCHES.put("Hide inbox promotions", List.of("inbox_promotions"));
+        PATCHES.put("Hide QR code", List.of("plugin_gate", "search_qr"));
+        PATCHES.put("Hide the Get started tip", List.of("plugin_gate"));
         PATCHES.put("Hide stories and notes", List.of("stories", "story_ring"));
         PATCHES.put("Hide inbox tabs", List.of("subtabs"));
         PATCHES.put("Typing in your chat list", List.of("inbox_typing"));
@@ -189,7 +191,7 @@ public class CompatReport {
         PATCHES.put("Hide Chat Moments", List.of("moments"));
         PATCHES.put("Hide Reels badge", List.of("reels_badge"));
         PATCHES.put("Hide People tab", List.of("tab_people", "tab_config"));
-        PATCHES.put("Show People tab", List.of("tab_config"));
+        PATCHES.put("Show People tab", List.of("tab_config", "plugin_gate"));
         PATCHES.put("Show settings tab", List.of("tab_config"));
         PATCHES.put("Show Instants tab", List.of("tab_config"));
         PATCHES.put("Show Menu tab", List.of("tab_menu_flag", "tab_config"));
@@ -1282,7 +1284,7 @@ public class CompatReport {
         "ai_search_chip", "ai_summary", "allow_screenshot", "analytics_uploads", "attribution_uploads", "bubbles", "call_recording", "delta_unsent",
         "disappearing_swipe", "external_gallery", "facebook", "facebook_profile", "font_by_name", "font_repository", "growth_active_status", "growth_notes", "growth_story_card", "instant_gallery", "instants_button", "keep_unsent", "link_player",
         "mqtt_telemetry", "nearby_scans", "original_photo", "passkey_login", "people_story", "phone_id_sync", "people_tab", "recent_media", "remove_contact", "stories", "system_camera",
-        "tab_badges", "typing", "unsent_indicator", "unsent_recall", "voice_keep_playing", "quick_reaction");
+        "tab_badges", "typing", "unsent_indicator", "unsent_recall", "voice_keep_playing", "quick_reaction", "plugin_gate", "search_qr");
 
     /** More registers than the parameters take, as ControlHooks.kt's validateScratch asks. */
     static boolean hasLocal(Method method) {

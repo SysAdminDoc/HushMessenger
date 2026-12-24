@@ -950,6 +950,12 @@ growth.title	Ocultar avisos de crecimiento
 growth.description	Oculta los avisos para añadir a más personas, las hojas de consejos en las notas como Hacer públicas mis notas y la tarjeta Comparte tu propia historia.
 inbox_promotions.title	Ocultar promociones en la bandeja
 inbox_promotions.description	Oculta los banners de promociones en tu lista de chats.
+# context: qr_code, the chat list switch that takes Messenger's QR code button and entries away. QR code is Messenger's own name for it.
+qr_code.title	Ocultar el código QR
+qr_code.description	Quita el botón del código QR de la barra superior y de la barra de búsqueda de tu lista de chats, y el código QR del menú lateral y de tu perfil. Reinicia Messenger para ver el cambio.
+# context: get_started_tip, the chat list switch that hides the prompt on an empty chat list. Get started and Tap to send a message are Messenger's own words there: use Messenger's labels for them.
+get_started_tip.title	Ocultar el consejo Comenzar
+get_started_tip.description	Quita el título Comenzar y la línea Toca para enviar un mensaje de una lista de chats vacía. Reinicia Messenger para ver el cambio.
 stories.title	Ocultar historias y notas
 stories.description	Oculta la fila de historias y notas encima de tus chats, y los anillos de historias alrededor de las fotos de perfil.
 story_create_tile.title	Ocultar Crear historia

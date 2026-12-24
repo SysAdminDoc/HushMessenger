@@ -950,6 +950,12 @@ growth.title	Nascondi gli inviti a crescere
 growth.description	Nasconde gli inviti ad aggiungere altre persone, i suggerimenti nelle note come Rendi pubbliche le mie note, e la scheda Condividi la tua storia.
 inbox_promotions.title	Nascondi promozioni nell'elenco chat
 inbox_promotions.description	Nasconde i banner promozionali nell'elenco delle chat.
+# context: qr_code, the chat list switch that takes Messenger's QR code button and entries away. QR code is Messenger's own name for it.
+qr_code.title	Nascondi il codice QR
+qr_code.description	Toglie il pulsante del codice QR dalla barra in alto e dalla barra di ricerca dell'elenco delle chat, e il codice QR dal menu laterale e dal tuo profilo. Riavvia Messenger per vedere la modifica.
+# context: get_started_tip, the chat list switch that hides the prompt on an empty chat list. Get started and Tap to send a message are Messenger's own words there: use Messenger's labels for them.
+get_started_tip.title	Nascondi il suggerimento Inizia
+get_started_tip.description	Toglie il titolo Inizia e la riga Tocca per inviare un messaggio da un elenco delle chat vuoto. Riavvia Messenger per vedere la modifica.
 stories.title	Nascondi storie e note
 stories.description	Nasconde la fila di storie e note sopra le chat, e gli anelli delle storie intorno alle immagini del profilo.
 story_create_tile.title	Nascondi Crea storia

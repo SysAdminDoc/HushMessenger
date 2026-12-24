@@ -950,6 +950,12 @@ growth.title	Büyüme önerilerini gizle
 growth.description	Daha fazla kişi ekleme önerilerini, notlardaki Notlarımı herkese açık yap gibi ipucu sayfalarını ve Kendi hikayeni paylaş kartını gizler.
 inbox_promotions.title	Gelen kutusu tanıtımlarını gizle
 inbox_promotions.description	Sohbet listendeki tanıtım afişlerini gizler.
+# context: qr_code, the chat list switch that takes Messenger's QR code button and entries away. QR code is Messenger's own name for it.
+qr_code.title	QR kodunu gizle
+qr_code.description	QR kodu düğmesini sohbet listenin üst çubuğundan ve arama çubuğundan, QR kodunu da yan menüden ve profilinden kaldırır. Değişikliği görmek için Messenger'ı yeniden başlat.
+# context: get_started_tip, the chat list switch that hides the prompt on an empty chat list. Get started and Tap to send a message are Messenger's own words there: use Messenger's labels for them.
+get_started_tip.title	Başlayın ipucunu gizle
+get_started_tip.description	Başlayın başlığını ve Mesaj göndermek için dokun satırını boş bir sohbet listesinden kaldırır. Değişikliği görmek için Messenger'ı yeniden başlat.
 stories.title	Hikayeleri ve notları gizle
 stories.description	Sohbetlerinin üstündeki hikaye ve not satırını ve profil resimlerinin etrafındaki hikaye halkalarını gizler.
 story_create_tile.title	Hikaye oluştur'u gizle

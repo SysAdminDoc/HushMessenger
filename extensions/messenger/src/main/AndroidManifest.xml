@@ -6,6 +6,8 @@
         <meta-data android:name="hush.feature.community_inbox" android:value="true" />
         <meta-data android:name="hush.feature.growth" android:value="true" />
         <meta-data android:name="hush.feature.inbox_promotions" android:value="true" />
+        <meta-data android:name="hush.feature.qr_code" android:value="true" />
+        <meta-data android:name="hush.feature.get_started_tip" android:value="true" />
         <meta-data android:name="hush.feature.stories" android:value="true" />
         <meta-data android:name="hush.feature.story_create_tile" android:value="true" />
         <meta-data android:name="hush.feature.pinned_bar" android:value="true" />

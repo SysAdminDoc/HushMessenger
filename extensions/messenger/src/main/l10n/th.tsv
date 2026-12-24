@@ -950,6 +950,12 @@ growth.title	ซ่อนข้อความแนะนำให้เพิ�
 growth.description	ซ่อนคำแนะนำให้เพิ่มเพื่อน คำแนะนำการใช้งานโน้ต (เช่น แชร์โน้ตของคุณ) และการ์ด "แชร์สตอรี่ของคุณเอง"
 inbox_promotions.title	ซ่อนโปรโมชันในกล่องข้อความ
 inbox_promotions.description	ซ่อนแบนเนอร์โปรโมชันในรายการแชท
+# context: qr_code, the chat list switch that takes Messenger's QR code button and entries away. QR code is Messenger's own name for it.
+qr_code.title	ซ่อนคิวอาร์โค้ด
+qr_code.description	นำปุ่มคิวอาร์โค้ดออกจากแถบด้านบนและแถบค้นหาของรายการแชท และนำคิวอาร์โค้ดออกจากเมนูด้านข้างและโปรไฟล์ของคุณ มีผลหลังจากเริ่มต้น Messenger ใหม่
+# context: get_started_tip, the chat list switch that hides the prompt on an empty chat list. Get started and Tap to send a message are Messenger's own words there: use Messenger's labels for them.
+get_started_tip.title	ซ่อนเคล็ดลับเริ่มต้นใช้งาน
+get_started_tip.description	นำหัวข้อเริ่มต้นใช้งานและบรรทัดแตะเพื่อส่งข้อความออกจากรายการแชทที่ว่างเปล่า มีผลหลังจากเริ่มต้น Messenger ใหม่
 stories.title	ซ่อนสตอรี่และโน้ต
 stories.description	ซ่อนแถวสตอรี่และโน้ตเหนือรายการแชท รวมถึงวงแหวนสตอรี่รอบรูปโปรไฟล์
 story_create_tile.title	ซ่อนสร้างสตอรี่

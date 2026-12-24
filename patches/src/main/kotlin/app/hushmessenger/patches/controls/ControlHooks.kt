@@ -152,6 +152,8 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     voicePauses,
     hotLikeMarks,
     readWatermarkPrinters,
+    pluginGateTags,
+    qrSearchButtons,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
@@ -375,6 +377,8 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(SELECT_ALL_CLICK).addAll(selectClick)
     found.getValue(QUICK_REACTION).addAll(findQuickReaction(classes))
     found.getValue(CHAT_READ_STATE).addAll(findChatReadState(classes))
+    found.getValue(PLUGIN_GATE).addAll(findPluginGate(classes))
+    found.getValue(SEARCH_QR).addAll(findSearchQr(classes))
     return found
 }
 

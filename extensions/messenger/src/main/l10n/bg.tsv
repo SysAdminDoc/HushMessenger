@@ -950,6 +950,12 @@ growth.title	Скриване на подканите за растеж
 growth.description	Скрива подканите да добавите още хора, съветите в бележките като Направете бележките ми публични и картата Споделете своя история.
 inbox_promotions.title	Скриване на промоциите във входящите
 inbox_promotions.description	Скрива промоционалните банери в списъка с чатове.
+# context: qr_code, the chat list switch that takes Messenger's QR code button and entries away. QR code is Messenger's own name for it.
+qr_code.title	Скриване на QR кода
+qr_code.description	Премахва бутона за QR код от горната лента и лентата за търсене на списъка с чатове, както и QR кода от страничното меню и профила ви. Рестартирайте Messenger, за да видите промяната.
+# context: get_started_tip, the chat list switch that hides the prompt on an empty chat list. Get started and Tap to send a message are Messenger's own words there: use Messenger's labels for them.
+get_started_tip.title	Скриване на съвета „Да започнем“
+get_started_tip.description	Премахва заглавието „Да започнем“ и реда „Докоснете, за да изпратите съобщение“ от празен списък с чатове. Рестартирайте Messenger, за да видите промяната.
 stories.title	Скриване на историите и бележките
 stories.description	Скрива реда с истории и бележки над чатовете ви и кръговете на историите около профилните снимки.
 story_create_tile.title	Скриване на Създаване на история

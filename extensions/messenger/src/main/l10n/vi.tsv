@@ -950,6 +950,12 @@ growth.title	Ẩn lời nhắc quảng cáo tương tác
 growth.description	Ẩn lời nhắc mời thêm liên hệ, bảng giải thích trong ghi chú (ví dụ: 'Công khai ghi chú của tôi'), và thẻ 'Chia sẻ tin của riêng bạn'.
 inbox_promotions.title	Ẩn nội dung quảng cáo trong hộp thư đến
 inbox_promotions.description	Ẩn banner quảng cáo trong danh sách trò chuyện.
+# context: qr_code, the chat list switch that takes Messenger's QR code button and entries away. QR code is Messenger's own name for it.
+qr_code.title	Ẩn mã QR
+qr_code.description	Bỏ nút mã QR khỏi thanh trên cùng và thanh tìm kiếm của danh sách trò chuyện, và bỏ mã QR khỏi menu bên và trang cá nhân của bạn. Có hiệu lực sau khi khởi động lại Messenger.
+# context: get_started_tip, the chat list switch that hides the prompt on an empty chat list. Get started and Tap to send a message are Messenger's own words there: use Messenger's labels for them.
+get_started_tip.title	Ẩn mẹo Bắt đầu
+get_started_tip.description	Bỏ tiêu đề Bắt đầu và dòng Nhấn để gửi tin nhắn khỏi danh sách trò chuyện trống. Có hiệu lực sau khi khởi động lại Messenger.
 stories.title	Ẩn tin và ghi chú
 stories.description	Ẩn thanh tin (stories) và ghi chú phía trên danh sách trò chuyện, cùng vòng tin quanh ảnh đại diện.
 story_create_tile.title	Ẩn Tạo tin

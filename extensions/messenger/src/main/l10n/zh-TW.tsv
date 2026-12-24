@@ -950,6 +950,12 @@ growth.title	隱藏互動推廣提示
 growth.description	隱藏邀請新增聯絡人的提示、便利貼中的說明面板（例如「公開我的便利貼」），以及「分享你自己的限時動態」卡片。
 inbox_promotions.title	隱藏收件匣宣傳內容
 inbox_promotions.description	隱藏聊天清單中的宣傳橫幅。
+# context: qr_code, the chat list switch that takes Messenger's QR code button and entries away. QR code is Messenger's own name for it.
+qr_code.title	隱藏 QR 碼
+qr_code.description	移除聊天清單頂端列和搜尋列中的 QR 碼按鈕，以及側邊選單和個人檔案中的 QR 碼。重新啟動 Messenger 後生效。
+# context: get_started_tip, the chat list switch that hides the prompt on an empty chat list. Get started and Tap to send a message are Messenger's own words there: use Messenger's labels for them.
+get_started_tip.title	隱藏「開始使用」提示
+get_started_tip.description	移除空白聊天清單上的「開始使用」標題和「點一下即可傳送訊息」這一行。重新啟動 Messenger 後生效。
 stories.title	隱藏限時動態與便利貼
 stories.description	隱藏聊天清單上方的限時動態與便利貼列，以及大頭貼周圍的限時動態圓圈。
 story_create_tile.title	隱藏建立限時動態

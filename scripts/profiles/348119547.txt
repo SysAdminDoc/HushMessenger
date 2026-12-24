@@ -289,6 +289,7 @@ hook pinned_bar LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook pinned_chats LX/JsP;->onCompletion(Ljava/lang/Object;)V
 hook pinned_chats LX/Jur;->onCompletion(Ljava/lang/Object;)V
 hook pinned_chats Lcom/facebook/messaging/modularsync/networkfetcher/MessengerMsysDbNetworkFetcher;->A0P(LX/U9u;LX/1DH;LX/4It;)Ljava/lang/Object;
+hook plugin_gate LX/1mB;->A00(Ljava/lang/String;)Ljava/lang/Boolean;
 hook profile_menu_call LX/9d6;->F0L(Landroid/content/Context;Landroid/view/View;LX/PbW;)Z
 hook profile_menu_call LX/9d7;->F0L(Landroid/content/Context;Landroid/view/View;LX/PbW;)Z
 hook profile_menu_items LX/9gl;->A06(Landroid/view/View;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/PbW;Lcom/google/common/collect/ImmutableList;)V
@@ -327,6 +328,7 @@ hook screenshot_viewers LX/UJ3;->A00(Landroid/view/Window;Lcom/facebook/auth/use
 hook screenshot_viewers Lcom/facebook/messaging/media/ephemeralmedia/viewer/EphemeralMediaViewerFragment;->A1U(Landroid/os/Bundle;)Landroid/app/Dialog;
 hook screenshot_viewers Lcom/facebook/messaging/media/ephemeralmedia/viewer/EphemeralMediaViewerFragment;->onResume()V
 hook search_items LX/Xqr;-><init>(LX/VkZ;Lcom/google/common/collect/ImmutableList;Lcom/google/common/collect/ImmutableMap;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/Set;Z)V
+hook search_qr LX/2jG;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z
 hook search_sections LX/Xqc;-><init>(Lcom/google/common/collect/ImmutableList;Ljava/lang/Integer;I)V
 hook secure_chat LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook select_all_bar LX/2Z9;->DcA()Ljava/util/List;

@@ -1051,4 +1051,75 @@ final class Inbox {
         return result.getOpcode() == Opcode.MOVE_RESULT && back.getOpcode() == Opcode.RETURN &&
             ((OneRegisterInstruction) back).getRegisterA() == ((OneRegisterInstruction) result).getRegisterA();
     }
+
+    static final String PLUGIN_GATE_TAG = "SpectraImplementationOverrider";
+    static final String QR_SEARCH_BUTTON_MARK = "qr_code_search_bar_button";
+    static final String SESSION = "Lcom/facebook/auth/usersession/FbUserSession;";
+
+    static boolean loads(Method m, String value) {
+        for (var i : instructions(m))
+            if (i instanceof ReferenceInstruction r && r.getReference() instanceof StringReference s && value.equals(s.getString())) return true;
+        return false;
+    }
+
+    /** plugin_gate: the one instance (String)Boolean method tracing under the allowlist's tag. Mirrors findPluginGate in PluginGate.kt. */
+    static List<Method> pluginGate(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) for (var m : cls.getMethods()) {
+            if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || !m.getReturnType().equals("Ljava/lang/Boolean;")
+                || !m.getParameterTypes().stream().map(Object::toString).toList().equals(List.of("Ljava/lang/String;")) || !loads(m, PLUGIN_GATE_TAG)) continue;
+            found.add(m);
+        }
+        if (found.size() != 1) return new ArrayList<>();
+        // validatePluginGate: a local for the answer (NEEDS_A_LOCAL) and nothing branching back to the start.
+        return mediaTargets(found.get(0)).contains(0) ? new ArrayList<>() : found;
+    }
+
+    /**
+     * search_qr: where the search bar's QR button class is made, the nearest static (FbUserSession)Z call before it whose
+     * answer skips past the making, the same one everywhere. Mirrors findSearchQr in PluginGate.kt.
+     */
+    static List<Method> searchQr(List<ClassDef> classes) {
+        var buttons = new LinkedHashSet<String>();
+        for (var cls : classes) for (var m : cls.getMethods()) if (loads(m, QR_SEARCH_BUTTON_MARK)) buttons.add(m.getDefiningClass());
+        if (buttons.size() != 1) return new ArrayList<>();
+        var button = buttons.iterator().next();
+        var checks = new LinkedHashSet<String>();
+        for (var cls : classes) for (var m : cls.getMethods()) {
+            var code = instructions(m);
+            if (code.isEmpty()) continue;
+            var addresses = new int[code.size() + 1];
+            var indexAt = new HashMap<Integer, Integer>();
+            for (int i = 0; i < code.size(); i++) { indexAt.put(addresses[i], i); addresses[i + 1] = addresses[i] + code.get(i).getCodeUnits(); }
+            for (int made = 0; made < code.size(); made++) {
+                var at = code.get(made);
+                if (at.getOpcode() != Opcode.NEW_INSTANCE || !((TypeReference) ((ReferenceInstruction) at).getReference()).getType().equals(button)) continue;
+                for (int call = made - 3; call >= 0; call--) {
+                    if (code.get(call).getOpcode() != Opcode.INVOKE_STATIC) continue;
+                    var ref = (MethodReference) ((ReferenceInstruction) code.get(call)).getReference();
+                    if (!ref.getReturnType().equals("Z") || !ref.getParameterTypes().stream().map(Object::toString).toList().equals(List.of(SESSION))) continue;
+                    var result = code.get(call + 1);
+                    var skip = code.get(call + 2);
+                    if (result.getOpcode() != Opcode.MOVE_RESULT || skip.getOpcode() != Opcode.IF_EQZ
+                        || ((OneRegisterInstruction) skip).getRegisterA() != ((OneRegisterInstruction) result).getRegisterA()) continue;
+                    Integer landing = indexAt.get(addresses[call + 2] + ((OffsetInstruction) skip).getCodeOffset());
+                    if (landing == null || landing <= made) continue;
+                    checks.add(ref.getDefiningClass() + "->" + ref.getName() + "(" + String.join("", ref.getParameterTypes()) + ")" + ref.getReturnType());
+                    break;
+                }
+            }
+        }
+        if (checks.size() != 1) return new ArrayList<>();
+        var check = checks.iterator().next();
+        for (var cls : classes) {
+            if (!cls.getType().equals(check.substring(0, check.indexOf("->")))) continue;
+            for (var m : cls.getMethods()) {
+                if (!hookId(m).equals(check)) continue;
+                // validateSearchQr: static, a local for the answer (NEEDS_A_LOCAL) and nothing branching back to the start.
+                if (!AccessFlags.STATIC.isSet(m.getAccessFlags()) || mediaTargets(m).contains(0)) return new ArrayList<>();
+                return new ArrayList<>(List.of(m));
+            }
+        }
+        return new ArrayList<>();
+    }
 }

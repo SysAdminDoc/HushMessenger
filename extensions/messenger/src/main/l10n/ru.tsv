@@ -950,6 +950,12 @@ growth.title	Скрыть призывы к активности
 growth.description	Скрывает призывы добавить больше людей, подсказки в заметках вроде «Сделать мои заметки общедоступными» и карточку «Поделитесь своей историей».
 inbox_promotions.title	Скрыть промоакции в списке чатов
 inbox_promotions.description	Скрывает рекламные баннеры в списке чатов.
+# context: qr_code, the chat list switch that takes Messenger's QR code button and entries away. QR code is Messenger's own name for it.
+qr_code.title	Скрыть QR-код
+qr_code.description	Убирает кнопку QR-кода с верхней панели и из строки поиска в списке чатов, а также QR-код из бокового меню и вашего профиля. Перезапустите Messenger, чтобы увидеть изменение.
+# context: get_started_tip, the chat list switch that hides the prompt on an empty chat list. Get started and Tap to send a message are Messenger's own words there: use Messenger's labels for them.
+get_started_tip.title	Скрыть подсказку «Начать»
+get_started_tip.description	Убирает заголовок «Начать» и строку «Нажмите, чтобы отправить сообщение» из пустого списка чатов. Перезапустите Messenger, чтобы увидеть изменение.
 stories.title	Скрыть истории и заметки
 stories.description	Скрывает ряд историй и заметок над вашими чатами и кольца историй вокруг фото профиля.
 story_create_tile.title	Скрыть «Создать историю»
