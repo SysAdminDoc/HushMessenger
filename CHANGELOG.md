@@ -37,6 +37,10 @@
 - Settings open a little faster. They read only the language they show, where they used to load every translation first, and Messenger's start checks its crash record in one read.
 - A story ring that animates around a square picture reuses its outline instead of building a new one every frame, and the Menu tab finds its rows' parts once rather than on every row it shows. Settings opened from the app drawer on a Root Mount install read your choices once, and the crash check a minute after Messenger starts saves its files off the main thread.
 
+### Checks
+
+- For developers, the TalkBack check now opens every category's page and the long list, not just three pages, and fails on any button or switch there without a name or smaller than a finger.
+
 ## 0.34.0 (2026-12-23)
 
 ### Changed and fixed
