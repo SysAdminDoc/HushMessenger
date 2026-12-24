@@ -45,6 +45,8 @@ public final class StoryRowSize {
 
     private static final Map<View, Boolean> watched = new WeakHashMap<>();
     private static final Map<View, Sized> sized = new WeakHashMap<>();
+    /** New sideways lists [rebound] said it passed over, so each is logged once. */
+    private static final Map<View, Boolean> passedOver = new WeakHashMap<>();
     /** The list being sized. */
     private static WeakReference<View> row;
     /** The chat list row the stories row was last found in, which can be found again anywhere on the list. */
@@ -58,6 +60,7 @@ public final class StoryRowSize {
     static void resetForTests() {
         watched.clear();
         sized.clear();
+        passedOver.clear();
         row = null;
         home = null;
         lastScrollLook = 0;
@@ -233,9 +236,17 @@ public final class StoryRowSize {
         if (chats.canScrollVertically(-1)) return null;
         for (int i = 0; i < chats.getChildCount() && i < TOP_ROWS; i++) {
             View child = chats.getChildAt(i);
-            if (child == known || child.getTop() != known.getTop()) continue;
+            if (child == known) continue;
             View list = sideways(child, DEPTH);
             if (list == null || list == found || sized.containsKey(list)) continue;
+            if (child.getTop() != known.getTop()) {
+                // A pull to refresh showed the new row at Messenger's size for about 2 s on the S22 (#240): say where it was.
+                if (passedOver.put(list, Boolean.TRUE) == null) {
+                    android.util.Log.i("HushMessenger", "story_row_size: passed over a new sideways list at " + child.getTop()
+                        + " px, row " + i + ", while the sized one's row is at " + known.getTop() + " px");
+                }
+                continue;
+            }
             home = new WeakReference<>(child);
             android.util.Log.i("HushMessenger", "story_row_size: sized the stories row Messenger bound again");
             return list;

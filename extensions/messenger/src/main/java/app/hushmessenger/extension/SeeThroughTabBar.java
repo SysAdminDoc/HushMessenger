@@ -193,6 +193,11 @@ public final class SeeThroughTabBar {
             if (view == null) return null;
             View source = behindOf(view);
             if (source != null && source == behind.get() && backdrop != null) return source;
+            if (source != behind.get()) {
+                // On 591 the S22 showed an opaque bar after "frosted over nothing yet" (#296): say what it found later.
+                Log.i("HushMessenger", KEY + ": now frosted over " + (source == null ? "nothing" : source.getClass().getName()
+                    + " " + source.getWidth() + "x" + source.getHeight()));
+            }
             behind = new WeakReference<>(source);
             backdrop = source == null ? null
                 : new IosBars.Backdrop(source, view, view.getResources().getDisplayMetrics().density * IosBars.RADIUS_DP, null);
