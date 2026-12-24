@@ -1055,6 +1055,11 @@ final class SettingsText {
         ENGLISH.put("font_adjust_failed", "Couldn't save that. Your font didn't change.");
         ENGLISH.put("hide_delivered", "Hide Delivered");
         ENGLISH.put("hide_delivered_help", "Also holds back the Delivered tick, so a message you've received doesn't show as delivered on their phone. It covers ordinary chats. Encrypted chats send Delivered their own way and still show it.");
+        // #365: whether a reply, and a reaction, lets the held Seen go out.
+        ENGLISH.put("keep_seen_on_reply", "Stay unseen when I reply");
+        ENGLISH.put("keep_seen_on_reply_help", "A reply normally sends the Seen you held back for that chat. With this on, the chat stays unseen after you reply, though your reply still shows you read it.");
+        ENGLISH.put("keep_seen_on_react", "Stay unseen when I react");
+        ENGLISH.put("keep_seen_on_react_help", "A reaction normally sends the Seen you held back for that chat. With this on, the chat stays unseen after you react.");
         ENGLISH.put("mark_read", "Mark as read");
         ENGLISH.put("mark_read_done", "Marked as read");
         ENGLISH.put("mark_read_nothing", "Nothing new to mark as read");

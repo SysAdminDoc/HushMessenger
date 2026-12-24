@@ -881,6 +881,10 @@ font_adjust_saved	%1$s. Riavvia Messenger per vederlo.
 font_adjust_failed	Impossibile salvarlo. Il tuo font non è cambiato.
 hide_delivered	Nascondi Consegnato
 hide_delivered_help	Trattiene anche la spunta Consegnato, così un messaggio che hai ricevuto non risulta consegnato sul loro telefono. Vale per le chat normali. Le chat crittografate inviano Consegnato a modo loro e lo mostrano comunque.
+keep_seen_on_reply	Niente Visualizzato quando rispondo
+keep_seen_on_reply_help	Di solito una risposta invia il Visualizzato trattenuto per quella chat. Con questa opzione attiva, la chat resta senza Visualizzato anche dopo la tua risposta, che comunque mostra che l'hai letta.
+keep_seen_on_react	Niente Visualizzato quando reagisco
+keep_seen_on_react_help	Di solito una reazione invia il Visualizzato trattenuto per quella chat. Con questa opzione attiva, la chat resta senza Visualizzato anche dopo la tua reazione.
 mark_read	Segna come letto
 mark_read_done	Segnato come letto
 mark_read_nothing	Niente di nuovo da segnare come letto

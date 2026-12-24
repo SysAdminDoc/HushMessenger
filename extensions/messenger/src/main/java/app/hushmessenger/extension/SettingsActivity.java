@@ -1387,8 +1387,12 @@ public final class SettingsActivity extends Activity {
                     text.format(ViewOnceSave.KEY), text.format("save_view_once_help"), false), 8);
                 else if (MenuBlur.KEY.equals(spec[0])) ui.add(wrapper, controlRow(FloatingMenu.KEY,
                     text.format(FloatingMenu.KEY), text.format("floating_menu_help"), false), 8);
-                else if ("hide_read_receipts".equals(spec[0])) ui.add(wrapper, controlRow(Settings.HIDE_DELIVERED,
-                    text.format(Settings.HIDE_DELIVERED), text.format("hide_delivered_help"), false), 8);
+                else if ("hide_read_receipts".equals(spec[0])) {
+                    ui.add(wrapper, controlRow(Settings.HIDE_DELIVERED, text.format(Settings.HIDE_DELIVERED), text.format("hide_delivered_help"), false), 8);
+                    // #365: whether a reply, and a reaction, lets the held Seen go out.
+                    ui.add(wrapper, controlRow(Settings.KEEP_SEEN_REPLY, text.format(Settings.KEEP_SEEN_REPLY), text.format("keep_seen_on_reply_help"), false), 8);
+                    ui.add(wrapper, controlRow(Settings.KEEP_SEEN_REACT, text.format(Settings.KEEP_SEEN_REACT), text.format("keep_seen_on_react_help"), false), 8);
+                }
                 else if (ChatJump.KEY.equals(spec[0])) ui.add(wrapper, controlRow(ChatJump.PAGES,
                     text.format(ChatJump.PAGES), text.format("chat_page_buttons_help"), false), 8);
                 else if (Settings.TAB_BADGES.equals(spec[0])) {
@@ -2837,7 +2841,9 @@ public final class SettingsActivity extends Activity {
             if (StoryEye.OWNER.equals(spec[0])) inside = text.get(StoryEye.KEY) + " " + text.get("story_seen_button_help");
             if ("allow_screenshot".equals(spec[0])) inside = text.get(ViewOnceSave.KEY) + " " + text.get("save_view_once_help");
             if (MenuBlur.KEY.equals(spec[0])) inside = text.get(FloatingMenu.KEY) + " " + text.get("floating_menu_help");
-            if ("hide_read_receipts".equals(spec[0])) inside = text.get(Settings.HIDE_DELIVERED) + " " + text.get("hide_delivered_help");
+            if ("hide_read_receipts".equals(spec[0])) inside = text.get(Settings.HIDE_DELIVERED) + " " + text.get("hide_delivered_help") + " "
+                + text.get(Settings.KEEP_SEEN_REPLY) + " " + text.get("keep_seen_on_reply_help") + " " + text.get(Settings.KEEP_SEEN_REACT) + " "
+                + text.get("keep_seen_on_react_help");
             if (ChatJump.KEY.equals(spec[0])) inside = text.get(ChatJump.PAGES) + " " + text.get("chat_page_buttons_help");
             if (InvisibleButtons.KEY.equals(spec[0])) inside = text.get(InvisibleButtonsPick.KEY) + " " + text.get("invisible_buttons_pick_help");
             if (TabSwipe.KEY.equals(spec[0])) inside = text.get(TabFollow.KEY) + " " + text.get("tab_swipe_follow_help") + " "

@@ -588,6 +588,8 @@ public final class Settings {
         owners.put(ViewOnceSave.KEY, "allow_screenshot");
         owners.put(FloatingMenu.KEY, MenuBlur.KEY);
         owners.put(Settings.HIDE_DELIVERED, "hide_read_receipts");
+        owners.put(Settings.KEEP_SEEN_REPLY, "hide_read_receipts");
+        owners.put(Settings.KEEP_SEEN_REACT, "hide_read_receipts");
         owners.put(ChatJump.PAGES, ChatJump.KEY);
         owners.put(InvisibleButtonsPick.KEY, InvisibleButtons.KEY);
         owners.put(TabSlide.KEY, TabSwipe.KEY);
@@ -1978,7 +1980,8 @@ public final class Settings {
     public static boolean hideChatSeen(Object session, Object thread) {
         if (!wouldUse("hide_read_receipts")) return false;
         ReplyMarker reply = lastReply;
-        if (session != null && thread != null && reply != null && reply.session.get() == session) {
+        // #365: Stay unseen when I reply keeps the chat unseen after a reply too.
+        if (session != null && thread != null && reply != null && reply.session.get() == session && !staysUnseen(KEEP_SEEN_REPLY)) {
             Object sentThread = reply.thread.get();
             long since = SystemClock.elapsedRealtime() - reply.sentAt;
             if (sentThread != null && since >= 0 && since < REPLY_READ_MS && sentThread.equals(thread)) return false;
@@ -2007,7 +2010,7 @@ public final class Settings {
      * the chat, as a reply does, so the Seen held back for that chat goes out (#223).
      */
     public static void reactionSent(Object thread) {
-        if (thread == null || MarkReadButton.replaying() || !enabled("hide_read_receipts")) return;
+        if (thread == null || MarkReadButton.replaying() || !enabled("hide_read_receipts") || staysUnseen(KEEP_SEEN_REACT)) return;
         try {
             MarkReadButton.reacted(thread);
         } catch (Throwable error) {
@@ -2021,7 +2024,7 @@ public final class Settings {
      * and the Seen held back for it goes out. When the mutation sender sees the same reaction, nothing is left to send.
      */
     public static void reactionSentBy(Object sender) {
-        if (sender == null || MarkReadButton.replaying() || !enabled("hide_read_receipts")) return;
+        if (sender == null || MarkReadButton.replaying() || !enabled("hide_read_receipts") || staysUnseen(KEEP_SEEN_REACT)) return;
         try {
             Object thread = MarkReadButton.threadOf(sender);
             if (thread == null) throw new IllegalStateException("No chat in " + sender.getClass().getName());
@@ -2029,6 +2032,18 @@ public final class Settings {
         } catch (Throwable error) {
             hookFailed("hide_read_receipts", "Can't send Seen for the chat you reacted in", error);
         }
+    }
+
+    /**
+     * #365, two more sub-options under Hide read receipts, off by default: a reply, or a reaction, lets the chat's held
+     * Seen go out unless its switch keeps the chat unseen.
+     */
+    static final String KEEP_SEEN_REPLY = "keep_seen_on_reply", KEEP_SEEN_REACT = "keep_seen_on_react";
+
+    /** Whether [key], one of the two above, keeps the chat unseen. Hide read receipts itself is checked by the caller. */
+    static boolean staysUnseen(String key) {
+        SharedPreferences prefs = preferences;
+        return prefs != null && prefs.getBoolean(key, false);
     }
 
     /** Hide Delivered, the sub-option under Hide read receipts. */

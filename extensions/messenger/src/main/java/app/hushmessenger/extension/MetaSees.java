@@ -21,7 +21,7 @@ final class MetaSees {
     /** The switches Meta can see, by key. Sub-switches count on their own. */
     static final Set<String> KEYS = Set.of(
         // Each holds back a read, delivered, typing, active or story-viewed signal Messenger would send.
-        "hide_read_receipts", Settings.HIDE_DELIVERED, "mark_read_locally", "typing", "appear_offline", "anonymous_stories",
+        "hide_read_receipts", Settings.HIDE_DELIVERED, Settings.KEEP_SEEN_REPLY, Settings.KEEP_SEEN_REACT, "mark_read_locally", "typing", "appear_offline", "anonymous_stories",
         // The notice Messenger sends the other person when you screenshot protected media.
         "allow_screenshot",
         // Reports, IDs and scans Messenger would upload.

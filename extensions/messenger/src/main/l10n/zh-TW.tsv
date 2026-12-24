@@ -881,6 +881,10 @@ font_adjust_saved	%1$s。重新啟動 Messenger 後即可看到變更。
 font_adjust_failed	無法儲存。你的字型未變更。
 hide_delivered	隱藏「已送達」
 hide_delivered_help	也會擋下「已送達」標記，你收到的訊息就不會在對方手機上顯示為已送達。適用於一般聊天室。加密聊天室用自己的方式傳送已送達，仍然會顯示。
+keep_seen_on_reply	回覆時仍不顯示已讀
+keep_seen_on_reply_help	回覆通常會送出這個聊天室被擋下的已讀。開啟後，你回覆後聊天室仍不會顯示已讀，不過你的回覆本身還是會讓對方知道你看過了。
+keep_seen_on_react	傳送心情時仍不顯示已讀
+keep_seen_on_react_help	傳送心情通常會送出這個聊天室被擋下的已讀。開啟後，你傳送心情後聊天室仍不會顯示已讀。
 mark_read	標示為已讀
 mark_read_done	已標示為已讀
 mark_read_nothing	沒有可標示為已讀的新訊息

@@ -881,6 +881,10 @@ font_adjust_saved	%1$s. Reinicia Messenger para verlo.
 font_adjust_failed	No se pudo guardar. Tu fuente no cambió.
 hide_delivered	Ocultar Entregado
 hide_delivered_help	También retiene la marca de Entregado, así que un mensaje que recibiste no aparece como entregado en el teléfono de la otra persona. Cubre los chats normales. Los chats cifrados envían Entregado por su cuenta y lo siguen mostrando.
+keep_seen_on_reply	Seguir sin Visto al responder
+keep_seen_on_reply_help	Al responder, normalmente se envía el Visto que retuviste en ese chat. Con esto activado, el chat sigue sin Visto después de responder, aunque tu respuesta ya muestra que lo leíste.
+keep_seen_on_react	Seguir sin Visto al reaccionar
+keep_seen_on_react_help	Al reaccionar, normalmente se envía el Visto que retuviste en ese chat. Con esto activado, el chat sigue sin Visto después de reaccionar.
 mark_read	Marcar como leído
 mark_read_done	Marcado como leído
 mark_read_nothing	No hay nada nuevo que marcar como leído

@@ -16,6 +16,7 @@
 - `Lock these settings` in the App group puts a PIN or password on HushMessenger's own settings, separate from Messenger's App lock. Every way into settings asks for it first, and a fingerprint or face works too on phones that have one set up. Each wrong try makes you wait a bit longer than the last. If you forget it, clearing Messenger's data in Android's app settings removes the lock, though that also signs you out. Refs #356.
 - `Quiet the chat heads notice` under Notifications. The Chat heads active notice stays off a paired watch and stops alerting each time another chat head opens, so one message means one buzz on the watch. Android won't run chat heads without the notice on the phone, so it stays in the notification shade, silent, at the bottom and off the lock screen. It's off until you turn it on. Refs #410.
 - `Show categories as a grid` at the bottom of the main page lays the categories out as tiles, two to a line (three on a tablet), each with its colored icon over its name. Tap it again for rows, and settings open the way you left them. A category with a new switch in it gets a dot after its name on its tile too, the same as on its row. Refs #373.
+- `Hide read receipts` has two more switches under it. `Stay unseen when I reply` keeps a chat unseen after you send a reply in it, and `Stay unseen when I react` does the same after a reaction. Both start off, so replies and reactions still send Seen until you turn them on. Refs #365.
 
 ### Changed and fixed
 

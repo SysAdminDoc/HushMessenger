@@ -881,6 +881,10 @@ font_adjust_saved	%1$s. Görmek için Messenger'ı yeniden başlat.
 font_adjust_failed	Bu kaydedilemedi. Yazı tipin değişmedi.
 hide_delivered	İletildi bilgisini gizle
 hide_delivered_help	İletildi işaretini de tutar, böylece aldığın bir mesaj karşı tarafın telefonunda iletildi olarak görünmez. Sıradan sohbetleri kapsar. Şifreli sohbetler İletildi bilgisini kendi yoluyla gönderir ve bunu göstermeye devam eder.
+keep_seen_on_reply	Yanıt verince Görüldü gönderme
+keep_seen_on_reply_help	Yanıt vermek normalde o sohbet için tutulan Görüldü bilgisini gönderir. Bu açıkken sohbet, yanıt verdikten sonra da görülmemiş kalır, ama yanıtın okuduğunu yine de gösterir.
+keep_seen_on_react	Tepki verince Görüldü gönderme
+keep_seen_on_react_help	Bir mesaja tepki vermek normalde o sohbet için tutulan Görüldü bilgisini gönderir. Bu açıkken sohbet, tepki verdikten sonra da görülmemiş kalır.
 mark_read	Okundu olarak işaretle
 mark_read_done	Okundu olarak işaretlendi
 mark_read_nothing	Okundu olarak işaretlenecek yeni bir şey yok

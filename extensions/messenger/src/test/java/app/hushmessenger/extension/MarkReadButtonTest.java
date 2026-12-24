@@ -110,6 +110,24 @@ public class MarkReadButtonTest {
         assertFalse(Settings.hookErrors.containsKey("hide_read_receipts"));
     }
 
+    /** #365: Stay unseen when I react keeps the held Seen through a reaction from either sender, for the button. */
+    @Test public void stayUnseenWhenIReactKeepsTheHeldSeen() {
+        on(true, false);
+        Settings.preferences.edit().putBoolean(Settings.KEEP_SEEN_REACT, true).commit();
+        com.facebook.messaging.model.threadkey.ThreadKey chat = new com.facebook.messaging.model.threadkey.ThreadKey(null, 1);
+        SeenHandler.open(session, new SeenHandler(chat), "message-1");
+        Settings.reactionSent(chat);
+        Settings.reactionSentBy(new ReactionSender(new ThreadHolder(chat)));
+        ShadowLooper.idleMainLooper();
+        assertTrue(SeenHandler.sent.isEmpty());
+        assertFalse(MarkReadButton.held.isEmpty());
+        // Off again, the next reaction lets it out.
+        Settings.preferences.edit().putBoolean(Settings.KEEP_SEEN_REACT, false).commit();
+        Settings.reactionSent(chat);
+        ShadowLooper.idleMainLooper();
+        assertEquals(Arrays.asList("message-1"), SeenHandler.sent);
+    }
+
     /**
      * #287: most reactions leave through the Mailbox SDK, past the mutation sender reactionSent sits in. The chat's
      * reaction bar sender keeps the chat in a holder of its own, as 588's 6FY keeps 5tN, and that chat's Seen goes out.

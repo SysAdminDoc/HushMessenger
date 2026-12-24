@@ -881,6 +881,10 @@ font_adjust_saved	%1$s. Có thể thấy thay đổi sau khi khởi động lạ
 font_adjust_failed	Không thể lưu. Phông chữ của bạn không thay đổi.
 hide_delivered	Ẩn trạng thái Đã nhận
 hide_delivered_help	Cũng giữ lại dấu Đã nhận, nên tin nhắn bạn nhận được sẽ không hiện là đã nhận trên máy của người kia. Áp dụng cho phòng chat thường. Phòng chat mã hóa gửi trạng thái này theo cách riêng và vẫn hiển thị.
+keep_seen_on_reply	Vẫn ẩn đã đọc khi trả lời
+keep_seen_on_reply_help	Thông thường, khi bạn trả lời, trạng thái đã đọc đang được giữ lại của phòng chat đó sẽ được gửi đi. Khi bật tùy chọn này, phòng chat vẫn chưa hiện đã đọc sau khi bạn trả lời, dù câu trả lời của bạn vẫn cho thấy bạn đã đọc.
+keep_seen_on_react	Vẫn ẩn đã đọc khi bày tỏ cảm xúc
+keep_seen_on_react_help	Thông thường, khi bạn bày tỏ cảm xúc với tin nhắn, trạng thái đã đọc đang được giữ lại của phòng chat đó sẽ được gửi đi. Khi bật tùy chọn này, phòng chat vẫn chưa hiện đã đọc sau khi bạn bày tỏ cảm xúc.
 mark_read	Đánh dấu là đã đọc
 mark_read_done	Đã đánh dấu là đã đọc
 mark_read_nothing	Không có tin nhắn mới nào để đánh dấu là đã đọc
