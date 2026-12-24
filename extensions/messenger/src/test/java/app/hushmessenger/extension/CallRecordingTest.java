@@ -4,13 +4,17 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.NotificationManager;
 import android.content.Context;
+import android.graphics.Rect;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioRecord;
 import android.media.AudioTrack;
 import android.media.MediaRecorder;
 import android.os.Looper;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.io.File;
@@ -601,6 +605,39 @@ public class CallRecordingTest {
         pill().performClick();
         finished();
         assertEquals(View.GONE, pausePill().getVisibility());
+    }
+
+    /** #303: a view the call screen adds after the button, like a video call's picture, neither covers it nor takes its taps. */
+    @Test public void aViewTheCallScreenAddsLaterDoesNotCoverTheButton() throws Exception {
+        on();
+        open();
+        callStarts();
+        FrameLayout content = screen.get().findViewById(android.R.id.content);
+        View video = new View(screen.get());
+        video.setElevation(8 * screen.get().getResources().getDisplayMetrics().density);
+        video.setClickable(true);
+        content.addView(video, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        idle();
+        assertTrue("The button draws above the picture", bar().getZ() > video.getZ());
+
+        View root = content.getRootView();
+        root.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(2000, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, 1080, 2000);
+        Rect at = new Rect(0, 0, pill().getWidth(), pill().getHeight());
+        content.offsetDescendantRectToMyCoords(pill(), at);
+        long now = SystemClock.uptimeMillis();
+        MotionEvent down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, at.exactCenterX(), at.exactCenterY(), 0);
+        MotionEvent up = MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_UP, at.exactCenterX(), at.exactCenterY(), 0);
+        content.dispatchTouchEvent(down);
+        content.dispatchTouchEvent(up);
+        down.recycle();
+        up.recycle();
+        idle();
+        // A tap on the button reaches it, not the picture, so the recording starts.
+        waitFor(CallRecording::listening);
+        pill().performClick();
+        finished();
     }
 
     /** #193: what's said while a recording waits is left out, and so is the wait itself. */
