@@ -711,11 +711,13 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                     if (idReader.isMessageLogIdReader(recipe)) null else idReader to messageLogButtonIdReader(idReader, recipe))
                 injectControl(key, methods)
                 for ((old, new) in built) host.replaceDirectMethod(old, new)
-            } else if (key == SAVE_VOICE_MENU) {
+            } else if (SAVE_VOICE_MENU in selected) {
+                // Save button for voice messages and Copy voice message transcripts (#399) share the hooks and the stubs:
+                // whichever control comes second finds both written already and adds nothing.
                 val recipe = saveVoiceMenuRecipe ?: throw PatchException("Messenger controls: the voice message Save row's recipe is missing")
                 val host = mutableClassDefBy(SAVE_VOICE_MENU_HOST)
                 // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
-                val built = SAVE_VOICE_MENU_STUBS.map { id ->
+                val built = if (host.methods.saveVoiceMenuStubsWritten()) emptyList() else SAVE_VOICE_MENU_STUBS.map { id ->
                     val stub = host.methods.singleOrNull { it.hookId() == id }
                         ?: throw PatchException("Messenger controls: the voice message Save row's extension stub is missing")
                     stub to saveVoiceMenuBuilder(stub, recipe)
@@ -1078,6 +1080,10 @@ val voiceAutoplayPatch = controlPatch("voice_autoplay", "Play the next voice mes
 val voiceKeepPlayingPatch = controlPatch("voice_keep_playing", "Keep voice messages playing",
     "A voice message you're playing keeps going when you leave the chat or Messenger, with Pause and Stop in a notification. It still stops at its end, when you pause it, or when another app starts playing sound.", "Photos and videos", VOICE_KEEP_PLAYING,
     manifest = { addVoiceKeep() })
+@Suppress("unused")
+val copyTranscriptPatch = controlPatch("copy_transcript", "Copy voice message transcripts",
+    "Adds Copy transcript to the menu you get by holding a voice message, once Messenger shows that message's transcript. It puts the words on your clipboard so you can paste them anywhere.", "Photos and videos",
+    SAVE_VOICE_MENU)
 @Suppress("unused")
 val hideShareStoryPatch = controlPatch("share_story", "Hide Your story when sharing",
     "When you share a photo, video or link into Messenger from another app, your phone's share menu no longer offers Messenger's Your story, so it goes straight to Chats. The Send to list drops Your story too, so a tap on Add can't post it by mistake. Your chats and groups are still there.", "Photos and videos",

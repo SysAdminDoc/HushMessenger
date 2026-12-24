@@ -40,6 +40,7 @@
 - `Remove photo details` is a new switch under Photos and videos. It takes where and when a photo was taken, and which camera took it, out of the photos you send, and the photo still shows the right way up. Small photos that Messenger would send untouched get saved again first, the way bigger ones already are. It starts off. Refs #276.
 - `Hide Instants tab` is a new switch under Tab bar, and it starts off. Some accounts get an Instants tab in the middle of the bar at the bottom, a pencil that opens the Instants camera, and this takes it away after a restart. It wins over `Show Instants tab`. Refs #383.
 - `Keep typed emoticons as text` is a new switch under Conversations, and it starts off. Messenger draws :) :( :/ :D ;) :P and the like as emoji in the message box and in your chats. With this on they stay the way you typed them, on your phone. What you send was always the text, so the other person's app still shows it its own way. Refs #306.
+- `Copy voice message transcripts` is a new switch under Photos and videos, and it starts off. Hold a voice message whose transcript Messenger is showing and tap More, and Copy transcript puts the words on your clipboard. It copies Messenger's own transcript, so a voice message without one gets no row. Refs #399.
 
 ### Changed and fixed
 

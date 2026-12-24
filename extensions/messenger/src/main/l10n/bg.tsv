@@ -196,6 +196,12 @@ call_captions_no_voice	Телефонът ви няма глас за този �
 save_voice_menu_row	Запазване на гласовото съобщение
 save_voice_menu_saved	Запазено в %1$s
 save_voice_menu_failed	Гласовото съобщение не се запази
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	Копиране на транскрипцията
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	Транскрипцията е копирана
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	Транскрипцията не се копира
 local_pin_kept	Закачено на този телефон
 local_pin_removed	Откачено
 hidden_chats_hide	Скриване от списъка с чатове
@@ -1192,6 +1198,8 @@ voice_autoplay.title	Пускане на следващото гласово с�
 voice_autoplay.description	Когато гласово съобщение, което слушате, свърши, следващото гласово съобщение по-надолу в чата започва само, така че поредица от тях се изслушва наведнъж. Спира след последното, а паузата работи както обикновено.
 voice_keep_playing.title	Гласовите съобщения не спират
 voice_keep_playing.description	Гласово съобщение, което слушате, продължава, когато излезете от чата или от Messenger, с Пауза и Спиране в известие. Пак спира в края си, когато го поставите на пауза или когато друго приложение започне да пуска звук.
+copy_transcript.title	Копиране на транскрипции на гласови съобщения
+copy_transcript.description	Задръжте гласово съобщение и докоснете Още: когато Messenger показва транскрипцията на това съобщение, там е Копиране на транскрипцията, което поставя думите в клипборда, за да ги поставите където поискате.
 share_story.title	Скриване на Вашата история при споделяне
 share_story.description	Когато споделяте снимка, видео или връзка в Messenger от друго приложение, менюто за споделяне на телефона ви вече не предлага Вашата история на Messenger, затова споделянето отива направо в Чатове. Списъкът Изпращане до също маха Вашата история, така че докосване на Добавяне не може да я публикува по погрешка. Чатовете и групите ви са си там.
 system_camera.title	Приложението за камера на телефона

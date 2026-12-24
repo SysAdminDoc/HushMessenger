@@ -74,6 +74,7 @@
         <meta-data android:name="hush.feature.save_voice_menu" android:value="true" />
         <meta-data android:name="hush.feature.voice_autoplay" android:value="true" />
         <meta-data android:name="hush.feature.voice_keep_playing" android:value="true" />
+        <meta-data android:name="hush.feature.copy_transcript" android:value="true" />
         <meta-data android:name="hush.feature.share_story" android:value="true" />
         <meta-data android:name="hush.feature.system_camera" android:value="true" />
         <meta-data android:name="hush.feature.external_gallery" android:value="true" />

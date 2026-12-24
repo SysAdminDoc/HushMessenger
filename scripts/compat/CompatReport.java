@@ -235,6 +235,7 @@ public class CompatReport {
         PATCHES.put("Save button for voice messages", List.of("save_voice_menu"));
         PATCHES.put("Play the next voice message", List.of("voice_autoplay"));
         PATCHES.put("Keep voice messages playing", List.of("voice_keep_playing"));
+        PATCHES.put("Copy voice message transcripts", List.of("save_voice_menu"));
         PATCHES.put("Customize message actions", List.of("message_actions", "message_actions_more"));
         PATCHES.put("Hide the Instants button", List.of("instants_button"));
         PATCHES.put("Hide Your story when sharing", List.of("share_story", "share_story_target"));

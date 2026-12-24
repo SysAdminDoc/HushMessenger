@@ -352,6 +352,9 @@ final class SettingsText {
         ENGLISH.put("save_voice_menu_row", "Save voice message");
         ENGLISH.put("save_voice_menu_saved", "Saved to %1$s");
         ENGLISH.put("save_voice_menu_failed", "Couldn't save this voice message");
+        ENGLISH.put("copy_transcript_row", "Copy transcript");
+        ENGLISH.put("copy_transcript_copied", "Transcript copied");
+        ENGLISH.put("copy_transcript_failed", "Couldn't copy the transcript");
         ENGLISH.put("local_pin_kept", "Pinned on this phone");
         ENGLISH.put("local_pin_removed", "Unpinned");
         ENGLISH.put("hidden_chats_hide", "Hide from chat list");

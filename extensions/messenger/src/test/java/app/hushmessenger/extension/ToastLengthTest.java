@@ -34,7 +34,7 @@ public class ToastLengthTest {
         "camera_permission", "gallery_missing", "gallery_failed", "restart_save_failed", "restart_unavailable",
         "text_style_read_only", "text_style_bold_none", "text_style_italic_none", "mark_read_done", "mark_read_nothing",
         "settings_open_failed", "settings_open_instead", "message_log_restored", "message_log_restore_failed",
-        "import_same", "save_voice_menu_failed", "home_header_saved", "home_header_removed", "home_header_remove_failed",
+        "import_same", "save_voice_menu_failed", "copy_transcript_copied", "copy_transcript_failed", "home_header_saved", "home_header_removed", "home_header_remove_failed",
         "home_header_not_picture", "home_header_unreadable", "home_header_not_saved", "home_header_busy", "home_header_timeout",
         "home_header_font_saved", "home_header_font_removed", "home_header_font_remove_failed",
         "special_contacts_tracked", "special_contacts_untracked", "special_contacts_full", "special_contacts_failed", "special_contacts_cleared",

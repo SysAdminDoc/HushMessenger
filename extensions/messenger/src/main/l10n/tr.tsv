@@ -196,6 +196,12 @@ call_captions_no_voice	Telefonunda bu dil için ses yok, bu yüzden altyazılar 
 save_voice_menu_row	Sesli mesajı kaydet
 save_voice_menu_saved	Şuraya kaydedildi: %1$s
 save_voice_menu_failed	Bu sesli mesaj kaydedilemedi
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	Transkripti kopyala
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	Transkript kopyalandı
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	Transkript kopyalanamadı
 local_pin_kept	Bu telefonda sabitlendi
 local_pin_removed	Sabitleme kaldırıldı
 hidden_chats_hide	Sohbet listesinden gizle
@@ -1192,6 +1198,8 @@ voice_autoplay.title	Sonraki sesli mesajı oynat
 voice_autoplay.description	Dinlediğin bir sesli mesaj bittiğinde sohbette aşağıdaki bir sonraki sesli mesaj kendiliğinden başlar, böylece art arda gelen sesli mesajlar peş peşe çalar. Sonuncusundan sonra durur ve duraklatma her zamanki gibi çalışır.
 voice_keep_playing.title	Sesli mesajları çalmaya devam et
 voice_keep_playing.description	Dinlediğin sesli mesaj, sohbetten ya da Messenger'dan çıktığında çalmaya devam eder, bildirimde Duraklat ve Durdur bulunur. Yine de sonunda, duraklattığında ya da başka bir uygulama ses çalmaya başladığında durur.
+copy_transcript.title	Sesli mesaj transkriptlerini kopyala
+copy_transcript.description	Bir sesli mesaja basılı tut ve Diğer'e dokun. Messenger o mesajın transkriptini gösteriyorsa orada Transkripti kopyala olur ve sözleri panoya koyar, böylece istediğin yere yapıştırabilirsin.
 share_story.title	Paylaşırken Hikayen seçeneğini gizle
 share_story.description	Başka bir uygulamadan Messenger'a fotoğraf, video veya bağlantı paylaştığında telefonunun paylaşım menüsü artık Messenger'ın Hikayen seçeneğini sunmaz, böylece paylaşım doğrudan Sohbetler'e gider. Şuraya gönder listesinden de Hikayen kalkar, böylece Ekle'ye dokunmak onu yanlışlıkla paylaşamaz. Sohbetlerin ve grupların yine orada.
 system_camera.title	Telefonun kamera uygulamasını kullan

@@ -196,6 +196,12 @@ call_captions_no_voice	โทรศัพท์ของคุณไม่มี
 save_voice_menu_row	บันทึกข้อความเสียง
 save_voice_menu_saved	บันทึกไว้ที่ %1$s แล้ว
 save_voice_menu_failed	ไม่สามารถบันทึกข้อความเสียงนี้ได้
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	คัดลอกข้อความถอดเสียง
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	คัดลอกข้อความถอดเสียงแล้ว
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	ไม่สามารถคัดลอกข้อความถอดเสียงได้
 local_pin_kept	ปักหมุดไว้ในโทรศัพท์เครื่องนี้แล้ว
 local_pin_removed	เลิกปักหมุดแล้ว
 hidden_chats_hide	ซ่อนจากรายการแชท
@@ -1192,6 +1198,8 @@ voice_autoplay.title	เล่นข้อความเสียงถัด�
 voice_autoplay.description	เมื่อข้อความเสียงที่คุณฟังเล่นจบ ข้อความเสียงถัดไปที่อยู่ด้านล่างในแชทจะเริ่มเล่นเอง ข้อความเสียงหลายข้อความจึงเล่นต่อกันไปจนจบ จะหยุดหลังข้อความสุดท้าย และการหยุดชั่วคราวยังทำงานเหมือนเดิม
 voice_keep_playing.title	เล่นข้อความเสียงต่อ
 voice_keep_playing.description	ข้อความเสียงที่คุณฟังอยู่จะเล่นต่อเมื่อคุณออกจากแชทหรือออกจาก Messenger โดยมีปุ่มหยุดชั่วคราวและหยุดในการแจ้งเตือน ข้อความยังคงหยุดเมื่อเล่นจบ เมื่อคุณหยุดชั่วคราว หรือเมื่อแอปอื่นเริ่มเล่นเสียง
+copy_transcript.title	คัดลอกข้อความถอดเสียงของข้อความเสียง
+copy_transcript.description	กดค้างที่ข้อความเสียงแล้วแตะ เพิ่มเติม เมื่อ Messenger แสดงข้อความถอดเสียงของข้อความนั้นอยู่ จะมี คัดลอกข้อความถอดเสียง ซึ่งจะคัดลอกคำพูดไปยังคลิปบอร์ดให้คุณวางที่ใดก็ได้
 share_story.title	ซ่อนสตอรี่ของคุณเมื่อแชร์
 share_story.description	เมื่อแชร์ข้อมูลเข้ามายัง Messenger จากแอปอื่น รายการส่งจะไม่แสดง "สตอรี่ของคุณ" เพื่อป้องกันการเผลอกดโพสต์สตอรี่โดยไม่ได้ตั้งใจ
 system_camera.title	ใช้แอปกล้องของโทรศัพท์

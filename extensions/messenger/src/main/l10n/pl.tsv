@@ -190,6 +190,12 @@ call_captions_no_voice	Twój telefon nie ma głosu dla tego języka, więc napis
 save_voice_menu_row	Zapisz wiadomość głosową
 save_voice_menu_saved	Zapisano w %1$s
 save_voice_menu_failed	Nie udało się zapisać tej wiadomości głosowej
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	Kopiuj transkrypcję
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	Skopiowano transkrypcję
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	Nie udało się skopiować transkrypcji
 local_pin_kept	Przypięty na tym telefonie
 local_pin_removed	Odpięty
 hidden_chats_hide	Ukryj na liście czatów
@@ -1159,6 +1165,8 @@ save_voice.title	Zapisuj odtwarzane nagrania głosowe
 save_voice.description	Każda odtworzona wiadomość głosowa zapisuje się też w Recordings/Messenger w telefonie (Music/Messenger na Androidzie 10 i 11), gdzie otworzy ją menedżer plików albo inny odtwarzacz. Ponowne odtworzenie nie zapisuje kolejnej kopii.
 save_voice_menu.title	Zapisz przy wiadomościach głosowych
 save_voice_menu.description	Przytrzymaj wiadomość głosową i stuknij Więcej: Zapisz wiadomość głosową jest tam w pierwszym wierszu, żeby zapisać tylko tę jedną. Trafia do tego samego folderu co Zapisuj odtwarzane nagrania głosowe, a tamten przełącznik może zostać wyłączony.
+copy_transcript.title	Kopiuj transkrypcje wiadomości głosowych
+copy_transcript.description	Przytrzymaj wiadomość głosową i stuknij Więcej: gdy Messenger pokazuje transkrypcję tej wiadomości, jest tam Kopiuj transkrypcję, która kopiuje jej tekst do schowka, żeby można go było wkleić gdziekolwiek.
 share_story.title	Ukryj Twoją relację przy udostępnianiu
 share_story.description	Gdy udostępniasz zdjęcie, film albo link do Messengera z innej aplikacji, menu udostępniania telefonu nie proponuje już Twojej relacji w Messengerze, więc trafia to prosto do Czatów. Lista Wyślij do też traci Twoją relację, więc stuknięcie Dodaj nie opublikuje jej przez pomyłkę. Twoje czaty i grupy dalej tam są.
 system_camera.title	Używaj aplikacji aparatu telefonu

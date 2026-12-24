@@ -272,11 +272,11 @@ public class SettingsNavigationTest {
             android.widget.LinearLayout group = root.findViewWithTag("photos_videos");
             android.widget.LinearLayout heading = (android.widget.LinearLayout) group.getChildAt(0);
             assertEquals("PHOTOS AND VIDEOS", ((TextView) heading.getChildAt(0)).getText().toString());
-            for (String key : new String[] {"original_photo", "strip_photo_details", "original_video", "xhe_audio", "media_caption", "recent_media", "save_voice", "save_voice_menu", "voice_autoplay", "voice_keep_playing", "share_story", "system_camera", "external_gallery", "gallery_to_chat", "paste_photo", "instant_gallery", "view_once_anywhere", "save_stories"})
+            for (String key : new String[] {"original_photo", "strip_photo_details", "original_video", "xhe_audio", "media_caption", "recent_media", "save_voice", "save_voice_menu", "voice_autoplay", "voice_keep_playing", "copy_transcript", "share_story", "system_camera", "external_gallery", "gallery_to_chat", "paste_photo", "instant_gallery", "view_once_anywhere", "save_stories"})
                 assertTrue(key + " should sit in Photos and videos", inside(root.findViewWithTag(key), group));
             assertFalse(inside(root.findViewWithTag("typing"), group));
             assertEquals(View.VISIBLE, group.getVisibility());
-            assertEquals("0/18",((TextView) heading.getChildAt(1)).getText().toString());
+            assertEquals("0/19",((TextView) heading.getChildAt(1)).getText().toString());
         }
     }
 

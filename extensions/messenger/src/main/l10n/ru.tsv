@@ -196,6 +196,12 @@ call_captions_no_voice	На вашем телефоне нет голоса дл
 save_voice_menu_row	Сохранить голосовое сообщение
 save_voice_menu_saved	Сохранено в %1$s
 save_voice_menu_failed	Не удалось сохранить это голосовое сообщение
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	Копировать расшифровку
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	Расшифровка скопирована
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	Не удалось скопировать расшифровку
 local_pin_kept	Закреплено на этом телефоне
 local_pin_removed	Откреплено
 hidden_chats_hide	Скрыть из списка чатов
@@ -1192,6 +1198,8 @@ voice_autoplay.title	Включать следующее голосовое
 voice_autoplay.description	Когда голосовое сообщение, которое вы слушаете, заканчивается, следующее голосовое ниже в чате включается само, так что серия голосовых проигрывается подряд. После последнего воспроизведение останавливается, а пауза работает как обычно.
 voice_keep_playing.title	Не прерывать голосовые
 voice_keep_playing.description	Голосовое, которое вы слушаете, продолжает играть, когда вы выходите из чата или из Messenger, а в уведомлении есть Пауза и Стоп. Оно всё так же останавливается в конце, на паузе или когда другое приложение начинает воспроизводить звук.
+copy_transcript.title	Копирование расшифровок голосовых
+copy_transcript.description	Удерживайте голосовое сообщение и нажмите «Ещё»: когда Messenger показывает расшифровку этого сообщения, там есть «Копировать расшифровку», и её текст попадает в буфер обмена, чтобы вставить его куда угодно.
 share_story.title	Скрыть «Ваша история» при отправке
 share_story.description	Когда вы делитесь фото, видео или ссылкой в Messenger из другого приложения, меню «Поделиться» телефона больше не предлагает «Вашу историю» Messenger, поэтому всё идёт сразу в «Чаты». Из списка «Отправить» «Ваша история» тоже исчезает, поэтому нажатие «Добавить» не опубликует её по ошибке. Ваши чаты и группы по-прежнему на месте.
 system_camera.title	Приложение камеры телефона

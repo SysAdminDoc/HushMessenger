@@ -196,6 +196,12 @@ call_captions_no_voice	Điện thoại của bạn không có giọng đọc cho
 save_voice_menu_row	Lưu tin nhắn thoại
 save_voice_menu_saved	Đã lưu vào %1$s
 save_voice_menu_failed	Không lưu được tin nhắn thoại này
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	Sao chép bản chép lời
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	Đã sao chép bản chép lời
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	Không sao chép được bản chép lời
 local_pin_kept	Đã ghim trên điện thoại này
 local_pin_removed	Đã bỏ ghim
 hidden_chats_hide	Ẩn khỏi danh sách trò chuyện
@@ -1192,6 +1198,8 @@ voice_autoplay.title	Phát tin nhắn thoại tiếp theo
 voice_autoplay.description	Khi một tin nhắn thoại bạn đang nghe phát hết, tin nhắn thoại tiếp theo bên dưới trong đoạn chat sẽ tự bắt đầu, nên cả loạt tin nhắn thoại được phát liền một mạch. Nó dừng sau tin nhắn cuối cùng, và tạm dừng vẫn hoạt động như bình thường.
 voice_keep_playing.title	Tiếp tục phát tin nhắn thoại
 voice_keep_playing.description	Tin nhắn thoại bạn đang nghe vẫn tiếp tục phát khi bạn rời đoạn chat hoặc Messenger, với Tạm dừng và Dừng trong một thông báo. Nó vẫn dừng khi phát hết, khi bạn tạm dừng hoặc khi một ứng dụng khác bắt đầu phát âm thanh.
+copy_transcript.title	Sao chép bản chép lời tin nhắn thoại
+copy_transcript.description	Nhấn giữ một tin nhắn thoại rồi chọn Thêm: khi Messenger đang hiện bản chép lời của tin đó, mục Sao chép bản chép lời sẽ có ở đó và đưa lời vào bộ nhớ tạm để bạn dán ở bất cứ đâu.
 share_story.title	Ẩn tin của bạn khi chia sẻ
 share_story.description	Khi chia sẻ ảnh, video hoặc liên kết từ các ứng dụng khác sang Messenger, menu chia sẻ của điện thoại sẽ không còn hiển thị mục tin của bạn của Messenger, nên sẽ vào thẳng 'Đoạn chat'. Danh sách 'Gửi tới' cũng không còn hiển thị tin của bạn, tránh việc vô tình nhấn 'Thêm' để đăng. Các phòng chat và nhóm của bạn vẫn sẽ hiển thị.
 system_camera.title	Sử dụng ứng dụng máy ảnh của điện thoại

@@ -196,6 +196,12 @@ call_captions_no_voice	Il tuo telefono non ha una voce per questa lingua, quindi
 save_voice_menu_row	Salva il messaggio vocale
 save_voice_menu_saved	Salvato in %1$s
 save_voice_menu_failed	Impossibile salvare questo messaggio vocale
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	Copia trascrizione
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	Trascrizione copiata
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	Impossibile copiare la trascrizione
 local_pin_kept	Fissata su questo telefono
 local_pin_removed	Non più fissata
 hidden_chats_hide	Nascondi dall'elenco delle chat
@@ -1192,6 +1198,8 @@ voice_autoplay.title	Riproduci il messaggio vocale successivo
 voice_autoplay.description	Quando un messaggio vocale che ascolti arriva alla fine, il messaggio vocale successivo più in basso nella chat parte da solo, così una serie di vocali si ascolta di fila. Si ferma dopo l'ultimo, e la pausa funziona come sempre.
 voice_keep_playing.title	Continua a riprodurre i messaggi vocali
 voice_keep_playing.description	Un messaggio vocale che stai ascoltando continua quando esci dalla chat o da Messenger, con Pausa e Interrompi in una notifica. Si ferma comunque alla fine, quando lo metti in pausa o quando un'altra app inizia a riprodurre audio.
+copy_transcript.title	Copia le trascrizioni dei messaggi vocali
+copy_transcript.description	Tieni premuto un messaggio vocale e tocca Altro: quando Messenger mostra la trascrizione di quel messaggio, lì trovi Copia trascrizione, che mette le parole negli appunti così puoi incollarle dove vuoi.
 share_story.title	Nascondi La tua storia quando condividi
 share_story.description	Quando condividi una foto, un video o un link in Messenger da un'altra app, il menu di condivisione del telefono non offre più La tua storia di Messenger, quindi va dritto a Chat. Anche l'elenco Invia a perde La tua storia, così un tocco su Aggiungi non può pubblicarla per sbaglio. Le tue chat e i tuoi gruppi ci sono ancora.
 system_camera.title	Usa l'app fotocamera del telefono

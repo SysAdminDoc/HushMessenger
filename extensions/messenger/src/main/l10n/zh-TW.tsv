@@ -196,6 +196,12 @@ call_captions_no_voice	你的手機沒有這個語言的語音，因此不會朗
 save_voice_menu_row	儲存語音訊息
 save_voice_menu_saved	已儲存到 %1$s
 save_voice_menu_failed	無法儲存這則語音訊息
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	複製轉錄文字
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	已複製轉錄文字
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	無法複製轉錄文字
 local_pin_kept	已在這支手機上置頂
 local_pin_removed	已取消置頂
 hidden_chats_hide	從聊天清單隱藏
@@ -1192,6 +1198,8 @@ voice_autoplay.title	自動播放下一則語音訊息
 voice_autoplay.description	你播放的語音訊息播完時，聊天室中下方的下一則語音訊息會自動開始播放，連續幾則語音就能一路聽完。播完最後一則就會停止，暫停也照常可用。
 voice_keep_playing.title	語音訊息持續播放
 voice_keep_playing.description	你正在聽的語音訊息在離開聊天室或 Messenger 後會繼續播放，通知裡有暫停和停止。播完、你按暫停，或其他 App 開始播放聲音時仍會停止。
+copy_transcript.title	複製語音訊息的轉錄文字
+copy_transcript.description	按住語音訊息後點選「更多」：Messenger 正在顯示這則訊息的轉錄文字時，那裡會有「複製轉錄文字」，可把文字複製到剪貼簿，讓你貼到任何地方。
 share_story.title	分享時隱藏你的限時動態
 share_story.description	從其他應用程式將相片、影片或連結分享到 Messenger 時，手機的分享選單不再提供 Messenger 的「你的限時動態」，會直接前往「聊天室」。「傳送給」清單也不再顯示你的限時動態，避免誤按「新增」而發佈。你的聊天室和群組仍會顯示。
 system_camera.title	使用手機相機應用程式

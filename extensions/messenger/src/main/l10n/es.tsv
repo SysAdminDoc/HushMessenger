@@ -196,6 +196,12 @@ call_captions_no_voice	Tu teléfono no tiene voz para este idioma, así que los 
 save_voice_menu_row	Guardar mensaje de voz
 save_voice_menu_saved	Guardado en %1$s
 save_voice_menu_failed	No se pudo guardar este mensaje de voz
+# context: copy_transcript_row, the row Copy voice message transcripts adds to the More menu you get by holding a voice message whose transcript Messenger shows. It copies the transcript's words.
+copy_transcript_row	Copiar transcripción
+# context: copy_transcript_copied, the toast after the transcript's words went on the clipboard (only shown before Android 13, which confirms a copy itself)
+copy_transcript_copied	Transcripción copiada
+# context: copy_transcript_failed, the toast when the transcript was gone or the clipboard refused it
+copy_transcript_failed	No se pudo copiar la transcripción
 local_pin_kept	Fijado en este teléfono
 local_pin_removed	Ya no está fijado
 hidden_chats_hide	Ocultar de la lista de chats
@@ -1192,6 +1198,8 @@ voice_autoplay.title	Reproducir el siguiente mensaje de voz
 voice_autoplay.description	Cuando un mensaje de voz que escuchas llega al final, el siguiente mensaje de voz más abajo en el chat empieza solo, así una serie de ellos se escucha de corrido. Se detiene después del último, y la pausa funciona como siempre.
 voice_keep_playing.title	Seguir oyendo mensajes de voz
 voice_keep_playing.description	Un mensaje de voz que estás escuchando sigue sonando cuando sales del chat o de Messenger, con Pausa y Detener en una notificación. Igual se detiene al terminar, cuando lo pausas o cuando otra app empieza a reproducir sonido.
+copy_transcript.title	Copiar transcripciones de mensajes de voz
+copy_transcript.description	Mantén presionado un mensaje de voz y toca Más: cuando Messenger muestra la transcripción de ese mensaje, ahí aparece Copiar transcripción, que pone sus palabras en el portapapeles para que las pegues donde quieras.
 share_story.title	Ocultar Tu historia al compartir
 share_story.description	Cuando compartes una foto, un video o un enlace en Messenger desde otra app, el menú para compartir de tu teléfono ya no ofrece Tu historia de Messenger, así que va directo a Chats. La lista Enviar a también quita Tu historia, así que tocar Añadir no puede publicarla por error. Tus chats y grupos siguen ahí.
 system_camera.title	Usar la app de cámara del teléfono
