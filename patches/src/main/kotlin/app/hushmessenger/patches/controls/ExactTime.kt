@@ -33,7 +33,6 @@ internal const val EXACT_TIME = "exact_time"
 
 internal const val EXACT_TIME_CLASS = "Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;"
 internal const val EXACT_TIME_HELPER = "Lapp/hushmessenger/extension/ExactTime;->text(Ljava/lang/String;J)Ljava/lang/String;"
-private const val THREAD_SUMMARY = "Lcom/facebook/messaging/model/threads/ThreadSummary;"
 
 /** Where the formatter's call sits, its result register and the time's first register. */
 internal data class ExactTimeSite(val call: Int, val result: Int, val time: Int)

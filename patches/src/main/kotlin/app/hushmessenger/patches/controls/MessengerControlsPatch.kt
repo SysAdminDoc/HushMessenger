@@ -365,7 +365,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         HIDE_CALL_INVITE -> validateHideCallInvite()
         QUICK_REACTION -> validateQuickReaction()
         CHAT_READ_STATE -> validateChatReadState()
-        PLUGIN_GATE -> validatePluginGate()
+        PLUGIN_GATE -> validateOverrideGate()
         SEARCH_QR -> validateSearchQr()
         BUBBLE_CORNERS -> validateBubbleCorners()
         EXACT_TIME -> validateExactTime()

@@ -87,7 +87,7 @@ internal fun findSearchQr(classes: Iterable<ClassDef>): List<Method> {
     return listOfNotNull(byType[check.substringBefore("->")]?.methods?.singleOrNull { it.hookId() == check })
 }
 
-internal fun MutableMethod.validatePluginGate() {
+internal fun MutableMethod.validateOverrideGate() {
     if (!isPluginGate()) throw PatchException("Messenger controls: the plugin gate ${hookId()} changed its shape")
     validateScratch()
     if (0 in jumpTargets()) throw PatchException("Messenger controls: a branch lands on the start of the plugin gate ${hookId()}")
@@ -107,7 +107,7 @@ private fun MutableMethod.asksFirst(helper: String) = implementation!!.instructi
 
 /** At entry, so p1 is still the plugin's name. Shared by three controls, so the second and third find it in place. */
 internal fun MutableMethod.injectPluginGate() {
-    validatePluginGate()
+    validateOverrideGate()
     if (asksFirst(PLUGIN_GATE_HELPER)) return
     addInstructionsWithLabels(0, """
         invoke-static {p1}, $PLUGIN_GATE_HELPER
