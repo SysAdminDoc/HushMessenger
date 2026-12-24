@@ -1062,7 +1062,7 @@ chat_animation.description	Trượt vào từ cạnh bên khi mở phòng chat v
 story_hold.title	Dừng lại khi kết thúc tin
 story_hold.description	Giữ lại trên màn hình sau khi tin kết thúc, không tự động chuyển sang tin tiếp theo, cho phép bạn nhấn hoặc vuốt trước khi tiếp tục. Cả ảnh và video đều sẽ chờ thao tác, và tin cuối cùng cũng sẽ được giữ mở cho đến khi bạn đóng nó.
 # context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
-story_reaction_pick.title	Bày tỏ cảm xúc với tin bằng biểu tượng cảm xúc bất kỳ
+story_reaction_pick.title	Mọi biểu tượng cảm xúc cho tin
 story_reaction_pick.description	Thêm nút + vào cuối hàng biểu tượng cảm xúc bên dưới tin. Nhấn vào đó, nhập hoặc dán biểu tượng cảm xúc bất kỳ và nó sẽ được gửi làm cảm xúc của bạn. Vài biểu tượng bạn chọn gần nhất sẽ ở lại trong hàng.
 ai_stickers.title	Ẩn công cụ nhãn dán AI
 ai_stickers.description	Ẩn các nút 'Tạo' và 'Tạo nhãn dán AI', tab nhãn dán AI và gợi ý nhãn dán AI. Nhãn dán tùy chỉnh và âm nhạc trong menu 'Tạo' cũng sẽ bị ẩn.

@@ -1362,7 +1362,7 @@ picture_said	Картинка: %s выключено, затем включен�
 chats_background_help	Картинка заполняет экран за вашими чатами и обрезается по размеру. Лучше всего подходит вертикальное фото. Размер картинки до %1$d МБ.
 chats_background_none	Картинки пока нет, поэтому в Чатах остаётся фон Messenger.
 chats_background_using	Ваша картинка видна за чатами.
-chats_background_saved	Картинка сохранена. Перезапустите Messenger, чтобы её увидеть.
+chats_background_saved	Картинка сохранена. Перезапустите Messenger.
 chats_background_dim	Затемнение картинки
 chats_background_dim_help	Темнее в тёмном режиме и светлее в светлом, чтобы имена и сообщения легко читались. Перезапустите Messenger, чтобы увидеть изменения.
 chats_background_dim_picked	Затемнение %1$s после перезапуска Messenger

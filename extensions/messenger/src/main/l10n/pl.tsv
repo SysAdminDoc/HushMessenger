@@ -1370,10 +1370,10 @@ square_bubbles.description	Rysuje dymki wiadomości z prawie kwadratowymi rogami
 chats_background_help	Twój obrazek wypełnia ekran za czatami, przycięty do rozmiaru. Najlepiej sprawdza się wysokie zdjęcie. Obrazek może mieć do %1$d MB.
 chats_background_none	Nie ma jeszcze obrazka, więc Czaty mają tło Messengera.
 chats_background_using	Twój obrazek jest widoczny za czatami.
-chats_background_saved	Zapisano obrazek. Uruchom ponownie Messengera, żeby go zobaczyć.
+chats_background_saved	Zapisano obrazek. Uruchom ponownie Messengera.
 chats_background_dim	Przyciemnij obrazek
 chats_background_dim_help	Ciemniejszy w trybie ciemnym i jaśniejszy w trybie jasnym, żeby nazwy i wiadomości były łatwe do odczytania. Uruchom ponownie Messengera, żeby zobaczyć zmianę.
-chats_background_dim_picked	Obrazek zostanie przyciemniony o %1$s po ponownym uruchomieniu Messengera
+chats_background_dim_picked	Przyciemnienie o %1$s po ponownym uruchomieniu
 chats_background.title	Własne tło Czatów
 chats_background.description	Umieszcza wybrany tutaj obrazek za listą czatów, przyciemniony tak, jak wybierzesz, żeby nazwy i wiadomości były łatwe do odczytania. Inne karty zachowują tło Messengera. Uruchom ponownie Messengera, żeby zobaczyć zmianę.
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.

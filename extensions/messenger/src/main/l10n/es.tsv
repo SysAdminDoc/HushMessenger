@@ -1062,7 +1062,7 @@ chat_animation.description	Desliza un chat desde un lado al abrirlo y hacia fuer
 story_hold.title	Detener las historias al final
 story_hold.description	Mantiene una historia en pantalla cuando termina en lugar de pasar a la siguiente, así que sigues con un toque o deslizando. Las fotos y los videos esperan, y la última historia se queda abierta hasta que la cierres.
 # context: story_reaction_pick, the switch that adds a + to the emoji row under a story in Messenger's story viewer. Use Messenger's own words for story and reaction.
-story_reaction_pick.title	Reaccionar a historias con cualquier emoji
+story_reaction_pick.title	Reacciones con cualquier emoji
 story_reaction_pick.description	Agrega un + al final de la fila de emojis debajo de una historia. Tócalo, escribe o pega cualquier emoji y se envía como tu reacción. Los últimos que elegiste se quedan en la fila.
 ai_stickers.title	Ocultar stickers con IA
 ai_stickers.description	Oculta los botones Generar y Generar sticker con IA, la pestaña de stickers con IA y las sugerencias de stickers con IA. Los stickers personalizados y de música del menú Generar también desaparecen.
@@ -1104,7 +1104,7 @@ quiet_calls.title	Llamadas entrantes en silencio
 quiet_calls.description	Las llamadas siguen entrando, pero Messenger no suena, no vibra ni muestra la llamada sobre tu pantalla. La llamada espera en el panel de notificaciones con Responder y Rechazar. Una llamada perdida sigue apareciendo en el chat. Solo chats elegidos limita esto a los chats que elijas, y todas las demás llamadas suenan. Si tienes la app de Facebook en tu teléfono, puede seguir sonando por la misma llamada.
 quiet_mode.title	Modo silencio
 quiet_mode.description	Un descanso de Messenger. Elige 15 minutos, una hora, dos horas, ocho horas o hasta que lo termines tú, y durante ese tiempo nada de Messenger suena ni vibra. Los mensajes y las llamadas siguen llegando y esperan en la barra de notificaciones, así que no se pierde nada mientras estás fuera. Cada noche, justo debajo, hace lo mismo entre dos horas que elijas. Quien esté en tu lista de Contactos especiales sigue pasando, tanto si te escribe como si te llama.
-notification_chat_list.title	Abrir la lista de chats desde las notificaciones
+notification_chat_list.title	Notificaciones abren la lista de chats
 notification_chat_list.description	Al tocar una notificación de mensaje, Messenger se abre en tu lista de chats en lugar del chat, así que el chat no se abre ni se marca como Visto hasta que lo elijas de la lista. Messenger empieza de nuevo en la lista de chats, así que se cierra la pantalla que hayas dejado abierta en él. Responder y los demás botones de la notificación funcionan como antes.
 chat_groups.title	Agrupar las notificaciones de chats
 chat_groups.description	Los chats de distintas personas aparecen como una sola notificación de Messenger que se expande para mostrar cada chat, en vez de una notificación por cada uno. Cada chat sigue sonando como ahora y Responder funciona en cada uno.
@@ -1156,7 +1156,7 @@ save_voice_menu.title	Botón Guardar para mensajes de voz
 save_voice_menu.description	Mantén presionado un mensaje de voz y toca Más: Guardar mensaje de voz es la primera fila, para guardar solo ese. Se guarda en la misma carpeta que Guardar mensajes de voz que oyes, y ese interruptor puede quedarse desactivado.
 voice_autoplay.title	Reproducir el siguiente mensaje de voz
 voice_autoplay.description	Cuando un mensaje de voz que escuchas llega al final, el siguiente mensaje de voz más abajo en el chat empieza solo, así una serie de ellos se escucha de corrido. Se detiene después del último, y la pausa funciona como siempre.
-voice_keep_playing.title	Seguir reproduciendo los mensajes de voz
+voice_keep_playing.title	Seguir oyendo mensajes de voz
 voice_keep_playing.description	Un mensaje de voz que estás escuchando sigue sonando cuando sales del chat o de Messenger, con Pausa y Detener en una notificación. Igual se detiene al terminar, cuando lo pausas o cuando otra app empieza a reproducir sonido.
 share_story.title	Ocultar Tu historia al compartir
 share_story.description	Cuando compartes una foto, un video o un enlace en Messenger desde otra app, el menú para compartir de tu teléfono ya no ofrece Tu historia de Messenger, así que va directo a Chats. La lista Enviar a también quita Tu historia, así que tocar Añadir no puede publicarla por error. Tus chats y grupos siguen ahí.

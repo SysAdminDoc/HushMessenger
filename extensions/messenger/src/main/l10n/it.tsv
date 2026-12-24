@@ -1124,7 +1124,7 @@ landscape.title	Consenti l'orientamento orizzontale
 landscape.description	Permette a Messenger di girarsi di lato con il telefono, per una tastiera più larga e foto e video più grandi. Segue l'impostazione di rotazione automatica del telefono. Chiamate, fotocamera, pagamenti e poche altre schermate restano in verticale. Riavvia Messenger dopo averlo cambiato.
 chat_bar_plus.title	Pulsanti della barra della chat nel menu +
 chat_bar_plus.description	Accanto alla casella del messaggio resta solo il +. I pulsanti di fotocamera, galleria e microfono diventano righe nel menu che il + apre, e da lì funzionano allo stesso modo. Serve Android 10 o versioni successive.
-quick_reaction.title	Nascondi il pulsante della reazione rapida
+quick_reaction.title	Nascondi il tasto reazione rapida
 quick_reaction.description	Toglie il Mi piace, o l'emoji che la tua chat usa al suo posto, dalla fine della casella del messaggio, così un tocco involontario non può inviarlo. Inizia a scrivere e Invia compare lì come sempre.
 call_recording.title	Registra le chiamate
 call_recording.description	Aggiunge un pulsante Registra sopra Messenger durante una chiamata. La chiamata finisce in un file audio in Recordings/Messenger Calls sul telefono (Music/Messenger Calls su Android 10 e 11). Mentre è attivo, le chiamate usano il percorso audio normale di Android invece di quello di Messenger, e Messenger va riavviato dopo che lo cambi. Messenger non avvisa le altre persone, e le leggi sulla registrazione cambiano da posto a posto, quindi prima chiedi il permesso a tutti.
