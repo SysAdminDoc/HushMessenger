@@ -258,6 +258,8 @@ public class CompatReport {
             "quiet_log_check", "quiet_log_drop", "message_log_media", "message_log_lookup", "message_log_prefetch", "hidden_chat_list", "hidden_chat_row", "hidden_chat_tap"));
         // No hooks of its own: it runs in the row text getter Keep unsent messages reads and the notification pair the log reads.
         PATCHES.put("Hide messages with your words", List.of("unsent_indicator", "message_log", "quiet_log_drop"));
+        // No hooks of its own either: the same row text getter and the log's notification hook.
+        PATCHES.put("Translate messages", List.of("unsent_indicator", "message_log"));
         PATCHES.put("Auto reply", List.of("auto_reply"));
         PATCHES.put("Quiet incoming calls", List.of("quiet_call_ring", "quiet_call_notification"));
         PATCHES.put("Quiet mode", List.of("quiet_mode", "quiet_call_ring", "quiet_call_notification"));

@@ -686,10 +686,10 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 val built = unsendMoreBuilders(recipe) { id -> host.methods.singleOrNull { it.hookId() == id } }
                 injectControl(key, methods)
                 for ((old, new) in built) host.replaceDirectMethod(old, new)
-            } else if (key == "keep_unsent" || key == HIDDEN_WORDS) {
+            } else if (key == "keep_unsent" || key == HIDDEN_WORDS || key == TRANSLATE_MESSAGES) {
                 // Built before the first edit, so a row class without the helper's getters stops the patch with Messenger
-                // untouched. Only encrypted chats' CQL rows take the helper, and both controls that read a row's text
-                // call the same one, so the control that got there first leaves nothing to add.
+                // untouched. Only encrypted chats' CQL rows take the helper, and every control that reads a row's text
+                // calls the same one, so the control that got there first leaves nothing to add.
                 val rows = methods["unsent_indicator"].orEmpty().filter { it.validateUnsentIndicator() }.map { it.definingClass }.distinct()
                 val helpers = rows.map { mutableClassDefBy(it) to unsentRowHelper(it) }
                     .filter { (row, _) -> row.methods.none { it.name == UNSENT_ROW_HELPER } }
@@ -1107,6 +1107,13 @@ val keepUnsentPatch = controlPatch("keep_unsent", "Keep unsent messages", "Keeps
 internal const val HIDDEN_WORDS = "hidden_words"
 @Suppress("unused")
 val hiddenWordsPatch = controlPatch("hidden_words", "Hide messages with your words", "Hides messages that have words you choose, which you type below separated by commas. A message that arrives with one of them shows as [hidden] in the chat instead of its words, and no notification goes up for it. Nothing is sent back and nothing is deleted, so the message is still there for whoever sent it, and the messages you send go out as they always did. The chat list's last line still shows Messenger's own preview of the message.", "Privacy", "unsent_indicator", MESSAGE_LOG, QUIET_LOG_DROP)
+/**
+ * Translate messages (#390, #391) rides two of those hooks: the row text getter, and the new-message notification, which
+ * starts a message's translation as it arrives. The phone's own text classifier and translator do the work, on the device.
+ */
+internal const val TRANSLATE_MESSAGES = "translate_messages"
+@Suppress("unused")
+val translateMessagesPatch = controlPatch("translate_messages", "Translate messages", "Shows messages written in another language in your phone's language, with the original words under them. Your phone's own translator does it, the one Live captions on calls uses, so nothing is sent anywhere and there's no account or key to set up. A language your phone has no translation for stays as it is. A message already on screen when its translation is ready changes the next time the chat draws it. Android 13 and newer.", "Conversations", "unsent_indicator", MESSAGE_LOG)
 @Suppress("unused")
 val appearOfflinePatch = controlPatch("appear_offline", "Appear offline", "Stops Messenger from telling people you're active, while you keep seeing who else is. Messenger's own Active status setting stays on, so the green dots in your chat list and the People tab work as they always did, and only what Messenger reports about you changes. It takes effect the next time Messenger goes to the background or comes back, so restarting it makes the change land right away.", "Privacy", APPEAR_OFFLINE, AVAILABILITY_SETTING)
 @Suppress("unused")

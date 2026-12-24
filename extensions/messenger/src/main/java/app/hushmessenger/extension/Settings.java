@@ -1496,7 +1496,7 @@ public final class Settings {
      * Hide messages with your words rides the same hook, so either switch brings the message through, and each path
      * below checks its own switch again.
      */
-    public static boolean logReceivedMessages() { return wouldUse(MessageLog.KEY) || HiddenWords.wanted(); }
+    public static boolean logReceivedMessages() { return wouldUse(MessageLog.KEY) || HiddenWords.wanted() || ChatTranslate.wanted(); }
 
     /**
      * The message's own id, which the notification hook hands over just before the text and thread (the constructor it
@@ -1650,6 +1650,7 @@ public final class Settings {
                 + MessageLogAttachment.wordShape(id) + ")");
         }
         HiddenWords.received(text, id);
+        ChatTranslate.received(text);
         if (wouldUse(MessageLog.KEY)) MessageLog.record(text, thread, id, media, link);
     }
 
@@ -2680,7 +2681,7 @@ public final class Settings {
     public static String labelKeptUnsent(String text, String messageId) {
         if (text == null) return text;
         if (wouldUse("keep_unsent") && isKeptUnsent(messageId)) return HiddenWords.mask("[unsent] " + text);
-        return HiddenWords.mask(text);
+        return ChatTranslate.show(HiddenWords.mask(text));
     }
 
     public static boolean suppressUnsent(boolean original, String messageId) {
@@ -2777,7 +2778,8 @@ public final class Settings {
      */
     public static String labelKeptUnsentRow(String text, String messageId, String threadingId, long timestamp, long senderId,
                                             int contentType, int contentSubtype) {
-        return HiddenWords.mask(keptUnsentRowText(text, messageId, threadingId, timestamp, senderId, contentType, contentSubtype));
+        return ChatTranslate.show(HiddenWords.mask(keptUnsentRowText(text, messageId, threadingId, timestamp, senderId, contentType,
+            contentSubtype)));
     }
 
     /** The same row's text, before hidden words are taken out of it. Keep unsent messages' own half. */

@@ -1083,6 +1083,8 @@ quiet_chat_head_notice.title	Sohbet balonu bildirimini sessize al
 quiet_chat_head_notice.description	Sohbet balonları etkin bildirimini eşlenmiş saate göndermez ve her yeni sohbet balonu açıldığında yeniden uyarmasını engeller. Android, sohbet balonları çalışırken bu bildirimin telefonda kalmasını istediği için bildirim panelinde sessiz ve en altta durur.
 local_chat_search.title	Kayıtlı mesajlarda ara
 local_chat_search.description	Bir sohbetin arama sonuçlarına, bu telefonda kayıtlı mesajlarda arayan bir düğme ekler. Messenger'ın kendi aramasının hiçbir şey bulamadığı eski sohbetlerde işe yarar. Uçtan uca şifreli olmayan sohbetlerde çalışır ve yalnızca telefonun yüklediğini bulabilir, bu yüzden önce sohbette yukarı kaydır.
+translate_messages.title	Mesajları çevir
+translate_messages.description	Başka bir dilde yazılmış mesajları telefonunun dilinde, altında asıl sözcükleriyle gösterir. Çeviriyi telefonun kendisi yapar, bu yüzden hiçbir şey bir yere gönderilmez ve telefonunun çevirisi olmayan bir dil olduğu gibi kalır. Çevirisi hazır olmadan ekranda olan bir mesaj, sohbet onu bir sonraki çizişinde değişir, örneğin kaydırıp geri geldiğinde.
 chat_jump.title	İlk mesaja veya bir tarihe git
 chat_jump.description	Sohbetin ilk mesajına veya seçtiğin bir güne gitmek için üstteki sohbet adına uzun bas. Sohbetin sol alt köşesindeki ok ilk mesaja götürür, oka uzun basarsan bir gün sorar. Messenger bir sohbeti sayfa sayfa yüklediği için oraya varana kadar ekranda bir sayaçla geriye kaydırır ve İptal bunu durdurur. Ancak Messenger'ın yükleyebildiği kadar geriye gidebilir.
 pinned_bar.title	Sabitlenmiş mesajları göster
