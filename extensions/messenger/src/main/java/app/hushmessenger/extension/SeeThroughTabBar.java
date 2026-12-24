@@ -140,26 +140,26 @@ public final class SeeThroughTabBar {
 
     /**
      * The view drawn under [pill] where it sits: walking out from the pill, the nearest view drawn before it that holds
-     * the pill's middle, a view with views inside it ahead of one without, so the chats' page wins over a bare backdrop.
-     * Null when nothing is under it yet.
+     * the pill's middle and has views inside it, so the chats' page wins over a bare backdrop at any depth. A bare view
+     * is used only when nothing with views inside is under the pill. Null when nothing is under it yet.
      */
     static View behindOf(View pill) {
         int[] at = new int[2];
         pill.getLocationOnScreen(at);
         int x = at[0] + pill.getWidth() / 2, y = at[1] + pill.getHeight() / 2;
         View child = pill;
+        View plain = null;
         for (ViewParent parent = pill.getParent(); parent instanceof ViewGroup; child = (View) parent, parent = parent.getParent()) {
             ViewGroup group = (ViewGroup) parent;
-            View plain = null;
             for (int i = group.indexOfChild(child) - 1; i >= 0; i--) {
                 View below = group.getChildAt(i);
                 if (below.getVisibility() != View.VISIBLE || !holds(below, x, y)) continue;
                 if (below instanceof ViewGroup && ((ViewGroup) below).getChildCount() > 0) return below;
+                // 591 sits its pill alone in the bar's own holder: a bare view behind the bar there blurred to solid gray (#296).
                 if (plain == null) plain = below;
             }
-            if (plain != null) return plain;
         }
-        return null;
+        return plain;
     }
 
     private static boolean holds(View view, int x, int y) {

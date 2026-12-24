@@ -20,6 +20,7 @@
 
 - The Record button stays on top of anything the call screen adds after it, like a video call's picture, which could cover it and take its taps. Refs #303.
 - `Your own tab icons` calls Messenger's third tab Notifications now and gives it a bell. It said Facebook and drew a feed icon there, since that tab used to be Facebook's. Refs #186.
+- `Frosted` under `See-through tab bar` blurs the chats behind the floating bar again. On 591 it could pick up a plain dark layer right behind the bar instead, and the pill came out solid gray. Refs #296, #277.
 - **Tooling:** The release walk opens each listed device's own Messenger before patching and passes over one that opens on its login screen, saying why, so a signed-out phone or emulator no longer fails the walk six minutes in.
 - Patching one of the Messenger builds made only for low-density screens (version codes 348119515, 348119550, 348119571 and 348119572) now prints a warning in the patch log. Those builds carry icons for one screen density only, so they look blurry on most phones, and the warning names the all-density builds to patch instead. Refs #370.
 - With `Jump to the first message or a date` on, tapping a date between the messages opens the day picker again. Messenger 591 puts the date in the same row as the message under it, and that row was left alone because messages take taps of their own.
