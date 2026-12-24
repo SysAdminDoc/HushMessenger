@@ -106,8 +106,11 @@ class DefaultSelectionPolicyTest {
             .takeIf { it.isDirectory } ?: File("extensions/messenger/src/main/java/app/hushmessenger/extension")
         assertTrue(extension.isDirectory, "could not find the extension sources from ${File(".").absolutePath}")
         val quoted = """"((?:[^"\\]|\\.)*)""""
+        // Only CONTROLS' own rows: HOME_GROUPS also holds rows of four strings.
+        val source = extension.resolve("SettingsActivity.java").readText()
+        val controls = source.substringAfter("String[][] CONTROLS = {").substringBefore("\n    };")
         val rows = Regex("""^\s*\{$quoted, $quoted, $quoted, $quoted\},""", RegexOption.MULTILINE)
-            .findAll(extension.resolve("SettingsActivity.java").readText()).map { it.groupValues }.toList()
+            .findAll(controls).map { it.groupValues }.toList()
         val headings = Regex("""ENGLISH\.put\("([a-z_]+)", "([^"]+)"\)""")
             .findAll(extension.resolve("SettingsText.java").readText()).associate { it.groupValues[1] to it.groupValues[2] }
         val groups = namedPatches().associate { it.name() to it.getValue("category").jsonPrimitive.content }

@@ -218,15 +218,12 @@ public final class SettingsActivity extends Activity {
         {"subtabs", "Hide inbox tabs", "Hides the All, Unread and Groups tabs above your chats.", "inbox"},
         {"inbox_typing", "Typing in your chat list", "Writes typing over a chat's last message in your list while the other person types, instead of only showing it once you're in the chat. Messenger carries this already and Meta's server keeps it off. Restart Messenger to see it start.", "inbox"},
         {"exact_time", "Exact times in your chat list", "Shows the time each chat's last message came in your chat list, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date.", "inbox"},
-        {"inbox_search_bar", "Keep the search bar", "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger to see the change. Nothing changes if you never got the icon.", "inbox"},
-        {"search_suggested", "Hide Suggested in search", "Hides the suggested people at the top of search before you type anything. People still come up when you search for them.", "inbox"},
-        {"search_reels", "Hide recent reels in search", "Hides the reels you watched lately from search before you type anything.", "inbox"},
-        {"search_strangers", "Hide people you don't know in search", "Hides the people you aren't friends with when you type in search, so you don't message a stranger by mistake. Your friends and groups still come up.", "inbox"},
         {"confirm_strangers", "Ask before messaging people you don't know", "Holds the first Send in a chat with someone you aren't friends with and asks you to tap Send again. A second tap within 5 seconds sends it as a message request. Groups, pages and chats where they've written to you send right away.", "inbox"},
         {"longer_notes", "Write longer notes", "Lets the note box take up to 600 characters instead of 60. Facebook decides whether a long note goes through.", "inbox"},
-        {"chat_preview", "Preview chats on long press", "Press and hold a chat to peek at it in Messenger's own preview, with the chat's menu under it, without opening the chat.", "chat_menu"},
-        {"chat_preview_size", "Bigger chat preview", "Gives the chat more room in the preview you get when you press and hold a chat, and lets you scroll back through it there. The menu under it keeps a set height and scrolls when it has more items.", "chat_menu"},
-        {"chat_preview_taps", "Keep taps in the chat preview", "A tap on the chat in the preview you get when you press and hold a chat no longer opens it. Your taps go to the chat itself, so its arrow down to the newest message works, and Open chat at the top of the menu under it opens the chat.", "chat_menu"},
+        {"inbox_search_bar", "Keep the search bar", "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger to see the change. Nothing changes if you never got the icon.", "search"},
+        {"search_suggested", "Hide Suggested in search", "Hides the suggested people at the top of search before you type anything. People still come up when you search for them.", "search"},
+        {"search_reels", "Hide recent reels in search", "Hides the reels you watched lately from search before you type anything.", "search"},
+        {"search_strangers", "Hide people you don't know in search", "Hides the people you aren't friends with when you type in search, so you don't message a stranger by mistake. Your friends and groups still come up.", "search"},
         {"mark_read_action", "Hide Mark as read", "Hides Mark as read in the menu you get when you press and hold a chat in your chat list, so you can't mark a chat read by accident. Mark as unread stays.", "chat_menu"},
         {"pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "chat_menu"},
         {"hidden_chats", "Hide chosen chats", "Adds Hide from chat list to the menu you get when you press and hold a chat. A hidden chat stays off your chat list when new messages come in, and search still finds it. Hiding stays on this phone, and you can unhide chats in HushMessenger settings. It doesn't stop notifications, so mute the chat in Messenger for that.", "chat_menu"},
@@ -241,6 +238,9 @@ public final class SettingsActivity extends Activity {
         {"select_all_chats", "Select all chats", "Adds a Select all button next to Delete, Archive and Hide when you pick chats with Select chats. It picks every chat your list has loaded, and once they're all picked it reads Unselect all.", "chat_menu"},
         {"unsend_more", "Unsend several messages", "Adds a Pick more button to the Unsend dialog you get by holding a message you sent. It lists your messages the chat has loaded, with Select all, and unsends the ones you pick one after another, the same way Unsend does for one. Where holding a message offers Delete instead, Delete messages gets a Select all button too. Scroll up in the chat first to reach older ones.", "chat_menu"},
         {"forward_several", "Forward several messages", "Hold a message and tap Forward to get a list of the messages the chat has loaded, with the one you held already ticked. Pick more and Messenger's forward screen opens once for each, one after another, so you choose who gets it and tap Send each time. Scroll up in the chat first to reach older ones.", "chat_menu"},
+        {"chat_preview", "Preview chats on long press", "Press and hold a chat to peek at it in Messenger's own preview, with the chat's menu under it, without opening the chat.", "chat_previews"},
+        {"chat_preview_size", "Bigger chat preview", "Gives the chat more room in the preview you get when you press and hold a chat, and lets you scroll back through it there. The menu under it keeps a set height and scrolls when it has more items.", "chat_previews"},
+        {"chat_preview_taps", "Keep taps in the chat preview", "A tap on the chat in the preview you get when you press and hold a chat no longer opens it. Your taps go to the chat itself, so its arrow down to the newest message works, and Open chat at the top of the menu under it opens the chat.", "chat_previews"},
         {"facebook", "Hide Facebook shortcuts", "Hides Facebook buttons, profile and sharing shortcuts, and the Also from Meta and Subscriptions sections in the Menu tab. Handy if you only use Messenger.", "navigation"},
         {"meta_ai", "Hide Meta AI", "Hides the Meta AI floating button, toolbar button, tab and menu entries, AI in search and in @ suggestions, and the offer to summarize a chat's unread messages. Restart Messenger to see the tab go.", "navigation"},
         {"ai_chat_block", "Block Meta AI chats", "Stops chats with Meta AI and other AI bots from opening, from search, a link or your chat list. A group with an AI in it still opens.", "navigation"},
@@ -249,6 +249,7 @@ public final class SettingsActivity extends Activity {
         {"chat_animation", "Slide chats in and out", "Slides a chat in from the side when you open it and out when you go back. Chat heads and bubbles aren't affected.", "navigation"},
         {"story_hold", "Hold stories at the end", "Keeps a story on screen when it ends instead of moving on to the next one, so you go on with a tap or a swipe. Photos and videos both wait, and the last story stays open until you close it.", "navigation"},
         {"story_reaction_pick", "React to stories with any emoji", "Adds a + at the end of the emoji row under a story. Tap it, type or paste any emoji, and it goes out as your reaction. The last few you picked stay in the row.", "navigation"},
+        {"tab_swipe", "Swipe between tabs", "Swipe sideways on your chats to move to the next tab in the bar at the bottom, instead of reaching down for its button. Hidden tabs are skipped, and a list that scrolls sideways keeps the swipe. Restart Messenger after you turn it on.", "navigation"},
         {"tab_people", "Hide People tab", "Hides the People tab in the bar at the bottom. Restart Messenger to see the tab go.", "tab_bar"},
         {"tab_people_show", "Show People tab", "Puts the People tab back in the bar at the bottom, right after Chats, on accounts where Messenger took it away. Hide People tab wins if both are on. Restart Messenger to see the tab.", "tab_bar"},
         {"tab_settings_show", "Show settings tab", "Puts Messenger's own settings tab at the end of the bar at the bottom, with your picture on it, so your account settings are one tap away. Restart Messenger to see the tab.", "tab_bar"},
@@ -264,15 +265,11 @@ public final class SettingsActivity extends Activity {
         {"tab_bar_scroll_away", "Hide the tab bar while scrolling", "Slides the tab bar at the bottom out of the way as you scroll down your chats and brings it back when you scroll up. Restart Messenger to see the change.", "tab_bar"},
         {"floating_tab_bar", "Floating tab bar", "Switches the tab bar at the bottom to the floating style Messenger is trying out, which sits over your chats instead of below them. Messenger may keep its usual bar on some screens. Restart Messenger to see the change.", "tab_bar"},
         {"see_through_tab_bar", "See-through tab bar", "Lets your chats show through the floating tab bar at the bottom, as much as you pick below. The tab you're on and the icons stay as they are. Needs Floating tab bar, or Messenger's own floating bar. Restart Messenger to see the change.", "tab_bar"},
-        {"tab_swipe", "Swipe between tabs", "Swipe sideways on your chats to move to the next tab in the bar at the bottom, instead of reaching down for its button. Hidden tabs are skipped, and a list that scrolls sideways keeps the swipe. Restart Messenger after you turn it on.", "tab_bar"},
         {"ai_stickers", "Hide AI sticker tools", "Hides the Generate and Generate AI sticker buttons, the AI sticker tab and AI sticker suggestions. Custom and music stickers in the Generate menu go with it.", "stickers"},
         {"avatar_stickers", "Hide avatar stickers", "Hides the avatar tab in the sticker keyboard.", "stickers"},
         {"emoji_drawer", "Restore old emoji drawer", "Brings back the earlier emoji keyboard layout by turning off Meta's redesign. Restart Messenger to see the change. Nothing changes if you never got the redesign.", "stickers"},
         {"emoji_search", "Keep emoji search on emoji", "Typing while the emoji keyboard is open no longer jumps to sticker search. The keyboard stays on emoji.", "stickers"},
         {"chat_promotions", "Hide chat promotions", "Hides promotion banners inside conversations.", "conversations"},
-        {"ad_context_banner", "Hide ad banners in business chats", "In a chat you started from a business's ad, hides the banner that shows that ad.", "conversations"},
-        {"suggested_replies", "Hide business reply suggestions", "Hides suggested replies in conversations with businesses.", "conversations"},
-        {"business_suggestions", "Hide business typing suggestions", "Hides business suggestions that pop up as you type.", "conversations"},
         {"event_prompts", "Hide event prompts", "Hides event promotion prompts inside chats.", "conversations"},
         {"hide_add_friend", "Hide Add friend", "Takes the Add friend button out of the top bar of a chat with someone you aren't friends with. You can still add them from the chat's details page.", "conversations"},
         {"typing", "Hide typing indicator", "Stops Messenger from showing others when you're typing, even in end-to-end encrypted chats.", "conversations"},
@@ -287,6 +284,9 @@ public final class SettingsActivity extends Activity {
         {"pinned_bar", "Show pinned messages", "Shows a bar under the chat's name with its newest pinned message, in end-to-end encrypted chats. Tap it to jump to the message.", "conversations"},
         {"chat_bar_plus", "Chat bar buttons in the + menu", "Only + stays next to the message box. The camera, gallery and mic buttons become rows in the menu + opens, and they work the same from there. Needs Android 10 or newer.", "conversations"},
         {"quick_reaction", "Hide the quick reaction button", "Takes the like, or the emoji your chat uses instead, off the end of the message box, so a slip of the thumb can't send it. Start typing and Send shows up there as usual.", "conversations"},
+        {"ad_context_banner", "Hide ad banners in business chats", "In a chat you started from a business's ad, hides the banner that shows that ad.", "business_chats"},
+        {"suggested_replies", "Hide business reply suggestions", "Hides suggested replies in conversations with businesses.", "business_chats"},
+        {"business_suggestions", "Hide business typing suggestions", "Hides business suggestions that pop up as you type.", "business_chats"},
         {"quiet_mode", "Quiet mode", "A break from Messenger. Pick 15 minutes, an hour, two hours, eight hours or until you end it yourself, and nothing from Messenger makes a sound or vibrates for that long. Messages and calls still arrive and wait in the notification shade, so nothing goes missing while you're away from it. Every night, under it, does the same between two times you pick. Anyone on your Special contacts list still comes through, whether they message you or call.", "notifications"},
         {"notification_chat_list", "Open the chat list from notifications", "Tapping a message notification opens Messenger on your chat list instead of the chat, so the chat doesn't open and isn't marked Seen until you pick it from the list. Messenger starts over on the chat list, so a screen you left open in it closes. Reply and the notification's other buttons work as before.", "notifications"},
         {"chat_groups", "Group chat notifications", "Chats from different people go up as one Messenger notification that expands to show each chat, instead of a notification each. Every chat still rings the way it does now, and Reply works on each one.", "notifications"},
@@ -309,11 +309,6 @@ public final class SettingsActivity extends Activity {
         {"xhe_audio", "Fix videos that won't send", "Some videos fail with \"Unable to send\", even in stock Messenger, because of a newer sound format (xHE-AAC) or a tag Samsung's screen recorder adds. This fixes the sound or drops the tag before the video goes out, whether you share it into Messenger or pick it in a chat. The picture isn't touched.", "photos_videos"},
         {"media_caption", "Put your words above the photo", "Type something, attach a photo or video, and your words go out first, as their own message above it, instead of underneath it. Mentions come along. With nothing typed, the photo goes out on its own, the way it always did.", "photos_videos"},
         {"recent_media", "Hide the recent photo card", "Opening a chat right after you take a screenshot, photo or video no longer shows a card above the message box offering to send it. You can still pick it from the gallery.", "photos_videos"},
-        {"save_voice", "Save voice messages you play", "Each voice message you play is also saved to Recordings/Messenger on your phone (Music/Messenger on Android 10 and 11), where a file manager or another player can open it. Playing it again doesn't save another copy.", "photos_videos"},
-        {"save_voice_menu", "Save button for voice messages", "Hold a voice message and tap More: Save voice message is the top row there, for saving just that one. It goes in the same folder as Save voice messages you play, and that switch can stay off.", "photos_videos"},
-        {"voice_autoplay", "Play the next voice message", "When a voice message you play reaches its end, the next voice message further down the chat starts by itself, so a run of them plays through. It stops after the last one, and pausing works as usual.", "photos_videos"},
-        {"voice_keep_playing", "Keep voice messages playing", "A voice message you're playing keeps going when you leave the chat or Messenger, with Pause and Stop in a notification. It still stops at its end, when you pause it, or when another app starts playing sound.", "photos_videos"},
-        {"copy_transcript", "Copy voice message transcripts", "Hold a voice message and tap More: when Messenger is showing that message's transcript, Copy transcript is there and puts its words on your clipboard, so you can paste them anywhere.", "photos_videos"},
         {"share_story", "Hide Your story when sharing", "When you share a photo, video or link into Messenger from another app, your phone's share menu no longer offers Messenger's Your story, so it goes straight to Chats. The Send to list drops Your story too, so a tap on Add can't post it by mistake. Your chats and groups are still there.", "photos_videos"},
         {"system_camera", "Use the phone's camera app", "The camera button in a chat opens your phone's camera app. The photo opens in Messenger's editor, ready to send. Turn on Ask photo or video to record videos too.", "photos_videos"},
         {"external_gallery", "Open your gallery app", "The gallery button in a chat opens your phone's own gallery app. One photo or video opens in Messenger's editor for that chat, ready to send. Pick several and Messenger's Send to sheet opens with all of them and that chat at the top.", "photos_videos"},
@@ -322,6 +317,11 @@ public final class SettingsActivity extends Activity {
         {"instant_gallery", "Send Instants from your gallery", "Tapping the shutter in Instants opens your phone's gallery app instead of taking a photo. The photo you pick goes out as the Instant, cut to the camera's shape. Back out of the gallery and nothing is sent.", "photos_videos"},
         {"view_once_anywhere", "Offer View once in every chat", "Messenger's gallery shows the View once toggle in some chats only, so a group never gets it. This offers it everywhere the gallery opens. Whether the other side's Messenger treats it as View once is still up to Meta.", "photos_videos"},
         {"save_stories", "Save any story", "Adds Save to the More options menu on other people's stories, so you can keep the photo or video on your phone.", "photos_videos"},
+        {"save_voice", "Save voice messages you play", "Each voice message you play is also saved to Recordings/Messenger on your phone (Music/Messenger on Android 10 and 11), where a file manager or another player can open it. Playing it again doesn't save another copy.", "voice_messages"},
+        {"save_voice_menu", "Save button for voice messages", "Hold a voice message and tap More: Save voice message is the top row there, for saving just that one. It goes in the same folder as Save voice messages you play, and that switch can stay off.", "voice_messages"},
+        {"voice_autoplay", "Play the next voice message", "When a voice message you play reaches its end, the next voice message further down the chat starts by itself, so a run of them plays through. It stops after the last one, and pausing works as usual.", "voice_messages"},
+        {"voice_keep_playing", "Keep voice messages playing", "A voice message you're playing keeps going when you leave the chat or Messenger, with Pause and Stop in a notification. It still stops at its end, when you pause it, or when another app starts playing sound.", "voice_messages"},
+        {"copy_transcript", "Copy voice message transcripts", "Hold a voice message and tap More: when Messenger is showing that message's transcript, Copy transcript is there and puts its words on your clipboard, so you can paste them anywhere.", "voice_messages"},
         {"external_browser", "Open web links externally", "Opens web links (http and https) in your default browser. Other link types work as before.", "links_bubbles"},
         {"link_player", "Play video links in the chat", "A shared YouTube, TikTok, Instagram or Facebook video plays in a window over the chat instead of sending you to the app or the browser. The video comes from the site's own player, and the window keeps no cookies. Shortened links (youtu.be aside), Facebook stories and anything that isn't a video page open the way they always did.", "links_bubbles"},
         {"bubbles", "Allow chat bubbles", "Choose Stock, Chat heads or Android bubbles below. Android bubbles need Android 11 or newer, a supported account and notification permission. Restart Messenger after changing.", "links_bubbles"},
@@ -356,13 +356,13 @@ public final class SettingsActivity extends Activity {
         {"story_row_size", "Smaller stories row", "Draws the row of stories and notes above your chats smaller, by the size you pick below, so more of it fits across the screen. A tap still opens the story or note under your finger.", "theme"},
         {"home_header", "Your own home header", "Puts words or a picture of your own at the top of the chat list in place of Messenger's wordmark. Type the words or choose the picture below. With neither, the wordmark stays. Center it and Color below work on the wordmark too. Restart Messenger to see a change.", "theme"},
         {"hide_new_message", "Hide the new message button", "Takes the new message button off the top of your chat list. You can still start a chat by searching for someone.", "theme"},
-        {"custom_font", "Use your own font", "Shows Messenger's text in your phone's font instead of Meta's, or in a .ttf or .otf font file you choose below, which you can also make larger or smaller and move up or down. Emoji don't change. Restart Messenger to see a change.", "theme"},
-        {"use_system_emoji", "Use system emoji", "Shows emoji in your phone's own style instead of Messenger's built-in set.", "theme"},
         {"menu_blur", "Blur behind menus", "Blurs the screen behind the menu you get when you press and hold a chat or a message, and behind Messenger's other pop-up menus and sheets, like on an iPhone. It needs Android 12 or newer.", "theme"},
         {"invisible_buttons", "Invisible buttons", "Makes buttons you pick below invisible or partly see-through while they keep their place, their size and what they do, so a tap still lands on them. Works on the chat list, inside chats and in menus, HushMessenger's own buttons included. Every button Messenger has shown you is listed by the name a screen reader says for it, so use Messenger for a bit to fill the list.", "theme"},
         {"ios_bars", "Translucent chat bars", "The chat's top bar and message box go see-through, with the messages scrolling under them and showing through blurred, the way the bars on an iPhone do it. Needs Android 12 or newer.", "theme"},
-        {"refresh_rate", "Screen refresh rate", "Asks your screen for the refresh rate you pick below every time a Messenger screen opens, like 60 Hz to save battery or the fastest your screen does for smoother scrolling. Your phone can still overrule it, for example in power saving mode or when its own motion smoothness setting caps the rate.", "theme"},
-        {"landscape", "Allow landscape", "Lets Messenger turn sideways with your phone, for a wider keyboard and bigger photos and videos. It follows your phone's auto-rotate setting. Calls, the camera, payments and a few other screens stay upright. Restart Messenger after you change it.", "theme"},
+        {"custom_font", "Use your own font", "Shows Messenger's text in your phone's font instead of Meta's, or in a .ttf or .otf font file you choose below, which you can also make larger or smaller and move up or down. Emoji don't change. Restart Messenger to see a change.", "fonts_screen"},
+        {"use_system_emoji", "Use system emoji", "Shows emoji in your phone's own style instead of Messenger's built-in set.", "fonts_screen"},
+        {"refresh_rate", "Screen refresh rate", "Asks your screen for the refresh rate you pick below every time a Messenger screen opens, like 60 Hz to save battery or the fastest your screen does for smoother scrolling. Your phone can still overrule it, for example in power saving mode or when its own motion smoothness setting caps the rate.", "fonts_screen"},
+        {"landscape", "Allow landscape", "Lets Messenger turn sideways with your phone, for a wider keyboard and bigger photos and videos. It follows your phone's auto-rotate setting. Calls, the camera, payments and a few other screens stay upright. Restart Messenger after you change it.", "fonts_screen"},
     };
 
     static final String DRAWER_ALIAS = "app.hushmessenger.extension.SettingsLauncher";
@@ -1965,18 +1965,23 @@ public final class SettingsActivity extends Activity {
     static String sectionIcon(String section) {
         switch (section) {
             case "inbox": return SettingsIcons.CHATS;
+            case "search": return SettingsIcons.SEARCH;
             case "chat_menu": return SettingsIcons.CHATS;
+            case "chat_previews": return SettingsIcons.CHATS;
             case "navigation": return SettingsIcons.MENU;
             case "tab_bar": return SettingsIcons.TAB_BAR;
             case "stickers": return SettingsIcons.LIKE;
             case "conversations": return SettingsIcons.WRITING;
+            case "business_chats": return SettingsIcons.MARKETPLACE;
             case "notifications": return SettingsIcons.NOTIFICATIONS;
             case "calls": return SettingsIcons.PHONE;
             case "photos_videos": return SettingsIcons.STORIES;
+            case "voice_messages": return SettingsIcons.PLAYBACK;
             case "links_bubbles": return SettingsIcons.LINKS;
             case "privacy": return SettingsIcons.PRIVACY;
             case "tracking": return SettingsIcons.NETWORK;
             case "theme": return SettingsIcons.APPEARANCE;
+            case "fonts_screen": return SettingsIcons.LAYOUT;
             case "quick_access": return SettingsIcons.OPENING;
             case "appearance": return SettingsIcons.MOON;
             case "about": return SettingsIcons.ABOUT;
@@ -2149,9 +2154,9 @@ public final class SettingsActivity extends Activity {
      */
     static final String[][] HOME_GROUPS = {
         {"privacy", "privacy", "tracking"},
-        {"group_content", "inbox", "conversations", "chat_menu", "navigation", "notifications", "calls", "stickers", "links_bubbles"},
-        {"group_media", "photos_videos"},
-        {"group_look", "theme", "tab_bar"},
+        {"group_content", "inbox", "search", "conversations", "business_chats", "chat_menu", "chat_previews", "navigation", "notifications", "calls", "stickers", "links_bubbles"},
+        {"group_media", "photos_videos", "voice_messages"},
+        {"group_look", "theme", "fonts_screen", "tab_bar"},
         {"app", "pause", "quick_access", "menu_tab", "appearance", "about", "choices", "usage"},
     };
 

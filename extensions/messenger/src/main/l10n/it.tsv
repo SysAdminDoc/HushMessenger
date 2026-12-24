@@ -3,18 +3,23 @@
 controls	Controlli
 app	App
 inbox	Elenco delle chat
+search	Ricerca
 chat_menu	Menu della chat
+chat_previews	Anteprima chat
 navigation	Navigazione
 tab_bar	Barra delle schede
 stickers	Sticker
 conversations	Conversazioni
+business_chats	Chat aziendali
 notifications	Notifiche
 calls	Chiamate
 photos_videos	Foto e video
+voice_messages	Messaggi vocali
 links_bubbles	Link e fumetti
 privacy	Privacy
 tracking	Tracciamento
 theme	Tema
+fonts_screen	Font e schermo
 settings	Impostazioni di HushMessenger
 preview_title	Anteprima dell'interfaccia di HushMessenger
 preview_notice	Anteprima dell'interfaccia. Questi controlli non cambiano Messenger.

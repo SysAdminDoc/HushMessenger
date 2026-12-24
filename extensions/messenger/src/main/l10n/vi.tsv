@@ -3,18 +3,23 @@
 controls	Điều khiển tính năng
 app	Ứng dụng
 inbox	Hộp thư đến
+search	Tìm kiếm
 chat_menu	Menu phòng chat
+chat_previews	Xem trước phòng chat
 navigation	Điều hướng
 tab_bar	Thanh thẻ
 stickers	Nhãn dán
 conversations	Cuộc trò chuyện
+business_chats	Phòng chat doanh nghiệp
 notifications	Thông báo
 calls	Cuộc gọi
 photos_videos	Ảnh và video
+voice_messages	Tin nhắn thoại
 links_bubbles	Liên kết và bong bóng thông báo
 privacy	Quyền riêng tư
 tracking	Theo dõi
 theme	Chủ đề
+fonts_screen	Phông chữ và màn hình
 settings	Cài đặt HushMessenger
 preview_title	Xem trước giao diện HushMessenger
 preview_notice	Xem trước giao diện. Các điều khiển này sẽ không làm thay đổi Messenger.

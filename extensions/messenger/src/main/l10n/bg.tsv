@@ -3,18 +3,23 @@
 controls	Функции
 app	Приложение
 inbox	Входяща кутия
+search	Търсене
 chat_menu	Меню на чата
+chat_previews	Преглед на чат
 navigation	Навигация
 tab_bar	Лента с раздели
 stickers	Стикери
 conversations	Разговори
+business_chats	Бизнес чатове
 notifications	Известия
 calls	Обаждания
 photos_videos	Снимки и видеоклипове
+voice_messages	Гласови съобщения
 links_bubbles	Връзки и балончета
 privacy	Поверителност
 tracking	Проследяване
 theme	Тема
+fonts_screen	Шрифтове и екран
 settings	Настройки на HushMessenger
 preview_title	Преглед на интерфейса на HushMessenger
 preview_notice	Преглед на интерфейса. Тези функции не променят Messenger.

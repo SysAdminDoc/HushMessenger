@@ -3,18 +3,23 @@
 controls	功能控制
 app	應用程式
 inbox	收件匣
+search	搜尋
 chat_menu	聊天室選單
+chat_previews	聊天室預覽
 navigation	導覽
 tab_bar	分頁列
 stickers	貼圖
 conversations	對話
+business_chats	商家聊天室
 notifications	通知
 calls	通話
 photos_videos	相片與影片
+voice_messages	語音訊息
 links_bubbles	連結與泡泡通知
 privacy	隱私
 tracking	追蹤
 theme	主題
+fonts_screen	字型與螢幕
 settings	HushMessenger 設定
 preview_title	HushMessenger 介面預覽
 preview_notice	介面預覽。這些控制項不會變更 Messenger。

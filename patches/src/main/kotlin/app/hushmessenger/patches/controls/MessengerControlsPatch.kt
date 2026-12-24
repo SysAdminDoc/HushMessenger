@@ -922,7 +922,7 @@ val exactTimePatch = controlPatch("exact_time", "Exact times in your chat list",
     "Shows the time each chat's last message came in your chat list, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date.", "Inbox", EXACT_TIME)
 @Suppress("unused")
 val keepSearchBarPatch = controlPatch("inbox_search_bar", "Keep the search bar",
-    "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger after changing it. If Messenger never gave you the icon, nothing changes.", "Inbox")
+    "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger after changing it. If Messenger never gave you the icon, nothing changes.", "Search")
 @Suppress("unused")
 val longerNotesPatch = controlPatch("longer_notes", "Write longer notes",
     "Type more than 60 characters in a note.", "Inbox", LONGER_NOTES, LONGER_STATUS)
@@ -930,14 +930,14 @@ val longerNotesPatch = controlPatch("longer_notes", "Write longer notes",
 val hideMarkReadPatch = controlPatch("mark_read_action", "Hide Mark as read", "Hides Mark as read in the menu you get when you press and hold a chat in your chat list, so you can't mark a chat read by accident. Mark as unread stays.", "Chat menu")
 @Suppress("unused")
 val previewChatsPatch = controlPatch("chat_preview", "Preview chats on long press",
-    "Pressing and holding a chat opens Messenger's own preview of it, with the chat's menu underneath, so you can peek at a chat without opening it.", "Chat menu")
+    "Pressing and holding a chat opens Messenger's own preview of it, with the chat's menu underneath, so you can peek at a chat without opening it.", "Chat preview")
 @Suppress("unused")
 val biggerChatPreviewPatch = controlPatch("chat_preview_size", "Bigger chat preview",
-    "Gives the chat more room in the preview you get when you press and hold a chat, and lets you scroll back through it there. The menu under it keeps a set height and scrolls when it has more items.", "Chat menu")
+    "Gives the chat more room in the preview you get when you press and hold a chat, and lets you scroll back through it there. The menu under it keeps a set height and scrolls when it has more items.", "Chat preview")
 @Suppress("unused")
 val previewTapsPatch = controlPatch("chat_preview_taps", "Keep taps in the chat preview",
     "A tap on the chat in the preview you get when you press and hold a chat no longer opens it. Your taps go to the chat itself, so its arrow down to the newest message works, and Open chat at the top of the menu under it opens the chat.",
-    "Chat menu", CHAT_PREVIEW_SIZE, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
+    "Chat preview", CHAT_PREVIEW_SIZE, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
 @Suppress("unused")
 val pinMoreChatsPatch = controlPatch("pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "Chat menu", PINNED_CHATS, PIN_ROWS, PIN_ASK, PIN_DROP, PIN_FULL, PIN_LIST)
 @Suppress("unused")
@@ -1009,7 +1009,7 @@ val floatingTabBarPatch = controlPatch("floating_tab_bar", "Floating tab bar", "
 @Suppress("unused")
 val tabSwipePatch = controlPatch("tab_swipe", "Swipe between tabs",
     "Swipe sideways on your chats to move to the next tab in the bar at the bottom, instead of reaching down for its button. Hidden tabs are skipped, and a list that scrolls sideways keeps the swipe. Restart Messenger after you turn it on.",
-    "Tab bar", TAB_SWIPE)
+    "Navigation", TAB_SWIPE)
 @Suppress("unused")
 val seeThroughTabBarPatch = controlPatch("see_through_tab_bar", "See-through tab bar",
     "Lets your chats show through the floating tab bar at the bottom, as much as you pick in HushMessenger's settings. The tab you're on and the icons stay as they are. Needs Floating tab bar, or Messenger's own floating bar. Restart Messenger to see the change.",
@@ -1034,11 +1034,11 @@ val keepEmojiSearchPatch = controlPatch("emoji_search", "Keep emoji search on em
 val hideChatPromotionsPatch = controlPatch("chat_promotions", "Hide chat promotions", "Hides promotion banners inside conversations.", "Conversations")
 @Suppress("unused")
 val hideAdContextBannerPatch = controlPatch("ad_context_banner", "Hide ad banners in business chats",
-    "In a chat you started from a business's ad, hides the banner that shows that ad.", "Conversations")
+    "In a chat you started from a business's ad, hides the banner that shows that ad.", "Business chats")
 @Suppress("unused")
-val hideSuggestedRepliesPatch = controlPatch("suggested_replies", "Hide business reply suggestions", "Hides suggested replies in conversations with businesses.", "Conversations")
+val hideSuggestedRepliesPatch = controlPatch("suggested_replies", "Hide business reply suggestions", "Hides suggested replies in conversations with businesses.", "Business chats")
 @Suppress("unused")
-val hideBusinessSuggestionsPatch = controlPatch("business_suggestions", "Hide business typing suggestions", "Hides business suggestions that pop up as you type.", "Conversations")
+val hideBusinessSuggestionsPatch = controlPatch("business_suggestions", "Hide business typing suggestions", "Hides business suggestions that pop up as you type.", "Business chats")
 @Suppress("unused")
 val hideEventPromptsPatch = controlPatch("event_prompts", "Hide event prompts", "Hides event promotion prompts inside chats.", "Conversations")
 @Suppress("unused")
@@ -1052,7 +1052,7 @@ val linkPlayerPatch = controlPatch("link_player", "Play video links in the chat"
 @Suppress("unused")
 val enableBubblesPatch = controlPatch("bubbles", "Allow chat bubbles", "Lets you pick Stock, Chat heads or Android bubbles for floating chats. Needs Android 11 or newer. Chat heads also needs Messenger's own Chat heads switch, and Android bubbles need Messenger's bubbles allowed in Android's notification settings.", "Links and bubbles", "bubbles", "bubble_mode", "bubble_keyboard")
 @Suppress("unused")
-val useSystemEmojiPatch = controlPatch("use_system_emoji", "Use system emoji", "Shows emoji in your phone's own style instead of Messenger's.", "Theme", "emoji_typeface")
+val useSystemEmojiPatch = controlPatch("use_system_emoji", "Use system emoji", "Shows emoji in your phone's own style instead of Messenger's.", "Fonts and screen", "emoji_typeface")
 @Suppress("unused")
 val originalPhotoPatch = controlPatch("original_photo", "Send photos at original quality", "With HD on, sends a JPEG photo at its full size instead of Messenger's smaller copy, so it stays sharp. Location is still removed. Photos over 20 MB are still made smaller.", "Photos and videos")
 @Suppress("unused")
@@ -1089,20 +1089,20 @@ val hideRecentMediaPatch = controlPatch("recent_media", "Hide the recent photo c
     "Stops the card above the message box that offers to send the screenshot, photo or video you just took. You can still send it from the gallery.", "Photos and videos")
 @Suppress("unused")
 val saveVoicePatch = controlPatch("save_voice", "Save voice messages you play",
-    "Each voice message you play is also saved to Recordings/Messenger (Music/Messenger on Android 10 and 11), so your file manager and other players can open it. Playing it again doesn't save another copy. Needs Android 10 or newer.", "Photos and videos")
+    "Each voice message you play is also saved to Recordings/Messenger (Music/Messenger on Android 10 and 11), so your file manager and other players can open it. Playing it again doesn't save another copy. Needs Android 10 or newer.", "Voice messages")
 @Suppress("unused")
 val saveVoiceMenuPatch = controlPatch("save_voice_menu", "Save button for voice messages",
-    "Adds Save voice message to the menu you get by holding a voice message, for saving just that one. It goes in the same folder as Save voice messages you play, and that switch can stay off.", "Photos and videos")
+    "Adds Save voice message to the menu you get by holding a voice message, for saving just that one. It goes in the same folder as Save voice messages you play, and that switch can stay off.", "Voice messages")
 @Suppress("unused")
 val voiceAutoplayPatch = controlPatch("voice_autoplay", "Play the next voice message",
-    "When a voice message you play reaches its end, the next voice message further down the chat starts by itself, so a run of them plays through. It stops after the last one, and pausing works as usual.", "Photos and videos", VOICE_AUTOPLAY)
+    "When a voice message you play reaches its end, the next voice message further down the chat starts by itself, so a run of them plays through. It stops after the last one, and pausing works as usual.", "Voice messages", VOICE_AUTOPLAY)
 @Suppress("unused")
 val voiceKeepPlayingPatch = controlPatch("voice_keep_playing", "Keep voice messages playing",
-    "A voice message you're playing keeps going when you leave the chat or Messenger, with Pause and Stop in a notification. It still stops at its end, when you pause it, or when another app starts playing sound.", "Photos and videos", VOICE_KEEP_PLAYING,
+    "A voice message you're playing keeps going when you leave the chat or Messenger, with Pause and Stop in a notification. It still stops at its end, when you pause it, or when another app starts playing sound.", "Voice messages", VOICE_KEEP_PLAYING,
     manifest = { addVoiceKeep() })
 @Suppress("unused")
 val copyTranscriptPatch = controlPatch("copy_transcript", "Copy voice message transcripts",
-    "Adds Copy transcript to the menu you get by holding a voice message, once Messenger shows that message's transcript. It puts the words on your clipboard so you can paste them anywhere.", "Photos and videos",
+    "Adds Copy transcript to the menu you get by holding a voice message, once Messenger shows that message's transcript. It puts the words on your clipboard so you can paste them anywhere.", "Voice messages",
     SAVE_VOICE_MENU)
 @Suppress("unused")
 val hideShareStoryPatch = controlPatch("share_story", "Hide Your story when sharing",
@@ -1153,7 +1153,7 @@ val chatJumpPatch = controlPatch("chat_jump", "Jump to the first message or a da
 val keepEmoticonsPatch = controlPatch("keep_emoticons", "Keep typed emoticons as text", "Messenger draws :) :( :/ :D ;) :P and the like as emoji, in the message box and in your chats. With this on they stay the way you typed them on your phone. What you send was always the text, so the other person's app still draws it its own way.", "Conversations", EMOTICON_TABLE)
 @Suppress("unused")
 val allowLandscapePatch = controlPatch("landscape", "Allow landscape",
-    "Lets Messenger turn sideways with your phone, for a wider keyboard and bigger photos and videos. It follows your phone's auto-rotate setting. Calls, the camera, payments and a few other screens stay upright. Restart Messenger after you change it.", "Theme",
+    "Lets Messenger turn sideways with your phone, for a wider keyboard and bigger photos and videos. It follows your phone's auto-rotate setting. Calls, the camera, payments and a few other screens stay upright. Restart Messenger after you change it.", "Fonts and screen",
     LANDSCAPE_LOCK, LANDSCAPE_MEDIA)
 @Suppress("unused")
 val chatBarPlusPatch = controlPatch("chat_bar_plus", "Chat bar buttons in the + menu",
@@ -1308,13 +1308,13 @@ val thinStoryRingsPatch = controlPatch("thin_story_rings", "Thin story rings",
     "Draws the colored ring around a profile picture with a story thinner, at a width you pick in HushMessenger settings, so it takes less room.", "Theme", STORY_RING)
 @Suppress("unused")
 val hideSearchSuggestedPatch = controlPatch("search_suggested", "Hide Suggested in search",
-    "Hides the suggested people at the top of search before you type anything. People still come up when you search for them.", "Inbox", SEARCH_SECTIONS)
+    "Hides the suggested people at the top of search before you type anything. People still come up when you search for them.", "Search", SEARCH_SECTIONS)
 @Suppress("unused")
 val hideSearchReelsPatch = controlPatch("search_reels", "Hide recent reels in search",
-    "Hides the reels you watched lately from search before you type anything.", "Inbox", SEARCH_SECTIONS)
+    "Hides the reels you watched lately from search before you type anything.", "Search", SEARCH_SECTIONS)
 @Suppress("unused")
 val hideSearchStrangersPatch = controlPatch("search_strangers", "Hide people you don't know in search",
-    "Hides the people you aren't friends with when you type in search, so you don't message a stranger by mistake. Your friends and groups still come up.", "Inbox", SEARCH_SECTIONS, SEARCH_ITEMS)
+    "Hides the people you aren't friends with when you type in search, so you don't message a stranger by mistake. Your friends and groups still come up.", "Search", SEARCH_SECTIONS, SEARCH_ITEMS)
 @Suppress("unused")
 val confirmStrangersPatch = controlPatch("confirm_strangers", "Ask before messaging people you don't know",
     "Holds the first Send in a chat with someone you aren't friends with and asks you to tap Send again. A second tap within 5 seconds sends it as a message request. Groups, pages and chats where they've written to you send right away.", "Inbox", CONFIRM_STRANGERS)
@@ -1338,7 +1338,7 @@ val hideNewMessagePatch = controlPatch("hide_new_message", "Hide the new message
 @Suppress("unused")
 val customFontPatch = controlPatch("custom_font", "Use your own font",
     "Shows Messenger's text in your phone's font instead of Meta's, or in a .ttf or .otf file you pick in HushMessenger settings. Emoji don't change. Restart Messenger after changing it.",
-    "Theme", "font_layout", "font_repository", "font_roboto", "font_by_name", "font_input")
+    "Fonts and screen", "font_layout", "font_repository", "font_roboto", "font_by_name", "font_input")
 @Suppress("unused")
 val menuBlurPatch = controlPatch("menu_blur", "Blur behind menus",
     "Blurs the screen behind the menu you get when you press and hold a chat or a message, and behind Messenger's other pop-up menus and sheets, like on an iPhone. Needs Android 12 or newer.",
@@ -1353,7 +1353,7 @@ val iosBarsPatch = controlPatch("ios_bars", "Translucent chat bars",
     "Theme", IOS_BARS)
 @Suppress("unused")
 val refreshRatePatch = controlPatch("refresh_rate", "Screen refresh rate",
-    "Pick the refresh rate Messenger asks your screen for.", "Theme", REFRESH_RATE)
+    "Pick the refresh rate Messenger asks your screen for.", "Fonts and screen", REFRESH_RATE)
 @Suppress("unused")
 val storyRowSizePatch = controlPatch("story_row_size", "Smaller stories row",
     "Draws the row of stories and notes above your chats smaller, by the size you pick in HushMessenger's settings, so more of it fits across the screen.",

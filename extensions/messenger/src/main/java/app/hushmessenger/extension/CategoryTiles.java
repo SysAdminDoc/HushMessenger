@@ -45,14 +45,14 @@ final class CategoryTiles {
     /** The color of [category]'s tile: a section id, or one of the main page's own rows. */
     static int color(String category) {
         switch (category) {
-            case "privacy": case "chat_menu": case "tab_bar": case "quick_access": case "menu_tab": case "appearance":
+            case "privacy": case "chat_menu": case "chat_previews": case "tab_bar": case "quick_access": case "menu_tab": case "appearance":
             case "app_lock": case "log_out":
                 return INDIGO;
-            case "photos_videos": case "stickers":
+            case "photos_videos": case "voice_messages": case "stickers":
                 return PURPLE;
-            case "inbox": case "pause": case "choices": case "backup_export": case "backup_import":
+            case "inbox": case "search": case "pause": case "choices": case "backup_export": case "backup_import":
                 return GREEN;
-            case "conversations": case "theme":
+            case "conversations": case "business_chats": case "theme": case "fonts_screen":
                 return CYAN;
             case "tracking": case "navigation": case "links_bubbles": case "about": case "usage": case "open_messenger":
             case "restart_messenger":

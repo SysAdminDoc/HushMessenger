@@ -3,18 +3,23 @@
 controls	Funkcje
 app	Aplikacja
 inbox	Skrzynka
+search	Wyszukiwanie
 chat_menu	Menu czatu
+chat_previews	Podgląd czatu
 navigation	Nawigacja
 tab_bar	Pasek kart
 stickers	Naklejki
 conversations	Rozmowy
+business_chats	Czaty firm
 notifications	Powiadomienia
 calls	Połączenia
 photos_videos	Zdjęcia i filmy
+voice_messages	Wiadomości głosowe
 links_bubbles	Linki i dymki
 privacy	Prywatność
 tracking	Śledzenie
 theme	Motyw
+fonts_screen	Czcionki i ekran
 settings	Ustawienia HushMessenger
 preview_title	Podgląd interfejsu HushMessenger
 preview_notice	Podgląd interfejsu. Te ustawienia nie zmieniają Messengera.

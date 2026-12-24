@@ -3,18 +3,23 @@
 controls	การควบคุม
 app	แอปพลิเคชัน
 inbox	กล่องข้อความ
+search	การค้นหา
 chat_menu	เมนูของแชท
+chat_previews	ตัวอย่างแชท
 navigation	การนำทาง
 tab_bar	แถบแท็บ
 stickers	สติกเกอร์
 conversations	การสนทนา
+business_chats	แชทธุรกิจ
 notifications	การแจ้งเตือน
 calls	การโทร
 photos_videos	รูปภาพและวิดีโอ
+voice_messages	ข้อความเสียง
 links_bubbles	ลิงก์และบับเบิล
 privacy	ความเป็นส่วนตัว
 tracking	การติดตาม
 theme	ธีม
+fonts_screen	ฟอนต์และหน้าจอ
 settings	การตั้งค่า HushMessenger
 preview_title	ตัวอย่างหน้าตา HushMessenger
 preview_notice	ตัวอย่างหน้าตา UI ตัวควบคุมเหล่านี้จะไม่เปลี่ยนแปลง Messenger จริง

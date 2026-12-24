@@ -228,8 +228,8 @@ public class SettingsNavigationTest {
                 SettingsLockRow.ROW, "log_out", "source_licenses", "open_messenger", "restart_messenger"));
             assertEquals(expected, app);
             assertEquals(java.util.List.of("category_privacy", "category_tracking"), rowTags(root.findViewWithTag("home_card_privacy")));
-            assertEquals(java.util.List.of("category_photos_videos"), rowTags(root.findViewWithTag("home_card_group_media")));
-            assertEquals(java.util.List.of("category_theme", "category_tab_bar"), rowTags(root.findViewWithTag("home_card_group_look")));
+            assertEquals(java.util.List.of("category_photos_videos", "category_voice_messages"), rowTags(root.findViewWithTag("home_card_group_media")));
+            assertEquals(java.util.List.of("category_theme", "category_fonts_screen", "category_tab_bar"), rowTags(root.findViewWithTag("home_card_group_look")));
             // Every Controls category has a row somewhere.
             java.util.Set<String> categories = new java.util.LinkedHashSet<>();
             for (String[] spec : SettingsActivity.CONTROLS) categories.add(spec[3]);
@@ -272,11 +272,16 @@ public class SettingsNavigationTest {
             android.widget.LinearLayout group = root.findViewWithTag("photos_videos");
             android.widget.LinearLayout heading = (android.widget.LinearLayout) group.getChildAt(0);
             assertEquals("PHOTOS AND VIDEOS", ((TextView) heading.getChildAt(0)).getText().toString());
-            for (String key : new String[] {"original_photo", "strip_photo_details", "original_video", "xhe_audio", "media_caption", "recent_media", "save_voice", "save_voice_menu", "voice_autoplay", "voice_keep_playing", "copy_transcript", "share_story", "system_camera", "external_gallery", "gallery_to_chat", "paste_photo", "instant_gallery", "view_once_anywhere", "save_stories"})
+            for (String key : new String[] {"original_photo", "strip_photo_details", "original_video", "xhe_audio", "media_caption", "recent_media", "share_story", "system_camera", "external_gallery", "gallery_to_chat", "paste_photo", "instant_gallery", "view_once_anywhere", "save_stories"})
                 assertTrue(key + " should sit in Photos and videos", inside(root.findViewWithTag(key), group));
             assertFalse(inside(root.findViewWithTag("typing"), group));
             assertEquals(View.VISIBLE, group.getVisibility());
-            assertEquals("0/19",((TextView) heading.getChildAt(1)).getText().toString());
+            assertEquals("0/14",((TextView) heading.getChildAt(1)).getText().toString());
+            // The voice message switches have a section of their own right after it.
+            android.widget.LinearLayout voice = root.findViewWithTag("voice_messages");
+            assertEquals("VOICE MESSAGES", ((TextView) ((android.widget.LinearLayout) voice.getChildAt(0)).getChildAt(0)).getText().toString());
+            for (String key : new String[] {"save_voice", "save_voice_menu", "voice_autoplay", "voice_keep_playing", "copy_transcript"})
+                assertTrue(key + " should sit in Voice messages", inside(root.findViewWithTag(key), voice));
         }
     }
 

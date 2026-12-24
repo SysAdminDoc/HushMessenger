@@ -3,18 +3,23 @@
 controls	Kontroller
 app	Uygulama
 inbox	Gelen kutusu
+search	Arama
 chat_menu	Sohbet menüsü
+chat_previews	Sohbet önizlemesi
 navigation	Gezinme
 tab_bar	Sekme çubuğu
 stickers	Çıkartmalar
 conversations	Konuşmalar
+business_chats	İşletme sohbetleri
 notifications	Bildirimler
 calls	Aramalar
 photos_videos	Fotoğraflar ve videolar
+voice_messages	Sesli mesajlar
 links_bubbles	Bağlantılar ve balonlar
 privacy	Gizlilik
 tracking	Takip
 theme	Tema
+fonts_screen	Yazı tipleri ve ekran
 settings	HushMessenger ayarları
 preview_title	HushMessenger arayüz önizlemesi
 preview_notice	Arayüz önizlemesi. Bu kontroller Messenger'ı değiştirmez.
