@@ -111,6 +111,10 @@ internal val PROFILE_348119500 = ControlProfile(
         "bubble_mode" to setOf("LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2VR;->A00(LX/2VR;)Ljava/lang/String;"),
         "business_suggestions" to setOf("LX/74s;->A05(LX/74s;)Z", "LX/75n;->A04(LX/75n;)Z", "LX/KEN;->A05()Z"),
+        "call_again_button" to setOf(
+            "LX/MDd;->F0F(Landroid/view/View;LX/1Wa;LX/DqH;LX/9iV;)V",
+            "LX/MDe;->F0F(Landroid/view/View;LX/1Wa;LX/DqH;LX/9iV;)V",
+        ),
         "call_button_built" to setOf(
             "LX/9Z3;->A00(LX/91s;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/Dqq;Z)LX/9ZD;",
             "LX/9ZE;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/Dqq;)LX/9ZD;",
@@ -536,6 +540,10 @@ internal val PROFILE_348119478 = ControlProfile(
         "bubble_mode" to setOf("LX/2Vr;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2Vr;->A00(LX/2Vr;)Ljava/lang/String;"),
         "business_suggestions" to setOf("LX/76q;->A05(LX/76q;)Z", "LX/77l;->A04(LX/77l;)Z", "LX/PmS;->A05()Z"),
+        "call_again_button" to setOf(
+            "LX/YIt;->F0M(Landroid/view/View;LX/1X0;LX/Dml;LX/9jI;)V",
+            "LX/YIu;->F0M(Landroid/view/View;LX/1X0;LX/Dml;LX/9jI;)V",
+        ),
         "call_button_built" to setOf(
             "LX/9Zq;->A00(LX/92f;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/BT7;Z)LX/9a0;",
             "LX/9a1;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/BT7;)LX/9a0;",
@@ -960,6 +968,10 @@ internal val PROFILE_348119480 = ControlProfile(
         "bubble_mode" to setOf("LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2VR;->A00(LX/2VR;)Ljava/lang/String;"),
         "business_suggestions" to setOf("LX/76R;->A05(LX/76R;)Z", "LX/77M;->A04(LX/77M;)Z", "LX/KGX;->A05()Z"),
+        "call_again_button" to setOf(
+            "LX/MFb;->F0F(Landroid/view/View;LX/1Wa;LX/Dsi;LX/9jq;)V",
+            "LX/MFc;->F0F(Landroid/view/View;LX/1Wa;LX/Dsi;LX/9jq;)V",
+        ),
         "call_button_built" to setOf(
             "LX/9aO;->A00(LX/93D;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/DtH;Z)LX/9aY;",
             "LX/9aZ;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/DtH;)LX/9aY;",
@@ -1385,6 +1397,10 @@ internal val PROFILE_348119485 = ControlProfile(
         "bubble_mode" to setOf("LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2VR;->A00(LX/2VR;)Ljava/lang/String;"),
         "business_suggestions" to setOf("LX/76P;->A05(LX/76P;)Z", "LX/77K;->A04(LX/77K;)Z", "LX/KGV;->A05()Z"),
+        "call_again_button" to setOf(
+            "LX/MFi;->F0F(Landroid/view/View;LX/1Wa;LX/Dsn;LX/9jt;)V",
+            "LX/MFj;->F0F(Landroid/view/View;LX/1Wa;LX/Dsn;LX/9jt;)V",
+        ),
         "call_button_built" to setOf(
             "LX/9aR;->A00(LX/93G;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/DtM;Z)LX/9ab;",
             "LX/9ac;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/DtM;)LX/9ab;",
@@ -1809,6 +1825,10 @@ internal val PROFILE_348119494 = ControlProfile(
         "bubble_mode" to setOf("LX/2Vr;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2Vr;->A00(LX/2Vr;)Ljava/lang/String;"),
         "business_suggestions" to setOf("LX/751;->A05(LX/751;)Z", "LX/75w;->A04(LX/75w;)Z", "LX/PkP;->A05()Z"),
+        "call_again_button" to setOf(
+            "LX/YHj;->F0L(Landroid/view/View;LX/1X0;LX/Djt;LX/9hZ;)V",
+            "LX/YHk;->F0L(Landroid/view/View;LX/1X0;LX/Djt;LX/9hZ;)V",
+        ),
         "call_button_built" to setOf(
             "LX/9Y7;->A00(LX/90w;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/MC0;Z)LX/9YH;",
             "LX/9YI;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/MC0;)LX/9YH;",
@@ -2232,6 +2252,10 @@ internal val PROFILE_348119501 = ControlProfile(
         "bubble_mode" to setOf("LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2VR;->A00(LX/2VR;)Ljava/lang/String;"),
         "business_suggestions" to setOf("LX/74t;->A05(LX/74t;)Z", "LX/75o;->A04(LX/75o;)Z", "LX/KEK;->A05()Z"),
+        "call_again_button" to setOf(
+            "LX/MDe;->F0F(Landroid/view/View;LX/1Wa;LX/DqO;LX/9ic;)V",
+            "LX/MDf;->F0F(Landroid/view/View;LX/1Wa;LX/DqO;LX/9ic;)V",
+        ),
         "call_button_built" to setOf(
             "LX/9ZA;->A00(LX/91z;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/Dqx;Z)LX/9ZK;",
             "LX/9ZL;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/Dqx;)LX/9ZK;",

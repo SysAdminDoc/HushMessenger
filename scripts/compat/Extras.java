@@ -1420,4 +1420,62 @@ final class Extras {
         var site = callInviteSite(found.get(0));
         return site[1] <= 15 && !Media.mediaTargets(found.get(0)).contains(site[0] + 1) ? found : List.of();
     }
+
+    static final String CALL_AGAIN_ONE_TAP = "tap_one_to_one_call_in_thread_view";
+    static final String CALL_AGAIN_ONE_HANDLER = "DefaultRtcAdminMsgActionHandler";
+    static final String CALL_AGAIN_GROUP = "CALL_AGAIN";
+    static final String CALL_AGAIN_GROUP_MISSING = "CTA not found";
+    static final String CALL_AGAIN_LOG = "Lcom/facebook/messaging/model/messages/MessengerCallLogProperties;";
+    static final int CALL_AGAIN_LOCALS = 6;
+
+    /** A call bubble handler's tap: (View, object, object, object)V on an instance, with six registers of its own. Mirrors isCallAgainTap. */
+    static boolean isCallAgainTap(Method m) {
+        if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || !"V".equals(m.getReturnType()) || m.getImplementation() == null) return false;
+        var types = params(m);
+        if (types.size() != 4 || !"Landroid/view/View;".equals(types.get(0))) return false;
+        for (int i = 1; i < 4; i++) if (!types.get(i).startsWith("L")) return false;
+        return m.getImplementation().getRegisterCount() - types.size() - 1 >= CALL_AGAIN_LOCALS;
+    }
+
+    /** Where the tap's video flag sits ("A05.A07" or "A01"), or null. Mirrors callAgainVideo in CallAgainButtons.kt. */
+    static String callAgainVideo(Method m) {
+        var code = instructions(m);
+        String log = null;
+        for (int at = 0; at < code.size(); at++) {
+            var holder = code.get(at);
+            if (holder.getOpcode() != Opcode.IGET_OBJECT) continue;
+            var field = (FieldReference) ((ReferenceInstruction) holder).getReference();
+            if (!field.getDefiningClass().equals(m.getDefiningClass())) continue;
+            if (at + 1 < code.size()) {
+                var next = code.get(at + 1);
+                if (next.getOpcode() == Opcode.IGET_BOOLEAN
+                    && ((TwoRegisterInstruction) next).getRegisterB() == ((TwoRegisterInstruction) holder).getRegisterA()) {
+                    var flag = (FieldReference) ((ReferenceInstruction) next).getReference();
+                    if (flag.getDefiningClass().equals(field.getType())) return field.getName() + "." + flag.getName();
+                }
+            }
+            if (log == null && CALL_AGAIN_LOG.equals(field.getType())) log = field.getName();
+        }
+        return log;
+    }
+
+    /**
+     * call_again_button: the one-to-one bubble's tap, then the group bubble's, only while one method has each one's shape
+     * and nothing jumps onto either tap's first instruction. Mirrors findCallAgainButtons and validateCallAgain.
+     */
+    static List<Method> callAgainButtons(List<ClassDef> classes, Map<String, Map<Integer, String>> tables) {
+        var oneToOne = new ArrayList<Method>();
+        var group = new ArrayList<Method>();
+        for (var cls : classes) for (var m : cls.getMethods()) {
+            if (!isCallAgainTap(m) || callAgainVideo(m) == null) continue;
+            var code = instructions(m);
+            var named = new HashSet<String>(tableStrings(code, tables));
+            for (var i : code) if (i instanceof ReferenceInstruction ri && ri.getReference() instanceof StringReference s) named.add(s.getString());
+            if (named.contains(CALL_AGAIN_ONE_TAP) && named.contains(CALL_AGAIN_ONE_HANDLER)) oneToOne.add(m);
+            if (named.contains(CALL_AGAIN_GROUP) && named.contains(CALL_AGAIN_GROUP_MISSING)) group.add(m);
+        }
+        if (oneToOne.size() != 1 || group.size() != 1) return List.of();
+        if (Media.mediaTargets(oneToOne.get(0)).contains(0) || Media.mediaTargets(group.get(0)).contains(0)) return List.of();
+        return List.of(oneToOne.get(0), group.get(0));
+    }
 }

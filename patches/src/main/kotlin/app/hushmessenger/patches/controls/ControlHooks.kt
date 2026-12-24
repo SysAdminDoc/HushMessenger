@@ -147,6 +147,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     storyTrayBuilders,
     messageSoundPickers,
     rawSoundPlayers,
+    callAgainTaps,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
@@ -261,6 +262,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(PROFILE_MENU_ITEMS).addAll(profileMenus)
     found.getValue(REMOVE_CONTACT).addAll(findRemoveContact(classes))
     found.getValue(PROFILE_MENU_CALL).addAll(findProfileMenuCalls(classes, profileMenus, stringTables))
+    found.getValue(CALL_AGAIN_BUTTON).addAll(findCallAgainButtons(classes, stringTables))
     found.getValue(REACTION_READ).addAll(findReactionRead(classes, stringTables))
     found.getValue(SEARCH_SECTIONS).addAll(findSearchSections(classes))
     found.getValue(SEARCH_ITEMS).addAll(findSearchItems(classes))

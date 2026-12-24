@@ -78,6 +78,8 @@ hook bubbles LX/2VR;->A00(LX/2VR;)Ljava/lang/String;
 hook business_suggestions LX/76P;->A05(LX/76P;)Z
 hook business_suggestions LX/77K;->A04(LX/77K;)Z
 hook business_suggestions LX/KGV;->A05()Z
+hook call_again_button LX/MFi;->F0F(Landroid/view/View;LX/1Wa;LX/Dsn;LX/9jt;)V
+hook call_again_button LX/MFj;->F0F(Landroid/view/View;LX/1Wa;LX/Dsn;LX/9jt;)V
 hook call_button_built LX/9aR;->A00(LX/93G;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/DtM;Z)LX/9ab;
 hook call_button_built LX/9ac;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;LX/DtM;)LX/9ab;
 hook call_recording Lcom/facebook/rsys/overlayconfigmanager/OverlayConfigManagerHolder;-><init>(Ljava/util/ArrayList;)V

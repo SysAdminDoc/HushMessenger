@@ -290,6 +290,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         REMOVE_CONTACT -> validateRemoveContact()
         UNSEND_MORE -> validateUnsendMore()
         PROFILE_MENU_CALL -> validateProfileMenuCall()
+        CALL_AGAIN_BUTTON -> validateCallAgain()
         LANDSCAPE_LOCK -> validatePortraitLock()
         LANDSCAPE_MEDIA -> validateMediaOrientation()
         BLOCKED_LIST_PICTURES -> validateBlockedListPictures()
@@ -446,6 +447,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             REMOVE_CONTACT -> method.injectRemoveContact()
             UNSEND_MORE -> method.injectUnsendMore()
             PROFILE_MENU_CALL -> method.injectProfileMenuCall()
+            CALL_AGAIN_BUTTON -> method.injectCallAgain()
             NEARBY_SCANS -> method.injectNearbyScans()
             WIFI_IDENTITY -> method.injectWifiIdentity()
             PHONE_ID_SYNC -> method.injectPhoneIdSync()
@@ -1035,7 +1037,7 @@ val hideAddFriendPatch = controlPatch("hide_add_friend", "Hide Add friend",
     "Takes the Add friend button out of the top bar of a chat with someone you aren't friends with. You can still add them from the chat's details page.", "Conversations", HIDE_CALL_BAR)
 @Suppress("unused")
 val callConfirmPatch = controlPatch("call_confirm", "Ask before a call",
-    "Tapping an audio or video call button asks first, so a stray tap doesn't ring anyone. That covers a chat's top bar, the menu on someone's picture, business chats and the New message screen. Call starts it, Cancel doesn't. Calls coming in aren't affected.", "Calls", HIDE_CALL_BAR, CALL_BUTTON_BUILT, PROFILE_MENU_CALL)
+    "Tapping an audio or video call button asks first, so a stray tap doesn't ring anyone. That covers a chat's top bar, the menu on someone's picture, business chats and the New message screen. Call starts it, Cancel doesn't. Calls coming in aren't affected.", "Calls", HIDE_CALL_BAR, CALL_BUTTON_BUILT, PROFILE_MENU_CALL, CALL_AGAIN_BUTTON)
 @Suppress("unused")
 val hideCallGamesPatch = controlPatch("hide_call_games", "Hide games in calls",
     "Takes the games out of video calls, so nobody starts one by accident. They leave the call's menu and the list of things you can share in a call. Your next call picks up the change.", "Calls")

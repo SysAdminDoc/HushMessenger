@@ -825,6 +825,7 @@ final class Controls {
         found.get("remove_contact").addAll(removeContact(classes));
         found.get("unsend_more").addAll(unsendMore(classes));
         found.get("profile_menu_call").addAll(profileMenuCalls(classes, profileMenus, stringTables));
+        found.get("call_again_button").addAll(callAgainButtons(classes, stringTables));
         found.get("refresh_rate").addAll(refreshRate(classes));
         found.get("story_row_size").addAll(refreshRate(classes));
         found.get("mark_read_locally").addAll(markReadLocally(classes));
