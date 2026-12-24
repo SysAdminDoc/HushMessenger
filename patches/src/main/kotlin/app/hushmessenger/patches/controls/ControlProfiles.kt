@@ -107,8 +107,8 @@ internal val PROFILE_348119500 = ControlProfile(
         "avatar_tabs" to setOf("Lcom/facebook/messaging/msys/thread/composer/configuration/xapp/BaseXappComposerConfigurationFactory;->A8N(LX/c9D;)V"),
         "blocked_list_pictures" to setOf("LX/KEn;->call()Ljava/lang/Object;"),
         "browser" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z"),
-        "bubble_corners" to setOf("LX/BmN;-><init>()V"),
         "browser_reason" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A08(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;LX/5lq;)Ljava/lang/String;"),
+        "bubble_corners" to setOf("LX/BmN;-><init>()V"),
         "bubble_keyboard" to setOf("LX/9xh;->A02(Landroid/view/View;LX/9xh;IZ)V"),
         "bubble_mode" to setOf("LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2VR;->A00(LX/2VR;)Ljava/lang/String;"),
@@ -164,6 +164,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "emoji_drawer" to setOf("LX/8zO;->A01()Z", "LX/8zO;->A03()Z"),
         "emoji_search" to setOf("LX/75j;->AAm(Landroid/text/Editable;Z)V"),
         "emoji_typeface" to setOf("LX/1LB;->A00()Landroid/graphics/Typeface;"),
+        "emoticon_table" to setOf("LX/2kG;->A02(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/KEF;->A06()Z", "LX/KEF;->A07()Z"),
         "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "external_gallery" to setOf(
@@ -244,7 +245,7 @@ internal val PROFILE_348119500 = ControlProfile(
             "LX/Ur8;->A00(LX/34A;LX/OdB;LX/ULO;LX/Wwa;JZZZ)LX/Wpw;", "LX/Xuk;->A09(LX/ULO;LX/XZP;Z)V",
             "LX/Xuk;->A0A(Landroid/graphics/Bitmap;LX/XZP;)Z",
         ),
-        "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4Ka;)Ljava/lang/Object;"),
+        "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4GO;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/Vmf;->A0Y(LX/Vmf;)V"),
         "invisible_buttons" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "ios_bars" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
@@ -300,7 +301,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "message_log_lookup" to setOf("LX/8pD;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8pC;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9wz;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9ws;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
-        "message_log_voice" to setOf("LX/6cS;-><init>(LX/7TO;)V"),
+        "message_log_voice" to setOf("LX/5m0;-><init>(LX/8VU;)V"),
         "moments" to setOf("LX/j76;->A05()Z", "LX/kkT;->A05()Z"),
         "mqtt_telemetry" to setOf(
             "LX/11T;->A0M(Ljava/lang/String;)V",
@@ -321,8 +322,8 @@ internal val PROFILE_348119500 = ControlProfile(
         ),
         "original_video" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->A05(Lcom/facebook/msys/mci/TranscodeVideoCompletionCallback;Lcom/facebook/msys/mci/VideoEdits;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"),
         "own_chat_sounds" to setOf("LX/6u8;->A05(LX/6u8;FIIZ)Z"),
-        "own_chat_sounds_prepared" to setOf("LX/bqp;->run()V"),
-        "own_chat_sounds_delivered" to setOf("LX/W1g;->FUO(Landroid/content/Context;Landroid/content/Intent;LX/0zu;)V"),
+        "own_chat_sounds_delivered" to setOf("LX/GpR;->FXM(Landroid/content/Context;Landroid/content/Intent;LX/0zs;)V"),
+        "own_chat_sounds_prepared" to setOf("LX/YMt;->run()V"),
         "passkey_login" to setOf(
             "LX/hqq;->isAvailableOnDevice()Z",
             "Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;->isAvailableOnDevice()Z",
@@ -370,8 +371,8 @@ internal val PROFILE_348119500 = ControlProfile(
         "quiet_log_drop" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "quiet_mode" to setOf("LX/5PR;->A01(Landroid/app/Notification;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/MessagingNotification;Ljava/lang/String;I)Z"),
         "reaction_bar_read" to setOf(
-            "LX/T9m;->A9o(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
-            "LX/V6m;->A9o(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+            "LX/PqG;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+            "LX/Rxx;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
         ),
         "reaction_read" to setOf(
             "LX/AR8;->Fzx(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V",
@@ -433,7 +434,7 @@ internal val PROFILE_348119500 = ControlProfile(
             "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
-        "strip_photo_details" to setOf("LX/bGL;->G93(Lcom/facebook/auth/usersession/FbUserSession;LX/L8j;Ljava/lang/String;Ljava/lang/String;)LX/aFQ;"),
+        "strip_photo_details" to setOf("LX/eMs;->GCl(Lcom/facebook/auth/usersession/FbUserSession;LX/QxI;Ljava/lang/String;Ljava/lang/String;)LX/dGM;"),
         "subtabs" to setOf("LX/2Sm;->run()V"),
         "suggested_replies" to setOf("LX/74s;->A06(LX/74s;)Z", "LX/75n;->A05(LX/75n;)Z", "LX/KEN;->A06()Z"),
         "system_camera" to setOf(
@@ -582,8 +583,8 @@ internal val PROFILE_348119478 = ControlProfile(
         "avatar_tabs" to setOf("Lcom/facebook/messaging/msys/thread/composer/configuration/xapp/BaseXappComposerConfigurationFactory;->A1C()Lcom/google/common/collect/ImmutableList;"),
         "blocked_list_pictures" to setOf("LX/M3B;->call()Ljava/lang/Object;"),
         "browser" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z"),
-        "bubble_corners" to setOf("LX/Bnh;-><init>()V"),
         "browser_reason" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A08(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;LX/5no;)Ljava/lang/String;"),
+        "bubble_corners" to setOf("LX/Bnh;-><init>()V"),
         "bubble_keyboard" to setOf("LX/9yU;->A02(Landroid/view/View;LX/9yU;IZ)V"),
         "bubble_mode" to setOf("LX/2Vr;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2Vr;->A00(LX/2Vr;)Ljava/lang/String;"),
@@ -639,6 +640,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "emoji_drawer" to setOf("LX/90B;->A01()Z", "LX/90B;->A03()Z"),
         "emoji_search" to setOf("LX/77h;->AAn(Landroid/text/Editable;Z)V"),
         "emoji_typeface" to setOf("LX/1Lb;->A00()Landroid/graphics/Typeface;"),
+        "emoticon_table" to setOf("LX/2kg;->A01(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/PmP;->A06()Z", "LX/PmP;->A07()Z"),
         "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "external_gallery" to setOf(
@@ -718,6 +720,7 @@ internal val PROFILE_348119478 = ControlProfile(
             "LX/Uhv;->A0A(LX/O0T;LX/ULs;Z)V", "LX/Uhv;->A0B(Landroid/graphics/Bitmap;LX/ULs;)Z",
             "LX/UiQ;->A00(LX/34a;LX/UZq;LX/O0T;LX/Tl9;JZZZ)LX/Tdy;",
         ),
+        "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4It;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24h;->A0I(LX/24h;)V", "LX/g5I;->A0b(LX/g5I;)V"),
         "invisible_buttons" to setOf("LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "ios_bars" to setOf("LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
@@ -755,6 +758,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "media_caption_chip_send" to setOf("LX/SXu;->invoke()Ljava/lang/Object;"),
         "media_caption_direct" to setOf("LX/RMs;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;)V"),
         "media_caption_editor" to setOf("LX/75z;->A0W(Lcom/facebook/messaging/model/messages/Message;)V"),
+        "media_caption_gallery" to setOf("LX/PeM;->A05(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/92X;LX/SfA;LX/PmA;LX/773;LX/AKO;LX/AKN;LX/94k;LX/76T;LX/8FU;LX/Aqf;LX/AEx;LX/BQ0;Ljava/lang/String;Lkotlin/jvm/functions/Function1;IZZZZ)V"),
         "media_caption_result" to setOf("LX/75z;->onActivityResult(IILandroid/content/Intent;)V"),
         "menu_blur" to setOf(
             "LX/0B9;->onStart()V",
@@ -772,6 +776,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "message_log_lookup" to setOf("LX/8q0;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8pz;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9xm;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9xf;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2ks;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_voice" to setOf("LX/5ny;-><init>(LX/8WH;)V"),
         "moments" to setOf("LX/jKe;->A05()Z", "LX/krK;->A05()Z"),
         "mqtt_telemetry" to setOf(
             "LX/14C;->A0M(Ljava/lang/String;)V",
@@ -785,12 +790,15 @@ internal val PROFILE_348119478 = ControlProfile(
         "open_chat_sound" to setOf("LX/9w7;->A03(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;ZZ)Z"),
         "original_photo" to setOf(
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->decodeBitmap(Ljava/lang/String;DD)Landroid/graphics/Bitmap;",
+            "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getImageTranscodeQuality(Landroid/graphics/Bitmap;Ljava/util/Map;)I",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImage(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;)[B",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImageAsync(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;Lcom/facebook/msys/mci/TranscodeImageCompletionCallback;)V",
         ),
         "original_video" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->A05(Lcom/facebook/msys/mci/TranscodeVideoCompletionCallback;Lcom/facebook/msys/mci/VideoEdits;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"),
         "own_chat_sounds" to setOf("LX/6w6;->A05(LX/6w6;FIIZ)Z"),
+        "own_chat_sounds_delivered" to setOf("LX/Vka;->FXS(Landroid/content/Context;Landroid/content/Intent;LX/10D;)V"),
+        "own_chat_sounds_prepared" to setOf("LX/btN;->run()V"),
         "passkey_login" to setOf(
             "LX/ejq;->isAvailableOnDevice()Z",
             "Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;->isAvailableOnDevice()Z",
@@ -808,6 +816,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "people_story" to setOf("Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;->A0e(Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;)V"),
         "people_tab" to setOf("LX/LNE;->A01(LX/LNE;)V"),
         "phone_id_sync" to setOf("LX/1Hz;->A03(LX/1Hz;)Ljava/util/ArrayList;", "LX/1Hz;->A06(Ljava/lang/String;)V"),
+        "photo_details_config" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;"),
         "pin_ask" to setOf("LX/LRu;->A02(Landroid/content/Context;Landroid/content/DialogInterface\$OnClickListener;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/LRu;LX/25F;Ljava/lang/Long;Z)V"),
         "pin_drop" to setOf("LX/LRu;->A03(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/LRu;LX/25F;Ljava/lang/Long;Z)V"),
         "pin_full" to setOf("LX/VPq;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
@@ -836,6 +845,10 @@ internal val PROFILE_348119478 = ControlProfile(
         "quiet_log_check" to setOf("Lcom/facebook/messaging/msys/pushnotifications/protobufparsing/MsysNotificationParser\$getThreadSummaryThreadLevelResult\$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"),
         "quiet_log_drop" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "quiet_mode" to setOf("LX/5RO;->A01(Landroid/app/Notification;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/MessagingNotification;Ljava/lang/String;I)Z"),
+        "reaction_bar_read" to setOf(
+            "LX/Pd5;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+            "LX/Rym;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+        ),
         "reaction_read" to setOf(
             "LX/ARv;->G06(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V",
             "LX/ARv;->G07(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZ)V",
@@ -896,6 +909,7 @@ internal val PROFILE_348119478 = ControlProfile(
             "Lcom/facebook/litho/LithoView;->A18(LX/1zg;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
+        "strip_photo_details" to setOf("LX/elo;->GD1(Lcom/facebook/auth/usersession/FbUserSession;LX/dqq;Ljava/lang/String;Ljava/lang/String;)LX/dfY;"),
         "subtabs" to setOf("LX/2TC;->run()V"),
         "suggested_replies" to setOf("LX/76q;->A06(LX/76q;)Z", "LX/77l;->A05(LX/77l;)Z", "LX/PmS;->A06()Z"),
         "system_camera" to setOf(
@@ -1044,8 +1058,8 @@ internal val PROFILE_348119480 = ControlProfile(
         "avatar_tabs" to setOf("Lcom/facebook/messaging/msys/thread/composer/configuration/xapp/BaseXappComposerConfigurationFactory;->A8N(LX/c9o;)V"),
         "blocked_list_pictures" to setOf("LX/KGx;->call()Ljava/lang/Object;"),
         "browser" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z"),
-        "bubble_corners" to setOf("LX/Boy;-><init>()V"),
         "browser_reason" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A08(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;LX/5nP;)Ljava/lang/String;"),
+        "bubble_corners" to setOf("LX/Boy;-><init>()V"),
         "bubble_keyboard" to setOf("LX/9z2;->A02(Landroid/view/View;LX/9z2;IZ)V"),
         "bubble_mode" to setOf("LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2VR;->A00(LX/2VR;)Ljava/lang/String;"),
@@ -1101,6 +1115,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "emoji_drawer" to setOf("LX/90j;->A01()Z", "LX/90j;->A03()Z"),
         "emoji_search" to setOf("LX/77I;->AAm(Landroid/text/Editable;Z)V"),
         "emoji_typeface" to setOf("LX/1LB;->A00()Landroid/graphics/Typeface;"),
+        "emoticon_table" to setOf("LX/2kG;->A01(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/KGP;->A06()Z", "LX/KGP;->A07()Z"),
         "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "external_gallery" to setOf(
@@ -1181,6 +1196,7 @@ internal val PROFILE_348119480 = ControlProfile(
             "LX/UsT;->A00(LX/34A;LX/Oer;LX/UMh;LX/Wxn;JZZZ)LX/WrB;", "LX/Xvv;->A09(LX/UMh;LX/Xab;Z)V",
             "LX/Xvv;->A0A(Landroid/graphics/Bitmap;LX/Xab;)Z",
         ),
+        "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4I3;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/Vny;->A0Y(LX/Vny;)V"),
         "invisible_buttons" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "ios_bars" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
@@ -1218,6 +1234,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "media_caption_chip_send" to setOf("LX/SPG;->invoke()Ljava/lang/Object;"),
         "media_caption_direct" to setOf("LX/RIH;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;)V"),
         "media_caption_editor" to setOf("LX/75a;->A0V(Lcom/facebook/messaging/model/messages/Message;)V"),
+        "media_caption_gallery" to setOf("LX/PsL;->A05(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/935;LX/SWM;LX/c9o;LX/76e;LX/AKw;LX/AKv;LX/95I;LX/764;LX/8Fz;LX/ArQ;LX/AFV;LX/BRS;Ljava/lang/String;Lkotlin/jvm/functions/Function1;IZZZZ)V"),
         "media_caption_result" to setOf("LX/75a;->onActivityResult(IILandroid/content/Intent;)V"),
         "menu_blur" to setOf(
             "LX/0B9;->onStart()V",
@@ -1235,6 +1252,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "message_log_lookup" to setOf("LX/8qY;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8qX;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9yK;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9yD;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_voice" to setOf("LX/5nZ;-><init>(LX/8Wp;)V"),
         "moments" to setOf("LX/j7N;->A05()Z", "LX/kkY;->A05()Z"),
         "mqtt_telemetry" to setOf(
             "LX/11T;->A0M(Ljava/lang/String;)V",
@@ -1248,12 +1266,15 @@ internal val PROFILE_348119480 = ControlProfile(
         "open_chat_sound" to setOf("LX/9wf;->A03(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;ZZ)Z"),
         "original_photo" to setOf(
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->decodeBitmap(Ljava/lang/String;DD)Landroid/graphics/Bitmap;",
+            "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getImageTranscodeQuality(Landroid/graphics/Bitmap;Ljava/util/Map;)I",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImage(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;)[B",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImageAsync(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;Lcom/facebook/msys/mci/TranscodeImageCompletionCallback;)V",
         ),
         "original_video" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->A05(Lcom/facebook/msys/mci/TranscodeVideoCompletionCallback;Lcom/facebook/msys/mci/VideoEdits;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"),
         "own_chat_sounds" to setOf("LX/6vh;->A05(LX/6vh;FIIZ)Z"),
+        "own_chat_sounds_delivered" to setOf("LX/Gro;->FXM(Landroid/content/Context;Landroid/content/Intent;LX/0zs;)V"),
+        "own_chat_sounds_prepared" to setOf("LX/YO2;->run()V"),
         "passkey_login" to setOf(
             "LX/hrA;->isAvailableOnDevice()Z",
             "Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;->isAvailableOnDevice()Z",
@@ -1271,6 +1292,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "people_story" to setOf("Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;->A0e(Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;)V"),
         "people_tab" to setOf("LX/UVn;->A01(LX/UVn;)V"),
         "phone_id_sync" to setOf("LX/1HZ;->A03(LX/1HZ;)Ljava/util/ArrayList;", "LX/1HZ;->A06(Ljava/lang/String;)V"),
+        "photo_details_config" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;"),
         "pin_ask" to setOf("LX/Lso;->A02(Landroid/content/Context;Landroid/content/DialogInterface\$OnClickListener;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Lso;LX/24p;Ljava/lang/Long;Z)V"),
         "pin_drop" to setOf("LX/Lso;->A03(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Lso;LX/24p;Ljava/lang/Long;Z)V"),
         "pin_full" to setOf("LX/PPQ;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
@@ -1299,6 +1321,10 @@ internal val PROFILE_348119480 = ControlProfile(
         "quiet_log_check" to setOf("Lcom/facebook/messaging/msys/pushnotifications/protobufparsing/MsysNotificationParser\$getThreadSummaryThreadLevelResult\$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"),
         "quiet_log_drop" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "quiet_mode" to setOf("LX/5R0;->A01(Landroid/app/Notification;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/MessagingNotification;Ljava/lang/String;I)Z"),
+        "reaction_bar_read" to setOf(
+            "LX/Prq;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+            "LX/RzL;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+        ),
         "reaction_read" to setOf(
             "LX/AST;->Fzx(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V",
             "LX/AST;->Fzy(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZ)V",
@@ -1359,6 +1385,7 @@ internal val PROFILE_348119480 = ControlProfile(
             "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
+        "strip_photo_details" to setOf("LX/eNI;->GCl(Lcom/facebook/auth/usersession/FbUserSession;LX/Qyn;Ljava/lang/String;Ljava/lang/String;)LX/dGt;"),
         "subtabs" to setOf("LX/2Sm;->run()V"),
         "suggested_replies" to setOf("LX/76R;->A06(LX/76R;)Z", "LX/77M;->A05(LX/77M;)Z", "LX/KGX;->A06()Z"),
         "system_camera" to setOf(
@@ -1507,8 +1534,8 @@ internal val PROFILE_348119485 = ControlProfile(
         "avatar_tabs" to setOf("Lcom/facebook/messaging/msys/thread/composer/configuration/xapp/BaseXappComposerConfigurationFactory;->A8N(LX/c9p;)V"),
         "blocked_list_pictures" to setOf("LX/KGv;->call()Ljava/lang/Object;"),
         "browser" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z"),
-        "bubble_corners" to setOf("LX/Bp2;-><init>()V"),
         "browser_reason" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A08(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;LX/5nN;)Ljava/lang/String;"),
+        "bubble_corners" to setOf("LX/Bp2;-><init>()V"),
         "bubble_keyboard" to setOf("LX/9z5;->A02(Landroid/view/View;LX/9z5;IZ)V"),
         "bubble_mode" to setOf("LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2VR;->A00(LX/2VR;)Ljava/lang/String;"),
@@ -1564,6 +1591,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "emoji_drawer" to setOf("LX/90m;->A01()Z", "LX/90m;->A03()Z"),
         "emoji_search" to setOf("LX/77G;->AAm(Landroid/text/Editable;Z)V"),
         "emoji_typeface" to setOf("LX/1LB;->A00()Landroid/graphics/Typeface;"),
+        "emoticon_table" to setOf("LX/2kG;->A01(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/KGN;->A06()Z", "LX/KGN;->A07()Z"),
         "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "external_gallery" to setOf(
@@ -1644,6 +1672,7 @@ internal val PROFILE_348119485 = ControlProfile(
             "LX/UsA;->A00(LX/34A;LX/Of1;LX/UMU;LX/Wxn;JZZZ)LX/WrA;", "LX/Xvw;->A09(LX/UMU;LX/Xac;Z)V",
             "LX/Xvw;->A0A(Landroid/graphics/Bitmap;LX/Xac;)Z",
         ),
+        "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4I0;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/Vng;->A0Y(LX/Vng;)V"),
         "invisible_buttons" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "ios_bars" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
@@ -1681,6 +1710,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "media_caption_chip_send" to setOf("LX/SPA;->invoke()Ljava/lang/Object;"),
         "media_caption_direct" to setOf("LX/RIC;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;)V"),
         "media_caption_editor" to setOf("LX/75Y;->A0V(Lcom/facebook/messaging/model/messages/Message;)V"),
+        "media_caption_gallery" to setOf("LX/PsO;->A05(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/938;LX/SWF;LX/c9p;LX/76c;LX/AKz;LX/AKy;LX/95L;LX/762;LX/8Fz;LX/ArT;LX/AFY;LX/BRV;Ljava/lang/String;Lkotlin/jvm/functions/Function1;IZZZZ)V"),
         "media_caption_result" to setOf("LX/75Y;->onActivityResult(IILandroid/content/Intent;)V"),
         "menu_blur" to setOf(
             "LX/0B9;->onStart()V",
@@ -1698,6 +1728,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "message_log_lookup" to setOf("LX/8qb;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8qa;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9yN;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9yG;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_voice" to setOf("LX/5nX;-><init>(LX/8Ws;)V"),
         "moments" to setOf("LX/j7H;->A05()Z", "LX/kkS;->A05()Z"),
         "mqtt_telemetry" to setOf(
             "LX/11T;->A0M(Ljava/lang/String;)V",
@@ -1711,12 +1742,15 @@ internal val PROFILE_348119485 = ControlProfile(
         "open_chat_sound" to setOf("LX/9wi;->A03(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;ZZ)Z"),
         "original_photo" to setOf(
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->decodeBitmap(Ljava/lang/String;DD)Landroid/graphics/Bitmap;",
+            "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getImageTranscodeQuality(Landroid/graphics/Bitmap;Ljava/util/Map;)I",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImage(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;)[B",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImageAsync(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;Lcom/facebook/msys/mci/TranscodeImageCompletionCallback;)V",
         ),
         "original_video" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->A05(Lcom/facebook/msys/mci/TranscodeVideoCompletionCallback;Lcom/facebook/msys/mci/VideoEdits;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"),
         "own_chat_sounds" to setOf("LX/6vf;->A05(LX/6vf;FIIZ)Z"),
+        "own_chat_sounds_delivered" to setOf("LX/Gru;->FXM(Landroid/content/Context;Landroid/content/Intent;LX/0zs;)V"),
+        "own_chat_sounds_prepared" to setOf("LX/YO3;->run()V"),
         "passkey_login" to setOf(
             "LX/hr4;->isAvailableOnDevice()Z",
             "Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;->isAvailableOnDevice()Z",
@@ -1734,6 +1768,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "people_story" to setOf("Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;->A0e(Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;)V"),
         "people_tab" to setOf("LX/UVV;->A01(LX/UVV;)V"),
         "phone_id_sync" to setOf("LX/1HZ;->A03(LX/1HZ;)Ljava/util/ArrayList;", "LX/1HZ;->A06(Ljava/lang/String;)V"),
+        "photo_details_config" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;"),
         "pin_ask" to setOf("LX/Lsu;->A02(Landroid/content/Context;Landroid/content/DialogInterface\$OnClickListener;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Lsu;LX/24p;Ljava/lang/Long;Z)V"),
         "pin_drop" to setOf("LX/Lsu;->A03(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Lsu;LX/24p;Ljava/lang/Long;Z)V"),
         "pin_full" to setOf("LX/PPY;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
@@ -1762,6 +1797,10 @@ internal val PROFILE_348119485 = ControlProfile(
         "quiet_log_check" to setOf("Lcom/facebook/messaging/msys/pushnotifications/protobufparsing/MsysNotificationParser\$getThreadSummaryThreadLevelResult\$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"),
         "quiet_log_drop" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "quiet_mode" to setOf("LX/5Qy;->A01(Landroid/app/Notification;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/MessagingNotification;Ljava/lang/String;I)Z"),
+        "reaction_bar_read" to setOf(
+            "LX/Prt;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+            "LX/RzE;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+        ),
         "reaction_read" to setOf(
             "LX/ASW;->Fzx(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V",
             "LX/ASW;->Fzy(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZ)V",
@@ -1822,6 +1861,7 @@ internal val PROFILE_348119485 = ControlProfile(
             "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
+        "strip_photo_details" to setOf("LX/eNF;->GCl(Lcom/facebook/auth/usersession/FbUserSession;LX/Qyj;Ljava/lang/String;Ljava/lang/String;)LX/dGr;"),
         "subtabs" to setOf("LX/2Sm;->run()V"),
         "suggested_replies" to setOf("LX/76P;->A06(LX/76P;)Z", "LX/77K;->A05(LX/77K;)Z", "LX/KGV;->A06()Z"),
         "system_camera" to setOf(
@@ -1969,8 +2009,8 @@ internal val PROFILE_348119494 = ControlProfile(
         "avatar_tabs" to setOf("Lcom/facebook/messaging/msys/thread/composer/configuration/xapp/BaseXappComposerConfigurationFactory;->A1E()Lcom/google/common/collect/ImmutableList;"),
         "blocked_list_pictures" to setOf("LX/M0n;->call()Ljava/lang/Object;"),
         "browser" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z"),
-        "bubble_corners" to setOf("LX/BkV;-><init>()V"),
         "browser_reason" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A08(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;LX/5lz;)Ljava/lang/String;"),
+        "bubble_corners" to setOf("LX/BkV;-><init>()V"),
         "bubble_keyboard" to setOf("LX/9wl;->A02(Landroid/view/View;LX/9wl;IZ)V"),
         "bubble_mode" to setOf("LX/2Vr;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2Vr;->A00(LX/2Vr;)Ljava/lang/String;"),
@@ -2026,6 +2066,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "emoji_drawer" to setOf("LX/8yS;->A01()Z", "LX/8yS;->A03()Z"),
         "emoji_search" to setOf("LX/75s;->AAn(Landroid/text/Editable;Z)V"),
         "emoji_typeface" to setOf("LX/1Lb;->A00()Landroid/graphics/Typeface;"),
+        "emoticon_table" to setOf("LX/2kg;->A02(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/PkM;->A06()Z", "LX/PkM;->A07()Z"),
         "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "external_gallery" to setOf(
@@ -2105,6 +2146,7 @@ internal val PROFILE_348119494 = ControlProfile(
             "LX/UgV;->A0A(LX/NyC;LX/UKK;Z)V", "LX/UgV;->A0B(Landroid/graphics/Bitmap;LX/UKK;)Z",
             "LX/Uh0;->A00(LX/34a;LX/UYO;LX/NyC;LX/Tja;JZZZ)LX/TcN;",
         ),
+        "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4H8;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24h;->A0I(LX/24h;)V", "LX/g4o;->A0b(LX/g4o;)V"),
         "invisible_buttons" to setOf("LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "ios_bars" to setOf("LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
@@ -2142,6 +2184,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "media_caption_chip_send" to setOf("LX/SW9;->invoke()Ljava/lang/Object;"),
         "media_caption_direct" to setOf("LX/RKy;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;)V"),
         "media_caption_editor" to setOf("LX/74A;->A0X(Lcom/facebook/messaging/model/messages/Message;)V"),
+        "media_caption_gallery" to setOf("LX/PcF;->A05(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/90o;LX/SdQ;LX/Pk7;LX/75E;LX/AIf;LX/AIe;LX/931;LX/74e;LX/8Dl;LX/Aow;LX/ADE;LX/BN0;Ljava/lang/String;Lkotlin/jvm/functions/Function1;IZZZZ)V"),
         "media_caption_result" to setOf("LX/74A;->onActivityResult(IILandroid/content/Intent;)V"),
         "menu_blur" to setOf(
             "LX/0B9;->onStart()V",
@@ -2159,6 +2202,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "message_log_lookup" to setOf("LX/8oH;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8oG;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9w3;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9vw;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2ks;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_voice" to setOf("LX/5m9;-><init>(LX/8UY;)V"),
         "moments" to setOf("LX/jKS;->A05()Z", "LX/krF;->A05()Z"),
         "mqtt_telemetry" to setOf(
             "LX/14C;->A0M(Ljava/lang/String;)V",
@@ -2172,12 +2216,15 @@ internal val PROFILE_348119494 = ControlProfile(
         "open_chat_sound" to setOf("LX/9uO;->A03(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;ZZ)Z"),
         "original_photo" to setOf(
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->decodeBitmap(Ljava/lang/String;DD)Landroid/graphics/Bitmap;",
+            "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getImageTranscodeQuality(Landroid/graphics/Bitmap;Ljava/util/Map;)I",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImage(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;)[B",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImageAsync(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;Lcom/facebook/msys/mci/TranscodeImageCompletionCallback;)V",
         ),
         "original_video" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->A05(Lcom/facebook/msys/mci/TranscodeVideoCompletionCallback;Lcom/facebook/msys/mci/VideoEdits;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"),
         "own_chat_sounds" to setOf("LX/6uH;->A05(LX/6uH;FIIZ)Z"),
+        "own_chat_sounds_delivered" to setOf("LX/VjG;->FXR(Landroid/content/Context;Landroid/content/Intent;LX/10D;)V"),
+        "own_chat_sounds_prepared" to setOf("LX/bsX;->run()V"),
         "passkey_login" to setOf(
             "LX/ejK;->isAvailableOnDevice()Z",
             "Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;->isAvailableOnDevice()Z",
@@ -2195,6 +2242,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "people_story" to setOf("Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;->A0f(Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;)V"),
         "people_tab" to setOf("LX/LKn;->A01(LX/LKn;)V"),
         "phone_id_sync" to setOf("LX/1Hz;->A03(LX/1Hz;)Ljava/util/ArrayList;", "LX/1Hz;->A06(Ljava/lang/String;)V"),
+        "photo_details_config" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;"),
         "pin_ask" to setOf("LX/LPS;->A02(Landroid/content/Context;Landroid/content/DialogInterface\$OnClickListener;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/LPS;LX/25F;Ljava/lang/Long;Z)V"),
         "pin_drop" to setOf("LX/LPS;->A03(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/LPS;LX/25F;Ljava/lang/Long;Z)V"),
         "pin_full" to setOf("LX/VOV;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
@@ -2223,6 +2271,10 @@ internal val PROFILE_348119494 = ControlProfile(
         "quiet_log_check" to setOf("Lcom/facebook/messaging/msys/pushnotifications/protobufparsing/MsysNotificationParser\$getThreadSummaryThreadLevelResult\$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"),
         "quiet_log_drop" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "quiet_mode" to setOf("LX/5PZ;->A01(Landroid/app/Notification;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/MessagingNotification;Ljava/lang/String;I)Z"),
+        "reaction_bar_read" to setOf(
+            "LX/Pax;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+            "LX/Rwt;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+        ),
         "reaction_read" to setOf(
             "LX/AQC;->G05(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V",
             "LX/AQC;->G06(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZ)V",
@@ -2283,6 +2335,7 @@ internal val PROFILE_348119494 = ControlProfile(
             "Lcom/facebook/litho/LithoView;->A18(LX/1zg;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
+        "strip_photo_details" to setOf("LX/elI;->GD0(Lcom/facebook/auth/usersession/FbUserSession;LX/dqF;Ljava/lang/String;Ljava/lang/String;)LX/dew;"),
         "subtabs" to setOf("LX/2TC;->run()V"),
         "suggested_replies" to setOf("LX/751;->A06(LX/751;)Z", "LX/75w;->A05(LX/75w;)Z", "LX/PkP;->A06()Z"),
         "system_camera" to setOf(
@@ -2430,8 +2483,8 @@ internal val PROFILE_348119501 = ControlProfile(
         "avatar_tabs" to setOf("Lcom/facebook/messaging/msys/thread/composer/configuration/xapp/BaseXappComposerConfigurationFactory;->A8N(LX/c9F;)V"),
         "blocked_list_pictures" to setOf("LX/KEk;->call()Ljava/lang/Object;"),
         "browser" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z"),
-        "bubble_corners" to setOf("LX/BmT;-><init>()V"),
         "browser_reason" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A08(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;LX/5lr;)Ljava/lang/String;"),
+        "bubble_corners" to setOf("LX/BmT;-><init>()V"),
         "bubble_keyboard" to setOf("LX/9xo;->A02(Landroid/view/View;LX/9xo;IZ)V"),
         "bubble_mode" to setOf("LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
         "bubbles" to setOf("LX/2VR;->A00(LX/2VR;)Ljava/lang/String;"),
@@ -2487,6 +2540,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "emoji_drawer" to setOf("LX/8zV;->A01()Z", "LX/8zV;->A03()Z"),
         "emoji_search" to setOf("LX/75k;->AAm(Landroid/text/Editable;Z)V"),
         "emoji_typeface" to setOf("LX/1LB;->A00()Landroid/graphics/Typeface;"),
+        "emoticon_table" to setOf("LX/2kG;->A02(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/KEC;->A06()Z", "LX/KEC;->A07()Z"),
         "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "external_gallery" to setOf(
@@ -2567,6 +2621,7 @@ internal val PROFILE_348119501 = ControlProfile(
             "LX/Uqu;->A00(LX/34A;LX/OdG;LX/ULC;LX/Wwa;JZZZ)LX/Wpv;", "LX/Xul;->A09(LX/ULC;LX/XZQ;Z)V",
             "LX/Xul;->A0A(Landroid/graphics/Bitmap;LX/XZQ;)Z",
         ),
+        "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4GM;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/VmO;->A0Y(LX/VmO;)V"),
         "invisible_buttons" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "ios_bars" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
@@ -2604,6 +2659,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "media_caption_chip_send" to setOf("LX/SNi;->invoke()Ljava/lang/Object;"),
         "media_caption_direct" to setOf("LX/RGe;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;)V"),
         "media_caption_editor" to setOf("LX/742;->A0W(Lcom/facebook/messaging/model/messages/Message;)V"),
+        "media_caption_gallery" to setOf("LX/Pqk;->A05(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/91r;LX/SUp;LX/c9F;LX/756;LX/AJi;LX/AJh;LX/944;LX/74W;LX/8Ej;LX/AqC;LX/AEH;LX/BP1;Ljava/lang/String;Lkotlin/jvm/functions/Function1;IZZZZ)V"),
         "media_caption_result" to setOf("LX/742;->onActivityResult(IILandroid/content/Intent;)V"),
         "menu_blur" to setOf(
             "LX/0B9;->onStart()V",
@@ -2621,6 +2677,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "message_log_lookup" to setOf("LX/8pK;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8pJ;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9x6;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9wz;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_voice" to setOf("LX/5m1;-><init>(LX/8Vb;)V"),
         "moments" to setOf("LX/j74;->A05()Z", "LX/kkO;->A05()Z"),
         "mqtt_telemetry" to setOf(
             "LX/11T;->A0M(Ljava/lang/String;)V",
@@ -2634,12 +2691,15 @@ internal val PROFILE_348119501 = ControlProfile(
         "open_chat_sound" to setOf("LX/9vR;->A03(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/messages/Message;ZZ)Z"),
         "original_photo" to setOf(
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->decodeBitmap(Ljava/lang/String;DD)Landroid/graphics/Bitmap;",
+            "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getImageTranscodeQuality(Landroid/graphics/Bitmap;Ljava/util/Map;)I",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImage(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;)[B",
             "Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->transcodeImageAsync(Ljava/lang/String;DDLjava/lang/String;Ljava/util/Map;Lcom/facebook/msys/mci/TranscodeImageCompletionCallback;)V",
         ),
         "original_video" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->A05(Lcom/facebook/msys/mci/TranscodeVideoCompletionCallback;Lcom/facebook/msys/mci/VideoEdits;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"),
         "own_chat_sounds" to setOf("LX/6u9;->A05(LX/6u9;FIIZ)Z"),
+        "own_chat_sounds_delivered" to setOf("LX/GpY;->FXM(Landroid/content/Context;Landroid/content/Intent;LX/0zs;)V"),
+        "own_chat_sounds_prepared" to setOf("LX/YMw;->run()V"),
         "passkey_login" to setOf(
             "LX/hqo;->isAvailableOnDevice()Z",
             "Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;->isAvailableOnDevice()Z",
@@ -2657,6 +2717,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "people_story" to setOf("Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;->A0f(Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;)V"),
         "people_tab" to setOf("LX/UUI;->A01(LX/UUI;)V"),
         "phone_id_sync" to setOf("LX/1HZ;->A03(LX/1HZ;)Ljava/util/ArrayList;", "LX/1HZ;->A06(Ljava/lang/String;)V"),
+        "photo_details_config" to setOf("Lcom/facebook/msys/mci/transcoder/DefaultMediaTranscoder;->getTranscodeConfig()Ljava/util/Map;"),
         "pin_ask" to setOf("LX/Lqo;->A02(Landroid/content/Context;Landroid/content/DialogInterface\$OnClickListener;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Lqo;LX/24p;Ljava/lang/Long;Z)V"),
         "pin_drop" to setOf("LX/Lqo;->A03(Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/Lqo;LX/24p;Ljava/lang/Long;Z)V"),
         "pin_full" to setOf("LX/PNs;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
@@ -2685,6 +2746,10 @@ internal val PROFILE_348119501 = ControlProfile(
         "quiet_log_check" to setOf("Lcom/facebook/messaging/msys/pushnotifications/protobufparsing/MsysNotificationParser\$getThreadSummaryThreadLevelResult\$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"),
         "quiet_log_drop" to setOf("Lcom/facebook/messaging/notify/client/MessagesNotificationManager;->A0E(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/NewMessageNotification;)V"),
         "quiet_mode" to setOf("LX/5PS;->A01(Landroid/app/Notification;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/notify/type/MessagingNotification;Ljava/lang/String;I)Z"),
+        "reaction_bar_read" to setOf(
+            "LX/PqF;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+            "LX/Rxj;->A9l(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;Lcom/facebook/xapp/messaging/reactions/model/Reaction;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V",
+        ),
         "reaction_read" to setOf(
             "LX/ARF;->Fzx(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V",
             "LX/ARF;->Fzy(Lcom/facebook/messaging/model/threadkey/ThreadKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZ)V",
@@ -2745,6 +2810,7 @@ internal val PROFILE_348119501 = ControlProfile(
             "Lcom/facebook/litho/LithoView;->A18(LX/1zG;Z)V",
         ),
         "story_row_size" to setOf("Lcom/facebook/base/activity/FbFragmentActivity;->onResume()V"),
+        "strip_photo_details" to setOf("LX/eMs;->GCl(Lcom/facebook/auth/usersession/FbUserSession;LX/Qx8;Ljava/lang/String;Ljava/lang/String;)LX/dGN;"),
         "subtabs" to setOf("LX/2Sm;->run()V"),
         "suggested_replies" to setOf("LX/74t;->A06(LX/74t;)Z", "LX/75o;->A05(LX/75o;)Z", "LX/KEK;->A06()Z"),
         "system_camera" to setOf(
