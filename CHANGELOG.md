@@ -68,6 +68,7 @@
 - `Open web links externally` now covers link preview cards too, like the video card an X post shares as. Those took a second route in Messenger that opened its own browser even with the switch on. Refs #358.
 - Facebook links follow your link choices. Messenger handed them straight to the Facebook app, past `Open web links externally` and past Android's Open supported links setting for Facebook. Now a Facebook link goes where your other web links go when that switch is on, and opens in Messenger when Facebook's Open supported links is off. Refs #415.
 - A link the message log kept, like a reel or post someone shared and then unsent, now opens when you tap it. The rest of the message can still be selected and copied. Refs #354.
+- Report a problem's `Last crash` line now says where a crash came from when Android itself turned Messenger down. It names every exception in the chain, the part of Messenger Android was starting, the first line of Messenger's own code under Android's and what Android said, where before it read as just two class names. An exception Messenger threw still never has its message saved. Refs #353.
 
 ### Checks
 
