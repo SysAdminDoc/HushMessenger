@@ -1422,7 +1422,7 @@ chat_lock_unlock	Desbloquear este chat
 chat_lock_locked	Chat bloqueado
 chat_lock_unlocked	Chat desbloqueado
 chat_lock_failed	No se pudo bloquear este chat
-chat_lock_no_screen_lock	Necesita Android 11 o posterior y un bloqueo de pantalla
+chat_lock_no_screen_lock	Necesita Android 11+ y un bloqueo de pantalla
 chat_lock_prompt	Abrir chat bloqueado
 chat_lock_prompt_failed	No se pudo pedir el bloqueo de pantalla
 chat_lock_notification_title	Chat bloqueado

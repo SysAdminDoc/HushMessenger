@@ -1422,7 +1422,7 @@ chat_lock_unlock	Отключване на чата
 chat_lock_locked	Чатът е заключен
 chat_lock_unlocked	Чатът е отключен
 chat_lock_failed	Чатът не можа да се заключи
-chat_lock_no_screen_lock	Нужни са Android 11 или по-нов и заключване на екрана
+chat_lock_no_screen_lock	Нужен е Android 11+ и заключване на екрана
 chat_lock_prompt	Отваряне на заключен чат
 chat_lock_prompt_failed	Заключването на екрана не можа да се поиска
 chat_lock_notification_title	Заключен чат
