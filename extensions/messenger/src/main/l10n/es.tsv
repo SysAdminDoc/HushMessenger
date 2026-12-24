@@ -1356,3 +1356,14 @@ picture_off	Desactivado
 picture_on	Activado
 # context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
 picture_said	Imagen: %s desactivado y luego activado
+# context: chats_background_help to chats_background_dim_picked, the rows under Your own Chats background: the help under the picture's Choose button, what shows when no picture or a picture is set, the toast after one is saved, the Dim the picture heading with its help and the toast after a dim is picked (%1$s is a percentage). Chats is Messenger's own Chats tab: use its name.
+chats_background_help	Tu imagen llena la pantalla detrás de tus chats, recortada para que encaje. Una foto vertical queda mejor. Las imágenes pueden ocupar hasta %1$d MB.
+chats_background_none	Aún no hay imagen, así que Chats mantiene el fondo de Messenger.
+chats_background_using	Tu imagen se ve detrás de tus chats.
+chats_background_saved	Imagen guardada. Reinicia Messenger para verla.
+chats_background_dim	Atenuar la imagen
+chats_background_dim_help	Más oscura en el modo oscuro y más clara en el modo claro, para que los nombres y los mensajes se lean bien. Reinicia Messenger para ver el cambio.
+chats_background_dim_picked	Imagen atenuada al %1$s cuando Messenger se reinicie
+# context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
+chats_background.title	Tu propio fondo de Chats
+chats_background.description	Pone una imagen que elijas aquí detrás de tu lista de chats, atenuada tanto como quieras para que los nombres y los mensajes se lean bien. Las demás pestañas mantienen el fondo de Messenger. Reinicia Messenger para ver el cambio.

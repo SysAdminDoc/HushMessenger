@@ -1356,3 +1356,14 @@ picture_off	ปิด
 picture_on	เปิด
 # context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
 picture_said	ภาพ: %s ปิด แล้วเปิด
+# context: chats_background_help to chats_background_dim_picked, the rows under Your own Chats background: the help under the picture's Choose button, what shows when no picture or a picture is set, the toast after one is saved, the Dim the picture heading with its help and the toast after a dim is picked (%1$s is a percentage). Chats is Messenger's own Chats tab: use its name.
+chats_background_help	รูปภาพจะเต็มหน้าจอหลังแชทของคุณและถูกครอบให้พอดี รูปแนวตั้งจะดูดีที่สุด ขนาดรูปภาพต้องไม่เกิน %1$d MB
+chats_background_none	ยังไม่มีรูปภาพ แชทจึงใช้พื้นหลังของ Messenger
+chats_background_using	รูปภาพของคุณแสดงอยู่หลังแชท
+chats_background_saved	บันทึกรูปภาพแล้ว เริ่มต้น Messenger ใหม่เพื่อดู
+chats_background_dim	ลดความเข้มของรูปภาพ
+chats_background_dim_help	เข้มขึ้นในโหมดมืดและสว่างขึ้นในโหมดสว่าง เพื่อให้อ่านชื่อและข้อความได้ง่าย เริ่มต้น Messenger ใหม่เพื่อดูการเปลี่ยนแปลง
+chats_background_dim_picked	รูปภาพจะลดความเข้ม %1$s หลังจาก Messenger รีสตาร์ท
+# context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
+chats_background.title	พื้นหลังแชทของคุณเอง
+chats_background.description	วางรูปภาพที่คุณเลือกที่นี่ไว้หลังรายการแชท และลดความเข้มได้ตามต้องการเพื่อให้อ่านชื่อและข้อความได้ง่าย แท็บอื่นยังใช้พื้นหลังของ Messenger เริ่มต้น Messenger ใหม่เพื่อดูการเปลี่ยนแปลง

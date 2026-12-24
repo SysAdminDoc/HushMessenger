@@ -139,8 +139,10 @@ class TabSwipeTest {
         stub.writeTabSwipeRoute(SYNTHETIC_SWIPE_ROUTE)
         assertEquals(listOf(Opcode.CONST_STRING, Opcode.RETURN_OBJECT), stub.implementation!!.instructions.map { it.opcode })
         assertEquals(SYNTHETIC_SWIPE_ROUTE.toString(), string(stub))
-        // A second write would mean two runs share one stub.
-        assertFailsWith<PatchException> { stub.writeTabSwipeRoute(SYNTHETIC_SWIPE_ROUTE) }
+        // Your own Chats background shares the route: writing the same one again changes nothing, another one stops.
+        stub.writeTabSwipeRoute(SYNTHETIC_SWIPE_ROUTE)
+        assertEquals(SYNTHETIC_SWIPE_ROUTE.toString(), string(stub))
+        assertFailsWith<PatchException> { stub.writeTabSwipeRoute(SYNTHETIC_SWIPE_ROUTE.copy(select = "$HOME->A1o($TAB)V")) }
         for (changed in listOf(
             tabSwipeRouteMethod("const/4 v0, 0x0\nreturn-object v0"),
             tabSwipeRouteMethod("const-string v0, \"\"\nconst-string v0, \"\"\nreturn-object v0"),
@@ -168,6 +170,11 @@ class TabSwipeTest {
         assertEquals((before[exit] as OneRegisterInstruction).registerA, (after[exit] as TwoRegisterInstruction).registerB)
         assertEquals(view.parameterRegister(0), (after[exit + 1] as TwoRegisterInstruction).registerB)
         assertEquals(0, (after[exit + 4] as OneRegisterInstruction).registerA)
+        // Your own Chats background shares the hook (#326): whichever control goes second finds the frame already in.
+        validateControls(mirroredControls(classes), setOf(TAB_SWIPE))
+        injectControl(TAB_SWIPE, mapOf(TAB_SWIPE to listOf(view)))
+        assertEquals(after.map { it.opcode }, view.code().map { it.opcode })
+        assertEquals(1, view.code().count { (it as? ReferenceInstruction)?.reference?.toString() == TAB_SWIPE_WRAP })
     }
 
     @Test fun aBuilderTheFrameCantGoIntoIsRefused() {

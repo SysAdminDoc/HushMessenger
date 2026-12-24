@@ -92,6 +92,7 @@ public final class SettingsActivity extends Activity {
     private final HomeHeaderRow homeHeader = new HomeHeaderRow(this);
     private final HiddenWordsRow hiddenWords = new HiddenWordsRow(this);
     private final TabIconsRow tabIcons = new TabIconsRow(this);
+    private final ChatsBackgroundRow chatsBackground = new ChatsBackgroundRow(this);
     private final OwnChatSoundsRow ownChatSounds = new OwnChatSoundsRow(this);
     private final MessageActionsRow messageActions = new MessageActionsRow(this);
     private final ChatMenuItemsRow chatMenuItems = new ChatMenuItemsRow(this);
@@ -185,7 +186,8 @@ public final class SettingsActivity extends Activity {
     static final int UNDO_MILLIS = 10_000;
     static final int SAVE_CHOICES = 7101, READ_CHOICES = 7102, PICK_FONT = 7103, PICK_AUTO_REPLY_PICTURE = 7104, SAVE_MESSAGE_LOG = 7105,
         PICK_HOME_HEADER = 7106, PICK_TAB_ICON = 7107, PICK_RECORDING_FOLDER = 7108, SAVE_THEME = 7109, READ_THEME = 7110,
-        PICK_HOME_HEADER_FONT = 7111, PICK_CHAT_SOUND = 7112, PICK_EMOJI_FONT = 7113, SAVE_MESSAGE_LOG_MEDIA = 7114;
+        PICK_HOME_HEADER_FONT = 7111, PICK_CHAT_SOUND = 7112, PICK_EMOJI_FONT = 7113, SAVE_MESSAGE_LOG_MEDIA = 7114,
+        PICK_CHATS_BACKGROUND = 7115;
     /**
      * The switch for each way back in (#22, HushFacebook#146), and the help and reason each was built with. Turning one
      * way off can change what the others say or whether they can turn off, so they're rebuilt when that changes.
@@ -202,7 +204,7 @@ public final class SettingsActivity extends Activity {
     /** The switches that take a way into these settings away, each with a reason when it can't turn on. */
     static final Set<String> WAYS_IN = Set.of("hide_menu_row", Settings.HIDE_ICON_SHORTCUTS, Settings.HIDE_LOGO_PRESS);
     /** Switches whose effect hasn't been confirmed on a phone. Each shows the Experimental badge. */
-    static final Set<String> EXPERIMENTAL = Set.of("pinned_chats", "hidden_chats", ScheduledMessages.KEY, "nearby_scans", "phone_id_sync", "mark_read_button", "story_hold", "chat_preview", "chat_preview_size", PreviewTaps.KEY, "chat_menu_items", "quiet_calls", QuietMode.KEY, "save_voice", "gallery_to_chat", PastePhoto.KEY, InstantGallery.KEY, "call_recording", "inbox_search_bar", "inbox_typing", "media_caption", "landscape", "restricted_notify", "tab_bar_scroll_away", "floating_tab_bar", TabSwipe.KEY, StoryEye.KEY, SpecialContacts.KEY, MenuBlur.KEY, CallCaptions.KEY, TabIcons.KEY, LinkPlayer.KEY, "profile_menu_items", "chat_bar_plus", "recovery_code_row", "longer_notes", "refresh_rate", "thin_story_rings", SearchSections.SUGGESTED, SearchSections.REELS, SearchSections.STRANGERS, SearchSections.AI_CHATS, StoryTray.KEY, StoryRowSize.KEY, PinnedBar.KEY, OpenChatSound.KEY, OwnChatSounds.KEY, Settings.SHOW_INSTANTS_TAB, "mark_read_locally", StrangerSend.KEY, "remove_contact", Settings.SHOW_MENU_TAB, FriendButton.KEY, SelectAllChats.KEY, UnsendMore.KEY, "hide_call_games", "quiet_chat_head_notice", ChatTranslate.KEY, NotificationChatList.KEY, "hide_call_invite", "voice_autoplay", "voice_keep_playing", ChatGroups.KEY, RequestNotify.KEY, "quick_reaction", PluginGate.QR_CODE, PluginGate.GET_STARTED_TIP, StoryReactions.KEY, BubbleCorners.ROUND, BubbleCorners.SQUARE);
+    static final Set<String> EXPERIMENTAL = Set.of("pinned_chats", "hidden_chats", ScheduledMessages.KEY, "nearby_scans", "phone_id_sync", "mark_read_button", "story_hold", "chat_preview", "chat_preview_size", PreviewTaps.KEY, "chat_menu_items", "quiet_calls", QuietMode.KEY, "save_voice", "gallery_to_chat", PastePhoto.KEY, InstantGallery.KEY, "call_recording", "inbox_search_bar", "inbox_typing", "media_caption", "landscape", "restricted_notify", "tab_bar_scroll_away", "floating_tab_bar", TabSwipe.KEY, StoryEye.KEY, SpecialContacts.KEY, MenuBlur.KEY, CallCaptions.KEY, TabIcons.KEY, LinkPlayer.KEY, "profile_menu_items", "chat_bar_plus", "recovery_code_row", "longer_notes", "refresh_rate", "thin_story_rings", SearchSections.SUGGESTED, SearchSections.REELS, SearchSections.STRANGERS, SearchSections.AI_CHATS, StoryTray.KEY, StoryRowSize.KEY, PinnedBar.KEY, OpenChatSound.KEY, OwnChatSounds.KEY, Settings.SHOW_INSTANTS_TAB, "mark_read_locally", StrangerSend.KEY, "remove_contact", Settings.SHOW_MENU_TAB, FriendButton.KEY, SelectAllChats.KEY, UnsendMore.KEY, "hide_call_games", "quiet_chat_head_notice", ChatTranslate.KEY, NotificationChatList.KEY, "hide_call_invite", "voice_autoplay", "voice_keep_playing", ChatGroups.KEY, RequestNotify.KEY, "quick_reaction", PluginGate.QR_CODE, PluginGate.GET_STARTED_TIP, StoryReactions.KEY, BubbleCorners.ROUND, BubbleCorners.SQUARE, ChatsBackground.KEY);
     static final String[][] CONTROLS = {
         {"people", "Hide People You May Know", "Hides suggested people in chats, search and stories, and on the People and Notifications tabs. Good if you only want people you know.", "inbox"},
         {"friend_requests", "Hide friend request cards", "Hides friend request cards in your chat list. It doesn't accept or decline anyone.", "inbox"},
@@ -340,6 +342,7 @@ public final class SettingsActivity extends Activity {
         {"avatar_shape", "Square profile pictures", "Shows people's profile pictures as squares instead of circles. Turn on Round the corners below for rounded squares. Restart Messenger to see the change.", "theme"},
         {"round_bubbles", "Round chat bubbles", "Gives every message bubble full round corners, so messages sent one after another don't get tighter corners where they meet. Restart Messenger to see it.", "theme"},
         {"square_bubbles", "Square chat bubbles", "Draws message bubbles with nearly square corners, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "theme"},
+        {"chats_background", "Your own Chats background", "Puts a picture you pick here behind your chat list, dimmed as much as you choose so names and messages stay easy to read. Other tabs keep Messenger's background. Restart Messenger to see the change.", "theme"},
         {"thin_story_rings", "Thin story rings", "Draws the colored ring around a profile picture with a story thinner, at the width you pick below, so it takes less room.", "theme"},
         {"story_row_size", "Smaller stories row", "Draws the row of stories and notes above your chats smaller, by the size you pick below, so more of it fits across the screen. A tap still opens the story or note under your finger.", "theme"},
         {"home_header", "Your own home header", "Puts words or a picture of your own at the top of the chat list in place of Messenger's wordmark. Type the words or choose the picture below. With neither, the wordmark stays. Center it and Color below work on the wordmark too. Restart Messenger to see a change.", "theme"},
@@ -1200,6 +1203,8 @@ public final class SettingsActivity extends Activity {
             values.put(OwnEmojiFont.NAME_KEY, OwnEmojiFont.inUse(this));
         // The bar at the bottom is built once as Messenger opens, so a picked tab icon waits for a restart too.
         if (Settings.installed.contains(TabIcons.KEY)) values.put(TabIcons.KEY, TabIcons.inUse(this));
+        // So is the home screen, which reads the Chats background and its dim as it's built.
+        if (Settings.installed.contains(ChatsBackground.KEY)) values.put(ChatsBackground.KEY, ChatsBackground.inUse(this));
         // Messenger reads the encrypted chats' mute check as it starts, so Log chats that don't notify waits for one there.
         if (Settings.installed.contains(MessageLog.KEY)) values.put(MuteQuery.RESTART_KEY, QuietChats.wanted());
         return values;
@@ -1379,7 +1384,7 @@ public final class SettingsActivity extends Activity {
                     || MessageLog.KEY.equals(spec[0]) || AutoReply.KEY.equals(spec[0]) || Settings.AVATAR_SHAPE.equals(spec[0])
                     || QuietCalls.KEY.equals(spec[0]) || HomeHeader.KEY.equals(spec[0]) || ChatHiding.KEY.equals(spec[0])
                     || HiddenWords.KEY.equals(spec[0])
-                    || TabIcons.KEY.equals(spec[0]) || OwnChatSounds.KEY.equals(spec[0])
+                    || TabIcons.KEY.equals(spec[0]) || OwnChatSounds.KEY.equals(spec[0]) || ChatsBackground.KEY.equals(spec[0])
                     || MessageActions.KEY.equals(spec[0]) || ChatMenuItems.KEY.equals(spec[0]) || ProfileMenu.KEY.equals(spec[0]) || CameraActivity.KEY.equals(spec[0])
                     || InvisibleButtons.KEY.equals(spec[0]) || QuietMode.KEY.equals(spec[0])
                     || StoryEye.OWNER.equals(spec[0]) || SpecialContacts.KEY.equals(spec[0]) || CallCaptions.KEY.equals(spec[0])
@@ -1429,6 +1434,7 @@ public final class SettingsActivity extends Activity {
                 }
                 else if (HiddenWords.KEY.equals(spec[0])) hiddenWords.addTo(wrapper);
                 else if (TabIcons.KEY.equals(spec[0])) tabIcons.addTo(wrapper);
+                else if (ChatsBackground.KEY.equals(spec[0])) chatsBackground.addTo(wrapper);
                 else if (OwnChatSounds.KEY.equals(spec[0])) ownChatSounds.addTo(wrapper);
                 else if (MessageActions.KEY.equals(spec[0])) messageActions.addTo(wrapper);
                 else if (ChatMenuItems.KEY.equals(spec[0])) chatMenuItems.addTo(wrapper);
@@ -2450,6 +2456,10 @@ public final class SettingsActivity extends Activity {
             tabIcons.pictureResult(result, data);
             return;
         }
+        if (request == PICK_CHATS_BACKGROUND) {
+            chatsBackground.pictureResult(result, data);
+            return;
+        }
         if (request == PICK_CHAT_SOUND) {
             ownChatSounds.soundResult(result, data);
             return;
@@ -2872,6 +2882,9 @@ public final class SettingsActivity extends Activity {
                 + text.get("home_header_help", HomeHeaderPicture.MAX_MEGABYTES) + " " + text.get(HomeHeader.CENTER) + " "
                 + text.get("home_header_center_help") + " " + text.get("home_header_color") + " " + text.get("home_header_color_help");
             if (HiddenWords.KEY.equals(spec[0])) inside = text.get("hidden_words_words") + " " + text.get("hidden_words_help");
+            if (ChatsBackground.KEY.equals(spec[0])) inside = text.get("home_header_choose") + " "
+                + text.get("chats_background_help", HomeHeaderPicture.MAX_MEGABYTES) + " " + text.get(ChatsBackground.DIM) + " "
+                + text.get("chats_background_dim_help");
             if (TabIcons.KEY.equals(spec[0])) {
                 inside = text.get("tab_icons_choose") + " " + text.get("tab_icons_help", HomeHeaderPicture.MAX_MEGABYTES);
                 for (String tab : TabIcons.SHOWN) inside += " " + text.get("tab_icons_tab_" + tab);

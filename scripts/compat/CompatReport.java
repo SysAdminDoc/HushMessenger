@@ -203,6 +203,7 @@ public class CompatReport {
         PATCHES.put("Hide the tab bar while scrolling", List.of("tab_bar_scroll_away", "tab_bar_overlay"));
         PATCHES.put("Floating tab bar", List.of("floating_tab_bar"));
         PATCHES.put("Swipe between tabs", List.of("tab_swipe"));
+        PATCHES.put("Your own Chats background", List.of("tab_swipe"));
         PATCHES.put("See-through tab bar", List.of("floating_pill"));
         PATCHES.put("Hold stories at the end", List.of("story_hold"));
         PATCHES.put("React to stories with any emoji", List.of("story_reaction_pick"));

@@ -1356,3 +1356,14 @@ picture_off	Kapalı
 picture_on	Açık
 # context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
 picture_said	Resim: %s kapalı, sonra açık
+# context: chats_background_help to chats_background_dim_picked, the rows under Your own Chats background: the help under the picture's Choose button, what shows when no picture or a picture is set, the toast after one is saved, the Dim the picture heading with its help and the toast after a dim is picked (%1$s is a percentage). Chats is Messenger's own Chats tab: use its name.
+chats_background_help	Resmin, sohbetlerinin arkasındaki ekranı doldurur ve sığacak şekilde kırpılır. En iyi dikey bir fotoğraf durur. Resimler en fazla %1$d MB olabilir.
+chats_background_none	Henüz resim yok, bu yüzden Sohbetler Messenger'ın arka planını korur.
+chats_background_using	Resmin sohbetlerinin arkasında görünüyor.
+chats_background_saved	Resim kaydedildi. Görmek için Messenger'ı yeniden başlat.
+chats_background_dim	Resmi soluklaştır
+chats_background_dim_help	Koyu modda daha koyu, açık modda daha açık olur, böylece adlar ve mesajlar kolay okunur. Değişikliği görmek için Messenger'ı yeniden başlat.
+chats_background_dim_picked	Resim, Messenger yeniden başlayınca %1$s soluklaşır
+# context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
+chats_background.title	Kendi Sohbetler arka planın
+chats_background.description	Burada seçtiğin bir resmi sohbet listenin arkasına koyar ve adlar ile mesajlar kolay okunsun diye istediğin kadar soluklaştırır. Diğer sekmeler Messenger'ın arka planını korur. Değişikliği görmek için Messenger'ı yeniden başlat.

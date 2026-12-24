@@ -1356,3 +1356,14 @@ picture_off	Выкл.
 picture_on	Вкл.
 # context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
 picture_said	Картинка: %s выключено, затем включено
+# context: chats_background_help to chats_background_dim_picked, the rows under Your own Chats background: the help under the picture's Choose button, what shows when no picture or a picture is set, the toast after one is saved, the Dim the picture heading with its help and the toast after a dim is picked (%1$s is a percentage). Chats is Messenger's own Chats tab: use its name.
+chats_background_help	Картинка заполняет экран за вашими чатами и обрезается по размеру. Лучше всего подходит вертикальное фото. Размер картинки до %1$d МБ.
+chats_background_none	Картинки пока нет, поэтому в Чатах остаётся фон Messenger.
+chats_background_using	Ваша картинка видна за чатами.
+chats_background_saved	Картинка сохранена. Перезапустите Messenger, чтобы её увидеть.
+chats_background_dim	Затемнение картинки
+chats_background_dim_help	Темнее в тёмном режиме и светлее в светлом, чтобы имена и сообщения легко читались. Перезапустите Messenger, чтобы увидеть изменения.
+chats_background_dim_picked	Затемнение %1$s после перезапуска Messenger
+# context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
+chats_background.title	Свой фон в Чатах
+chats_background.description	Ставит выбранную здесь картинку за список чатов и затемняет её настолько, насколько хотите, чтобы имена и сообщения легко читались. Другие вкладки сохраняют фон Messenger. Перезапустите Messenger, чтобы увидеть изменения.

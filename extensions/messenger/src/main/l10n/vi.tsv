@@ -1356,3 +1356,14 @@ picture_off	Tắt
 picture_on	Bật
 # context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
 picture_said	Hình: %s tắt, rồi bật
+# context: chats_background_help to chats_background_dim_picked, the rows under Your own Chats background: the help under the picture's Choose button, what shows when no picture or a picture is set, the toast after one is saved, the Dim the picture heading with its help and the toast after a dim is picked (%1$s is a percentage). Chats is Messenger's own Chats tab: use its name.
+chats_background_help	Ảnh lấp đầy màn hình phía sau các đoạn chat và được cắt cho vừa. Ảnh dọc trông đẹp nhất. Ảnh có thể lớn tối đa %1$d MB.
+chats_background_none	Chưa có ảnh nên Đoạn chat giữ nền của Messenger.
+chats_background_using	Ảnh của bạn hiện phía sau các đoạn chat.
+chats_background_saved	Đã lưu ảnh. Khởi động lại Messenger để xem.
+chats_background_dim	Làm mờ ảnh
+chats_background_dim_help	Tối hơn ở chế độ tối và sáng hơn ở chế độ sáng để tên và tin nhắn vẫn dễ đọc. Khởi động lại Messenger để thấy thay đổi.
+chats_background_dim_picked	Ảnh được làm mờ %1$s sau khi Messenger khởi động lại
+# context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
+chats_background.title	Hình nền Đoạn chat của riêng bạn
+chats_background.description	Đặt một ảnh bạn chọn ở đây phía sau danh sách đoạn chat, làm mờ tùy ý để tên và tin nhắn vẫn dễ đọc. Các tab khác giữ nền của Messenger. Khởi động lại Messenger để thấy thay đổi.

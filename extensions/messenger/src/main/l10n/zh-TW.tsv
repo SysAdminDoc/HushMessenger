@@ -1356,3 +1356,14 @@ picture_off	關閉
 picture_on	開啟
 # context: picture_said, what a screen reader says for the two pictures; %s is the setting's name
 picture_said	圖片：%s 關閉，然後開啟
+# context: chats_background_help to chats_background_dim_picked, the rows under Your own Chats background: the help under the picture's Choose button, what shows when no picture or a picture is set, the toast after one is saved, the Dim the picture heading with its help and the toast after a dim is picked (%1$s is a percentage). Chats is Messenger's own Chats tab: use its name.
+chats_background_help	圖片會裁切後填滿聊天後方的畫面。直式照片效果最好。圖片大小上限為 %1$d MB。
+chats_background_none	尚未選擇圖片，所以聊天維持 Messenger 的背景。
+chats_background_using	你的圖片顯示在聊天後方。
+chats_background_saved	圖片已儲存。重新啟動 Messenger 即可看到。
+chats_background_dim	調暗圖片
+chats_background_dim_help	深色模式下變暗，淺色模式下變亮，讓名字和訊息清楚好讀。重新啟動 Messenger 即可看到變更。
+chats_background_dim_picked	Messenger 重新啟動後圖片調暗 %1$s
+# context: chats_background, the switch that puts a picture of your own behind Messenger's chat list (the Chats tab). Use Messenger's own name for Chats.
+chats_background.title	自訂聊天背景
+chats_background.description	把你在這裡選的圖片放在聊天列表後面，並依你選的程度調暗，讓名字和訊息清楚好讀。其他分頁維持 Messenger 的背景。重新啟動 Messenger 即可看到變更。

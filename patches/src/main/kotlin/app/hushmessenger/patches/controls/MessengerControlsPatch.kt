@@ -306,7 +306,8 @@ internal fun MutableMethod.validateHook(hook: String) {
         FLOATING_TAB_BAR -> validateFloatingTabBar()
         TAB_BAR_OVERLAY -> validateTabBarOverlay()
         TAB_BAR_SCROLL_AWAY -> validateTabBarScrollAway()
-        TAB_SWIPE -> validateTabSwipe()
+        // Swipe between tabs and Your own Chats background share it; the second finds the first's hook already in.
+        TAB_SWIPE -> if (!tabSwipeHooked()) validateTabSwipe()
         FLOATING_PILL -> validateFloatingPill()
         AVATAR_SHAPE -> validateAvatarShape()
         STORY_RING -> validateStoryRing()
@@ -1208,6 +1209,9 @@ val roundBubblesPatch = controlPatch("round_bubbles", "Round chat bubbles",
 @Suppress("unused")
 val squareBubblesPatch = controlPatch("square_bubbles", "Square chat bubbles",
     "Draws message bubbles with nearly square corners, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
+@Suppress("unused")
+val chatsBackgroundPatch = controlPatch("chats_background", "Your own Chats background",
+    "Puts a picture you pick in HushMessenger's settings behind your chat list, dimmed as much as you choose so names and messages stay easy to read. Other tabs keep Messenger's background. Restart Messenger to see the change.", "Theme", TAB_SWIPE)
 @Suppress("unused")
 val thinStoryRingsPatch = controlPatch("thin_story_rings", "Thin story rings",
     "Draws the colored ring around a profile picture with a story thinner, at a width you pick in HushMessenger settings, so it takes less room.", "Theme", STORY_RING)

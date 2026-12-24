@@ -574,6 +574,13 @@ final class SettingsText {
         ENGLISH.put("tab_icons_size", "Icon size");
         ENGLISH.put("tab_icons_size_help", "Your pictures and the outlined icons both draw at this size. %1$s fills all the room Messenger gives an icon, and %2$s is about as big as Messenger's own. Restart Messenger to see the change.");
         ENGLISH.put("tab_icons_size_picked", "Tab icons at %1$s once Messenger restarts");
+        ENGLISH.put("chats_background_help", "Your picture fills the screen behind your chats, cropped to fit. A tall photo works best. Pictures can be up to %1$d MB.");
+        ENGLISH.put("chats_background_none", "No picture yet, so Chats keeps Messenger's background.");
+        ENGLISH.put("chats_background_using", "Your picture shows behind your chats.");
+        ENGLISH.put("chats_background_saved", "Picture saved. Restart Messenger to see it.");
+        ENGLISH.put("chats_background_dim", "Dim the picture");
+        ENGLISH.put("chats_background_dim_help", "Darker in dark mode and lighter in light mode, so names and messages stay easy to read. Restart Messenger to see the change.");
+        ENGLISH.put("chats_background_dim_picked", "Picture dimmed %1$s once Messenger restarts");
         ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. Every one plays at your phone's system sound volume, as Messenger's do.");
         ENGLISH.put("own_chat_sounds_sound_send", "Sending");
         ENGLISH.put("own_chat_sounds_sound_sent", "Sent");

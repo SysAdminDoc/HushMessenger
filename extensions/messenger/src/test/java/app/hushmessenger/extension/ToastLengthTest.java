@@ -52,7 +52,7 @@ public class ToastLengthTest {
         "chat_jump_unread_found", "chat_jump_unread_none",
         "page_reset_none",
         "settings_lock_failed", "settings_lock_set", "settings_lock_changed",
-        UnsendPicking.NOTHING, StoryReactions.FAILED,
+        UnsendPicking.NOTHING, StoryReactions.FAILED, "chats_background_saved",
     };
 
     @Test public void everyToastFitsOnTwoLinesInEveryLanguage() {
@@ -111,6 +111,8 @@ public class ToastLengthTest {
             check(cut, "auto_reply_wait_picked " + pick, words.get("auto_reply_wait_picked", words.get(AutoReply.PICK + "_" + pick)));
         for (String size : TabIcons.SIZES)
             check(cut, "tab_icons_size_picked " + size, words.get("tab_icons_size_picked", words.percent(Integer.parseInt(size))));
+        for (String dim : ChatsBackground.DIMS)
+            check(cut, "chats_background_dim_picked " + dim, words.get("chats_background_dim_picked", words.percent(Integer.parseInt(dim))));
         // A switch's toast names it the way its row does, so a translated row puts its translated name in the toast.
         for (String[] control : SettingsActivity.CONTROLS) {
             check(cut, "choice_on " + control[0], words.get("choice_on", words.control(control, 1)));

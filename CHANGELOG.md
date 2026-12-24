@@ -33,6 +33,7 @@
 - New `React to stories with any emoji` switch under Navigation. It puts a + at the end of the emoji row under a story, so you can react with any emoji you type or paste, and your last few picks stay in the row. Refs #359.
 - New `Round chat bubbles` and `Square chat bubbles` switches under Theme. Round gives every message bubble full round corners, even for messages sent one after another, and Square draws them with nearly square corners like LINE or KakaoTalk. Refs #299.
 - `Custom launcher icon` can put a picture of your own on Messenger's home screen icon. Pick a square .png or .jpg of 1 MB or less in its new `Your own picture` option and it fills the icon instead of the white or black style. Refs #327, #368.
+- New `Your own Chats background` switch under Theme. Pick a picture in HushMessenger's settings and it shows behind your chat list, dimmed by the amount you choose (black in dark mode, white in light) so names and messages stay readable. Other tabs keep Messenger's own background. Refs #326.
 
 ### Changed and fixed
 
