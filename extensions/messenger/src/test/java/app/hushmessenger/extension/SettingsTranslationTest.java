@@ -238,6 +238,33 @@ public class SettingsTranslationTest {
         assertEquals("3 of 20 installed controls", new SettingsText(Locale.forLanguageTag("zxx")).get("results_many", 3, 20));
     }
 
+    /** A table is read from its class only when its language's text is asked for, once, and Traditional Chinese's two tags share one. */
+    @Test public void aTableLoadsOnlyWhenItsLanguageIsRead() {
+        int[] reads = {0};
+        SettingsTranslations.later("zz", () -> {
+            reads[0]++;
+            return new String[][] {{"controls", "Zz"}};
+        });
+        try {
+            assertEquals("Controls", new SettingsText(Locale.US).get("controls"));
+            SettingsText zz = new SettingsText(Locale.forLanguageTag("zz"));
+            assertEquals("Picking the language reads nothing yet", 0, reads[0]);
+            assertEquals("Zz", zz.get("controls"));
+            assertEquals("Zz", new SettingsText(Locale.forLanguageTag("zz-ZZ")).get("controls"));
+            assertEquals(1, reads[0]);
+            assertTrue(((SettingsTranslations.Later) SettingsTranslations.LOCALES.get("zz")).isLoaded());
+        } finally {
+            SettingsTranslations.LOCALES.remove("zz");
+        }
+        assertSame(SettingsTranslations.LOCALES.get("zh-TW"), SettingsTranslations.LOCALES.get("zh-Hant"));
+        IllegalStateException refused = assertThrows(IllegalStateException.class, () -> {
+            SettingsTranslations.later("zy", () -> new String[][] {{"controls", "A"}, {"controls", "B"}});
+            SettingsTranslations.LOCALES.get("zy").get("controls");
+        });
+        SettingsTranslations.LOCALES.remove("zy");
+        assertEquals("zy translates controls twice", refused.getMessage());
+    }
+
     @Test public void aTableThatGivesAnIdTwiceIsRefused() {
         IllegalStateException refused = assertThrows(IllegalStateException.class,
             () -> SettingsTranslations.add("zxx", new String[][] {{"controls", "A"}, {"apply", "B"}, {"controls", "C"}}));

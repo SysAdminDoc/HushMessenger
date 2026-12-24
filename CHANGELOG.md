@@ -33,6 +33,7 @@
 - When a change needs Messenger to restart, a green `Tap to apply changes` button shows under the settings on every page. It goes away again if you flip the switch back.
 - Search finds the main page's own rows too, from any page. `coffee` finds Support, `bug` finds `Report a problem`, `backup` finds `Copy choices` and `Paste choices`, and `sign out` finds `Log out`.
 - `Mark as read button`, `Jump to the first message or a date`, `Page up and page down buttons` and `Hide pictures on the Blocked list` show Off and On pictures in their `?` sheet now.
+- Settings open a little faster. They read only the language they show, where they used to load every translation first, and Messenger's start checks its crash record in one read.
 
 ## 0.34.0 (2026-12-23)
 
