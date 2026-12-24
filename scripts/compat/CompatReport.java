@@ -263,6 +263,8 @@ public class CompatReport {
         PATCHES.put("Auto reply", List.of("auto_reply"));
         PATCHES.put("Quiet incoming calls", List.of("quiet_call_ring", "quiet_call_notification"));
         PATCHES.put("Quiet mode", List.of("quiet_mode", "quiet_call_ring", "quiet_call_notification"));
+        // No hook of its own: it runs in Quiet mode's block in the messaging notification poster.
+        PATCHES.put("Open the chat list from notifications", List.of("quiet_mode"));
         PATCHES.put("Android Auto messages", List.of("car_messages", "car_extension_gate"));
         PATCHES.put("Quiet the chat heads notice", List.of("quiet_chat_head_notice"));
         PATCHES.put("Search saved messages", List.of("local_chat_search"));

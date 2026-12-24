@@ -103,9 +103,10 @@ public final class QuietMode {
     /**
      * A message notification on its way up. While quiet mode is on it comes back on HushMessenger's own low channel, so
      * it waits in the shade without a sound. A message from a special contact, and every message with quiet mode off,
-     * comes back as it was.
+     * comes back as it was. Open the chat list from notifications shares this hook and goes first, behind its own switch.
      */
     public static Notification message(Notification notification) {
+        notification = NotificationChatList.apply(notification);
         if (notification == null) return notification;
         try {
             if (!quietNow()) return notification;

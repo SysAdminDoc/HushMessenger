@@ -989,6 +989,11 @@ val quietIncomingCallsPatch = controlPatch("quiet_calls", "Quiet incoming calls"
 val quietModePatch = controlPatch("quiet_mode", "Quiet mode",
     "A break from Messenger. Pick 15 minutes, an hour, two hours, eight hours or until you end it yourself, and nothing from Messenger makes a sound or vibrates for that long. Messages and calls still arrive and wait in the notification shade, so nothing goes missing. Every night, under it, does the same between two times you pick. Anyone on your Special contacts list still comes through.", "Notifications",
     QUIET_MODE, QUIET_CALL_RING, QUIET_CALL_NOTIFICATION)
+/** No hook of its own: it runs in Quiet mode's block in the messaging notification poster, each with its own gate. */
+@Suppress("unused")
+val notificationChatListPatch = controlPatch("notification_chat_list", "Open the chat list from notifications",
+    "Tapping a message notification opens Messenger on your chat list instead of the chat, so the chat doesn't open and isn't marked Seen until you pick it. Messenger starts over on the chat list, so a screen you left open in it closes. Reply and the notification's other buttons work as before.", "Notifications",
+    QUIET_MODE)
 @Suppress("unused")
 val carMessagesPatch = controlPatch("car_messages", "Android Auto messages",
     "Lets Android Auto read your Messenger messages out loud and send the replies you speak, through its own messaging screen. Android Auto only shows apps installed from the Play Store. Unknown sources in its developer settings opens that up on a desktop head unit, and a real car can still leave Messenger out. Playing a message aloud marks the chat read and shows Seen, even with Hide read receipts on.", "Notifications",

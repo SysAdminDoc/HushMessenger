@@ -19,6 +19,7 @@
 - `Hide read receipts` has two more switches under it. `Stay unseen when I reply` keeps a chat unseen after you send a reply in it, and `Stay unseen when I react` does the same after a reaction. Both start off, so replies and reactions still send Seen until you turn them on. Refs #365.
 - Settings are in Polish now. Pick `Polski` under the settings language, or settings follow Messenger when it's in Polish. Counts use the Polish word for 2 to 4 (and 22 to 24), so it reads `3 funkcje włączone` rather than the form for 5 and up. Refs #416.
 - `Translate messages` under Conversations shows a message written in another language in your phone's language, with the original words under it. Your phone's own translator does the work, the same one `Live captions on calls` uses, so nothing is sent anywhere and there's no key to set up. A language your phone can't translate stays as it is. Android 13 and newer. Refs #390, #391.
+- New `Open the chat list from notifications` switch under Notifications. Tapping a message notification opens Messenger on your chat list instead of the chat, so you can look at it with a long press first and nothing shows as Seen until you open it. Refs #400.
 
 ### Changed and fixed
 
