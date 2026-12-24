@@ -1446,3 +1446,9 @@ forward_several_go	İlet
 forward_several_step	Mesaj %1$d/%2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Durduruldu: %1$d/%2$d
+sort_pinned_inbox.title	Ana gelen kutusundaki sabitlenmiş sohbetleri sırala
+sort_pinned_inbox.description	Ana sohbet listenizdeki sabitlenmiş sohbetleri son etkinliğe göre sıralar. Gönderilecek kişiler listesinin ayrı bir ayarı vardır.
+pinned_recent_share.title	Paylaşırken sabitlenmiş ve son sohbetler
+pinned_recent_share.description	Önce kullanılabilir sabitlenmiş sohbetleri, ardından son etkinliğe göre son sohbetleri gösterir. Messenger’ın alıcı denetimlerini korur.
+sort_pinned_share	Paylaşırken sabitlenmiş sohbetleri sırala
+sort_pinned_share_help	Sabitlenmiş sohbet grubunu son etkinliğe göre sıralar. Önce Paylaşırken sabitlenmiş ve son sohbetler ayarını açın.

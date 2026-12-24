@@ -307,6 +307,21 @@ public final class LocalPins {
         return read;
     }
 
+    /** Null means an installed route/account could not be verified; share ordering then leaves Messenger alone. */
+    static synchronized Set<String> savedForShare(String user) {
+        if (HostScreens.pinnedChatRoute().isEmpty()) return Collections.emptySet();
+        if (user == null || Settings.appContext == null) return null;
+        if (!user.equals(LocalSearchStore.currentUser(Settings.appContext.getDatabasePath(KEY).getParentFile()))) return null;
+        String[] parts = HostScreens.pinnedChatRoute().split("\\|", -1);
+        String summary = "Lcom/facebook/messaging/model/threads/ThreadSummary;->";
+        if (parts.length != 6 || !parts[0].equals(summary + "A0f:Lcom/facebook/messaging/model/threadkey/ThreadKey;")
+                || !((parts[1].equals(summary + "A2T:Z") && parts[2].equals(summary + "A2S:Z"))
+                    || (parts[1].equals(summary + "A2S:Z") && parts[2].equals(summary + "A2T:Z")))) return null;
+        Set<String> rows = saved();
+        if (!user.equals(savedUnder) || rows.size() > 100) return null;
+        return Collections.unmodifiableSet(new LinkedHashSet<>(rows));
+    }
+
     private static void save() {
         if (savedUnder != null) Settings.preferences.edit().putString(SAVED + savedUnder, String.join("\n", pins)).apply();
     }

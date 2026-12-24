@@ -74,6 +74,7 @@ public final class Settings {
         hookErrorLogged.clear();
         // Set last: a hook that sees preferences also sees the installed controls.
         preferences = appContext.getSharedPreferences("hushmessenger", Context.MODE_PRIVATE);
+        PinnedShareCompletion.normalizeSort();
         // Only the main process writes the log; its lock doesn't reach other processes.
         if (appContext.getPackageName().equals(android.app.Application.getProcessName())) {
             if (installed.contains(MessageLog.KEY)) MessageLog.scheduleExpiry();
@@ -567,6 +568,7 @@ public final class Settings {
     static final Map<String, String> SUB_SWITCHES;
     static {
         Map<String, String> owners = new LinkedHashMap<>();
+        owners.put(PinnedShareCompletion.SHARE_ORDER, PinnedShareCompletion.SHARE);
         owners.put(BUBBLE_CHAT_HEADS, "bubbles");
         owners.put(KEEP_FACEBOOK_PROFILE, "facebook");
         owners.put(Settings.AVATAR_ROUNDED, Settings.AVATAR_SHAPE);

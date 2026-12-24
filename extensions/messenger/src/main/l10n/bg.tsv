@@ -1446,3 +1446,9 @@ forward_several_go	Препрати
 forward_several_step	Съобщение %1$d от %2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Спряно на %1$d от %2$d
+sort_pinned_inbox.title	Подреждане на закачените чатове в основния списък
+sort_pinned_inbox.description	Подрежда закачените чатове в основния списък по последна активност. Списъкът за изпращане има отделна настройка.
+pinned_recent_share.title	Закачени и скорошни чатове при споделяне
+pinned_recent_share.description	Показва първо наличните закачени чатове, а след тях скорошните разговори по последна активност. Запазва проверките на получателите от Messenger.
+sort_pinned_share	Подреждане на закачените чатове при споделяне
+sort_pinned_share_help	Подрежда закачените чатове по последна активност. Първо включете Закачени и скорошни чатове при споделяне.

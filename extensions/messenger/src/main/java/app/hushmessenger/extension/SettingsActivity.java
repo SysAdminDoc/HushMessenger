@@ -226,6 +226,8 @@ public final class SettingsActivity extends Activity {
         {"search_strangers", "Hide people you don't know in search", "Hides the people you aren't friends with when you type in search, so you don't message a stranger by mistake. Your friends and groups still come up.", "search"},
         {"mark_read_action", "Hide Mark as read", "Hides Mark as read in the menu you get when you press and hold a chat in your chat list, so you can't mark a chat read by accident. Mark as unread stays.", "chat_menu"},
         {"pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "chat_menu"},
+        {"sort_pinned_inbox", "Sort pinned chats in main inbox", "Sorts pinned chats in your main chat list by latest activity. The Send to list has its own setting.", "chat_menu"},
+        {"pinned_recent_share", "Pinned and recent chats when sharing", "Shows available pinned chats first, then recent conversations by latest activity. Leaves Messenger's recipient checks in place.", "chat_menu"},
         {"hidden_chats", "Hide chosen chats", "Adds Hide from chat list to the menu you get when you press and hold a chat. A hidden chat stays off your chat list when new messages come in, and search still finds it. Hiding stays on this phone, and you can unhide chats in HushMessenger settings. It doesn't stop notifications, so mute the chat in Messenger for that.", "chat_menu"},
         {"special_contacts", "Special contacts", "Adds Track this person to the menu you get when you press and hold a chat with one person. HushMessenger then keeps a history of when they come online, go offline, type to you and change their name, from what Messenger already shows you. The history stays on this phone, and you can read it in HushMessenger settings.", "chat_menu"},
         {"scheduled_messages", "Scheduled messages", "Adds Schedule a message to the menu you get when you press and hold a chat. Write the message and pick a day and time, and HushMessenger sends it from this phone then, through Messenger's own notification reply, so encrypted chats work too. The phone has to be on, and you can see or cancel what's waiting in HushMessenger settings.", "chat_menu"},
@@ -869,9 +871,11 @@ public final class SettingsActivity extends Activity {
             String help = accessHelpText();
             if (!help.contentEquals(accessHelp.getText())) accessHelp.setText(help);
         }
+        PinnedShareCompletion.normalizeSort();
         binding = true;
         try {
             for (Switch control : switches) {
+                if (PinnedShareCompletion.SHARE_ORDER.equals(control.getTag())) bindShareSort(control);
                 control.setChecked(Settings.preferences.getBoolean((String) control.getTag(), false));
                 refreshStatus(control);
             }
@@ -886,6 +890,17 @@ public final class SettingsActivity extends Activity {
         fontFile.refreshFontFile();
         callRecording.fill();
         updateSetup();
+    }
+
+    private void bindShareSort(Switch control) {
+        boolean allowed = PinnedShareCompletion.sortAvailable();
+        control.setEnabled(allowed);
+        if (control.getParent() instanceof View) {
+            View row = (View) control.getParent();
+            row.setEnabled(allowed);
+            View title = row.findViewWithTag("title_line_" + PinnedShareCompletion.SHARE_ORDER);
+            if (title != null) title.setAlpha(allowed ? 1f : 0.38f);
+        }
     }
 
     private void adaptToHeight(int height) {
@@ -1389,7 +1404,7 @@ public final class SettingsActivity extends Activity {
                 addPageReset(group, last);
             }
             LinearLayout row = controlRow(spec[0], text.control(spec, 1), text.control(spec, 2), true);
-            if ("bubbles".equals(spec[0]) || "facebook".equals(spec[0]) || Settings.TAB_BADGES.equals(spec[0]) || OwnFont.KEY.equals(spec[0])
+            if (PinnedShareCompletion.SHARE.equals(spec[0]) || "bubbles".equals(spec[0]) || "facebook".equals(spec[0]) || Settings.TAB_BADGES.equals(spec[0]) || OwnFont.KEY.equals(spec[0])
                     || MessageLog.KEY.equals(spec[0]) || AutoReply.KEY.equals(spec[0]) || Settings.AVATAR_SHAPE.equals(spec[0])
                     || QuietCalls.KEY.equals(spec[0]) || HomeHeader.KEY.equals(spec[0]) || ChatHiding.KEY.equals(spec[0])
                     || HiddenWords.KEY.equals(spec[0])
@@ -1405,7 +1420,12 @@ public final class SettingsActivity extends Activity {
                 // Below the row, where TalkBack reaches them: the row's label column hides its descendants.
                 LinearLayout wrapper = ui.column();
                 ui.add(wrapper, row, 0);
-                if ("bubbles".equals(spec[0])) addBubbleModes(wrapper);
+                if (PinnedShareCompletion.SHARE.equals(spec[0])) {
+                    LinearLayout child = controlRow(PinnedShareCompletion.SHARE_ORDER,
+                        text.format("sort_pinned_share"), text.format("sort_pinned_share_help"), false);
+                    ui.add(wrapper, child, 8);
+                    bindShareSort(child.findViewWithTag(PinnedShareCompletion.SHARE_ORDER));
+                } else if ("bubbles".equals(spec[0])) addBubbleModes(wrapper);
                 else if ("facebook".equals(spec[0])) ui.add(wrapper, controlRow(Settings.KEEP_FACEBOOK_PROFILE,
                     text.format("facebook_keep_profile"), text.format("facebook_keep_profile_help"), false), 8);
                 else if (Settings.AVATAR_SHAPE.equals(spec[0])) ui.add(wrapper, controlRow(Settings.AVATAR_ROUNDED,

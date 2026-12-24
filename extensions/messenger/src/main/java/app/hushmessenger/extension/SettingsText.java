@@ -508,6 +508,8 @@ final class SettingsText {
         ENGLISH.put("bubble_conversations", "Android conversation settings");
         ENGLISH.put("bubble_settings_missing", "Screen not found. Open app info, then Notifications.");
         ENGLISH.put("facebook_keep_profile", "Keep the Profile button");
+        ENGLISH.put("sort_pinned_share", "Sort pinned chats when sharing");
+        ENGLISH.put("sort_pinned_share_help", "Sorts the pinned group by latest activity. Turn on Pinned and recent chats when sharing first.");
         ENGLISH.put("facebook_keep_profile_help", "Leaves the Profile button on a chat's details page and the View profile button at the top of a new chat, so you can still open the person's Facebook profile. The other Facebook shortcuts stay hidden.");
         ENGLISH.put("avatar_shape_rounded", "Round the corners");
         ENGLISH.put("avatar_shape_rounded_help", "Gives the squares rounded corners instead of sharp ones.");

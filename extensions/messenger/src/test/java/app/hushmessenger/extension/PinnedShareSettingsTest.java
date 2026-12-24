@@ -1,0 +1,49 @@
+package app.hushmessenger.extension;
+
+import android.view.View;
+import android.widget.Switch;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import static org.junit.Assert.*;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35)
+public class PinnedShareSettingsTest {
+    @Before public void reset() {
+        Settings.initialize(RuntimeEnvironment.getApplication());
+        Settings.preferences.edit().clear().commit();
+        OpenSections.all();
+    }
+
+    @Test public void childIsOffAndLockedUntilParentIsOn() {
+        Settings.preferences.edit().putBoolean(PinnedShareCompletion.SHARE_ORDER, true).commit();
+        try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
+            View root = screen.get().getWindow().getDecorView();
+            Switch parent = root.findViewWithTag(PinnedShareCompletion.SHARE);
+            Switch child = root.findViewWithTag(PinnedShareCompletion.SHARE_ORDER);
+            Switch inbox = root.findViewWithTag(PinnedShareCompletion.INBOX);
+            assertFalse(child.isEnabled());
+            assertFalse(child.isChecked());
+            assertFalse(((View) child.getParent()).isEnabled());
+            parent.performClick();
+            assertTrue(child.isEnabled());
+            assertFalse(child.isChecked());
+            child.performClick();
+            assertTrue(child.isChecked());
+            inbox.performClick();
+            parent.performClick();
+            assertFalse(child.isEnabled());
+            assertFalse(child.isChecked());
+            assertFalse(Settings.preferences.getBoolean(PinnedShareCompletion.SHARE_ORDER, true));
+            assertTrue(inbox.isChecked());
+            parent.performClick();
+            assertTrue(child.isEnabled());
+            assertFalse(child.isChecked());
+        }
+    }
+}
