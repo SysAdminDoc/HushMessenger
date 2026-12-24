@@ -29,9 +29,10 @@ internal object ExpectedTotals {
      * games gate a video call asks before it offers games (#265), and one hands the keyboard check a bubble's own
      * height (#249), and one hands the log an encrypted chat's looked-up media address (#239), and one hands the log
      * Messenger's queued lookup of an encrypted chat's new media (#70), and one quiets the chat heads notice before the
-     * tray starts its service with it (#410).
+     * tray starts its service with it (#410), and one counts the chat list's new messages line from a read on this
+     * phone (#395).
      */
-    const val HOOKS_591 = 382
+    const val HOOKS_591 = 383
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 348
+    const val DISCOVERY_FIXTURE_HOOKS = 349
 }

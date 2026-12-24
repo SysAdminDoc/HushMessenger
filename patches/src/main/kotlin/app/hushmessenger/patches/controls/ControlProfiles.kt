@@ -416,6 +416,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "typing" to setOf("LX/Bcr;->run()V"),
         "typing_mailbox" to setOf("LX/4ej;->A0N(Ljava/lang/String;Z)LX/2ex;"),
         "unread_badge" to setOf("LX/5qU;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V"),
+        "unread_count_line" to setOf("Lcom/facebook/messaging/threadlist/plugins/core/threadsnippet/unreadcount/UnreadCountSnippetImpl;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/2oo;"),
         "unsend_more" to setOf(
             "LX/DVZ;->FAj(Ljava/lang/String;Z)V", "LX/DVZ;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
@@ -838,6 +839,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "typing" to setOf("LX/BeB;->run()V"),
         "typing_mailbox" to setOf("LX/4hF;->A0N(Ljava/lang/String;Z)LX/2fN;"),
         "unread_badge" to setOf("LX/5sS;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V"),
+        "unread_count_line" to setOf("Lcom/facebook/messaging/threadlist/plugins/core/threadsnippet/unreadcount/UnreadCountSnippetImpl;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/2pE;"),
         "unsend_more" to setOf(
             "LX/DTU;->FAp(Ljava/lang/String;Z)V", "LX/DTU;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
@@ -1261,6 +1263,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "typing" to setOf("LX/BfS;->run()V"),
         "typing_mailbox" to setOf("LX/4gO;->A0N(Ljava/lang/String;Z)LX/2ex;"),
         "unread_badge" to setOf("LX/5s3;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V"),
+        "unread_count_line" to setOf("Lcom/facebook/messaging/threadlist/plugins/core/threadsnippet/unreadcount/UnreadCountSnippetImpl;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/2oo;"),
         "unsend_more" to setOf(
             "LX/DY3;->FAj(Ljava/lang/String;Z)V", "LX/DY3;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
@@ -1684,6 +1687,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "typing" to setOf("LX/BfW;->run()V"),
         "typing_mailbox" to setOf("LX/4gM;->A0N(Ljava/lang/String;Z)LX/2ex;"),
         "unread_badge" to setOf("LX/5s1;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V"),
+        "unread_count_line" to setOf("Lcom/facebook/messaging/threadlist/plugins/core/threadsnippet/unreadcount/UnreadCountSnippetImpl;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/2oo;"),
         "unsend_more" to setOf(
             "LX/DY7;->FAj(Ljava/lang/String;Z)V", "LX/DY7;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
@@ -2105,6 +2109,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "typing" to setOf("LX/Baz;->run()V"),
         "typing_mailbox" to setOf("LX/4fN;->A0N(Ljava/lang/String;Z)LX/2fN;"),
         "unread_badge" to setOf("LX/5qd;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V"),
+        "unread_count_line" to setOf("Lcom/facebook/messaging/threadlist/plugins/core/threadsnippet/unreadcount/UnreadCountSnippetImpl;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/2pE;"),
         "unsend_more" to setOf(
             "LX/DQc;->FAo(Ljava/lang/String;Z)V", "LX/DQc;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",
@@ -2527,6 +2532,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "typing" to setOf("LX/Bcx;->run()V"),
         "typing_mailbox" to setOf("LX/4eh;->A0N(Ljava/lang/String;Z)LX/2ex;"),
         "unread_badge" to setOf("LX/5qV;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V"),
+        "unread_count_line" to setOf("Lcom/facebook/messaging/threadlist/plugins/core/threadsnippet/unreadcount/UnreadCountSnippetImpl;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/2oo;"),
         "unsend_more" to setOf(
             "LX/DVf;->FAj(Ljava/lang/String;Z)V", "LX/DVf;->onSuccess()V",
             "Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V",

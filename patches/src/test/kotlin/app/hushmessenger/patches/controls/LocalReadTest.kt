@@ -16,6 +16,7 @@ import kotlin.test.assertTrue
 
 private const val UNREAD_OWNER = "LX/2ac;"
 private const val SNIPPET_READ = "$UNREAD_SNIPPET->A00($THREAD_SUMMARY)LX/2zS;"
+internal const val SYNTHETIC_UNREAD_COUNT_LINE = SNIPPET_READ
 internal const val SYNTHETIC_LOCAL_READ = "$UNREAD_OWNER->A0J($THREAD_SUMMARY)Z"
 
 /**
@@ -63,13 +64,28 @@ private val UNREAD_BODY = """
     return v5
 """.trimIndent()
 
-/** The snippet's own method, which asks the answer before it builds anything. */
-private val SNIPPET_BODY = """
+/**
+ * The snippet's own method, which asks the answer before it builds anything, then reads the unread count and shows the
+ * line from two messages up, the way build 348119500's does (p1 is v13).
+ */
+internal val UNREAD_SNIPPET_BODY = """
     invoke-static {p1}, $SYNTHETIC_LOCAL_READ
     move-result v0
-    const/4 v0, 0x0
+    if-eqz v0, :none
+    iget-wide v3, p1, $THREAD_SUMMARY->A0N:J
+    const-wide/16 v1, 0x1
+    cmp-long v0, v3, v1
+    if-lez v0, :none
+    iget-object v1, p1, $THREAD_SUMMARY->A0f:$THREAD_KEY_TYPE
+    invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+    new-instance v0, LX/2zS;
+    invoke-direct {v0, v3, v4}, LX/2zS;-><init>(J)V
     return-object v0
+    :none
+    const/4 v1, 0x0
+    return-object v1
 """.trimIndent()
+private val SNIPPET_BODY = UNREAD_SNIPPET_BODY
 
 /** Smali bodies are trimmed flush left, so a pattern that carries indentation would quietly leave the body stock. */
 private fun String.changedTo(target: String, replacement: String): String {
@@ -81,7 +97,10 @@ private fun unread(body: String = UNREAD_BODY, id: String = SYNTHETIC_LOCAL_READ
     fixtureMethod(id, body, registers = registers, flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)
 
 private fun snippet(body: String = SNIPPET_BODY, id: String = SNIPPET_READ): MutableMethod =
-    fixtureMethod(id, body, registers = 3)
+    fixtureMethod(id, body, registers = 14)
+
+internal fun unreadSnippet(body: String = UNREAD_SNIPPET_BODY, registers: Int = 14): MutableMethod =
+    fixtureMethod(SNIPPET_READ, body, registers = registers)
 
 internal fun localReadFixture(
     answers: List<MutableMethod> = listOf(unread()),

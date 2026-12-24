@@ -284,7 +284,7 @@ public class CompatReport {
         PATCHES.put("Smaller stories row", List.of("story_row_size"));
         PATCHES.put("Appear offline", List.of("appear_offline", "availability_setting"));
         PATCHES.put("Hide read receipts", List.of("hide_read_receipts", "reply_read", "delivery_receipt", "reaction_read"));
-        PATCHES.put("Mark chats read on this phone", List.of("local_read", "unread_badge"));
+        PATCHES.put("Mark chats read on this phone", List.of("local_read", "unread_badge", "unread_count_line"));
         PATCHES.put("Mark as read button", List.of("mark_read_bar", "mark_read_click"));
         PATCHES.put("Keep unsent messages", List.of("keep_unsent", "unsent_indicator", "delta_unsent", "unsent_recall", "unsent_clear"));
         PATCHES.put("Square profile pictures", List.of("avatar_shape", "story_ring"));
@@ -301,7 +301,7 @@ public class CompatReport {
         PATCHES.put("Keep chat pop-ups", List.of("chat_channel_keep", "chat_channel_raise"));
         PATCHES.put("Fix videos in chat heads", List.of("chat_head_video", "groot_texture_view"));
         PATCHES.put("Chat bar buttons in the + menu", List.of("chat_bar_plus", "chat_bar_plus_menu"));
-        PATCHES.put("Mark as read stays on this phone", List.of("mark_read_locally", "local_read", "unread_badge"));
+        PATCHES.put("Mark as read stays on this phone", List.of("mark_read_locally", "local_read", "unread_badge", "unread_count_line"));
         PATCHES.put("Ask before messaging people you don't know", List.of("confirm_strangers"));
     }
 

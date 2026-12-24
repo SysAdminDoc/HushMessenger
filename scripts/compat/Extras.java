@@ -432,6 +432,84 @@ final class Extras {
         return List.of(answer);
     }
 
+    /**
+     * unread_count_line: the unread-count snippet's own method that asks the shared unread answer, then reads the
+     * summary's unread count and compares it with 1 straight away (const-wide 1, cmp-long, if-lez), with the hook
+     * points free to take both calls. Mirrors findUnreadCountLine and validateUnreadCountLine in LocalRead.kt.
+     */
+    static List<Method> unreadCountLine(List<ClassDef> classes) {
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            if (!UNREAD_SNIPPET_CLASS.equals(cls.getType())) continue;
+            for (var method : cls.getMethods())
+                if (!AccessFlags.STATIC.isSet(method.getAccessFlags()) && params(method).equals(List.of(LOCAL_THREAD_SUMMARY))
+                    && unreadLineSite(method) != null) found.add(method);
+        }
+        return found.size() == 1 && unreadLineHookable(found.get(0)) ? found : List.of();
+    }
+
+    private static boolean summaryField(Instruction instruction, String type) {
+        return instruction instanceof ReferenceInstruction ri && ri.getReference() instanceof FieldReference field
+            && LOCAL_THREAD_SUMMARY.equals(field.getDefiningClass()) && type.equals(field.getType());
+    }
+
+    /** The answer's move-result index, the count's iget-wide index, the count's register and the summary's, or null. */
+    private static int[] unreadLineSite(Method method) {
+        var code = instructions(method);
+        int ask = -1;
+        for (int i = 0; i < code.size() && ask < 0; i++)
+            if (code.get(i).getOpcode() == Opcode.INVOKE_STATIC && code.get(i) instanceof ReferenceInstruction ri
+                && ri.getReference() instanceof MethodReference call && "Z".equals(call.getReturnType())
+                && call.getParameterTypes().size() == 1 && LOCAL_THREAD_SUMMARY.equals(call.getParameterTypes().get(0).toString())) ask = i;
+        if (ask < 0 || ask + 1 >= code.size() || code.get(ask + 1).getOpcode() != Opcode.MOVE_RESULT) return null;
+        int countAt = -1;
+        for (int i = ask + 2; i < code.size() && countAt < 0; i++)
+            if (code.get(i).getOpcode() == Opcode.IGET_WIDE && summaryField(code.get(i), "J")) countAt = i;
+        if (countAt < 0 || countAt + 3 >= code.size()) return null;
+        var read = (TwoRegisterInstruction) code.get(countAt);
+        var one = code.get(countAt + 1);
+        if (one.getOpcode() != Opcode.CONST_WIDE_16 || ((WideLiteralInstruction) one).getWideLiteral() != 1L) return null;
+        if (code.get(countAt + 2).getOpcode() != Opcode.CMP_LONG) return null;
+        var compare = (ThreeRegisterInstruction) code.get(countAt + 2);
+        if (compare.getRegisterB() != read.getRegisterA() || compare.getRegisterC() != ((OneRegisterInstruction) one).getRegisterA()) return null;
+        var branch = code.get(countAt + 3);
+        if (branch.getOpcode() != Opcode.IF_LEZ || ((OneRegisterInstruction) branch).getRegisterA() != compare.getRegisterA()) return null;
+        boolean key = false;
+        for (var instruction : code)
+            if (instruction.getOpcode() == Opcode.IGET_OBJECT && summaryField(instruction, LOCAL_THREAD_KEY)) key = true;
+        if (!key) return null;
+        return new int[] {ask + 1, countAt, read.getRegisterA(), read.getRegisterB()};
+    }
+
+    /** validateUnreadCountLine: four-bit registers, the summary untouched, no jump or try at the hook points, and scratch registers free. */
+    private static boolean unreadLineHookable(Method method) {
+        var site = unreadLineSite(method);
+        var code = instructions(method);
+        int registers = method.getImplementation().getRegisterCount();
+        int answerAt = site[0], countAt = site[1], count = site[2], summary = site[3];
+        int answer = ((OneRegisterInstruction) code.get(answerAt)).getRegisterA();
+        if (registers > 16 || summary != registers - 1) return false;
+        for (int i = 0; i <= countAt; i++) if (writes(code.get(i), summary)) return false;
+        var targets = mediaTargets(method);
+        if (targets.contains(answerAt + 1) || targets.contains(countAt + 1)) return false;
+        var addresses = new int[code.size() + 1];
+        for (int i = 0; i < code.size(); i++) addresses[i + 1] = addresses[i] + code.get(i).getCodeUnits();
+        for (var block : method.getImplementation().getTryBlocks())
+            for (int i = answerAt; i <= countAt + 1; i++)
+                if (addresses[i] >= block.getStartCodeAddress() && addresses[i] < block.getStartCodeAddress() + block.getCodeUnitCount()) return false;
+        var askedFree = new ArrayList<Integer>();
+        for (int r = 0; r < registers; r++)
+            if (r != summary && r != answer && deadAt(method, code, answerAt + 1, r)) askedFree.add(r);
+        if (askedFree.isEmpty()) return false;
+        int askedKey = askedFree.get(0);
+        boolean pair = false;
+        for (int r : askedFree) if (r != askedKey && r + 1 != askedKey && askedFree.contains(r + 1)) pair = true;
+        if (!pair) return false;
+        for (int r = 0; r < registers; r++)
+            if (r != summary && r != count && r != count + 1 && deadAt(method, code, countAt + 1, r)) return true;
+        return false;
+    }
+
     static final String BADGE_COUNT_TRACE = "UnreadInboxItemsCalculator.updateBadgeUnreadCount";
     static final String BADGE_TOTAL_LOG = " total=";
     static final List<String> BADGE_COUNT_PARAMETERS =

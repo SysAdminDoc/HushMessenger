@@ -363,6 +363,7 @@ hook text_style LX/9XH;->onSelectionChanged(II)V
 hook typing LX/BeB;->run()V
 hook typing_mailbox LX/4hF;->A0N(Ljava/lang/String;Z)LX/2fN;
 hook unread_badge LX/5sS;->A0G(Ljava/lang/String;Ljava/lang/String;IIIII)V
+hook unread_count_line Lcom/facebook/messaging/threadlist/plugins/core/threadsnippet/unreadcount/UnreadCountSnippetImpl;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)LX/2pE;
 hook unsend_more LX/DTU;->FAp(Ljava/lang/String;Z)V
 hook unsend_more LX/DTU;->onSuccess()V
 hook unsend_more Lcom/facebook/messaging/deletemessage/ui/UnsendMessageDialogFragment;->onCreate(Landroid/os/Bundle;)V
