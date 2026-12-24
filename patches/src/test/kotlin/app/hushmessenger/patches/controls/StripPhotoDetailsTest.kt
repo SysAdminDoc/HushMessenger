@@ -14,6 +14,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import app.hushmessenger.patches.CompatMirror
 import app.hushmessenger.patches.StockFixtureCache
 import app.hushmessenger.patches.recordedHooks
 import app.hushmessenger.patches.stockApksByProfile
@@ -139,9 +140,11 @@ class StripPhotoDetailsTest {
             assertFailsWith<PatchException>(case) { injectControl("strip_photo_details", mapOf(PHOTO_DETAILS_CONFIG to listOf(method))) }
             assertEquals(before, method.code(), case)
         }
-        // The patch finds the stock config by its id and then refuses it, and CompatReport doesn't resolve it.
-        val stock = mirroredControls(listOf(fixtureClass(MEDIA_TRANSCODER, listOf(fixtureMethod(TRANSCODE_CONFIG, TRANSCODE_CONFIG_BODY, 16)))))
-        assertFailsWith<PatchException> { validateControls(stock, setOf(PHOTO_DETAILS_CONFIG)) }
+        // The patch finds the stock config by its id and then refuses it before any edit, and CompatReport doesn't resolve it.
+        val classes = listOf(fixtureClass(MEDIA_TRANSCODER, listOf(fixtureMethod(TRANSCODE_CONFIG, TRANSCODE_CONFIG_BODY, 16))))
+        val stock = mirroredControls(classes).getValue(PHOTO_DETAILS_CONFIG).single() as MutableMethod
+        assertFailsWith<PatchException> { stock.validateHook(PHOTO_DETAILS_CONFIG) }
+        assertEquals(null, CompatMirror.controls(classes)[PHOTO_DETAILS_CONFIG])
     }
 
     /** Each build's resizer save and transcode config, by the ids the profile records, take their calls. */
