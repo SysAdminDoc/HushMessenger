@@ -61,6 +61,7 @@
 - Settings open a little faster. They read only the language they show, where they used to load every translation first, and Messenger's start checks its crash record in one read.
 - A story ring that animates around a square picture reuses its outline instead of building a new one every frame, and the Menu tab finds its rows' parts once rather than on every row it shows. Settings opened from the app drawer on a Root Mount install read your choices once, and the crash check a minute after Messenger starts saves its files off the main thread.
 - `Show Remove contact` no longer crashes Messenger when the person you picked isn't saved in your contacts, which is often the case for people in the row at the top of the chat list. Messenger had nothing to delete for them and fell over trying. Now nothing is touched and a message says they aren't saved in your contacts. Refs #346, #397, #207.
+- `Use system emoji` now keeps an emoji you send on its own, the big one, in your phone's style or your own emoji font. Messenger drew it in your font first and then swapped in Meta's own picture of it a moment later. The emoji grid and the photo editor's emoji stay in your style too. Refs #349, #264.
 
 ### Checks
 

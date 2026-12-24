@@ -2910,6 +2910,22 @@ public final class Settings {
     static volatile boolean systemEmojiMissing;
     /** Which font the emoji typeface came from, for diagnostics and tests. */
     static volatile String systemEmojiSource;
+
+    /**
+     * #349: the address of Meta's own picture of an emoji, which Messenger draws over an emoji sent on its own (the big
+     * one) a moment after drawing it in the font. While Use system emoji is in effect there's none, so the emoji stays
+     * in your phone's style or your own font. Off, Pause, safe mode and a font that didn't load hand the address back.
+     */
+    public static String remoteEmojiPicture(String address) {
+        if (address == null) return null;
+        try {
+            return systemEmojiTypeface() != null ? null : address;
+        } catch (Throwable failure) {
+            hookFailedPrivately("use_system_emoji", "Can't keep a big emoji in your emoji font", failure);
+            return address;
+        }
+    }
+
     public static android.graphics.Typeface systemEmojiTypeface() {
         // Checked before enabled(), so a font that failed to load doesn't count as a use.
         if (systemEmojiMissing || !enabled("use_system_emoji")) return null;

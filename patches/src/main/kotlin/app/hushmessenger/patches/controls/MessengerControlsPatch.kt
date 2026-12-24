@@ -106,6 +106,7 @@ internal val settingsExtension = patch(description = "Load HushMessenger runtime
         discoveredControls = patchStage("Find runtime controls") { findControls(classes, communityInboxContract) }
         logoLongPressSites = findLogoLongPress(classes)
         menuTitleLongPressSites = findLogoLongPress(classes, MENU_TAB_TITLE)
+        remoteEmoji = findRemoteEmoji(classes)
         val nativeGate = discoveredControls["bubble_mode"].orEmpty().singleOrNull()
         nativeBubbleRoutesVerified = nativeBubbleActivityVerified && nativeGate != null &&
             findNativeBubbleRoutes(classes, nativeGate.hookId()) == activeProfile.nativeBubbleRoutes
@@ -148,6 +149,7 @@ internal fun resetDiscovery() {
     scheduledSendRecipe = null
     galleryRoute = null
     galleryChatRoute = null
+    remoteEmoji = null
     pasteRoute = null
     pinLimitGetters = emptySet()
     metaAiFlagGetters = emptySet()
@@ -820,6 +822,11 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
             }
             if (emojiFontHolder != null && likeSnippet == null) java.util.logging.Logger.getLogger("").warning(
                 "Use system emoji: this Messenger builds its chat list snippet differently, so a Like there can still show as a box until Messenger's emoji font loads")
+            // #349: found by its own shape, so a build without it keeps the rest of the switch.
+            if (emojiFontHolder != null) remoteEmoji?.let { (id, at) ->
+                mutableClassDefBy(id.substringBefore("->")).methods.single { it.hookId() == id }.injectRemoteEmoji(at)
+            } ?: java.util.logging.Logger.getLogger("").warning(
+                "Use system emoji: this Messenger loads Meta's emoji pictures differently, so an emoji sent alone can still change to Meta's")
             for ((old, new) in scheduledSends) scheduledHost!!.replaceDirectMethod(old, new)
             if (scheduledHost != null && scheduledSends.isEmpty()) java.util.logging.Logger.getLogger("").warning(
                 "Scheduled messages: this Messenger's notification reply doesn't match the tested build, so the switch shows as unavailable in HushMessenger settings")
