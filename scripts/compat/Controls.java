@@ -173,6 +173,7 @@ final class Controls {
         found.get("quiet_call_notification").addAll(quietCallNotification(classes));
         found.get("quiet_mode").addAll(quietModeNotify(classes));
         found.get("car_messages").addAll(carMessages(classes));
+        found.get("quiet_chat_head_notice").addAll(quietChatHeadNotice(classes));
         found.get("car_extension_gate").addAll(carExtensionGate(classes));
         found.get("local_chat_search").addAll(localChatSearch(classes));
         found.get("local_read").addAll(localRead(classes));

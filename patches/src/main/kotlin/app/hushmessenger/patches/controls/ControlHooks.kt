@@ -303,6 +303,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(QUIET_CALL_NOTIFICATION).addAll(findQuietCallNotification(classes))
     found.getValue(QUIET_MODE).addAll(findQuietModeNotify(classes))
     found.getValue(CAR_MESSAGES).addAll(findCarMessages(classes))
+    found.getValue(QUIET_CHAT_HEAD_NOTICE).addAll(findQuietChatHeadNotice(classes))
     found.getValue(CAR_EXTENSION_GATE).addAll(findCarExtensionGate(classes))
     found.getValue(LOCAL_CHAT_SEARCH).addAll(findLocalChatSearch(classes))
     found.getValue(CALL_RECORDING).addAll(findCallRecording(classes))

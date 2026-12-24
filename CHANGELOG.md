@@ -14,6 +14,7 @@
 - Each category's page ends in `Reset to defaults`, which turns that page's switches off in one tap. Undo brings them all back.
 - Switches that change what Messenger tells Meta, like `Hide read receipts`, `Hide typing indicator`, `Appear offline` and `View stories anonymously`, have a red ! where their icon was and a red `Meta can see this.` line under them. We haven't seen any reports of Messenger accounts banned for these patches, so that's all the line says. Refs #345.
 - `Lock these settings` in the App group puts a PIN or password on HushMessenger's own settings, separate from Messenger's App lock. Every way into settings asks for it first, and a fingerprint or face works too on phones that have one set up. Each wrong try makes you wait a bit longer than the last. If you forget it, clearing Messenger's data in Android's app settings removes the lock, though that also signs you out. Refs #356.
+- `Quiet the chat heads notice` under Notifications. The Chat heads active notice stays off a paired watch and stops alerting each time another chat head opens, so one message means one buzz on the watch. Android won't run chat heads without the notice on the phone, so it stays in the notification shade, silent, at the bottom and off the lock screen. It's off until you turn it on. Refs #410.
 
 ### Changed and fixed
 

@@ -3685,5 +3685,8 @@ public final class Settings {
     /** Whether Show Remove contact is on. */
     public static boolean removeContact() { return enabled("remove_contact"); }
 
+    /** Whether Quiet the chat heads notice is on. */
+    public static boolean quietChatHeadNotice() { return enabled("quiet_chat_head_notice"); }
+
     private Settings() { }
 }

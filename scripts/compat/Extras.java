@@ -1249,4 +1249,37 @@ final class Extras {
         for (var cls : classes) for (var method : cls.getMethods()) if (isMarkThreadsHandler(method)) found.add(method);
         return found.size() == 1 ? found : List.of();
     }
+
+    /**
+     * quiet_chat_head_notice: the chat head tray manager's start, the only (FbUserSession, int)Integer method that loads
+     * both "ChatHeadTrayNotificationManager" and "chat_head", makes an invoke-virtual startForeground(int, Notification...)
+     * call, and has exactly one call returning a Notification with a move-result-object right after it. Mirrors
+     * findQuietChatHeadNotice in QuietChatHeadNotice.kt.
+     */
+    static List<Method> quietChatHeadNotice(List<ClassDef> classes) {
+        var shape = List.of("Lcom/facebook/auth/usersession/FbUserSession;", "I");
+        var found = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods()) {
+            if (method.getImplementation() == null || !"Ljava/lang/Integer;".equals(method.getReturnType()) || !params(method).equals(shape)) continue;
+            var code = instructions(method);
+            boolean tag = false, key = false, start = false;
+            int builds = 0;
+            for (int at = 0; at < code.size(); at++) {
+                var i = code.get(at);
+                if (!(i instanceof ReferenceInstruction ri)) continue;
+                if (ri.getReference() instanceof StringReference s) {
+                    if ("ChatHeadTrayNotificationManager".equals(s.getString())) tag = true;
+                    if ("chat_head".equals(s.getString())) key = true;
+                } else if (ri.getReference() instanceof MethodReference target) {
+                    var types = target.getParameterTypes();
+                    if (i.getOpcode() == Opcode.INVOKE_VIRTUAL && "startForeground".equals(target.getName()) && types.size() >= 2 &&
+                        "I".contentEquals(types.get(0)) && "Landroid/app/Notification;".contentEquals(types.get(1))) start = true;
+                    if ("Landroid/app/Notification;".equals(target.getReturnType()) && at + 1 < code.size() &&
+                        code.get(at + 1).getOpcode() == Opcode.MOVE_RESULT_OBJECT) builds++;
+                }
+            }
+            if (tag && key && start && builds == 1) found.add(method);
+        }
+        return found.size() == 1 ? found : List.of();
+    }
 }
