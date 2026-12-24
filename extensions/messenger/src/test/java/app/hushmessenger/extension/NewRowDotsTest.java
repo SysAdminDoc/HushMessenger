@@ -81,7 +81,10 @@ public class NewRowDotsTest {
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
             android.widget.LinearLayout row = root.findViewWithTag("category_conversations");
-            assertEquals(List.of(heading(root, "conversations"), title(root, "typing"), CategoryRows.title(row)), dotted(root));
+            // The grid's tile carries the dot too, so it shows whichever way the categories are laid out (#373).
+            android.widget.LinearLayout tile = root.findViewWithTag(CategoryGrid.TILE + "conversations");
+            assertEquals(List.of(heading(root, "conversations"), title(root, "typing"), CategoryGrid.title(tile), CategoryRows.title(row)),
+                dotted(root));
             SettingsText text = new SettingsText(screen.get());
             // The row keeps its words: the dot says it on the side.
             assertEquals(text.get("conversations"), CategoryRows.title(row).getText().toString());
