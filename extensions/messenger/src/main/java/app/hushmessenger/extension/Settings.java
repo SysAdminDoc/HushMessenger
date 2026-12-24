@@ -3774,5 +3774,8 @@ public final class Settings {
         return false;
     }
 
+    /** Whether Play the next voice message is on. */
+    public static boolean voiceAutoplay() { return enabled("voice_autoplay"); }
+
     private Settings() { }
 }

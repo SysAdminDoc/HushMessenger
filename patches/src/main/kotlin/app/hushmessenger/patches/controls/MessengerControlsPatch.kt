@@ -232,6 +232,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         INSTANTS_BUTTON -> validateInstantsButton()
         SAVE_VOICE -> validateSaveVoice()
         SAVE_VOICE_MENU -> validateSaveVoiceMenu()
+        VOICE_AUTOPLAY -> validateVoiceAutoplay()
         MESSAGE_ACTIONS -> validateMessageActions()
         MESSAGE_ACTIONS_MORE -> validateMessageActionsMore()
         HIDE_READ_RECEIPTS -> validateChatSeen()
@@ -425,6 +426,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             INSTANTS_BUTTON -> method.injectInstantsButton()
             SAVE_VOICE -> method.injectSaveVoice()
             SAVE_VOICE_MENU -> method.injectSaveVoiceMenu()
+            VOICE_AUTOPLAY -> method.injectVoiceAutoplay()
             MESSAGE_ACTIONS -> method.injectMessageActions()
             MESSAGE_ACTIONS_MORE -> method.injectMessageActionsMore()
             ANALYTICS_UPLOADS -> method.injectAnalyticsUpload()
@@ -975,6 +977,9 @@ val saveVoicePatch = controlPatch("save_voice", "Save voice messages you play",
 @Suppress("unused")
 val saveVoiceMenuPatch = controlPatch("save_voice_menu", "Save button for voice messages",
     "Adds Save voice message to the menu you get by holding a voice message, for saving just that one. It goes in the same folder as Save voice messages you play, and that switch can stay off.", "Photos and videos")
+@Suppress("unused")
+val voiceAutoplayPatch = controlPatch("voice_autoplay", "Play the next voice message",
+    "When a voice message you play reaches its end, the next voice message further down the chat starts by itself, so a run of them plays through. It stops after the last one, and pausing works as usual.", "Photos and videos", VOICE_AUTOPLAY)
 @Suppress("unused")
 val hideShareStoryPatch = controlPatch("share_story", "Hide Your story when sharing",
     "When you share a photo, video or link into Messenger from another app, your phone's share menu no longer offers Messenger's Your story, so it goes straight to Chats. The Send to list drops Your story too, so a tap on Add can't post it by mistake. Your chats and groups are still there.", "Photos and videos",

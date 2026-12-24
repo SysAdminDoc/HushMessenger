@@ -1123,6 +1123,8 @@ save_voice.title	Dinlediğin sesli mesajları kaydet
 save_voice.description	Dinlediğin her sesli mesaj telefonundaki Recordings/Messenger klasörüne de kaydedilir (Android 10 ve 11'de Music/Messenger). Orada bir dosya yöneticisi veya başka bir oynatıcı onu açabilir. Yeniden dinlemek ikinci bir kopya kaydetmez.
 save_voice_menu.title	Sesli mesajlar için kaydet düğmesi
 save_voice_menu.description	Bir sesli mesaja basılı tut ve Diğer'e dokun. Yalnızca o mesajı kaydetmek için en üst satırda Sesli mesajı kaydet seçeneği olur. Dosya, 'Dinlediğin sesli mesajları kaydet' ile aynı klasöre gider ve o anahtar kapalı kalabilir.
+voice_autoplay.title	Sonraki sesli mesajı oynat
+voice_autoplay.description	Dinlediğin bir sesli mesaj bittiğinde sohbette aşağıdaki bir sonraki sesli mesaj kendiliğinden başlar, böylece art arda gelen sesli mesajlar peş peşe çalar. Sonuncusundan sonra durur ve duraklatma her zamanki gibi çalışır.
 share_story.title	Paylaşırken Hikayen seçeneğini gizle
 share_story.description	Başka bir uygulamadan Messenger'a fotoğraf, video veya bağlantı paylaştığında telefonunun paylaşım menüsü artık Messenger'ın Hikayen seçeneğini sunmaz, böylece paylaşım doğrudan Sohbetler'e gider. Şuraya gönder listesinden de Hikayen kalkar, böylece Ekle'ye dokunmak onu yanlışlıkla paylaşamaz. Sohbetlerin ve grupların yine orada.
 system_camera.title	Telefonun kamera uygulamasını kullan

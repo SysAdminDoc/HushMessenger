@@ -21,6 +21,7 @@
 - `Translate messages` under Conversations shows a message written in another language in your phone's language, with the original words under it. Your phone's own translator does the work, the same one `Live captions on calls` uses, so nothing is sent anywhere and there's no key to set up. A language your phone can't translate stays as it is. Android 13 and newer. Refs #390, #391.
 - New `Open the chat list from notifications` switch under Notifications. Tapping a message notification opens Messenger on your chat list instead of the chat, so you can look at it with a long press first and nothing shows as Seen until you open it. Refs #400.
 - New `Hide Add people in calls` switch under Calls. It takes the Add people button off the top right of the call screen, so a stray tap doesn't pull someone into a private call. The rest of the call screen stays as it was. Refs #304.
+- New `Play the next voice message` switch under Photos and videos. When a voice message you play reaches its end, the next voice message further down the chat starts by itself, so a run of them plays through without a tap for each. It stops after the last one. Refs #309.
 
 ### Changed and fixed
 

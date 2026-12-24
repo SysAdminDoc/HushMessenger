@@ -3070,4 +3070,86 @@ final class Media {
         if (landings != (entry == jump ? 1 : 0)) return null;
         return types.iterator().next();
     }
+
+    static final int VOICE_FULL_PROGRESS = 0x42c80000;
+    static final int VOICE_WINDOW = 6;
+
+    static MethodReference voiceCall(Instruction i) {
+        return i.getOpcode() == Opcode.INVOKE_INTERFACE && i instanceof ReferenceInstruction r && r.getReference() instanceof MethodReference m ? m : null;
+    }
+
+    static boolean voiceTakes(MethodReference m, String... types) {
+        var params = new ArrayList<String>();
+        for (var p : m.getParameterTypes()) params.add(p.toString());
+        return m.getReturnType().equals("V") && params.equals(List.of(types));
+    }
+
+    /** The listener call ending a clip after the full progress bar and the jump back to the start, as VoiceAutoplay.kt's voiceEndCall. */
+    static MethodReference voiceEndCall(Method method) {
+        var code = instructions(method);
+        for (int at = 0; at < code.size() - 1; at++) {
+            var full = code.get(at);
+            if (full.getOpcode() != Opcode.CONST_HIGH16 || ((NarrowLiteralInstruction) full).getNarrowLiteral() != VOICE_FULL_PROGRESS) continue;
+            var progress = voiceCall(code.get(at + 1));
+            if (progress == null || !voiceTakes(progress, "J", "F")
+                || ((FiveRegisterInstruction) code.get(at + 1)).getRegisterF() != ((OneRegisterInstruction) full).getRegisterA()) continue;
+            int start = -1;
+            for (int i = at + 2; i < Math.min(code.size(), at + 2 + VOICE_WINDOW) && start < 0; i++) {
+                var c = voiceCall(code.get(i));
+                if (c != null && c.getDefiningClass().equals(progress.getDefiningClass()) && voiceTakes(c, "J")) start = i;
+            }
+            if (start < 0) continue;
+            for (int i = start + 1; i < Math.min(code.size(), start + 1 + VOICE_WINDOW); i++) {
+                var c = voiceCall(code.get(i));
+                if (c != null && c.getDefiningClass().equals(progress.getDefiningClass()) && voiceTakes(c)) return c;
+            }
+        }
+        return null;
+    }
+
+    static boolean voiceView(String type, Map<String, ClassDef> byType) {
+        for (int step = 0; step < 12 && type != null; step++) {
+            if (type.equals("Landroid/view/View;") || type.equals("Landroid/view/ViewGroup;")) return true;
+            var cls = byType.get(type);
+            type = cls == null ? null : cls.getSuperclass();
+        }
+        return false;
+    }
+
+    /** voice_autoplay: the chat bubbles' listener method hearing a clip finish. Mirrors findVoiceAutoplay in VoiceAutoplay.kt. */
+    static List<Method> voiceAutoplay(List<ClassDef> classes) {
+        var ends = new HashSet<String>();
+        String listener = null, name = null;
+        for (var cls : classes) for (var m : cls.getMethods()) {
+            var end = voiceEndCall(m);
+            if (end == null) continue;
+            ends.add(end.getDefiningClass() + "->" + end.getName());
+            listener = end.getDefiningClass(); name = end.getName();
+        }
+        if (ends.size() != 1) return new ArrayList<>();
+        var byType = new HashMap<String, ClassDef>();
+        for (var cls : classes) byType.put(cls.getType(), cls);
+        var found = new ArrayList<Method>();
+        for (var cls : classes) {
+            if (!cls.getInterfaces().contains(listener)) continue;
+            Method hit = null; int count = 0;
+            for (var m : cls.getMethods()) {
+                if (m.getName().equals(name) && m.getParameterTypes().isEmpty() && m.getReturnType().equals("V")
+                    && m.getImplementation() != null && !AccessFlags.STATIC.isSet(m.getAccessFlags())) { hit = m; count++; }
+            }
+            if (count != 1) continue;
+            int held = 0;
+            for (var f : cls.getFields()) if (!AccessFlags.STATIC.isSet(f.getAccessFlags()) && f.getType().equals("Ljava/lang/Object;")) held++;
+            if (held != 1) continue;
+            boolean casts = false;
+            for (var i : instructions(hit)) {
+                if (i.getOpcode() == Opcode.CHECK_CAST && voiceView(((TypeReference) ((ReferenceInstruction) i).getReference()).getType(), byType)) casts = true;
+            }
+            if (casts) found.add(hit);
+        }
+        if (found.size() != 1) return new ArrayList<>();
+        // validateVoiceAutoplay: nothing branches back to the first instruction, where the hook goes.
+        if (mediaTargets(found.get(0)).contains(0)) return new ArrayList<>();
+        return found;
+    }
 }

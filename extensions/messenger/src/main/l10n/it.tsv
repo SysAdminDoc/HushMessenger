@@ -1123,6 +1123,8 @@ save_voice.title	Salva i messaggi vocali che ascolti
 save_voice.description	Ogni messaggio vocale che ascolti viene anche salvato in Recordings/Messenger sul telefono (Music/Messenger su Android 10 e 11), dove un file manager o un altro lettore può aprirlo. Ascoltarlo di nuovo non salva un'altra copia.
 save_voice_menu.title	Pulsante Salva per i messaggi vocali
 save_voice_menu.description	Tieni premuto un messaggio vocale e tocca Altro: Salva il messaggio vocale è la prima riga lì, per salvare solo quello. Va nella stessa cartella di Salva i messaggi vocali che ascolti, e quell'interruttore può restare disattivato.
+voice_autoplay.title	Riproduci il messaggio vocale successivo
+voice_autoplay.description	Quando un messaggio vocale che ascolti arriva alla fine, il messaggio vocale successivo più in basso nella chat parte da solo, così una serie di vocali si ascolta di fila. Si ferma dopo l'ultimo, e la pausa funziona come sempre.
 share_story.title	Nascondi La tua storia quando condividi
 share_story.description	Quando condividi una foto, un video o un link in Messenger da un'altra app, il menu di condivisione del telefono non offre più La tua storia di Messenger, quindi va dritto a Chat. Anche l'elenco Invia a perde La tua storia, così un tocco su Aggiungi non può pubblicarla per sbaglio. Le tue chat e i tuoi gruppi ci sono ancora.
 system_camera.title	Usa l'app fotocamera del telefono

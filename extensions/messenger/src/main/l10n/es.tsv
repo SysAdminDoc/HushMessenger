@@ -1123,6 +1123,8 @@ save_voice.title	Guardar mensajes de voz que oyes
 save_voice.description	Cada mensaje de voz que reproduces también se guarda en Recordings/Messenger en tu teléfono (Music/Messenger en Android 10 y 11), donde un administrador de archivos u otro reproductor puede abrirlo. Volver a reproducirlo no guarda otra copia.
 save_voice_menu.title	Botón Guardar para mensajes de voz
 save_voice_menu.description	Mantén presionado un mensaje de voz y toca Más: Guardar mensaje de voz es la primera fila, para guardar solo ese. Se guarda en la misma carpeta que Guardar mensajes de voz que oyes, y ese interruptor puede quedarse desactivado.
+voice_autoplay.title	Reproducir el siguiente mensaje de voz
+voice_autoplay.description	Cuando un mensaje de voz que escuchas llega al final, el siguiente mensaje de voz más abajo en el chat empieza solo, así una serie de ellos se escucha de corrido. Se detiene después del último, y la pausa funciona como siempre.
 share_story.title	Ocultar Tu historia al compartir
 share_story.description	Cuando compartes una foto, un video o un enlace en Messenger desde otra app, el menú para compartir de tu teléfono ya no ofrece Tu historia de Messenger, así que va directo a Chats. La lista Enviar a también quita Tu historia, así que tocar Añadir no puede publicarla por error. Tus chats y grupos siguen ahí.
 system_camera.title	Usar la app de cámara del teléfono

@@ -6,11 +6,11 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 137
+    const val CONTROLS = 138
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 136
+    const val DIRECTED_CONTROLS = 137
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 132
+    const val REPLAYED_CONTROLS = 133
     /**
      * Hook methods per 591 build, as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth
      * banners from one gate (590: two) and has no Turn off row left on the storage page (590: one). 590 reads the emoji drawer flag in one instance getter the renderer calls
@@ -31,9 +31,10 @@ internal object ExpectedTotals {
      * Messenger's queued lookup of an encrypted chat's new media (#70), and one quiets the chat heads notice before the
      * tray starts its service with it (#410), and one counts the chat list's new messages line from a read on this
      * phone (#395), and one lets a press ready the chat preview (#294), and one keeps Add people off the call screen
-     * (#304), and two ask before Call again on a call bubble calls back (#310).
+     * (#304), and two ask before Call again on a call bubble calls back (#310), and one starts the next voice message
+     * when one finishes (#309).
      */
-    const val HOOKS_591 = 387
+    const val HOOKS_591 = 388
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 352
+    const val DISCOVERY_FIXTURE_HOOKS = 353
 }
