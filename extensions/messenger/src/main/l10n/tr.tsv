@@ -118,6 +118,12 @@ call_recording_resume	Sürdür
 call_recording_on	Bu arama kaydediliyor
 call_recording_stop	Durdur
 call_recording_channel	Arama kaydı
+voice_keep_channel	Sesli mesajlar
+voice_keep_now_playing	Sesli mesaj çalıyor
+voice_keep_now_paused	Sesli mesaj duraklatıldı
+voice_keep_pause	Duraklat
+voice_keep_play	Oynat
+voice_keep_stop	Durdur
 call_recording_saved	Arama şuraya kaydedildi: %1$s
 call_recording_failed	Bu arama kaydedilemedi
 call_recording_scope	Kaydedilecek aramalar
@@ -1125,6 +1131,8 @@ save_voice_menu.title	Sesli mesajlar için kaydet düğmesi
 save_voice_menu.description	Bir sesli mesaja basılı tut ve Diğer'e dokun. Yalnızca o mesajı kaydetmek için en üst satırda Sesli mesajı kaydet seçeneği olur. Dosya, 'Dinlediğin sesli mesajları kaydet' ile aynı klasöre gider ve o anahtar kapalı kalabilir.
 voice_autoplay.title	Sonraki sesli mesajı oynat
 voice_autoplay.description	Dinlediğin bir sesli mesaj bittiğinde sohbette aşağıdaki bir sonraki sesli mesaj kendiliğinden başlar, böylece art arda gelen sesli mesajlar peş peşe çalar. Sonuncusundan sonra durur ve duraklatma her zamanki gibi çalışır.
+voice_keep_playing.title	Sesli mesajları çalmaya devam et
+voice_keep_playing.description	Dinlediğin sesli mesaj, sohbetten ya da Messenger'dan çıktığında çalmaya devam eder, bildirimde Duraklat ve Durdur bulunur. Yine de sonunda, duraklattığında ya da başka bir uygulama ses çalmaya başladığında durur.
 share_story.title	Paylaşırken Hikayen seçeneğini gizle
 share_story.description	Başka bir uygulamadan Messenger'a fotoğraf, video veya bağlantı paylaştığında telefonunun paylaşım menüsü artık Messenger'ın Hikayen seçeneğini sunmaz, böylece paylaşım doğrudan Sohbetler'e gider. Şuraya gönder listesinden de Hikayen kalkar, böylece Ekle'ye dokunmak onu yanlışlıkla paylaşamaz. Sohbetlerin ve grupların yine orada.
 system_camera.title	Telefonun kamera uygulamasını kullan

@@ -118,6 +118,12 @@ call_recording_resume	Reanudar
 call_recording_on	Grabando esta llamada
 call_recording_stop	Detener
 call_recording_channel	Grabación de llamadas
+voice_keep_channel	Mensajes de voz
+voice_keep_now_playing	Reproduciendo un mensaje de voz
+voice_keep_now_paused	Mensaje de voz en pausa
+voice_keep_pause	Pausa
+voice_keep_play	Reproducir
+voice_keep_stop	Detener
 call_recording_saved	Llamada guardada en %1$s
 call_recording_failed	No se pudo grabar esta llamada
 call_recording_scope	Llamadas que se graban
@@ -1125,6 +1131,8 @@ save_voice_menu.title	Botón Guardar para mensajes de voz
 save_voice_menu.description	Mantén presionado un mensaje de voz y toca Más: Guardar mensaje de voz es la primera fila, para guardar solo ese. Se guarda en la misma carpeta que Guardar mensajes de voz que oyes, y ese interruptor puede quedarse desactivado.
 voice_autoplay.title	Reproducir el siguiente mensaje de voz
 voice_autoplay.description	Cuando un mensaje de voz que escuchas llega al final, el siguiente mensaje de voz más abajo en el chat empieza solo, así una serie de ellos se escucha de corrido. Se detiene después del último, y la pausa funciona como siempre.
+voice_keep_playing.title	Seguir reproduciendo los mensajes de voz
+voice_keep_playing.description	Un mensaje de voz que estás escuchando sigue sonando cuando sales del chat o de Messenger, con Pausa y Detener en una notificación. Igual se detiene al terminar, cuando lo pausas o cuando otra app empieza a reproducir sonido.
 share_story.title	Ocultar Tu historia al compartir
 share_story.description	Cuando compartes una foto, un video o un enlace en Messenger desde otra app, el menú para compartir de tu teléfono ya no ofrece Tu historia de Messenger, así que va directo a Chats. La lista Enviar a también quita Tu historia, así que tocar Añadir no puede publicarla por error. Tus chats y grupos siguen ahí.
 system_camera.title	Usar la app de cámara del teléfono

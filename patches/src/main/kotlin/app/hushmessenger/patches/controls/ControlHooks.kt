@@ -149,6 +149,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     rawSoundPlayers,
     callAgainTaps,
     voiceEndSenders,
+    voicePauses,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
@@ -247,6 +248,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(SAVE_VOICE).addAll(findSaveVoice(classes))
     found.getValue(SAVE_VOICE_MENU).addAll(findSaveVoiceMenu(classes))
     found.getValue(VOICE_AUTOPLAY).addAll(findVoiceAutoplay(classes))
+    found.getValue(VOICE_KEEP_PLAYING).addAll(findVoiceKeepPlaying(classes))
     found.getValue(MESSAGE_ACTIONS).addAll(findMessageActions(classes))
     found.getValue(MESSAGE_ACTIONS_MORE).addAll(findMessageActionsMore(classes))
     found.getValue(ANALYTICS_UPLOADS).addAll(findAnalyticsUploads(classes) + findBoundUploadTasks(classes) +

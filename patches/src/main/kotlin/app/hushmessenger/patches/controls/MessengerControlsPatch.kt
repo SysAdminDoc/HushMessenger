@@ -233,6 +233,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         SAVE_VOICE -> validateSaveVoice()
         SAVE_VOICE_MENU -> validateSaveVoiceMenu()
         VOICE_AUTOPLAY -> validateVoiceAutoplay()
+        VOICE_KEEP_PLAYING -> validateVoiceKeepPlaying()
         MESSAGE_ACTIONS -> validateMessageActions()
         MESSAGE_ACTIONS_MORE -> validateMessageActionsMore()
         HIDE_READ_RECEIPTS -> validateChatSeen()
@@ -427,6 +428,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             SAVE_VOICE -> method.injectSaveVoice()
             SAVE_VOICE_MENU -> method.injectSaveVoiceMenu()
             VOICE_AUTOPLAY -> method.injectVoiceAutoplay()
+            VOICE_KEEP_PLAYING -> method.injectVoiceKeepPlaying()
             MESSAGE_ACTIONS -> method.injectMessageActions()
             MESSAGE_ACTIONS_MORE -> method.injectMessageActionsMore()
             ANALYTICS_UPLOADS -> method.injectAnalyticsUpload()
@@ -980,6 +982,10 @@ val saveVoiceMenuPatch = controlPatch("save_voice_menu", "Save button for voice 
 @Suppress("unused")
 val voiceAutoplayPatch = controlPatch("voice_autoplay", "Play the next voice message",
     "When a voice message you play reaches its end, the next voice message further down the chat starts by itself, so a run of them plays through. It stops after the last one, and pausing works as usual.", "Photos and videos", VOICE_AUTOPLAY)
+@Suppress("unused")
+val voiceKeepPlayingPatch = controlPatch("voice_keep_playing", "Keep voice messages playing",
+    "A voice message you're playing keeps going when you leave the chat or Messenger, with Pause and Stop in a notification. It still stops at its end, when you pause it, or when another app starts playing sound.", "Photos and videos", VOICE_KEEP_PLAYING,
+    manifest = { addVoiceKeep() })
 @Suppress("unused")
 val hideShareStoryPatch = controlPatch("share_story", "Hide Your story when sharing",
     "When you share a photo, video or link into Messenger from another app, your phone's share menu no longer offers Messenger's Your story, so it goes straight to Chats. The Send to list drops Your story too, so a tap on Add can't post it by mistake. Your chats and groups are still there.", "Photos and videos",

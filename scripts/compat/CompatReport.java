@@ -224,6 +224,7 @@ public class CompatReport {
         PATCHES.put("Save voice messages you play", List.of("save_voice"));
         PATCHES.put("Save button for voice messages", List.of("save_voice_menu"));
         PATCHES.put("Play the next voice message", List.of("voice_autoplay"));
+        PATCHES.put("Keep voice messages playing", List.of("voice_keep_playing"));
         PATCHES.put("Customize message actions", List.of("message_actions", "message_actions_more"));
         PATCHES.put("Hide the Instants button", List.of("instants_button"));
         PATCHES.put("Hide Your story when sharing", List.of("share_story", "share_story_target"));
@@ -1277,7 +1278,7 @@ public class CompatReport {
         "ai_search_chip", "ai_summary", "allow_screenshot", "analytics_uploads", "attribution_uploads", "bubbles", "call_recording", "delta_unsent",
         "disappearing_swipe", "external_gallery", "facebook", "facebook_profile", "font_by_name", "font_repository", "growth_active_status", "growth_notes", "growth_story_card", "instant_gallery", "instants_button", "keep_unsent", "link_player",
         "mqtt_telemetry", "nearby_scans", "original_photo", "passkey_login", "people_story", "phone_id_sync", "people_tab", "recent_media", "remove_contact", "stories", "system_camera",
-        "tab_badges", "typing", "unsent_indicator", "unsent_recall");
+        "tab_badges", "typing", "unsent_indicator", "unsent_recall", "voice_keep_playing");
 
     /** More registers than the parameters take, as ControlHooks.kt's validateScratch asks. */
     static boolean hasLocal(Method method) {

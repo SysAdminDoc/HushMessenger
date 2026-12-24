@@ -67,6 +67,7 @@
         <meta-data android:name="hush.feature.save_voice" android:value="true" />
         <meta-data android:name="hush.feature.save_voice_menu" android:value="true" />
         <meta-data android:name="hush.feature.voice_autoplay" android:value="true" />
+        <meta-data android:name="hush.feature.voice_keep_playing" android:value="true" />
         <meta-data android:name="hush.feature.share_story" android:value="true" />
         <meta-data android:name="hush.feature.system_camera" android:value="true" />
         <meta-data android:name="hush.feature.external_gallery" android:value="true" />
@@ -148,6 +149,7 @@
         <activity android:name="app.hushmessenger.extension.InstantPickActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
         <activity android:name="app.hushmessenger.extension.LocalSearchActivity" android:exported="false" android:excludeFromRecents="true" android:process=":hushsearch" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" android:windowSoftInputMode="adjustResize" />
         <activity android:name="app.hushmessenger.extension.RestartActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <service android:name="app.hushmessenger.extension.VoiceKeepService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <receiver android:name="app.hushmessenger.extension.ScheduledSendReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

@@ -274,6 +274,12 @@ final class SettingsText {
         ENGLISH.put("call_recording_on", "Recording this call");
         ENGLISH.put("call_recording_stop", "Stop");
         ENGLISH.put("call_recording_channel", "Call recording");
+        ENGLISH.put("voice_keep_channel", "Voice messages");
+        ENGLISH.put("voice_keep_now_playing", "Voice message playing");
+        ENGLISH.put("voice_keep_now_paused", "Voice message paused");
+        ENGLISH.put("voice_keep_pause", "Pause");
+        ENGLISH.put("voice_keep_play", "Play");
+        ENGLISH.put("voice_keep_stop", "Stop");
         ENGLISH.put("call_recording_saved", "Call saved to %1$s");
         ENGLISH.put("call_recording_failed", "Couldn't record this call");
         ENGLISH.put("call_recording_scope", "Calls to record");

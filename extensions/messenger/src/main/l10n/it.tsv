@@ -118,6 +118,12 @@ call_recording_resume	Riprendi
 call_recording_on	Registrazione della chiamata in corso
 call_recording_stop	Ferma
 call_recording_channel	Registrazione delle chiamate
+voice_keep_channel	Messaggi vocali
+voice_keep_now_playing	Messaggio vocale in riproduzione
+voice_keep_now_paused	Messaggio vocale in pausa
+voice_keep_pause	Pausa
+voice_keep_play	Riproduci
+voice_keep_stop	Interrompi
 call_recording_saved	Chiamata salvata in %1$s
 call_recording_failed	Impossibile registrare questa chiamata
 call_recording_scope	Chiamate da registrare
@@ -1125,6 +1131,8 @@ save_voice_menu.title	Pulsante Salva per i messaggi vocali
 save_voice_menu.description	Tieni premuto un messaggio vocale e tocca Altro: Salva il messaggio vocale è la prima riga lì, per salvare solo quello. Va nella stessa cartella di Salva i messaggi vocali che ascolti, e quell'interruttore può restare disattivato.
 voice_autoplay.title	Riproduci il messaggio vocale successivo
 voice_autoplay.description	Quando un messaggio vocale che ascolti arriva alla fine, il messaggio vocale successivo più in basso nella chat parte da solo, così una serie di vocali si ascolta di fila. Si ferma dopo l'ultimo, e la pausa funziona come sempre.
+voice_keep_playing.title	Continua a riprodurre i messaggi vocali
+voice_keep_playing.description	Un messaggio vocale che stai ascoltando continua quando esci dalla chat o da Messenger, con Pausa e Interrompi in una notifica. Si ferma comunque alla fine, quando lo metti in pausa o quando un'altra app inizia a riprodurre audio.
 share_story.title	Nascondi La tua storia quando condividi
 share_story.description	Quando condividi una foto, un video o un link in Messenger da un'altra app, il menu di condivisione del telefono non offre più La tua storia di Messenger, quindi va dritto a Chat. Anche l'elenco Invia a perde La tua storia, così un tocco su Aggiungi non può pubblicarla per sbaglio. Le tue chat e i tuoi gruppi ci sono ancora.
 system_camera.title	Usa l'app fotocamera del telefono

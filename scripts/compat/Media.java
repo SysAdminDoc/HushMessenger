@@ -3152,4 +3152,65 @@ final class Media {
         if (mediaTargets(found.get(0)).contains(0)) return new ArrayList<>();
         return found;
     }
+
+    static final String VOICE_PAUSE_MARK = "The player finished playing before pause() was called";
+    static final String VOICE_FOCUS_LISTENER = "Landroid/media/AudioManager$OnAudioFocusChangeListener;";
+    static final String VOICE_CLIP_URI = "Landroid/net/Uri;";
+
+    static boolean voiceHolds(ClassDef cls, String type) {
+        for (var f : cls.getFields()) if (!AccessFlags.STATIC.isSet(f.getAccessFlags()) && f.getType().equals(type)) return true;
+        return false;
+    }
+
+    /** The instance ()V methods of cls reading a field of the player's type off itself and pausing it, as VoiceKeepPlaying.kt's pausesItsPlayer. */
+    static List<Method> voicePausers(ClassDef cls, Method pause) {
+        var out = new ArrayList<Method>();
+        for (var m : cls.getMethods()) {
+            if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || !m.getParameterTypes().isEmpty() || !m.getReturnType().equals("V") || m.getImplementation() == null) continue;
+            var code = instructions(m);
+            if (code.size() > 20) continue;
+            boolean reads = false, pauses = false;
+            for (var i : code) {
+                if (i.getOpcode() == Opcode.IGET_OBJECT && ((ReferenceInstruction) i).getReference() instanceof FieldReference f
+                    && f.getDefiningClass().equals(cls.getType()) && f.getType().equals(pause.getDefiningClass())) reads = true;
+                if (i.getOpcode() == Opcode.INVOKE_VIRTUAL && ((ReferenceInstruction) i).getReference() instanceof MethodReference c
+                    && c.getDefiningClass().equals(pause.getDefiningClass()) && c.getName().equals(pause.getName())
+                    && c.getParameterTypes().isEmpty() && c.getReturnType().equals("V")) pauses = true;
+            }
+            if (reads && pauses) out.add(m);
+        }
+        return out;
+    }
+
+    /** voice_keep_playing: the voice player manager's pause, then a bubble controller's. Mirrors findVoiceKeepPlaying in VoiceKeepPlaying.kt. */
+    static List<Method> voiceKeepPlaying(List<ClassDef> classes) {
+        var pauses = new ArrayList<Method>();
+        for (var cls : classes) for (var m : cls.getMethods()) {
+            if (AccessFlags.STATIC.isSet(m.getAccessFlags()) || !m.getParameterTypes().isEmpty() || !m.getReturnType().equals("V")) continue;
+            boolean marked = false;
+            for (var i : instructions(m))
+                if (i instanceof ReferenceInstruction r && r.getReference() instanceof StringReference s && VOICE_PAUSE_MARK.equals(s.getString())) marked = true;
+            if (marked) pauses.add(m);
+        }
+        if (pauses.size() != 1) return new ArrayList<>();
+        var pause = pauses.get(0);
+        var manager = new ArrayList<Method>();
+        var controller = new ArrayList<Method>();
+        for (var cls : classes) {
+            if (cls.getType().equals(pause.getDefiningClass()) || !voiceHolds(cls, pause.getDefiningClass())) continue;
+            boolean focus = voiceHolds(cls, VOICE_FOCUS_LISTENER), uri = voiceHolds(cls, VOICE_CLIP_URI);
+            if (focus && !uri) manager.addAll(voicePausers(cls, pause));
+            if (uri && !focus) for (var m : voicePausers(cls, pause)) {
+                var first = instructions(m).get(0);
+                if (first.getOpcode() == Opcode.IGET_OBJECT && ((ReferenceInstruction) first).getReference() instanceof FieldReference f
+                    && f.getType().equals(VOICE_CLIP_URI)) controller.add(m);
+            }
+        }
+        if (manager.size() != 1 || controller.size() != 1) return new ArrayList<>();
+        var found = new ArrayList<Method>(manager);
+        found.addAll(controller);
+        // validateVoiceKeepPlaying: a local for the answer (NEEDS_A_LOCAL) and nothing branching back to the start.
+        for (var m : found) if (mediaTargets(m).contains(0)) return new ArrayList<>();
+        return found;
+    }
 }

@@ -118,6 +118,12 @@ call_recording_resume	ดำเนินการต่อ
 call_recording_on	กำลังบันทึกเสียงการโทรนี้
 call_recording_stop	หยุด
 call_recording_channel	การบันทึกเสียงการโทร
+voice_keep_channel	ข้อความเสียง
+voice_keep_now_playing	กำลังเล่นข้อความเสียง
+voice_keep_now_paused	หยุดข้อความเสียงชั่วคราว
+voice_keep_pause	หยุดชั่วคราว
+voice_keep_play	เล่น
+voice_keep_stop	หยุด
 call_recording_saved	บันทึกเสียงการโทรไว้ที่ %1$s
 call_recording_failed	ไม่สามารถบันทึกเสียงการโทรนี้ได้
 call_recording_scope	สายที่จะบันทึก
@@ -1125,6 +1131,8 @@ save_voice_menu.title	ปุ่มบันทึกสำหรับข้อ�
 save_voice_menu.description	เพิ่มตัวเลือก "บันทึกข้อความเสียง" ในเมนูกดค้างที่ข้อความเสียง เพื่อบันทึกเฉพาะข้อความที่ต้องการลงในโฟลเดอร์ Recordings/Messenger
 voice_autoplay.title	เล่นข้อความเสียงถัดไป
 voice_autoplay.description	เมื่อข้อความเสียงที่คุณฟังเล่นจบ ข้อความเสียงถัดไปที่อยู่ด้านล่างในแชทจะเริ่มเล่นเอง ข้อความเสียงหลายข้อความจึงเล่นต่อกันไปจนจบ จะหยุดหลังข้อความสุดท้าย และการหยุดชั่วคราวยังทำงานเหมือนเดิม
+voice_keep_playing.title	เล่นข้อความเสียงต่อ
+voice_keep_playing.description	ข้อความเสียงที่คุณฟังอยู่จะเล่นต่อเมื่อคุณออกจากแชทหรือออกจาก Messenger โดยมีปุ่มหยุดชั่วคราวและหยุดในการแจ้งเตือน ข้อความยังคงหยุดเมื่อเล่นจบ เมื่อคุณหยุดชั่วคราว หรือเมื่อแอปอื่นเริ่มเล่นเสียง
 share_story.title	ซ่อนสตอรี่ของคุณเมื่อแชร์
 share_story.description	เมื่อแชร์ข้อมูลเข้ามายัง Messenger จากแอปอื่น รายการส่งจะไม่แสดง "สตอรี่ของคุณ" เพื่อป้องกันการเผลอกดโพสต์สตอรี่โดยไม่ได้ตั้งใจ
 system_camera.title	ใช้แอปกล้องของโทรศัพท์

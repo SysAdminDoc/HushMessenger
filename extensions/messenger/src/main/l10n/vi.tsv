@@ -118,6 +118,12 @@ call_recording_resume	Tiếp tục
 call_recording_on	Đang ghi âm cuộc gọi này
 call_recording_stop	Dừng
 call_recording_channel	Ghi âm cuộc gọi
+voice_keep_channel	Tin nhắn thoại
+voice_keep_now_playing	Đang phát tin nhắn thoại
+voice_keep_now_paused	Đã tạm dừng tin nhắn thoại
+voice_keep_pause	Tạm dừng
+voice_keep_play	Phát
+voice_keep_stop	Dừng
 call_recording_saved	Đã lưu cuộc gọi vào %1$s
 call_recording_failed	Không ghi âm được cuộc gọi này
 call_recording_scope	Cuộc gọi cần ghi âm
@@ -1125,6 +1131,8 @@ save_voice_menu.title	Nút lưu cho tin nhắn thoại
 save_voice_menu.description	Nhấn giữ một tin nhắn thoại rồi chọn Thêm: Lưu tin nhắn thoại là mục trên cùng, để chỉ lưu riêng tin đó. Tệp nằm cùng thư mục với Lưu tin nhắn thoại bạn phát, và công tắc đó có thể để tắt.
 voice_autoplay.title	Phát tin nhắn thoại tiếp theo
 voice_autoplay.description	Khi một tin nhắn thoại bạn đang nghe phát hết, tin nhắn thoại tiếp theo bên dưới trong đoạn chat sẽ tự bắt đầu, nên cả loạt tin nhắn thoại được phát liền một mạch. Nó dừng sau tin nhắn cuối cùng, và tạm dừng vẫn hoạt động như bình thường.
+voice_keep_playing.title	Tiếp tục phát tin nhắn thoại
+voice_keep_playing.description	Tin nhắn thoại bạn đang nghe vẫn tiếp tục phát khi bạn rời đoạn chat hoặc Messenger, với Tạm dừng và Dừng trong một thông báo. Nó vẫn dừng khi phát hết, khi bạn tạm dừng hoặc khi một ứng dụng khác bắt đầu phát âm thanh.
 share_story.title	Ẩn tin của bạn khi chia sẻ
 share_story.description	Khi chia sẻ ảnh, video hoặc liên kết từ các ứng dụng khác sang Messenger, menu chia sẻ của điện thoại sẽ không còn hiển thị mục tin của bạn của Messenger, nên sẽ vào thẳng 'Đoạn chat'. Danh sách 'Gửi tới' cũng không còn hiển thị tin của bạn, tránh việc vô tình nhấn 'Thêm' để đăng. Các phòng chat và nhóm của bạn vẫn sẽ hiển thị.
 system_camera.title	Sử dụng ứng dụng máy ảnh của điện thoại

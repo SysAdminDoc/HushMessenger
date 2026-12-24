@@ -22,6 +22,7 @@
 - New `Open the chat list from notifications` switch under Notifications. Tapping a message notification opens Messenger on your chat list instead of the chat, so you can look at it with a long press first and nothing shows as Seen until you open it. Refs #400.
 - New `Hide Add people in calls` switch under Calls. It takes the Add people button off the top right of the call screen, so a stray tap doesn't pull someone into a private call. The rest of the call screen stays as it was. Refs #304.
 - New `Play the next voice message` switch under Photos and videos. When a voice message you play reaches its end, the next voice message further down the chat starts by itself, so a run of them plays through without a tap for each. It stops after the last one. Refs #309.
+- New `Keep voice messages playing` switch under Photos and videos. A voice message you're playing keeps going after you leave the chat or Messenger, and a notification gives you Pause and Stop. It still stops at its end, when you pause it in the chat, or when another app starts playing sound. Refs #308.
 
 ### Changed and fixed
 
