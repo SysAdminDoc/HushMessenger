@@ -870,6 +870,7 @@ final class Controls {
         found.get("remove_contact").addAll(removeContact(classes));
         found.get("unsend_more").addAll(unsendMore(classes));
         found.get("unsend_more_picking").addAll(unsendPicking(classes));
+        found.get("forward_several").addAll(forwardSeveral(classes));
         found.get("profile_menu_call").addAll(profileMenuCalls(classes, profileMenus, stringTables));
         found.get("call_again_button").addAll(callAgainButtons(classes, stringTables));
         found.get("refresh_rate").addAll(refreshRate(classes));

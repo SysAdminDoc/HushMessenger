@@ -1430,3 +1430,14 @@ chat_lock_notification_text	新訊息
 # context: theme_history, a switch that moves a chat's recent themes to the front of Messenger's theme picker (the chat's Theme page)
 theme_history.title	最近的主題優先
 theme_history.description	記住每個聊天在這支手機上用過的主題，並把該聊天最近的主題排在 Messenger 主題選擇器的最前面，誤換的主題只要點一下就能找回。Messenger 已不再提供的主題不會回來。
+# context: forward_several, the Chat menu switch that turns Messenger's Forward (hold a message, tap Forward) into a list of the chat's loaded messages, each forwarded through Messenger's own forward screen in turn. Use Messenger's own Forward and Send labels.
+forward_several.title	轉寄多則訊息
+forward_several.description	按住一則訊息並點按「轉寄」，就會列出聊天室已載入的訊息，你按住的那則已經勾選。再多選幾則，Messenger 的轉寄畫面會依序為每一則各開一次，由你選擇要傳給誰，並每次自己點按「傳送」。要找較舊的訊息，請先在聊天室中往上捲動。
+# context: forward_several_title, the heading of that list of messages
+forward_several_title	轉寄訊息
+# context: forward_several_go, the list's button that opens Messenger's forward screen for each ticked message. Use Messenger's own Forward label.
+forward_several_go	轉寄
+# context: forward_several_step, the toast as each forward screen opens. The first number is which message, the second how many were ticked. Keep it under 28 characters.
+forward_several_step	第 %1$d/%2$d 則訊息
+# context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
+forward_several_stopped	已停在第 %1$d/%2$d 則

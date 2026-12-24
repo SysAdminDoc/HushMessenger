@@ -203,6 +203,7 @@ internal val PROFILE_348119500 = ControlProfile(
             "LX/2j9;->A00()Landroid/graphics/Typeface;", "LX/2jA;->A00()Landroid/graphics/Typeface;",
             "LX/2jC;->A00()Landroid/graphics/Typeface;",
         ),
+        "forward_several" to setOf("LX/QzL;->A00(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/SV5;Lcom/facebook/xapp/messaging/feature/forwardmessage/event/ForwardMessageEvent;)V"),
         "friend_requests" to setOf("LX/270;->A09()Z", "LX/2Si;->A02()Z"),
         "gallery_temp_file" to setOf("LX/0J6;->A09()V", "LX/0Nx;->A01()Ljava/io/File;"),
         "gallery_to_chat" to setOf(
@@ -680,6 +681,7 @@ internal val PROFILE_348119478 = ControlProfile(
             "LX/2jZ;->A00()Landroid/graphics/Typeface;", "LX/2ja;->A00()Landroid/graphics/Typeface;",
             "LX/2jc;->A00()Landroid/graphics/Typeface;",
         ),
+        "forward_several" to setOf("LX/R6r;->A00(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/SfE;Lcom/facebook/xapp/messaging/feature/forwardmessage/event/ForwardMessageEvent;)V"),
         "friend_requests" to setOf("LX/27Q;->A08()Z", "LX/2T8;->A02()Z"),
         "gallery_temp_file" to setOf("LX/0J6;->A09()V", "LX/0Nx;->A01()Ljava/io/File;"),
         "gallery_to_chat" to setOf(
@@ -1156,6 +1158,7 @@ internal val PROFILE_348119480 = ControlProfile(
             "LX/2j9;->A00()Landroid/graphics/Typeface;", "LX/2jA;->A00()Landroid/graphics/Typeface;",
             "LX/2jC;->A00()Landroid/graphics/Typeface;",
         ),
+        "forward_several" to setOf("LX/R0p;->A00(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/SWN;Lcom/facebook/xapp/messaging/feature/forwardmessage/event/ForwardMessageEvent;)V"),
         "friend_requests" to setOf("LX/270;->A08()Z", "LX/2Si;->A02()Z"),
         "gallery_temp_file" to setOf("LX/0J6;->A09()V", "LX/0Nx;->A01()Ljava/io/File;"),
         "gallery_to_chat" to setOf(
@@ -1632,6 +1635,7 @@ internal val PROFILE_348119485 = ControlProfile(
             "LX/2j9;->A00()Landroid/graphics/Typeface;", "LX/2jA;->A00()Landroid/graphics/Typeface;",
             "LX/2jC;->A00()Landroid/graphics/Typeface;",
         ),
+        "forward_several" to setOf("LX/R0l;->A00(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/SWG;Lcom/facebook/xapp/messaging/feature/forwardmessage/event/ForwardMessageEvent;)V"),
         "friend_requests" to setOf("LX/270;->A08()Z", "LX/2Si;->A02()Z"),
         "gallery_temp_file" to setOf("LX/0J6;->A09()V", "LX/0Nx;->A01()Ljava/io/File;"),
         "gallery_to_chat" to setOf(
@@ -2106,6 +2110,7 @@ internal val PROFILE_348119494 = ControlProfile(
             "LX/2jZ;->A00()Landroid/graphics/Typeface;", "LX/2ja;->A00()Landroid/graphics/Typeface;",
             "LX/2jc;->A00()Landroid/graphics/Typeface;",
         ),
+        "forward_several" to setOf("LX/R4t;->A00(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/SdU;Lcom/facebook/xapp/messaging/feature/forwardmessage/event/ForwardMessageEvent;)V"),
         "friend_requests" to setOf("LX/27Q;->A09()Z", "LX/2T8;->A02()Z"),
         "gallery_temp_file" to setOf("LX/0J6;->A09()V", "LX/0Nx;->A01()Ljava/io/File;"),
         "gallery_to_chat" to setOf(
@@ -2581,6 +2586,7 @@ internal val PROFILE_348119501 = ControlProfile(
             "LX/2j9;->A00()Landroid/graphics/Typeface;", "LX/2jA;->A00()Landroid/graphics/Typeface;",
             "LX/2jC;->A00()Landroid/graphics/Typeface;",
         ),
+        "forward_several" to setOf("LX/QzB;->A00(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/SUq;Lcom/facebook/xapp/messaging/feature/forwardmessage/event/ForwardMessageEvent;)V"),
         "friend_requests" to setOf("LX/270;->A09()Z", "LX/2Si;->A02()Z"),
         "gallery_temp_file" to setOf("LX/0J6;->A09()V", "LX/0Nx;->A01()Ljava/io/File;"),
         "gallery_to_chat" to setOf(

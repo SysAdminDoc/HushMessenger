@@ -1430,3 +1430,14 @@ chat_lock_notification_text	Nuovo messaggio
 # context: theme_history, a switch that moves a chat's recent themes to the front of Messenger's theme picker (the chat's Theme page)
 theme_history.title	Temi recenti per primi
 theme_history.description	Ricorda i temi che ogni chat ha avuto su questo telefono e mette quelli recenti della chat in cima al selettore dei temi di Messenger, così un tema cambiato per sbaglio è a un tocco di distanza. Un tema che Messenger non offre più non torna.
+# context: forward_several, the Chat menu switch that turns Messenger's Forward (hold a message, tap Forward) into a list of the chat's loaded messages, each forwarded through Messenger's own forward screen in turn. Use Messenger's own Forward and Send labels.
+forward_several.title	Inoltra più messaggi
+forward_several.description	Tieni premuto un messaggio e tocca Inoltra per avere un elenco dei messaggi che la chat ha caricato, con quello che hai tenuto premuto già spuntato. Scegline altri e la schermata di inoltro di Messenger si apre una volta per ciascuno, uno dopo l'altro, così scegli chi lo riceve e tocchi Invia ogni volta. Prima scorri verso l'alto nella chat per arrivare a quelli più vecchi.
+# context: forward_several_title, the heading of that list of messages
+forward_several_title	Inoltra messaggi
+# context: forward_several_go, the list's button that opens Messenger's forward screen for each ticked message. Use Messenger's own Forward label.
+forward_several_go	Inoltra
+# context: forward_several_step, the toast as each forward screen opens. The first number is which message, the second how many were ticked. Keep it under 28 characters.
+forward_several_step	Messaggio %1$d di %2$d
+# context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
+forward_several_stopped	Interrotto a %1$d di %2$d

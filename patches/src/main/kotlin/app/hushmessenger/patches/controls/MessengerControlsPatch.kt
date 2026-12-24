@@ -145,6 +145,7 @@ internal fun resetDiscovery() {
     removeContactRecipe = null
     unsendMoreRecipe = null
     unsendPickingRecipe = null
+    forwardSeveralRecipe = null
     selectAllRecipe = null
     autoReplyPictureRecipe = null
     scheduledSendRecipe = null
@@ -386,6 +387,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         EXACT_TIME -> validateExactTime()
         THEME_HISTORY -> validateThemeHistory()
         THEME_HISTORY_PICKER -> validateThemeHistoryPicker()
+        FORWARD_SEVERAL -> validateForwardSeveral()
         else -> validateSwitch()
     }
 }
@@ -552,6 +554,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             EXACT_TIME -> method.injectExactTime()
             THEME_HISTORY -> method.injectThemeHistory()
             THEME_HISTORY_PICKER -> method.injectThemeHistoryPicker()
+            FORWARD_SEVERAL -> method.injectForwardSeveral()
             CALL_RECORDING -> method.injectCallRecording()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
@@ -756,6 +759,13 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 val built = unsendMoreBuilders(recipe, shipped)
                 injectControl(key, methods)
                 for ((old, new) in pickingBuilt) pickingHost.replaceDirectMethod(old, new)
+                for ((old, new) in built) host.replaceDirectMethod(old, new)
+            } else if (key == FORWARD_SEVERAL) {
+                val recipe = forwardSeveralRecipe ?: throw PatchException("Messenger controls: the Forward several messages recipe is missing")
+                val host = mutableClassDefBy(FORWARD_SEVERAL_HOST)
+                // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
+                val built = forwardSeveralBuilders(recipe) { id -> host.methods.singleOrNull { it.hookId() == id } }
+                injectControl(key, methods)
                 for ((old, new) in built) host.replaceDirectMethod(old, new)
             } else if (key == "keep_unsent" || key == HIDDEN_WORDS || key == TRANSLATE_MESSAGES) {
                 // Built before the first edit, so a row class without the helper's getters stops the patch with Messenger
@@ -1066,6 +1076,10 @@ val messageActionsPatch = controlPatch("message_actions", "Customize message act
 val unsendMorePatch = controlPatch("unsend_more", "Unsend several messages",
     "Adds a Pick more button to the Unsend dialog you get by holding a message you sent. It lists your messages the chat has loaded, with Select all, and unsends the ones you pick one after another, the same way Unsend does for one. Where holding a message offers Delete instead, Delete messages gets a Select all button too. Scroll up in the chat first to reach older ones.", "Chat menu",
     UNSEND_MORE, UNSEND_MORE_PICKING)
+@Suppress("unused")
+val forwardSeveralPatch = controlPatch("forward_several", "Forward several messages",
+    "Hold a message and tap Forward to get a list of the messages the chat has loaded, with the one you held already ticked. Pick more and Messenger's forward screen opens once for each, one after another, so you choose who gets it and tap Send each time. Scroll up in the chat first to reach older ones.", "Chat menu",
+    FORWARD_SEVERAL)
 @Suppress("unused")
 val mediaCaptionPatch = controlPatch("media_caption", "Put your words above the photo",
     "Type something, attach a photo or video, and your words go out first, as their own message above it, instead of underneath. Mentions still work. With nothing typed, nothing changes.", "Photos and videos", MEDIA_CAPTION, MEDIA_CAPTION_EDITOR, MEDIA_CAPTION_CHAT, MEDIA_CAPTION_DIRECT, MEDIA_CAPTION_RESULT,

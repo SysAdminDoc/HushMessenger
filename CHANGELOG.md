@@ -43,6 +43,7 @@
 - `Copy voice message transcripts` is a new switch under Photos and videos, and it starts off. Hold a voice message whose transcript Messenger is showing and tap More, and Copy transcript puts the words on your clipboard. It copies Messenger's own transcript, so a voice message without one gets no row. Refs #399.
 - New `Lock chosen chats` switch under Chat menu. Press and hold a chat and pick `Lock this chat`, and from then on it stays blank until your fingerprint, face or screen lock opens it. Leave Messenger and it locks again. Its notifications just say `New message`, without the words or who sent them. You need Android 11 or newer and a screen lock on the phone. `Pause all changes` turns it off too, so lock HushMessenger's settings as well if that matters to you. Refs #372.
 - New `Recent themes first` switch under Theme. HushMessenger remembers the themes each chat has had on this phone, and when you open a chat's theme picker, that chat's recent themes come first, so a theme you changed by accident is right at the front. It only moves themes Messenger still offers, so a theme Meta has taken away won't come back this way. Refs #282.
+- New `Forward several messages` switch under Chat menu. Hold a message and tap Forward, and you get a list of the messages the chat has loaded with that one already ticked. Tick more (Select all works too) and Messenger's forward screen opens for each one in turn, oldest first, as you come back from the last. You still pick who gets each one and tap Send yourself. Refs #398.
 
 ### Changed and fixed
 

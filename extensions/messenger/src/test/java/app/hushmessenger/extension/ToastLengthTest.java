@@ -79,6 +79,8 @@ public class ToastLengthTest {
         check(cut, "message_log_space_freed", words.get("message_log_space_freed", words.megabytes(999_900_000L)));
         check(cut, UnsendMore.DONE, words.get(UnsendMore.DONE, 148, 150));
         check(cut, UnsendMore.STOPPED, words.get(UnsendMore.STOPPED, 148, 150));
+        check(cut, ForwardSeveral.STEP, words.get(ForwardSeveral.STEP, 148, 150));
+        check(cut, ForwardSeveral.STOPPED, words.get(ForwardSeveral.STOPPED, 148, 150));
         check(cut, "call_recording_saved", words.get("call_recording_saved", "Recordings/" + CallRecording.FOLDER));
         check(cut, "save_voice_menu_saved", words.get("save_voice_menu_saved", "Recordings/" + VoiceMessages.FOLDER));
         check(cut, "call_captions_picked", words.get("call_captions_picked", CallCaptions.name("zh-TW")));

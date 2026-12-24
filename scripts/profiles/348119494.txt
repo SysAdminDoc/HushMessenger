@@ -174,6 +174,7 @@ hook font_repository LX/6Ng;->A00(LX/6Nc;LX/6Ng;LX/3IB;I)Landroid/graphics/Typef
 hook font_roboto LX/2jZ;->A00()Landroid/graphics/Typeface;
 hook font_roboto LX/2ja;->A00()Landroid/graphics/Typeface;
 hook font_roboto LX/2jc;->A00()Landroid/graphics/Typeface;
+hook forward_several LX/R4t;->A00(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/SdU;Lcom/facebook/xapp/messaging/feature/forwardmessage/event/ForwardMessageEvent;)V
 hook friend_requests LX/27Q;->A09()Z
 hook friend_requests LX/2T8;->A02()Z
 hook gallery_temp_file LX/0J6;->A09()V

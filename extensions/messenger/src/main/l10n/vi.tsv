@@ -1430,3 +1430,14 @@ chat_lock_notification_text	Tin nhắn mới
 # context: theme_history, a switch that moves a chat's recent themes to the front of Messenger's theme picker (the chat's Theme page)
 theme_history.title	Chủ đề gần đây lên đầu
 theme_history.description	Ghi nhớ các chủ đề mà mỗi đoạn chat đã dùng trên điện thoại này và đưa các chủ đề gần đây của đoạn chat đó lên đầu bộ chọn chủ đề của Messenger, nên chủ đề lỡ đổi chỉ cách một lần chạm. Chủ đề Messenger không còn cung cấp sẽ không quay lại.
+# context: forward_several, the Chat menu switch that turns Messenger's Forward (hold a message, tap Forward) into a list of the chat's loaded messages, each forwarded through Messenger's own forward screen in turn. Use Messenger's own Forward and Send labels.
+forward_several.title	Chuyển tiếp nhiều tin nhắn
+forward_several.description	Nhấn giữ một tin nhắn và chạm vào Chuyển tiếp để xem danh sách các tin nhắn mà đoạn chat đã tải, với tin bạn nhấn giữ đã được chọn sẵn. Chọn thêm, rồi màn hình chuyển tiếp của Messenger sẽ mở lần lượt cho từng tin, để bạn chọn người nhận và tự chạm Gửi mỗi lần. Hãy cuộn lên trong đoạn chat trước để tới các tin cũ hơn.
+# context: forward_several_title, the heading of that list of messages
+forward_several_title	Chuyển tiếp tin nhắn
+# context: forward_several_go, the list's button that opens Messenger's forward screen for each ticked message. Use Messenger's own Forward label.
+forward_several_go	Chuyển tiếp
+# context: forward_several_step, the toast as each forward screen opens. The first number is which message, the second how many were ticked. Keep it under 28 characters.
+forward_several_step	Tin nhắn %1$d/%2$d
+# context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
+forward_several_stopped	Đã dừng ở %1$d/%2$d
