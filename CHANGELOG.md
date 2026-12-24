@@ -40,6 +40,7 @@
 ### Changed and fixed
 
 - Holding a reply with `Blur behind menus` on keeps the reply itself sharp, not just the quoted message above it. The card from `Floating message menu` goes under the reply too, instead of over it. Refs #407.
+- `Blur behind menus` and `Floating tab bar` don't say Experimental anymore. Both were checked on a phone with Messenger 591.
 - `Show People tab` works on accounts where Meta switched the People tab off. The tab used to disappear again right after it was added. Refs #207.
 - `Smaller stories row` keeps the names under the faces at 80% and 75%. At those sizes Messenger only drew the part of each tile it thought was on screen, and that part ended above the names. Refs #240.
 - The Record button stays on top of anything the call screen adds after it, like a video call's picture, which could cover it and take its taps. Refs #303.

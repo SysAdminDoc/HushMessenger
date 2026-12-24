@@ -139,7 +139,8 @@ public class TabBarTest {
             assertEquals(key, "tab_bar", spec[3]);
             assertTrue(key, Settings.installed.contains(key));
             assertFalse(key, Settings.preferences.getBoolean(key, false));
-            assertTrue("Not yet checked on a phone: " + key, SettingsActivity.EXPERIMENTAL.contains(key));
+            // The floating bar was checked on the S22 on 591 (2026-12-24); scrolling the bar away wasn't yet.
+            assertEquals(key, key.equals(Settings.TAB_BAR_SCROLL_AWAY), SettingsActivity.EXPERIMENTAL.contains(key));
         }
     }
 }
