@@ -609,6 +609,10 @@ private class ControlScan(
         // The external-browser check is the launcher's own (Uri, session) instance check; it logs no skip reason.
         if (ret == "Z" && cls.type == MESSENGER_BROWSER_LAUNCHER && !AccessFlags.STATIC.isSet(method.accessFlags) &&
             params == listOf("Landroid/net/Uri;", BUBBLE_SESSION)) add("browser")
+        // #358: the reason check the launcher's coroutine route asks instead, the one that loads both of its reasons.
+        if (ret == "Ljava/lang/String;" && cls.type == MESSENGER_BROWSER_LAUNCHER && !AccessFlags.STATIC.isSet(method.accessFlags) &&
+            params.size == 3 && params[0] == "Landroid/net/Uri;" && params[1] == BUBBLE_SESSION &&
+            strings.containsAll(setOf(BROWSER_NO_CAPABILITY, USER_PREFERS_EXTERNAL))) add(BROWSER_REASON)
         if (ret == "Z" && AccessFlags.STATIC.isSet(method.accessFlags) && method.isPeopleSectionShape() &&
             refs.any { it.toString() in peopleJewelKeys } && refs.any { it.toString() == activeProfile.preferenceGetter }) add("people_jewel")
         if (AccessFlags.STATIC.isSet(method.accessFlags) && ret == "V" && params == listOf(cls.type) && cls.type in peopleTabHandlers &&
@@ -1094,6 +1098,50 @@ internal fun MutableMethod.injectBrowserPreference() {
     val branch = validateBrowserPreference()
     // p1 is the Uri. The check returns on v0 being true as "open it outside", so the stock branch takes the answer.
     addInstructions(branch, "invoke-static {v0, p1}, $SETTINGS->preferExternalBrowser(ZLandroid/net/Uri;)Z\nmove-result v0")
+}
+
+internal const val BROWSER_REASON = "browser_reason"
+
+/** What the launcher's reason check answers when Messenger's own "open links externally" preference says yes. */
+internal const val USER_PREFERS_EXTERNAL = "user_prefers_external"
+
+/** What it answers first, when Messenger's own browser can't take the link. Only this method loads both. */
+internal const val BROWSER_NO_CAPABILITY = "no_capability"
+
+/**
+ * #358: the launcher's coroutine route, which its own entries and a shared link's card take, asks this method and never
+ * the "browser" check whether a link leaves Messenger. It's the launcher's one instance method taking the link, the
+ * session and the screen and answering a String: a boolean preference read, its move-result, an if-eqz on that result
+ * past the answer, then "user_prefers_external" and its return. Returns the move-result's index, where the answer goes
+ * through the same helper the "browser" check asks.
+ */
+internal fun Method.browserReasonAnswer(): Int {
+    fun changed(): Nothing = throw PatchException("Messenger controls: the browser launcher's external-link reason no longer matches the tested build")
+    val code = implementation?.instructions?.toList() ?: changed()
+    val params = parameterTypes.map { it.toString() }
+    if (definingClass != MESSENGER_BROWSER_LAUNCHER || returnType != "Ljava/lang/String;" || params.size != 3 ||
+        params[0] != "Landroid/net/Uri;" || params[1] != BUBBLE_SESSION || AccessFlags.STATIC.isSet(accessFlags)) changed()
+    val answer = code.indices.singleOrNull { i ->
+        ((code[i] as? ReferenceInstruction)?.reference as? StringReference)?.string == USER_PREFERS_EXTERNAL
+    } ?: changed()
+    val read = answer - 3
+    val call = code.getOrNull(read)
+    val result = code.getOrNull(read + 1) as? OneRegisterInstruction
+    val branch = code.getOrNull(read + 2) as? OneRegisterInstruction
+    val uri = parameterRegister(1)
+    if (call?.opcode != Opcode.INVOKE_VIRTUAL || ((call as ReferenceInstruction).reference as? DexMethodReference)?.returnType != "Z" ||
+        result == null || code[read + 1].opcode != Opcode.MOVE_RESULT || branch == null || code[read + 2].opcode != Opcode.IF_EQZ ||
+        branch.registerA != result.registerA || code[answer].opcode != Opcode.CONST_STRING ||
+        code.getOrNull(answer + 1)?.opcode != Opcode.RETURN_OBJECT || (read + 2) in jumpTargets() || uri > 15 ||
+        result.registerA > 15 || code.any { (it as? OneRegisterInstruction)?.registerA == uri && it.opcode.setsRegister() }) changed()
+    return read + 1
+}
+
+/** The preference's answer goes through the same helper the "browser" check asks, so a web link reads as "prefers external". */
+internal fun MutableMethod.injectBrowserReason() {
+    val at = browserReasonAnswer()
+    val answer = (getInstruction(at) as OneRegisterInstruction).registerA
+    addInstructions(at + 1, "invoke-static {v$answer, p1}, $SETTINGS->preferExternalBrowser(ZLandroid/net/Uri;)Z\nmove-result v$answer")
 }
 
 /** Instruction index a branch lands on, or -1 when it doesn't start an instruction. */

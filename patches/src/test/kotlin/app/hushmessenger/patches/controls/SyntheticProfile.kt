@@ -36,6 +36,7 @@ internal val syntheticHooks: Map<String, Set<String>> = mapOf(
     "bubbles" to setOf("LX/2ZW;->A00(LX/2ZW;)Ljava/lang/String;"),
     "bubble_mode" to setOf("LX/2ZW;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z"),
     "browser" to setOf("Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z"),
+    BROWSER_REASON to setOf("$MESSENGER_BROWSER_LAUNCHER->A08(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;LX/5lq;)Ljava/lang/String;"),
     "people_jewel" to setOf(PEOPLE_JEWEL_HOOK),
     "people_tab" to setOf("LX/JZ6;->A01(LX/JZ6;)V"),
     "people_search" to setOf("LX/CX5;->DLP(LX/EA8;Ljava/lang/Object;)LX/EBu;"),

@@ -73,6 +73,7 @@ hook avatar_tabs Lcom/facebook/messaging/msys/thread/composer/configuration/xapp
 hook blocked_list_pictures LX/KGv;->call()Ljava/lang/Object;
 hook browser Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A0L(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;)Z
 hook bubble_corners LX/Bp2;-><init>()V
+hook browser_reason Lcom/facebook/messaging/browser/util/MessengerBrowserLauncher;->A08(Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;LX/5nN;)Ljava/lang/String;
 hook bubble_keyboard LX/9z5;->A02(Landroid/view/View;LX/9z5;IZ)V
 hook bubble_mode LX/2VR;->A01(Lcom/facebook/auth/usersession/FbUserSession;)Z
 hook bubbles LX/2VR;->A00(LX/2VR;)Ljava/lang/String;

@@ -41,9 +41,10 @@ internal object ExpectedTotals {
      * box and the two places its view model builds the screen state (#405), and five read Litho's visible rect in its
      * mounting views, so a tile of the smaller stories row mounts its name (#240), and one answers the second flag of
      * the redesigned emoji drawer (#348), and one more for Send Instants from your gallery, which now holds the shutter
-     * and gates the photo's sender where it used to answer at the capture callback (#375).
+     * and gates the photo's sender where it used to answer at the capture callback (#375), and one hands the browser
+     * launcher's reason check, which a link card takes, the Open web links externally answer (#358).
      */
-    const val HOOKS_591 = 411
+    const val HOOKS_591 = 412
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 372
+    const val DISCOVERY_FIXTURE_HOOKS = 373
 }

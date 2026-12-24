@@ -111,6 +111,18 @@ class ControlDiscoveryTest {
                         else -> "const-string v0, \"Unknown ViewHolder\"\nreturn-void"
                     }
                     "browser" -> "const/4 v0, 0x0\nreturn v0"
+                    BROWSER_REASON -> """
+                        const-string v0, "$BROWSER_NO_CAPABILITY"
+                        new-instance v1, LX/RGl;
+                        invoke-virtual {v1, p2}, LX/RGl;->A00($BUBBLE_SESSION)Z
+                        move-result v0
+                        if-eqz v0, :none
+                        const-string v0, "$USER_PREFERS_EXTERNAL"
+                        return-object v0
+                        :none
+                        const/4 v0, 0x0
+                        return-object v0
+                    """.trimIndent()
                     else -> error("Missing synthetic resolver fixture for $key")
                 }
                 // The parameterless gates, Meta AI search's among them, are instance gates.

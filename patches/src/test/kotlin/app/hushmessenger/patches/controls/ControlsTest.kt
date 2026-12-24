@@ -719,4 +719,58 @@ class ControlsTest {
         assertEquals(listOf(check), mirroredControls(listOf(launcher, logger)).getValue("browser").map { it.hookId() })
         assertTrue(mirroredControls(listOf(logger)).getValue("browser").isEmpty())
     }
+
+    /** 591's A08 cut down: the capability check, the exempt list, Messenger's own preference and the two reasons. */
+    private fun browserReason(answer: Int = 0, checked: Int = answer) = fixtureMethod(
+        "$MESSENGER_BROWSER_LAUNCHER->A08(Landroid/net/Uri;${SESSION}LX/5lq;)Ljava/lang/String;", """
+        iget-object v0, p0, $MESSENGER_BROWSER_LAUNCHER->A02:LX/13Y;
+        invoke-interface {v0}, LX/13X;->DrS()Ljava/lang/Object;
+        move-result-object v1
+        check-cast v1, LX/1tA;
+        const/16 v0, 0x2c
+        invoke-virtual {v1, p2, v0}, LX/1tA;->A03(${SESSION}I)Z
+        move-result v0
+        if-nez v0, :listed
+        const-string v0, "$BROWSER_NO_CAPABILITY"
+        return-object v0
+        :listed
+        sget-object v0, $MESSENGER_BROWSER_LAUNCHER->A0L:Ljava/util/List;
+        invoke-interface {v0, p3}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+        move-result v0
+        xor-int/lit8 v0, v0, 0x1
+        if-eqz v0, :none
+        new-instance v0, LX/RGl;
+        invoke-direct {v0}, LX/RGl;-><init>()V
+        invoke-virtual {v0, p2}, LX/RGl;->A00($SESSION)Z
+        move-result v$answer
+        if-eqz v$checked, :none
+        const-string v0, "$USER_PREFERS_EXTERNAL"
+        return-object v0
+        :none
+        const/4 v0, 0x0
+        return-object v0
+    """.trimIndent(), registers = 6, flags = AccessFlags.PRIVATE.value or AccessFlags.FINAL.value)
+
+    // #358: a shared link's card takes the launcher's coroutine route, which asks this reason check and never A0L.
+    @Test fun aCardsLinkAsksTheSameExternalBrowserAnswer() {
+        val reason = browserReason()
+        val stock = reason.implementation!!.instructions.toList()
+        assertEquals(listOf(reason.hookId()), mirroredControls(listOf(fixtureClass(MESSENGER_BROWSER_LAUNCHER, listOf(reason))))
+            .getValue(BROWSER_REASON).map { it.hookId() })
+        assertEquals(18, reason.browserReasonAnswer())
+        reason.injectBrowserReason()
+        val code = reason.implementation!!.instructions.toList()
+        assertEquals("$SETTINGS->preferExternalBrowser(ZLandroid/net/Uri;)Z", (code[19] as ReferenceInstruction).reference.toString())
+        assertEquals(listOf(0, reason.parameterRegister(1)), (code[19] as FiveRegisterInstruction).let { listOf(it.registerC, it.registerD) })
+        assertEquals(Opcode.MOVE_RESULT, code[20].opcode)
+        assertEquals(Opcode.IF_EQZ, code[21].opcode)
+        // The exempt list's branch and the preference's still land on the null answer, past the hook.
+        assertEquals(listOf(24, 24), listOf(14, 21).map { code.branchTarget(it) })
+        assertStockKept(stock, code.filterIndexed { i, _ -> i != 19 && i != 20 }, "reason check")
+        // An answer read into one register and checked in another isn't the tested shape, and nothing changes.
+        val changed = browserReason(answer = 1, checked = 0)
+        val before = changed.implementation!!.instructions.toList()
+        assertFailsWith<PatchException> { changed.injectBrowserReason() }
+        assertEquals(before, changed.implementation!!.instructions.toList())
+    }
 }

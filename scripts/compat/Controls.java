@@ -453,6 +453,13 @@ final class Controls {
                     paramTypes.equals(List.of("Landroid/net/Uri;", BUBBLE_SESSION))) {
                     found.get("browser").add(method);
                 }
+                // browser_reason (#358): the reason check the launcher's coroutine route asks instead, the one method
+                // loading both of its reasons, when it proves the shape browserReasonAnswer in ControlHooks.kt takes.
+                if ("Ljava/lang/String;".equals(method.getReturnType()) && MESSENGER_BROWSER_LAUNCHER.equals(cls.getType()) && !isStatic &&
+                    paramTypes.size() == 3 && "Landroid/net/Uri;".equals(paramTypes.get(0)) && BUBBLE_SESSION.equals(paramTypes.get(1)) &&
+                    strings.contains("no_capability") && strings.contains("user_prefers_external") && browserReasonProved(method)) {
+                    found.get("browser_reason").add(method);
+                }
 
                 // link_player: the message handler's opener, then the launcher's two own void entries, one of them
                 // static on every tested build, Instagram's link launcher, and the Bloks open-URL action whose one
@@ -922,5 +929,36 @@ final class Controls {
             at++;
         }
         return false;
+    }
+
+    /**
+     * The launcher's reason check proves when "user_prefers_external" is loaded once, right after a boolean instance read,
+     * its move-result and an if-eqz on that register nothing jumps onto, then returned; the Uri parameter is never
+     * written and both registers fit four bits. Mirrors browserReasonAnswer in ControlHooks.kt.
+     */
+    static boolean browserReasonProved(Method m) {
+        var code = instructions(m);
+        int answer = -1;
+        for (int i = 0; i < code.size(); i++) {
+            if (code.get(i) instanceof ReferenceInstruction r && r.getReference() instanceof StringReference s &&
+                "user_prefers_external".equals(s.getString())) {
+                if (answer >= 0) return false;
+                answer = i;
+            }
+        }
+        int read = answer - 3;
+        if (read < 0 || answer + 1 >= code.size()) return false;
+        var call = code.get(read);
+        if (call.getOpcode() != Opcode.INVOKE_VIRTUAL || !(((ReferenceInstruction) call).getReference() instanceof MethodReference mr) ||
+            !"Z".equals(mr.getReturnType())) return false;
+        if (code.get(read + 1).getOpcode() != Opcode.MOVE_RESULT || code.get(read + 2).getOpcode() != Opcode.IF_EQZ) return false;
+        int result = ((OneRegisterInstruction) code.get(read + 1)).getRegisterA();
+        if (((OneRegisterInstruction) code.get(read + 2)).getRegisterA() != result || result > 15) return false;
+        if (code.get(answer).getOpcode() != Opcode.CONST_STRING || code.get(answer + 1).getOpcode() != Opcode.RETURN_OBJECT) return false;
+        if (mediaTargets(m).contains(read + 2)) return false;
+        int uri = parameterRegister(m, 1);
+        if (uri > 15) return false;
+        for (var i : code) if (i instanceof OneRegisterInstruction o && o.getRegisterA() == uri && i.getOpcode().setsRegister()) return false;
+        return true;
     }
 }
