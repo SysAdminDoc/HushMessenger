@@ -350,6 +350,21 @@ try {
     } catch { $_.Exception.Message }
     Assert-WalkApp ($aheadRefusal -like 'No walk device is free*EMU1 has Messenger build 347999999*') `
         "Devices on a build newer than the fixtures should all be passed over: $aheadRefusal"
+    # A signed-out Messenger is passed over before anything is patched, and the reader gets the walk user.
+    $signedOutUsers = [Collections.Generic.List[string]]::new()
+    $signedOutPick = Select-WalkDevice -Config $walkConfig -Package 'com.facebook.orca' -Attached @('PHONE1', 'EMU1') -LeaseDirectory $walkLeases `
+        -ReadSignedOut { param($candidate, $model, $user) $signedOutUsers.Add("${candidate}:$user"); $candidate -ceq 'PHONE1' }
+    Assert-WalkApp ($signedOutPick.Serial -ceq 'EMU1' -and @($signedOutPick.Skipped).Count -eq 1 -and
+        $signedOutPick.Skipped[0] -like "PHONE1's Messenger is signed out*") `
+        "A signed-out device should be passed over for the next one, saying why (got $($signedOutPick.Serial): $($signedOutPick.Skipped -join ' | '))."
+    Assert-WalkApp (($signedOutUsers -join ',') -ceq 'PHONE1:,EMU1:10') "The sign-in read should get each device's walk user (got $($signedOutUsers -join ','))."
+    $loginFront = '  topResumedActivity=ActivityRecord{1a2b3c u10 com.facebook.orca/com.facebook.messaging.accountlogin.AccountLoginActivity t42}'
+    $inboxFront = '  topResumedActivity=ActivityRecord{1a2b3c u10 com.facebook.orca/com.facebook.messenger.neue.MainActivity t42}'
+    $otherLogin = '  topResumedActivity=ActivityRecord{1a2b3c u0 com.spotify.music/com.spotify.sdk.android.auth.LoginActivity t43}'
+    Assert-WalkApp (Test-WalkLoginActivity -Lines @('ACTIVITY MANAGER ACTIVITIES', $loginFront) -Package 'com.facebook.orca') `
+        "Messenger's AccountLoginActivity in front should read as signed out."
+    Assert-WalkApp (-not (Test-WalkLoginActivity -Lines @($inboxFront) -Package 'com.facebook.orca')) 'The inbox in front should read as signed in.'
+    Assert-WalkApp (-not (Test-WalkLoginActivity -Lines @($otherLogin) -Package 'com.facebook.orca')) "Another app's login screen should not read as Messenger signed out."
 
     Write-Host "walk-app contracts passed ($checks checks)"
 } finally {
