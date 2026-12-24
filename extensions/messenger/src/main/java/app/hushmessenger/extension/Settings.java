@@ -338,7 +338,7 @@ public final class Settings {
     /** Gives an account that gets the side menu Messenger's own Menu tab, the way it lays out accounts it gives the tab (#207). */
     static final String SHOW_MENU_TAB = "tab_menu_show";
     /** Bottom tabs with a switch of their own, held for the run like the Meta AI tab. */
-    static final List<String> BOTTOM_TABS = Collections.unmodifiableList(Arrays.asList("tab_people", "tab_notifications", "tab_stories", SHOW_PEOPLE_TAB, SHOW_SETTINGS_TAB, SHOW_INSTANTS_TAB, SHOW_MENU_TAB));
+    static final List<String> BOTTOM_TABS = Collections.unmodifiableList(Arrays.asList("tab_people", "tab_notifications", "tab_stories", "tab_instants", SHOW_PEOPLE_TAB, SHOW_SETTINGS_TAB, SHOW_INSTANTS_TAB, SHOW_MENU_TAB));
     /** First answer this process gave for each of {@link #BOTTOM_TABS}, by key, once the bottom bar asked. */
     static final ConcurrentHashMap<String, Boolean> bottomTabs = new ConcurrentHashMap<>();
 
@@ -390,7 +390,7 @@ public final class Settings {
      * tab and its order stay as Messenger built them. Show People tab puts People back right after Chats when the server
      * left it out, unless Hide People tab is on too, Show settings tab puts Messenger's settings tab at the end, Show Menu
      * tab puts Menu ahead of it when Messenger's builder still left Menu out, and Show Instants tab puts Instants in the
-     * middle once the others have had their say.
+     * middle once the others have had their say, unless Hide Instants tab is on too.
      */
     public static <T> List<T> visibleTabs(List<T> tabs) {
         try {
@@ -416,7 +416,7 @@ public final class Settings {
                 activeAt.put(SHOW_MENU_TAB, System.currentTimeMillis());
                 added = true;
             }
-            if (!hasInstants && heldBottomTab(SHOW_INSTANTS_TAB) && addInstantsTab(kept)) {
+            if (!hasInstants && heldBottomTab(SHOW_INSTANTS_TAB) && !heldBottomTab("tab_instants") && addInstantsTab(kept)) {
                 activeAt.put(SHOW_INSTANTS_TAB, System.currentTimeMillis());
                 added = true;
             }
@@ -528,17 +528,19 @@ public final class Settings {
     }
 
     /** Every switch that changes the bottom bar's tabs, so each one's list goes through {@link #visibleTabs}. */
-    static final List<String> TAB_CONTROLS = Collections.unmodifiableList(Arrays.asList("tab_people", "tab_notifications", "tab_stories", "meta_ai", SHOW_PEOPLE_TAB, SHOW_SETTINGS_TAB, SHOW_INSTANTS_TAB, SHOW_MENU_TAB));
+    static final List<String> TAB_CONTROLS = Collections.unmodifiableList(Arrays.asList("tab_people", "tab_notifications", "tab_stories", "tab_instants", "meta_ai", SHOW_PEOPLE_TAB, SHOW_SETTINGS_TAB, SHOW_INSTANTS_TAB, SHOW_MENU_TAB));
 
     /**
      * The switch that hides a bottom tab, by the tab's constant in Messenger's tab enum, or null for a tab with none. MUSE
-     * is the AI agent tab some accounts get in Meta AI's place, so Hide Meta AI takes it too. MONTAGE is the Stories tab.
+     * is the AI agent tab some accounts get in Meta AI's place, so Hide Meta AI takes it too. MONTAGE is the Stories tab,
+     * and CREATION the Instants tab some accounts get in the middle of the bar (#383).
      */
     static String barTabKey(String name) {
         switch (name) {
             case "PEOPLE": return "tab_people";
             case "JEWEL": return "tab_notifications";
             case "MONTAGE": return "tab_stories";
+            case "CREATION": return "tab_instants";
             case "AI":
             case "MUSE": return "meta_ai";
             default: return null;

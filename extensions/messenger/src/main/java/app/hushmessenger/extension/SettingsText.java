@@ -574,6 +574,7 @@ final class SettingsText {
         ENGLISH.put("tab_icons_tab_montage", "Stories");
         ENGLISH.put("tab_icons_tab_people", "People or Stories");
         ENGLISH.put("tab_icons_tab_closefriends", "Friends (Instants)");
+        ENGLISH.put("tab_icons_tab_socialmessengercreation", "Instants camera");
         ENGLISH.put("tab_icons_tab_calls", "Calls");
         ENGLISH.put("tab_icons_tab_metaai", "Meta AI");
         ENGLISH.put("tab_icons_tab_jewel", "Notifications");
@@ -832,6 +833,8 @@ final class SettingsText {
         ENGLISH.put("tab_notifications_pending_off", "The Notifications tab comes back after Messenger restarts");
         ENGLISH.put("tab_stories_pending_on", "The Stories tab is hidden after Messenger restarts");
         ENGLISH.put("tab_stories_pending_off", "The Stories tab comes back after Messenger restarts");
+        ENGLISH.put("tab_instants_pending_on", "The Instants tab is hidden after Messenger restarts");
+        ENGLISH.put("tab_instants_pending_off", "The Instants tab comes back after Messenger restarts");
         ENGLISH.put("error_now", "Stopped with an error just now. Copy setup in Your choices has details.");
         ENGLISH.put("error_ago", "Stopped with an error %s ago. Copy setup in Your choices has details.");
         ENGLISH.put("changes_paused", "Changes paused");

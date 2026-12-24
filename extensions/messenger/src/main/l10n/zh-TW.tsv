@@ -442,6 +442,8 @@ tab_icons_tab_montage	限時動態
 tab_icons_tab_people	聯絡人或限時動態
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	朋友 (Instants)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	Instants 相機
 tab_icons_tab_calls	通話
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	通知
@@ -692,6 +694,8 @@ tab_notifications_pending_on	重新啟動 Messenger 後隱藏「通知」分頁
 tab_notifications_pending_off	重新啟動 Messenger 後恢復顯示「通知」分頁
 tab_stories_pending_on	重新啟動 Messenger 後隱藏「限時動態」分頁
 tab_stories_pending_off	重新啟動 Messenger 後恢復顯示「限時動態」分頁
+tab_instants_pending_on	重新啟動 Messenger 後隱藏 Instants 分頁
+tab_instants_pending_off	重新啟動 Messenger 後恢復顯示 Instants 分頁
 error_now	剛剛因錯誤而停止。請在「你的設定」點選「複製設定資訊」查看詳細資料。
 error_ago	%s前因錯誤而停止。請在「你的設定」點選「複製設定資訊」查看詳細資料。
 changes_paused	已暫停變更
@@ -1070,6 +1074,8 @@ tab_icons.title	你自己的分頁圖示
 tab_icons.description	把底部列的圖示換成簡單的線條圖示，也讓你在任一分頁放上自己的圖片。重新啟動 Messenger 後生效。
 tab_stories.title	隱藏限時動態分頁
 tab_stories.description	隱藏底部導覽列中的「限時動態」分頁。重新啟動 Messenger 後才會隱藏。
+tab_instants.title	隱藏 Instants 分頁
+tab_instants.description	隱藏部分帳號在底部導覽列中間的 Instants 分頁，也就是會開啟 Instants 相機的鉛筆。重新啟動 Messenger 後分頁就會消失。
 tab_notifications.title	隱藏通知分頁
 tab_notifications.description	隱藏底部導覽列中的「通知」分頁。重新啟動 Messenger 後才會隱藏。
 tab_bar_scroll_away.title	捲動時隱藏分頁列

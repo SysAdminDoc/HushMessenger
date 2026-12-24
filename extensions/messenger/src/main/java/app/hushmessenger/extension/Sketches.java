@@ -53,6 +53,7 @@ final class Sketches {
         SKETCHES.put("tab_people", (p, on) -> tabsGoing(p, on, 1, 4));
         SKETCHES.put("tab_notifications", (p, on) -> tabsGoing(p, on, 3, 4));
         SKETCHES.put("tab_stories", (p, on) -> tabsGoing(p, on, 2, 4));
+        SKETCHES.put("tab_instants", (p, on) -> tabsGoing(p, on, 2, 5));
         SKETCHES.put("tab_people_show", (p, on) -> tabsComing(p, on, 1, 3));
         SKETCHES.put("tab_instants_show", (p, on) -> tabsComing(p, on, 2, 4));
         SKETCHES.put("tab_settings_show", (p, on) -> tabsComing(p, on, 4, 4));

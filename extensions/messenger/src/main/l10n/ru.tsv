@@ -442,6 +442,8 @@ tab_icons_tab_montage	Истории
 tab_icons_tab_people	Люди или Истории
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	Друзья (Instants)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	Камера Instants
 tab_icons_tab_calls	Звонки
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Уведомления
@@ -692,6 +694,8 @@ tab_notifications_pending_on	Вкладка «Уведомления» скро�
 tab_notifications_pending_off	Вкладка «Уведомления» вернётся после перезапуска Messenger
 tab_stories_pending_on	Вкладка «Истории» скроется после перезапуска Messenger
 tab_stories_pending_off	Вкладка «Истории» вернётся после перезапуска Messenger
+tab_instants_pending_on	Вкладка Instants скроется после перезапуска Messenger
+tab_instants_pending_off	Вкладка Instants вернётся после перезапуска Messenger
 error_now	Только что остановлено из-за ошибки. Подробности в «Копировать конфигурацию» в разделе «Ваши настройки».
 error_ago	Остановлено из-за ошибки %s назад. Подробности в «Копировать конфигурацию» в разделе «Ваши настройки».
 changes_paused	Изменения приостановлены
@@ -1070,6 +1074,8 @@ tab_icons.title	Свои значки вкладок
 tab_icons.description	Заменяет значки на панели внизу простыми контурными и позволяет поставить свою картинку на любую вкладку. Перезапустите Messenger, чтобы увидеть изменение.
 tab_stories.title	Скрыть вкладку «Истории»
 tab_stories.description	Скрывает вкладку «Истории» на панели внизу. Перезапустите Messenger, чтобы вкладка исчезла.
+tab_instants.title	Скрыть вкладку Instants
+tab_instants.description	Скрывает вкладку Instants, которая у некоторых аккаунтов стоит посередине панели внизу: карандаш, открывающий камеру Instants. Перезапустите Messenger, чтобы вкладка исчезла.
 tab_notifications.title	Скрыть вкладку «Уведомления»
 tab_notifications.description	Скрывает вкладку «Уведомления» на панели внизу. Перезапустите Messenger, чтобы вкладка исчезла.
 tab_bar_scroll_away.title	Прятать панель вкладок при прокрутке

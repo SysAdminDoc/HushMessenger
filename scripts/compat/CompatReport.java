@@ -200,6 +200,7 @@ public class CompatReport {
         PATCHES.put("Show Menu tab", List.of("tab_menu_flag", "tab_config"));
         PATCHES.put("Hide Notifications tab", List.of("tab_notifications", "tab_config"));
         PATCHES.put("Hide Stories tab", List.of("tab_config"));
+        PATCHES.put("Hide Instants tab", List.of("tab_config"));
         PATCHES.put("Hide tab labels", List.of("tab_labels"));
         PATCHES.put("Your own tab icons", List.of("tab_icons"));
         PATCHES.put("Hide tab badges", List.of("tab_badges", "facebook_badge"));

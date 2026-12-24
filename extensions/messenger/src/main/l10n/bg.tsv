@@ -442,6 +442,8 @@ tab_icons_tab_montage	Истории
 tab_icons_tab_people	Хора или Истории
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	Приятели (Instants)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	Камера на Instants
 tab_icons_tab_calls	Обаждания
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Известия
@@ -692,6 +694,8 @@ tab_notifications_pending_on	Разделът Известия се скрива
 tab_notifications_pending_off	Разделът Известия се връща след рестарт на Messenger
 tab_stories_pending_on	Разделът Истории се скрива след рестарт на Messenger
 tab_stories_pending_off	Разделът Истории се връща след рестарт на Messenger
+tab_instants_pending_on	Разделът Instants се скрива след рестарт на Messenger
+tab_instants_pending_off	Разделът Instants се връща след рестарт на Messenger
 error_now	Спря с грешка току-що. Подробности има в Копиране на конфигурацията под Вашите настройки.
 error_ago	Спря с грешка преди %s. Подробности има в Копиране на конфигурацията под Вашите настройки.
 changes_paused	Промени на пауза
@@ -1070,6 +1074,8 @@ tab_icons.title	Собствени икони на разделите
 tab_icons.description	Заменя иконите в лентата долу с обикновени контурни и ви позволява да сложите свое изображение на всеки раздел. Рестартирайте Messenger, за да видите промяната.
 tab_stories.title	Скриване на раздела Истории
 tab_stories.description	Скрива раздела Истории от лентата долу. Рестартирайте Messenger, за да видите как изчезва разделът.
+tab_instants.title	Скриване на раздела Instants
+tab_instants.description	Скрива раздела Instants, който някои акаунти имат в средата на лентата долу, молива, който отваря камерата на Instants. Рестартирайте Messenger, за да видите как изчезва разделът.
 tab_notifications.title	Скриване на раздела Известия
 tab_notifications.description	Скрива раздела Известия от лентата долу. Рестартирайте Messenger, за да видите как изчезва разделът.
 tab_bar_scroll_away.title	Скриване на лентата при превъртане

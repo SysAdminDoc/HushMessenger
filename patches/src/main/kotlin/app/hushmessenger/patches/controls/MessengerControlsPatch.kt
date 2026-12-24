@@ -961,6 +961,8 @@ val hideNotificationsTabPatch = controlPatch("tab_notifications", "Hide Notifica
 @Suppress("unused")
 val hideStoriesTabPatch = controlPatch("tab_stories", "Hide Stories tab", "Hides the Stories tab in the bar at the bottom. Restart Messenger to see the tab go.", "Tab bar", TAB_CONFIG)
 @Suppress("unused")
+val hideInstantsTabPatch = controlPatch("tab_instants", "Hide Instants tab", "Hides the Instants tab some accounts get in the middle of the bar at the bottom, the pencil that opens the Instants camera. Restart Messenger to see the tab go.", "Tab bar", TAB_CONFIG)
+@Suppress("unused")
 val hideTabLabelsPatch = controlPatch("hide_tab_labels", "Hide tab labels", "Takes the words off the tabs at the bottom and leaves the icons on their own. Screen readers still name every tab. Restart Messenger to see the change.",
     "Tab bar", TAB_LABELS)
 @Suppress("unused")

@@ -434,6 +434,8 @@ tab_icons_tab_montage	Relacje
 tab_icons_tab_people	Osoby albo Relacje
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	Znajomi (Instants)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	Aparat Instants
 tab_icons_tab_calls	Połączenia
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Powiadomienia
@@ -686,6 +688,8 @@ tab_notifications_pending_on	Karta Powiadomienia zniknie po ponownym uruchomieni
 tab_notifications_pending_off	Karta Powiadomienia wróci po ponownym uruchomieniu Messengera
 tab_stories_pending_on	Karta Relacje zniknie po ponownym uruchomieniu Messengera
 tab_stories_pending_off	Karta Relacje wróci po ponownym uruchomieniu Messengera
+tab_instants_pending_on	Karta Instants zniknie po ponownym uruchomieniu Messengera
+tab_instants_pending_off	Karta Instants wróci po ponownym uruchomieniu Messengera
 error_now	Zatrzymało się przed chwilą z błędem. Szczegóły są w Kopiuj konfigurację w sekcji Twoje wybory.
 error_ago	Zatrzymało się z błędem %s temu. Szczegóły są w Kopiuj konfigurację w sekcji Twoje wybory.
 changes_paused	Zmiany wstrzymane
@@ -1053,6 +1057,8 @@ tab_icons.title	Własne ikony kart
 tab_icons.description	Zamienia ikony na pasku na dole na proste konturowe i pozwala dać własny obrazek na dowolną kartę. Uruchom Messengera ponownie, żeby zobaczyć zmianę.
 tab_stories.title	Ukryj kartę Relacje
 tab_stories.description	Ukrywa kartę Relacje na pasku na dole. Uruchom Messengera ponownie, żeby karta zniknęła.
+tab_instants.title	Ukryj kartę Instants
+tab_instants.description	Ukrywa kartę Instants, którą niektóre konta mają na środku paska na dole, czyli ołówek otwierający aparat Instants. Uruchom Messengera ponownie, żeby karta zniknęła.
 tab_notifications.title	Ukryj kartę Powiadomienia
 tab_notifications.description	Ukrywa kartę Powiadomienia na pasku na dole. Uruchom Messengera ponownie, żeby karta zniknęła.
 tab_bar_scroll_away.title	Chowaj pasek kart przy przewijaniu

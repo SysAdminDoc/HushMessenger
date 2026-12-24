@@ -442,6 +442,8 @@ tab_icons_tab_montage	Tin
 tab_icons_tab_people	Mọi người hoặc Tin
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	Bạn bè (Instants)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	Camera Instants
 tab_icons_tab_calls	Cuộc gọi
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Thông báo
@@ -692,6 +694,8 @@ tab_notifications_pending_on	Ẩn tab 'Thông báo' sau khi khởi động lại
 tab_notifications_pending_off	Hiển thị lại tab 'Thông báo' sau khi khởi động lại Messenger
 tab_stories_pending_on	Ẩn tab 'Tin' sau khi khởi động lại Messenger
 tab_stories_pending_off	Hiển thị lại tab 'Tin' sau khi khởi động lại Messenger
+tab_instants_pending_on	Ẩn tab Instants sau khi khởi động lại Messenger
+tab_instants_pending_off	Hiển thị lại tab Instants sau khi khởi động lại Messenger
 error_now	Vừa dừng lại do lỗi. Vui lòng nhấn 'Sao chép thông tin cài đặt' trong 'Cài đặt của bạn' để xem chi tiết.
 error_ago	Đã dừng lại do lỗi cách đây %s. Vui lòng nhấn 'Sao chép thông tin cài đặt' trong 'Cài đặt của bạn' để xem chi tiết.
 changes_paused	Đã tạm dừng thay đổi
@@ -1070,6 +1074,8 @@ tab_icons.title	Biểu tượng tab của riêng bạn
 tab_icons.description	Đổi các biểu tượng ở thanh dưới cùng thành biểu tượng nét đơn giản, và cho bạn đặt ảnh của riêng mình lên tab bất kỳ. Có hiệu lực sau khi khởi động lại Messenger.
 tab_stories.title	Ẩn tab tin
 tab_stories.description	Ẩn tab 'Tin' trên thanh điều hướng dưới cùng. Sẽ chỉ ẩn sau khi khởi động lại Messenger.
+tab_instants.title	Ẩn tab Instants
+tab_instants.description	Ẩn tab Instants mà một số tài khoản có ở giữa thanh dưới cùng, tức cây bút chì mở camera Instants. Khởi động lại Messenger để tab biến mất.
 tab_notifications.title	Ẩn tab thông báo
 tab_notifications.description	Ẩn tab 'Thông báo' trên thanh điều hướng dưới cùng. Sẽ chỉ ẩn sau khi khởi động lại Messenger.
 tab_bar_scroll_away.title	Ẩn thanh tab khi cuộn

@@ -442,6 +442,8 @@ tab_icons_tab_montage	Storie
 tab_icons_tab_people	Persone o Storie
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	Amici (Instants)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	Fotocamera di Instants
 tab_icons_tab_calls	Chiamate
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Notifiche
@@ -692,6 +694,8 @@ tab_notifications_pending_on	La scheda Notifiche sparisce dopo il riavvio di Mes
 tab_notifications_pending_off	La scheda Notifiche torna dopo il riavvio di Messenger
 tab_stories_pending_on	La scheda Storie sparisce dopo il riavvio di Messenger
 tab_stories_pending_off	La scheda Storie torna dopo il riavvio di Messenger
+tab_instants_pending_on	La scheda Instants sparisce dopo il riavvio di Messenger
+tab_instants_pending_off	La scheda Instants torna dopo il riavvio di Messenger
 error_now	Si è fermato con un errore proprio ora. Copia la configurazione in Le tue scelte ha i dettagli.
 error_ago	Si è fermato con un errore %s fa. Copia la configurazione in Le tue scelte ha i dettagli.
 changes_paused	Modifiche sospese
@@ -1070,6 +1074,8 @@ tab_icons.title	Le tue icone delle schede
 tab_icons.description	Sostituisce le icone nella barra in basso con icone semplici a contorno, e ti permette di mettere una tua immagine su qualsiasi scheda. Riavvia Messenger per vedere la modifica.
 tab_stories.title	Nascondi la scheda Storie
 tab_stories.description	Nasconde la scheda Storie nella barra in basso. Riavvia Messenger per veder sparire la scheda.
+tab_instants.title	Nascondi la scheda Instants
+tab_instants.description	Nasconde la scheda Instants che alcuni account hanno al centro della barra in basso, la matita che apre la fotocamera di Instants. Riavvia Messenger per veder sparire la scheda.
 tab_notifications.title	Nascondi la scheda Notifiche
 tab_notifications.description	Nasconde la scheda Notifiche nella barra in basso. Riavvia Messenger per veder sparire la scheda.
 tab_bar_scroll_away.title	Nascondi la barra mentre scorri

@@ -442,6 +442,8 @@ tab_icons_tab_montage	Historias
 tab_icons_tab_people	Personas o Historias
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	Amigos (Instantáneas)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	Cámara de Instants
 tab_icons_tab_calls	Llamadas
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Notificaciones
@@ -692,6 +694,8 @@ tab_notifications_pending_on	La pestaña Notificaciones se oculta cuando Messeng
 tab_notifications_pending_off	La pestaña Notificaciones vuelve cuando Messenger se reinicie
 tab_stories_pending_on	La pestaña Historias se oculta cuando Messenger se reinicie
 tab_stories_pending_off	La pestaña Historias vuelve cuando Messenger se reinicie
+tab_instants_pending_on	La pestaña Instants se oculta cuando Messenger se reinicie
+tab_instants_pending_off	La pestaña Instants vuelve cuando Messenger se reinicie
 error_now	Se detuvo con un error ahora mismo. En Tus opciones, Copiar configuración tiene los detalles.
 error_ago	Se detuvo con un error hace %s. En Tus opciones, Copiar configuración tiene los detalles.
 changes_paused	Cambios en pausa
@@ -1070,6 +1074,8 @@ tab_icons.title	Tus propios iconos de pestaña
 tab_icons.description	Cambia los iconos de la barra de abajo por iconos sencillos de contorno y te deja poner tu propia imagen en cualquier pestaña. Reinicia Messenger para ver el cambio.
 tab_stories.title	Ocultar la pestaña Historias
 tab_stories.description	Oculta la pestaña Historias de la barra inferior. Reinicia Messenger para que desaparezca la pestaña.
+tab_instants.title	Ocultar la pestaña Instants
+tab_instants.description	Oculta la pestaña Instants que algunas cuentas tienen en medio de la barra inferior, el lápiz que abre la cámara de Instants. Reinicia Messenger para que desaparezca la pestaña.
 tab_notifications.title	Ocultar la pestaña Notificaciones
 tab_notifications.description	Oculta la pestaña Notificaciones de la barra inferior. Reinicia Messenger para que desaparezca la pestaña.
 tab_bar_scroll_away.title	Ocultar pestañas al desplazarte

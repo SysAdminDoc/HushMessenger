@@ -442,6 +442,8 @@ tab_icons_tab_montage	Hikayeler
 tab_icons_tab_people	Kişiler veya Hikayeler
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	Arkadaşlar (Instants)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	Instants kamerası
 tab_icons_tab_calls	Aramalar
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	Bildirimler
@@ -692,6 +694,8 @@ tab_notifications_pending_on	Bildirimler sekmesi, Messenger yeniden başladıkta
 tab_notifications_pending_off	Bildirimler sekmesi, Messenger yeniden başladıktan sonra geri gelir
 tab_stories_pending_on	Hikayeler sekmesi, Messenger yeniden başladıktan sonra gizlenir
 tab_stories_pending_off	Hikayeler sekmesi, Messenger yeniden başladıktan sonra geri gelir
+tab_instants_pending_on	Instants sekmesi, Messenger yeniden başladıktan sonra gizlenir
+tab_instants_pending_off	Instants sekmesi, Messenger yeniden başladıktan sonra geri gelir
 error_now	Az önce bir hatayla durdu. Ayrıntılar için Seçimlerin altındaki 'Kurulumu kopyala' seçeneğine bak.
 error_ago	%s önce bir hatayla durdu. Ayrıntılar için Seçimlerin altındaki 'Kurulumu kopyala' seçeneğine bak.
 changes_paused	Değişiklikler duraklatıldı
@@ -1070,6 +1074,8 @@ tab_icons.title	Kendi sekme simgelerin
 tab_icons.description	Alttaki çubuktaki simgeleri sade çizgi simgelerle değiştirir ve istediğin sekmeye kendi resmini koymana izin verir. Değişikliği görmek için Messenger'ı yeniden başlat.
 tab_stories.title	Hikayeler sekmesini gizle
 tab_stories.description	Alttaki çubukta Hikayeler sekmesini gizler. Sekmenin kaybolduğunu görmek için Messenger'ı yeniden başlat.
+tab_instants.title	Instants sekmesini gizle
+tab_instants.description	Bazı hesaplarda alttaki çubuğun ortasında duran Instants sekmesini, yani Instants kamerasını açan kalemi gizler. Sekmenin kaybolduğunu görmek için Messenger'ı yeniden başlat.
 tab_notifications.title	Bildirimler sekmesini gizle
 tab_notifications.description	Alttaki çubukta Bildirimler sekmesini gizler. Sekmenin kaybolduğunu görmek için Messenger'ı yeniden başlat.
 tab_bar_scroll_away.title	Kaydırırken sekme çubuğunu gizle

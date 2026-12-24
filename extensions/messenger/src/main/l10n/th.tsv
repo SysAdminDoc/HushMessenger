@@ -442,6 +442,8 @@ tab_icons_tab_montage	สตอรี่
 tab_icons_tab_people	ผู้คนหรือสตอรี่
 # context: tab_icons_tab_closefriends, the row under Your own tab icons for Messenger's Friends tab, its close friends feed (Instants), whose icon is a photo. Use Messenger's own name for that tab.
 tab_icons_tab_closefriends	เพื่อน (Instants)
+# context: tab_icons_tab_socialmessengercreation, the row under Your own tab icons for the tab some accounts get in the middle of the bar, a pencil that opens the Instants camera. Keep Instants as Messenger names it.
+tab_icons_tab_socialmessengercreation	กล้อง Instants
 tab_icons_tab_calls	สายโทร
 tab_icons_tab_metaai	Meta AI
 tab_icons_tab_jewel	การแจ้งเตือน
@@ -692,6 +694,8 @@ tab_notifications_pending_on	แท็บการแจ้งเตือนจ
 tab_notifications_pending_off	แท็บการแจ้งเตือนจะกลับมาแสดงหลังจากเริ่มต้น Messenger ใหม่
 tab_stories_pending_on	แท็บสตอรี่จะถูกซ่อนหลังจากเริ่มต้น Messenger ใหม่
 tab_stories_pending_off	แท็บสตอรี่จะกลับมาแสดงหลังจากเริ่มต้น Messenger ใหม่
+tab_instants_pending_on	แท็บ Instants จะถูกซ่อนหลังจากเริ่มต้น Messenger ใหม่
+tab_instants_pending_off	แท็บ Instants จะกลับมาแสดงหลังจากเริ่มต้น Messenger ใหม่
 error_now	หยุดทำงานเนื่องจากข้อผิดพลาดเมื่อสักครู่ แตะ "คัดลอกข้อมูลการตั้งค่า" ใน "ตัวเลือกของคุณ" เพื่อดูรายละเอียด
 error_ago	หยุดทำงานเนื่องจากข้อผิดพลาดเมื่อ %s ที่แล้ว แตะ "คัดลอกข้อมูลการตั้งค่า" ใน "ตัวเลือกของคุณ" เพื่อดูรายละเอียด
 changes_paused	หยุดการเปลี่ยนแปลงชั่วคราว
@@ -1070,6 +1074,8 @@ tab_icons.title	ไอคอนแท็บของคุณเอง
 tab_icons.description	เปลี่ยนไอคอนในแถบด้านล่างเป็นไอคอนลายเส้นเรียบง่าย และให้คุณใส่รูปของคุณเองบนแท็บใดก็ได้ มีผลหลังจากเริ่มต้น Messenger ใหม่
 tab_stories.title	ซ่อนแท็บสตอรี่
 tab_stories.description	ซ่อนแท็บสตอรี่ในแถบด้านล่าง เริ่มต้น Messenger ใหม่อีกครั้งเพื่อดูการเปลี่ยนแปลง
+tab_instants.title	ซ่อนแท็บ Instants
+tab_instants.description	ซ่อนแท็บ Instants ที่บางบัญชีมีอยู่ตรงกลางแถบด้านล่าง ซึ่งเป็นรูปดินสอที่เปิดกล้อง Instants เริ่มต้น Messenger ใหม่เพื่อให้แท็บหายไป
 tab_notifications.title	ซ่อนแท็บการแจ้งเตือน
 tab_notifications.description	ซ่อนแท็บการแจ้งเตือนในแถบด้านล่าง เริ่มต้น Messenger ใหม่อีกครั้งเพื่อดูการเปลี่ยนแปลง
 tab_bar_scroll_away.title	ซ่อนแถบแท็บขณะเลื่อนหน้าจอ

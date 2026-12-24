@@ -38,6 +38,7 @@
 - New `Exact times in your chat list` switch under Inbox. Each chat in your list shows the time its last message came, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date. Refs #372.
 - `Export chat` is a new switch under Chat menu, and it starts off. Press and hold a chat in your list and tap Export chat, and the messages your phone already keeps for that chat go into a text file in Download/Messenger, oldest first, each under its time and who sent it. Nothing is downloaded or scrolled for it, so older messages your phone never kept aren't in the file, and photos and other messages without words are left out. It needs Android 10 or newer. Refs #352.
 - `Remove photo details` is a new switch under Photos and videos. It takes where and when a photo was taken, and which camera took it, out of the photos you send, and the photo still shows the right way up. Small photos that Messenger would send untouched get saved again first, the way bigger ones already are. It starts off. Refs #276.
+- `Hide Instants tab` is a new switch under Tab bar, and it starts off. Some accounts get an Instants tab in the middle of the bar at the bottom, a pencil that opens the Instants camera, and this takes it away after a restart. It wins over `Show Instants tab`. Refs #383.
 
 ### Changed and fixed
 
@@ -76,6 +77,7 @@
 - With `Hide read receipts` on, reacting to a message from the reaction bar now sends the Seen the chat was holding back, the same as replying does. Most reactions went out a way the switch didn't see, so the chat stayed unread for the other person. Refs #287.
 - The message log keeps voice messages from end-to-end encrypted chats. Once you open the chat and its voice bubble shows, the clip is saved with the logged message, so you can still play it if it's unsent. Refs #239.
 - `Your own chat sounds` has a Delivered sound now. It plays when your message is delivered in the chat you have open. Messenger has no sound of its own for that, so Delivered stays quiet until you pick a file for it. Under the sounds you can also move the chat sounds from the system volume to the notification or media volume, and that counts for Messenger's own chat sounds as well as yours. The new-message notification keeps ringing at the notification volume from its own channel. Refs #224.
+- `Your own tab icons` lets you pick a picture for the Instants pencil in the middle of the bar too. It was the one tab that kept its plain icon. Refs #383.
 
 ### Checks
 
