@@ -123,6 +123,7 @@ hook delta_unsent LX/jgi;->Ebm(I)Z
 hook delta_unsent LX/jgj;->Ebm(I)Z
 hook disappearing_swipe Lcom/facebook/messaging/threadview/overscroll/ui/OverScrollActionBehavior;->onStartNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
 hook dwell_tracking LX/8oz;->A04(LX/8oz;Ljava/lang/String;J)V
+hook emoji_drawer LX/90m;->A01()Z
 hook emoji_drawer LX/90m;->A03()Z
 hook emoji_search LX/77G;->AAm(Landroid/text/Editable;Z)V
 hook emoji_typeface LX/1LB;->A00()Landroid/graphics/Typeface;

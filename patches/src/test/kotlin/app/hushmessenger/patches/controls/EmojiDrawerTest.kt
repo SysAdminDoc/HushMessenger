@@ -216,6 +216,35 @@ class EmojiDrawerTest {
         }
     }
 
+    /** 591's own getters: the config, one flag, its check and the answer. The second flag's config call takes a short constant. */
+    private fun ownGetter(name: String, flag: Long, fetch: String = "const v0, 0x186a0") = fixtureMethod("LX/8zO;->$name()Z", """
+        $fetch
+        invoke-static {v0}, LX/2wX;->A01(I)Ljava/lang/Object;
+        move-result-object v2
+        check-cast v2, LX/YnA;
+        const-wide v0, ${flag}L
+        check-cast v2, $CONFIG
+        invoke-interface {v2, v0, v1}, $CONFIG->BJN(J)Z
+        move-result v0
+        return v0
+    """.trimIndent(), registers = 4)
+
+    @Test fun bothOfTheRedesignsFlagsAreLiftedTogether() {
+        // #348: with only the first one lifted, an account that has both drew the old row of buttons and the new one.
+        val second = ownGetter("A01", EMOJI_DRAWER_PART_FLAG, "const/16 v0, 0x46ec")
+        val getters = fixtureClass("LX/8zO;", listOf(ownGetter("A03", FLAG), second))
+        val renderer = fixtureClass("LX/4tE;", listOf(fixtureMethod("LX/4tE;->A00(LX/8zO;)V", """
+            invoke-virtual {p1}, LX/8zO;->A03()Z
+            move-result v0
+            const-string v1, "$EMOJI_DRAWER_ANCHOR"
+            return-void
+        """.trimIndent())))
+        assertEquals(setOf("LX/8zO;->A01()Z", "LX/8zO;->A03()Z"), found(listOf(getters, renderer)))
+        assertEquals(1, assertEmojiDrawerInjected(second, "second flag"))
+        // Without the renderer that throws the anchor, neither one is the drawer's.
+        assertTrue(found(listOf(getters)).isEmpty())
+    }
+
     @Test fun everyFlagReadPassesThroughTheExtension() {
         assertEquals(1, assertEmojiDrawerInjected(drawerEffect(), "effect"))
         val renderer = drawerRenderer()

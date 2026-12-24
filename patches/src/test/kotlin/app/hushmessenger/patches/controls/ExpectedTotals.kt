@@ -39,9 +39,10 @@ internal object ExpectedTotals {
      * row (#359), and one rounds or squares the chat bubbles' corners (#299), and one hands the chat list's time to the
      * extension right after Messenger writes it (#372), and three give the Status screen the longer note limit: its text
      * box and the two places its view model builds the screen state (#405), and five read Litho's visible rect in its
-     * mounting views, so a tile of the smaller stories row mounts its name (#240).
+     * mounting views, so a tile of the smaller stories row mounts its name (#240), and one answers the second flag of
+     * the redesigned emoji drawer (#348).
      */
-    const val HOOKS_591 = 409
+    const val HOOKS_591 = 410
     /** The complete synthetic discovery fixture, one method per expected hook. */
     const val DISCOVERY_FIXTURE_HOOKS = 371
 }

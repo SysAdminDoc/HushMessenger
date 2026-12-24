@@ -79,6 +79,8 @@ public class CompatReport {
     static final long PEOPLE_SERVER_FLAG = 72344081241554544L;
     // The redesigned emoji drawer's server flag as 591 numbers it (590 read 36320227729948363). Meta renumbers it with each release.
     static final long EMOJI_DRAWER_FLAG = 36320167600406259L;
+    /** The redesign's second flag, EmojiDrawer.kt's EMOJI_DRAWER_PART_FLAG. */
+    static final long EMOJI_DRAWER_PART_FLAG = 72340421931374571L;
     // The drawer renderer throws this when the redesign can't draw, which ties the flag to the emoji drawer
     static final String EMOJI_DRAWER_ANCHOR = "Cannot render redesigned drawer with search icon ";
     // The server test that swaps the chat list's search bar for a top bar icon, as 591 numbers it (590 read 0x810ace00004773). Meta renumbers it with each release.

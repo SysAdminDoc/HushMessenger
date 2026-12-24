@@ -913,7 +913,7 @@ final class Inbox {
         var code = instructions(method);
         int fetch = emojiDrawerConfigFetch(code);
         if (fetch < 0 || (code.size() != fetch + 4 && code.size() != fetch + 5)) return false;
-        if (code.get(fetch).getOpcode() != Opcode.CONST_WIDE || ((WideLiteralInstruction) code.get(fetch)).getWideLiteral() != EMOJI_DRAWER_FLAG) return false;
+        if (!emojiDrawerFlag(code.get(fetch))) return false;
         int pair = ((OneRegisterInstruction) code.get(fetch)).getRegisterA();
         int call = fetch + 1;
         if (code.size() == fetch + 5) {
@@ -935,6 +935,13 @@ final class Inbox {
             ((OneRegisterInstruction) back).getRegisterA() == ((OneRegisterInstruction) result).getRegisterA();
     }
 
+    /** Either of the redesign's two flags. Mirrors EmojiDrawer.kt's isEmojiDrawerFlag. */
+    static boolean emojiDrawerFlag(Instruction i) {
+        if (i.getOpcode() != Opcode.CONST_WIDE) return false;
+        long flag = ((WideLiteralInstruction) i).getWideLiteral();
+        return flag == EMOJI_DRAWER_FLAG || flag == EMOJI_DRAWER_PART_FLAG;
+    }
+
     /** How many instructions fetch the emoji drawer getter's config object, or -1 when it isn't fetched one of the two ways. */
     static int emojiDrawerConfigFetch(List<? extends Instruction> code) {
         if (code.size() > 1 && code.get(0) instanceof FiveRegisterInstruction first && first.getOpcode() == Opcode.INVOKE_STATIC &&
@@ -951,7 +958,7 @@ final class Inbox {
     }
 
     /**
-     * Every method that loads the emoji drawer flag, but only when the one renderer that throws the anchor loads it
+     * Every method that loads either emoji drawer flag, but only when the one renderer that throws the anchor loads one
      * too, itself or through a call to an emojiDrawerGetter reader: a static one by its own id, an instance one
      * (family B) through an interface of its class. Mirrors EmojiDrawer.kt.
      */
@@ -965,7 +972,7 @@ final class Inbox {
             if (method.getImplementation() == null) continue;
             boolean reads = false, anchor = false;
             for (var i : method.getImplementation().getInstructions()) {
-                if (i.getOpcode() == Opcode.CONST_WIDE && ((WideLiteralInstruction) i).getWideLiteral() == EMOJI_DRAWER_FLAG) reads = true;
+                if (emojiDrawerFlag(i)) reads = true;
                 if (i instanceof ReferenceInstruction ri && ri.getReference() instanceof StringReference sr &&
                     EMOJI_DRAWER_ANCHOR.equals(sr.getString())) anchor = true;
             }

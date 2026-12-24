@@ -63,6 +63,7 @@
 - `Show Remove contact` no longer crashes Messenger when the person you picked isn't saved in your contacts, which is often the case for people in the row at the top of the chat list. Messenger had nothing to delete for them and fell over trying. Now nothing is touched and a message says they aren't saved in your contacts. Refs #346, #397, #207.
 - `Use system emoji` now keeps an emoji you send on its own, the big one, in your phone's style or your own emoji font. Messenger drew it in your font first and then swapped in Meta's own picture of it a moment later. The emoji grid and the photo editor's emoji stay in your style too. Refs #349, #264.
 - View once works again with `Paste a photo into the chat` or `Put gallery picks in the chat` on. On accounts where Messenger hadn't turned on the row above the message box, those switches add it, and Messenger's own gallery then copied each pick into that row, which sent it on as a normal photo. Now the gallery sends its own picks with View once and HD as you set them, and the row only holds what you pasted or picked in your gallery app. Refs #280.
+- `Restore old emoji drawer` no longer shows two rows of buttons on accounts that got both parts of Meta's redesign. It turned off only the first part, and the drawer then drew its old row and the new one together. Both parts go off now. Refs #348.
 
 ### Checks
 
