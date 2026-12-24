@@ -1421,3 +1421,16 @@ chats_background.description	Umieszcza wybrany tutaj obrazek za listą czatów, 
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Dokładne godziny na liście czatów
 exact_time.description	Pokazuje na liście czatów godzinę, o której przyszła ostatnia wiadomość każdego czatu, na przykład 15:42, zamiast tego, ile czasu minęło. Czaty z ostatniego tygodnia dodają dzień, a starsze datę.
+# context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
+chat_lock.title	Blokuj wybrane czaty
+chat_lock.description	Dodaje Zablokuj ten czat do menu, które pojawia się po przytrzymaniu czatu. Zablokowany czat jest pusty, dopóki nie otworzy go odcisk palca, twarz albo blokada ekranu, i blokuje się znowu, gdy wyjdziesz z Messengera. Jego powiadomienia mówią Nowa wiadomość, bez słów i bez nadawcy. Wymaga Androida 11 lub nowszego i blokady ekranu. Wstrzymaj wszystkie zmiany też go wyłącza, więc zablokuj również ustawienia HushMessengera.
+chat_lock_lock	Zablokuj ten czat
+chat_lock_unlock	Odblokuj ten czat
+chat_lock_locked	Czat zablokowany
+chat_lock_unlocked	Czat odblokowany
+chat_lock_failed	Nie udało się zablokować tego czatu
+chat_lock_no_screen_lock	Wymaga Androida 11 lub nowszego i blokady ekranu
+chat_lock_prompt	Otwórz zablokowany czat
+chat_lock_prompt_failed	Nie udało się poprosić o blokadę ekranu
+chat_lock_notification_title	Zablokowany czat
+chat_lock_notification_text	Nowa wiadomość

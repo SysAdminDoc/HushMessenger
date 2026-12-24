@@ -305,6 +305,7 @@ final class ChoicesBackup {
         if (keepDays != null) MessageLog.keepFor(keepDays, System.currentTimeMillis());
         for (String key : changedKeys) {
             if (key.startsWith(ChatHiding.SAVED)) ChatHiding.forget();
+            else if (key.startsWith(ChatLock.SAVED)) ChatLock.forget();
             else if (key.startsWith(LocalPins.SAVED)) LocalPins.forget();
             else if (HomeHeader.TEXT.equals(key)) HomeHeader.forget();
             restored.reload |= values.containsKey(key);

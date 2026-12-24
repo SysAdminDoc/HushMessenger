@@ -52,6 +52,7 @@ public class ToastLengthTest {
         "chat_jump_unread_found", "chat_jump_unread_none",
         "page_reset_none",
         "settings_lock_failed", "settings_lock_set", "settings_lock_changed",
+        "chat_lock_locked", "chat_lock_unlocked", "chat_lock_failed", "chat_lock_no_screen_lock", "chat_lock_prompt_failed",
         UnsendPicking.NOTHING, StoryReactions.FAILED, "chats_background_saved",
     };
 

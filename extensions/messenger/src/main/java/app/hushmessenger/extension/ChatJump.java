@@ -150,6 +150,8 @@ public final class ChatJump {
 
     /** The chat fragment's view is ready. Watches its window for a long press on the chat's name. Never throws. */
     public static void chatShown(Object fragment, View view) {
+        // Lock chosen chats shares this handover and goes first, so a locked chat is blank before anything draws.
+        ChatLock.chatShown(fragment, view);
         try {
             if (view == null || !Settings.enabled(KEY)) return;
             if (remember(view)) {

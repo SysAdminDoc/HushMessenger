@@ -1414,3 +1414,16 @@ chats_background.description	把你在這裡選的圖片放在聊天列表後面
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	聊天清單顯示確切時間
 exact_time.description	在聊天清單中顯示每個聊天最後一則訊息送達的時間，例如下午3:42，而不是多久以前。最近一週的聊天會加上星期，更早的聊天會加上日期。
+# context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
+chat_lock.title	鎖定選定的聊天室
+chat_lock.description	在長按聊天室時出現的選單中加入「鎖定這個聊天室」。鎖定的聊天室會保持空白，直到你的指紋、臉部或螢幕鎖定將它打開，離開 Messenger 時會再次鎖定。它的通知只會顯示「新訊息」，不含內容，也不顯示是誰傳的。需要 Android 11 以上版本和螢幕鎖定。「暫停所有變更」也會關閉這項功能，所以請一併鎖定 HushMessenger 的設定。
+chat_lock_lock	鎖定這個聊天室
+chat_lock_unlock	解除鎖定這個聊天室
+chat_lock_locked	已鎖定聊天室
+chat_lock_unlocked	已解除鎖定聊天室
+chat_lock_failed	無法鎖定這個聊天室
+chat_lock_no_screen_lock	需要 Android 11 以上版本和螢幕鎖定
+chat_lock_prompt	開啟已鎖定的聊天室
+chat_lock_prompt_failed	無法要求螢幕鎖定
+chat_lock_notification_title	已鎖定的聊天室
+chat_lock_notification_text	新訊息

@@ -1414,3 +1414,16 @@ chats_background.description	Mette un'immagine scelta qui dietro l'elenco delle 
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Orario esatto nell'elenco delle chat
 exact_time.description	Mostra nell'elenco delle chat l'ora in cui è arrivato l'ultimo messaggio di ogni chat, ad esempio 15:42, invece di quanto tempo fa. Le chat dell'ultima settimana aggiungono il giorno, quelle più vecchie la data.
+# context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
+chat_lock.title	Blocca le chat scelte
+chat_lock.description	Aggiunge Blocca questa chat al menu che si apre tenendo premuta una chat. Una chat bloccata resta vuota finché impronta, volto o blocco schermo non la aprono, e si blocca di nuovo quando esci da Messenger. Le sue notifiche dicono Nuovo messaggio, senza le parole né chi le ha inviate. Richiede Android 11 o successivo e un blocco schermo. Anche Sospendi tutte le modifiche la disattiva, quindi blocca anche le impostazioni di HushMessenger.
+chat_lock_lock	Blocca questa chat
+chat_lock_unlock	Sblocca questa chat
+chat_lock_locked	Chat bloccata
+chat_lock_unlocked	Chat sbloccata
+chat_lock_failed	Impossibile bloccare questa chat
+chat_lock_no_screen_lock	Servono Android 11 o successivo e un blocco schermo
+chat_lock_prompt	Apri chat bloccata
+chat_lock_prompt_failed	Impossibile chiedere il blocco schermo
+chat_lock_notification_title	Chat bloccata
+chat_lock_notification_text	Nuovo messaggio

@@ -1414,3 +1414,16 @@ chats_background.description	Ставит выбранную здесь карт
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Точное время в списке чатов
 exact_time.description	Показывает в списке чатов время, когда пришло последнее сообщение каждого чата, например 15:42, а не сколько времени прошло. У чатов за последнюю неделю добавляется день, у более старых дата.
+# context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
+chat_lock.title	Блокировать выбранные чаты
+chat_lock.description	Добавляет «Заблокировать чат» в меню, которое открывается, если нажать и удерживать чат. Заблокированный чат остаётся пустым, пока его не откроет отпечаток пальца, лицо или блокировка экрана, и снова блокируется, когда вы выходите из Messenger. Его уведомления говорят «Новое сообщение», без слов и без отправителя. Нужны Android 11 или новее и блокировка экрана. «Приостановить все изменения» тоже отключает это, поэтому заблокируйте и настройки HushMessenger.
+chat_lock_lock	Заблокировать чат
+chat_lock_unlock	Разблокировать чат
+chat_lock_locked	Чат заблокирован
+chat_lock_unlocked	Чат разблокирован
+chat_lock_failed	Не удалось заблокировать этот чат
+chat_lock_no_screen_lock	Нужны Android 11 или новее и блокировка экрана
+chat_lock_prompt	Открыть заблокированный чат
+chat_lock_prompt_failed	Не удалось запросить блокировку экрана
+chat_lock_notification_title	Заблокированный чат
+chat_lock_notification_text	Новое сообщение

@@ -1414,3 +1414,16 @@ chats_background.description	Слага избрано тук изображен
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Точен час в списъка с чатове
 exact_time.description	Показва в списъка с чатове часа, в който е дошло последното съобщение на всеки чат, например 15:42, вместо преди колко време е било. Чатовете от последната седмица добавят и деня, а по-старите датата.
+# context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
+chat_lock.title	Заключване на избрани чатове
+chat_lock.description	Добавя „Заключване на чата“ в менюто, което се отваря, когато задържите чат. Заключеният чат остава празен, докато пръстовият отпечатък, лицето или заключването на екрана не го отворят, и се заключва отново, когато излезете от Messenger. Известията му казват „Ново съобщение“, без думите и без кой ги е изпратил. Нужни са Android 11 или по-нов и заключване на екрана. „Пауза на всички промени“ изключва и това, затова заключете и настройките на HushMessenger.
+chat_lock_lock	Заключване на чата
+chat_lock_unlock	Отключване на чата
+chat_lock_locked	Чатът е заключен
+chat_lock_unlocked	Чатът е отключен
+chat_lock_failed	Чатът не можа да се заключи
+chat_lock_no_screen_lock	Нужни са Android 11 или по-нов и заключване на екрана
+chat_lock_prompt	Отваряне на заключен чат
+chat_lock_prompt_failed	Заключването на екрана не можа да се поиска
+chat_lock_notification_title	Заключен чат
+chat_lock_notification_text	Ново съобщение

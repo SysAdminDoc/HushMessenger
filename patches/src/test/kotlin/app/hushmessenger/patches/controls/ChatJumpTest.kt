@@ -83,6 +83,20 @@ class ChatJumpTest {
         assertEquals(before.map { it.opcode }, code.drop(1).map { it.opcode })
     }
 
+    @Test fun lockChosenChatsSharesTheHandoverAndTheCallGoesInOnce() {
+        assertEquals("Lock chosen chats", chatLockPatch.name)
+        assertEquals(setOf(HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP, CHAT_JUMP, QUIET_MODE), controlHooks.getValue("chat_lock"))
+        val method = chatView()
+        val before = method.code()
+        // Jump to and Lock chosen chats each inject their hooks, so the same method comes round twice.
+        injectControl(CHAT_JUMP, mapOf(CHAT_JUMP to listOf(method)))
+        injectControl("chat_lock", mapOf(CHAT_JUMP to listOf(method)))
+        val code = method.code()
+        assertEquals(before.size + 1, code.size)
+        assertEquals(1, code.count { (it as? ReferenceInstruction)?.reference?.toString() == CHAT_JUMP_CALL })
+        assertEquals(before.map { it.opcode }, code.drop(1).map { it.opcode })
+    }
+
     @Test fun anUnusableMethodRefusesTheSwitchBeforeAnyEdit() {
         val cases = mapOf(
             "the constructor" to fixtureMethod("$CHAT-><init>()V", "return-void", registers = 1),

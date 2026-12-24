@@ -1414,3 +1414,16 @@ chats_background.description	Đặt một ảnh bạn chọn ở đây phía sau
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Giờ chính xác trong danh sách đoạn chat
 exact_time.description	Hiển thị trong danh sách đoạn chat giờ tin nhắn cuối của mỗi đoạn chat đến, ví dụ 15:42, thay vì đã bao lâu trước. Đoạn chat trong tuần qua có thêm thứ, còn đoạn chat cũ hơn có thêm ngày.
+# context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
+chat_lock.title	Khóa các phòng chat đã chọn
+chat_lock.description	Thêm Khóa phòng chat này vào menu hiện ra khi bạn nhấn giữ một phòng chat. Phòng chat bị khóa sẽ trống cho đến khi vân tay, khuôn mặt hoặc khóa màn hình của bạn mở nó, và sẽ khóa lại khi bạn rời Messenger. Thông báo của nó chỉ ghi Tin nhắn mới, không có nội dung hay người gửi. Cần Android 11 trở lên và khóa màn hình. Tạm dừng mọi thay đổi cũng tắt tính năng này, vì vậy hãy khóa cả phần cài đặt của HushMessenger.
+chat_lock_lock	Khóa phòng chat này
+chat_lock_unlock	Mở khóa phòng chat này
+chat_lock_locked	Đã khóa phòng chat
+chat_lock_unlocked	Đã mở khóa phòng chat
+chat_lock_failed	Không khóa được phòng chat này
+chat_lock_no_screen_lock	Cần Android 11 trở lên và khóa màn hình
+chat_lock_prompt	Mở phòng chat bị khóa
+chat_lock_prompt_failed	Không yêu cầu được khóa màn hình
+chat_lock_notification_title	Phòng chat bị khóa
+chat_lock_notification_text	Tin nhắn mới

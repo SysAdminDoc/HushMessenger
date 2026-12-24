@@ -365,6 +365,16 @@ final class SettingsText {
         ENGLISH.put("hidden_chats_empty", "Chats you hide from your chat list show up here.");
         ENGLISH.put("hidden_chats_unhide", "Unhide");
         ENGLISH.put("hidden_chats_unnamed", "Chat");
+        ENGLISH.put("chat_lock_lock", "Lock this chat");
+        ENGLISH.put("chat_lock_unlock", "Unlock this chat");
+        ENGLISH.put("chat_lock_locked", "Chat locked");
+        ENGLISH.put("chat_lock_unlocked", "Chat unlocked");
+        ENGLISH.put("chat_lock_failed", "Couldn't lock this chat");
+        ENGLISH.put("chat_lock_no_screen_lock", "Needs Android 11 or newer and a screen lock");
+        ENGLISH.put("chat_lock_prompt", "Open locked chat");
+        ENGLISH.put("chat_lock_prompt_failed", "Couldn't ask for your screen lock");
+        ENGLISH.put("chat_lock_notification_title", "Locked chat");
+        ENGLISH.put("chat_lock_notification_text", "New message");
         ENGLISH.put("chat_preview_taps_open", "Open chat");
         ENGLISH.put("chat_preview_taps_gone", "Open it from your chat list");
         ENGLISH.put("confirm_strangers_held", "Not your friend yet. Tap Send again to send.");

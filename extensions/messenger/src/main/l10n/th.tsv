@@ -1414,3 +1414,16 @@ chats_background.description	วางรูปภาพที่คุณเล
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	เวลาที่แน่นอนในรายการแชท
 exact_time.description	แสดงเวลาที่ข้อความล่าสุดของแต่ละแชทมาถึงในรายการแชท เช่น 15:42 แทนการบอกว่าผ่านมานานเท่าไร แชทในสัปดาห์ที่ผ่านมาจะมีวันด้วย ส่วนแชทที่เก่ากว่าจะมีวันที่
+# context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
+chat_lock.title	ล็อกแชทที่เลือก
+chat_lock.description	เพิ่ม ล็อกแชทนี้ ในเมนูที่ขึ้นเมื่อกดค้างที่แชท แชทที่ล็อกจะว่างเปล่าจนกว่าลายนิ้วมือ ใบหน้า หรือการล็อกหน้าจอจะเปิด และจะล็อกอีกครั้งเมื่อคุณออกจาก Messenger การแจ้งเตือนของแชทนั้นจะบอกแค่ ข้อความใหม่ โดยไม่มีเนื้อความหรือชื่อผู้ส่ง ต้องใช้ Android 11 ขึ้นไปและการล็อกหน้าจอ หยุดการเปลี่ยนแปลงทั้งหมดชั่วคราว จะปิดสิ่งนี้ด้วย จึงควรล็อกการตั้งค่าของ HushMessenger ไว้ด้วย
+chat_lock_lock	ล็อกแชทนี้
+chat_lock_unlock	ปลดล็อกแชทนี้
+chat_lock_locked	ล็อกแชทแล้ว
+chat_lock_unlocked	ปลดล็อกแชทแล้ว
+chat_lock_failed	ไม่สามารถล็อกแชทนี้ได้
+chat_lock_no_screen_lock	ต้องใช้ Android 11 ขึ้นไปและการล็อกหน้าจอ
+chat_lock_prompt	เปิดแชทที่ล็อกไว้
+chat_lock_prompt_failed	ไม่สามารถขอการล็อกหน้าจอได้
+chat_lock_notification_title	แชทที่ล็อกไว้
+chat_lock_notification_text	ข้อความใหม่

@@ -1414,3 +1414,16 @@ chats_background.description	Burada seçtiğin bir resmi sohbet listenin arkası
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Sohbet listende tam saat
 exact_time.description	Sohbet listende her sohbetin son mesajının geldiği saati, ne kadar önce geldiği yerine gösterir, örneğin 15:42. Son bir haftadaki sohbetlere gün, daha eskilere tarih eklenir.
+# context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
+chat_lock.title	Seçilen sohbetleri kilitle
+chat_lock.description	Bir sohbete basılı tuttuğunda açılan menüye Bu sohbeti kilitle'yi ekler. Kilitli bir sohbet, parmak izin, yüzün ya da ekran kilidin açana kadar boş kalır ve Messenger'dan çıktığında yeniden kilitlenir. Bildirimleri, sözcükler ve gönderen olmadan Yeni mesaj der. Android 11 veya daha yenisi ve bir ekran kilidi gerekir. Tüm değişiklikleri duraklat bunu da kapatır, bu yüzden HushMessenger ayarlarını da kilitle.
+chat_lock_lock	Bu sohbeti kilitle
+chat_lock_unlock	Bu sohbetin kilidini aç
+chat_lock_locked	Sohbet kilitlendi
+chat_lock_unlocked	Sohbetin kilidi açıldı
+chat_lock_failed	Bu sohbet kilitlenemedi
+chat_lock_no_screen_lock	Android 11 veya üstü ve ekran kilidi gerekir
+chat_lock_prompt	Kilitli sohbeti aç
+chat_lock_prompt_failed	Ekran kilidi istenemedi
+chat_lock_notification_title	Kilitli sohbet
+chat_lock_notification_text	Yeni mesaj
