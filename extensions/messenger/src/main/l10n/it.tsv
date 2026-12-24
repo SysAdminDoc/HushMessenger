@@ -1198,6 +1198,9 @@ blocked_list_pictures.title	Nascondi le foto dei bloccati
 blocked_list_pictures.description	Nasconde le immagini del profilo delle persone nell'elenco di chi hai bloccato, in Privacy e sicurezza. I nomi e Sblocca restano.
 restricted_notify.title	Notifiche per le chat limitate
 restricted_notify.description	Le chat con le persone che hai limitato ti avvisano come le altre chat, a meno che siano crittografate end-to-end. Una chat che hai silenziato resta silenziosa. Le persone limitate continuano a non vedere quando sei attivo o quando hai letto i loro messaggi.
+# context: request_notify, the Notifications switch that lets messages from people who aren't friends notify. Message requests and Spam are Messenger's own folders: use Messenger's labels for them.
+request_notify.title	Notifiche per le richieste di messaggi
+request_notify.description	I messaggi di persone che non sono tue amiche ti avvisano come le altre chat invece di restare non visti in Richieste di messaggi. Lo spam continua a non avvisare e le chat crittografate end-to-end non sono incluse. La chat resta in Richieste di messaggi finché non la accetti.
 open_chat_sound.title	Suono nella chat aperta
 open_chat_sound.description	Riproduce il suono dei messaggi nell'app di Messenger quando arriva un messaggio nella chat che hai aperta. Messenger lo fa già per i Mi piace e gli sticker. Un telefono in silenzioso o l'interruttore Suoni nell'app di Messenger lo tengono comunque in silenzio.
 own_chat_sounds.title	I tuoi suoni della chat

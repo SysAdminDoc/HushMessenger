@@ -230,6 +230,7 @@ public class CompatReport {
         PATCHES.put("Hide Your story when sharing", List.of("share_story", "share_story_target"));
         PATCHES.put("Hide pictures on the Blocked list", List.of("blocked_list_pictures"));
         PATCHES.put("Notify for restricted chats", List.of("restricted_notify"));
+        PATCHES.put("Notify for message requests", List.of("restricted_notify"));
         PATCHES.put("Sound in the open chat", List.of("open_chat_sound"));
         PATCHES.put("Your own chat sounds", List.of("own_chat_sounds"));
         PATCHES.put("Use the phone's camera app", List.of("system_camera"));

@@ -1152,6 +1152,11 @@ val blockedListPicturesPatch = controlPatch("blocked_list_pictures", "Hide pictu
 @Suppress("unused")
 val restrictedNotifyPatch = controlPatch("restricted_notify", "Notify for restricted chats",
     "Chats with people you've restricted notify you like your other chats. A chat you've muted stays quiet. Restricted people still can't see when you're active or when you've read their messages.", "Notifications")
+/** Shares that control's folder guard: the extension sends Message requests and the filtered requests through as Inbox. */
+@Suppress("unused")
+val requestNotifyPatch = controlPatch("request_notify", "Notify for message requests",
+    "Messages from people you aren't friends with notify you like your other chats instead of waiting unseen in Message requests. Spam still doesn't notify, and end-to-end encrypted chats aren't covered. The chat stays in Message requests until you accept it.", "Notifications",
+    RESTRICTED_NOTIFY)
 @Suppress("unused")
 val openChatSoundPatch = controlPatch("open_chat_sound", "Sound in the open chat",
     "Plays Messenger's in-app message sound when a message comes into the chat you have open. Messenger already does that for likes and stickers. A silent phone or Messenger's own In-app sounds switch still keeps it quiet.", "Notifications", OPEN_CHAT_SOUND)

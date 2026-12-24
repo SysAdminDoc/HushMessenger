@@ -1198,6 +1198,9 @@ blocked_list_pictures.title	Engellenenler listesinde resimleri gizle
 blocked_list_pictures.description	Gizlilik ve güvenlik altındaki engellediğin kişiler listesinde profil resimlerini gizler. Adlar ve Engeli kaldır düğmesi kalır.
 restricted_notify.title	Kısıtlanan sohbetler için bildir
 restricted_notify.description	Kısıtladığın kişilerle olan sohbetler, uçtan uca şifreli olmadıkça diğer sohbetlerin gibi sana bildirim gönderir. Sessize aldığın bir sohbet sessiz kalır. Kısıtlanan kişiler yine de ne zaman aktif olduğunu veya mesajlarını ne zaman okuduğunu göremez.
+# context: request_notify, the Notifications switch that lets messages from people who aren't friends notify. Message requests and Spam are Messenger's own folders: use Messenger's labels for them.
+request_notify.title	Mesaj istekleri için bildir
+request_notify.description	Arkadaşın olmayan kişilerden gelen mesajlar, Mesaj istekleri'nde görülmeden beklemek yerine diğer sohbetlerin gibi sana bildirim gönderir. Spam yine bildirim göndermez ve uçtan uca şifreli sohbetler kapsanmaz. Sohbet, sen kabul edene kadar Mesaj istekleri'nde kalır.
 open_chat_sound.title	Açık sohbette ses
 open_chat_sound.description	Açık olan sohbetine bir mesaj geldiğinde Messenger'ın uygulama içi mesaj sesini çalar. Messenger bunu beğeniler ve çıkartmalar için zaten yapıyor. Telefon sessizdeyse ya da Messenger'ın kendi uygulama içi sesler ayarı kapalıysa yine ses çıkmaz.
 own_chat_sounds.title	Kendi sohbet seslerin

@@ -1179,15 +1179,18 @@ public final class Settings {
      * The new-message notification check reads the chat's folder before it decides. With Notify for restricted chats on,
      * a RESTRICTED folder comes back as INBOX, so the chat gets the same mute and status checks as any other chat. With it
      * off and Log chats that don't notify on, it comes back as INBOX too, marked so the message goes to the log with no
-     * notification. Only that local read changes: the chat stays in Restricted. Off, Pause and safe mode, and every other
-     * folder, keep the folder.
+     * notification. Only that local read changes: the chat stays in Restricted. With Notify for message requests on, a
+     * PENDING or OTHER folder comes back as INBOX the same way. Off, Pause and safe mode, and every other folder, keep the
+     * folder.
      */
     public static Object notificationFolder(Object folder) {
-        boolean restricted = folder instanceof Enum && "RESTRICTED".equals(((Enum<?>) folder).name());
+        String name = folder instanceof Enum ? ((Enum<?>) folder).name() : null;
+        boolean restricted = "RESTRICTED".equals(name);
         boolean notify = restricted && enabled(RESTRICTED_NOTIFY);
+        boolean request = RequestNotify.notifies(name);
         boolean forLog = restricted && !notify && QuietChats.wanted();
         QuietChats.restrictedForLog(forLog);
-        if (!notify && !forLog) return folder;
+        if (!notify && !forLog && !request) return folder;
         try {
             Class<?> type = ((Enum<?>) folder).getDeclaringClass();
             Enum<?> inbox = inboxFolder;
@@ -1202,10 +1205,12 @@ public final class Settings {
                 if (inbox == null) throw new IllegalStateException("No INBOX folder in " + type.getName());
                 inboxFolder = inbox;
             }
+            if (request) RequestNotify.passed();
             return inbox;
         } catch (ReflectiveOperationException | RuntimeException error) {
             QuietChats.restrictedForLog(false);
-            if (notify) hookFailed(RESTRICTED_NOTIFY, "Can't notify for a restricted chat", error);
+            if (request) hookFailed(RequestNotify.KEY, "Can't notify for a message request", error);
+            else if (notify) hookFailed(RESTRICTED_NOTIFY, "Can't notify for a restricted chat", error);
             else hookFailed(MessageLog.KEY, "Can't log a restricted chat", error);
             return folder;
         }

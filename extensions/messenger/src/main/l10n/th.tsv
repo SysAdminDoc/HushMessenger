@@ -1198,6 +1198,9 @@ blocked_list_pictures.title	ซ่อนรูปโปรไฟล์ในร�
 blocked_list_pictures.description	รายชื่อบุคคลที่คุณบล็อกไว้ภายใต้ความเป็นส่วนตัวและความปลอดภัยจะแสดงเฉพาะชื่อและปุ่มปลดบล็อกโดยไม่แสดงรูปโปรไฟล์
 restricted_notify.title	แจ้งเตือนสำหรับแชทที่ถูกจำกัด
 restricted_notify.description	ข้อความจากบุคคลที่คุณจำกัดไว้จะแจ้งเตือนเหมือนแชททั่วไป เว้นแต่คุณจะปิดเสียงแชทนั้นไว้หรือเป็นแชทที่เข้ารหัสแบบต้นทางถึงปลายทาง
+# context: request_notify, the Notifications switch that lets messages from people who aren't friends notify. Message requests and Spam are Messenger's own folders: use Messenger's labels for them.
+request_notify.title	แจ้งเตือนคำขอส่งข้อความ
+request_notify.description	ข้อความจากคนที่ไม่ได้เป็นเพื่อนกับคุณจะแจ้งเตือนเหมือนแชทอื่นๆ แทนที่จะรออยู่ในคำขอส่งข้อความโดยไม่มีใครเห็น สแปมยังคงไม่แจ้งเตือน และไม่รวมแชทที่เข้ารหัสตั้งแต่ต้นทางถึงปลายทาง แชทจะยังอยู่ในคำขอส่งข้อความจนกว่าคุณจะยอมรับ
 open_chat_sound.title	เสียงในแชทที่เปิดอยู่
 open_chat_sound.description	เล่นเสียงข้อความในแอปของ Messenger เมื่อมีข้อความเข้ามาในแชทที่คุณเปิดอยู่ ซึ่ง Messenger ทำแบบนี้อยู่แล้วกับการกดถูกใจและสติกเกอร์ ถ้าโทรศัพท์ปิดเสียงอยู่หรือปิดเสียงในแอปของ Messenger ไว้ ก็จะยังเงียบเหมือนเดิม
 own_chat_sounds.title	เสียงแชทของคุณเอง

@@ -1198,6 +1198,9 @@ blocked_list_pictures.title	Скриване на снимките в списъ
 blocked_list_pictures.description	Скрива профилните снимки на хората в списъка с блокирани от вас хора, в Поверителност и безопасност. Имената им и Отблокиране остават.
 restricted_notify.title	Известия от ограничени чатове
 restricted_notify.description	Чатовете с хора, които сте ограничили, ви известяват като другите ви чатове, освен ако не са шифровани от край до край. Заглушен от вас чат остава тих. Ограничените хора пак не могат да видят кога сте активни или кога сте прочели съобщенията им.
+# context: request_notify, the Notifications switch that lets messages from people who aren't friends notify. Message requests and Spam are Messenger's own folders: use Messenger's labels for them.
+request_notify.title	Известия за заявки за съобщения
+request_notify.description	Съобщенията от хора, с които не сте приятели, ви известяват като другите ви чатове, вместо да чакат незабелязани в Заявки за съобщения. Спамът пак не известява, а чатовете, шифровани от край до край, не са включени. Чатът остава в Заявки за съобщения, докато не го приемете.
 open_chat_sound.title	Звук в отворения чат
 open_chat_sound.description	Пуска звука за съобщения в приложението на Messenger, когато съобщение пристигне в отворения чат. Messenger вече прави това за харесвания и стикери. Телефон в безшумен режим или собственият превключвател Звуци в приложението на Messenger пак го държат тихо.
 own_chat_sounds.title	Ваши собствени звуци в чата

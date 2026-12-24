@@ -1198,6 +1198,9 @@ blocked_list_pictures.title	Ẩn ảnh trong danh sách chặn
 blocked_list_pictures.description	Ẩn ảnh đại diện của những người bạn đã chặn trong danh sách chặn, ở mục 'Quyền riêng tư và an toàn'. Tên của họ và nút 'Bỏ chặn' vẫn hiển thị.
 restricted_notify.title	Thông báo cho phòng chat bị hạn chế
 restricted_notify.description	Phòng chat với những người bạn đã hạn chế sẽ gửi thông báo cho bạn như các phòng chat khác, trừ khi phòng chat được mã hóa đầu cuối. Phòng chat bạn đã tắt thông báo vẫn im lặng. Người bị hạn chế vẫn không thấy khi nào bạn đang hoạt động hoặc đã đọc tin nhắn của họ.
+# context: request_notify, the Notifications switch that lets messages from people who aren't friends notify. Message requests and Spam are Messenger's own folders: use Messenger's labels for them.
+request_notify.title	Thông báo cho tin nhắn đang chờ
+request_notify.description	Tin nhắn từ những người không phải bạn bè của bạn sẽ gửi thông báo như các đoạn chat khác thay vì nằm im trong Tin nhắn đang chờ. Spam vẫn không gửi thông báo, và đoạn chat được mã hóa đầu cuối không được áp dụng. Đoạn chat vẫn ở trong Tin nhắn đang chờ cho đến khi bạn chấp nhận.
 open_chat_sound.title	Âm thanh trong đoạn chat đang mở
 open_chat_sound.description	Phát âm thanh tin nhắn trong ứng dụng của Messenger khi có tin nhắn đến trong đoạn chat bạn đang mở. Messenger vốn đã làm vậy với lượt thích và nhãn dán. Nếu điện thoại đang ở chế độ im lặng hoặc bạn đã tắt âm thanh trong ứng dụng của Messenger thì vẫn không có tiếng.
 own_chat_sounds.title	Âm thanh chat của riêng bạn
