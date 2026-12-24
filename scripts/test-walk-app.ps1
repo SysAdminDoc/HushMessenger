@@ -369,6 +369,12 @@ try {
         "Messenger's AccountLoginActivity in front should read as signed out."
     Assert-WalkApp (-not (Test-WalkLoginActivity -Lines @($inboxFront) -Package 'com.facebook.orca')) 'The inbox in front should read as signed in.'
     Assert-WalkApp (-not (Test-WalkLoginActivity -Lines @($otherLogin) -Package 'com.facebook.orca')) "Another app's login screen should not read as Messenger signed out."
+    # The S22's signed-in inbox resumes as StartScreenActivity, so the login can only show in the dump there.
+    $startFront = '    topResumedActivity=ActivityRecord{118950740 u10 com.facebook.orca/.auth.StartScreenActivity t29453}'
+    Assert-WalkApp (-not (Test-WalkLoginActivity -Lines @($startFront) -Package 'com.facebook.orca')) 'StartScreenActivity alone should not read as signed out.'
+    Assert-WalkApp (Test-WalkLoginScreen '<hierarchy><node text="Mobile number or email" enabled="true" bounds="[0,0][9,9]" /></hierarchy>') `
+        "A dump with Messenger's login field should read as signed out."
+    Assert-WalkApp (-not (Test-WalkLoginScreen '<hierarchy><node content-desc="New message" bounds="[0,0][9,9]" /></hierarchy>')) 'An inbox dump should read as signed in.'
 
     Write-Host "walk-app contracts passed ($checks checks)"
 } finally {

@@ -515,11 +515,18 @@ function Test-WalkLoginActivity([string[]]$Lines, [string]$Package) {
     return $false
 }
 
+function Test-WalkLoginScreen([AllowEmptyString()][string]$Xml) {
+    # Whether a UI dump shows the login screen, by the same pattern a walk step fails on. Messenger can draw its login
+    # inside StartScreenActivity (the signed-in inbox shows there too), so the activity alone can miss it.
+    $login = @($WalkBlockingScreens | Where-Object { $_.Name -ceq 'the login screen' })[0]
+    return [string]$Xml -match $login.Pattern
+}
+
 function Test-WalkSignedOut {
     <#
     .SYNOPSIS
         Whether the device's own Messenger opens on its login screen: starts it with no input, waits, then reads the
-        resumed activity. Holds the lease only for the read, after checking the device is the expected one.
+        resumed activity and one UI dump. Holds the lease only for the read, after checking the device is the expected one.
     #>
     param([string]$AdbExe, [string]$Serial, [string]$ExpectedModel, [string]$Package, [string]$LeaseDirectory,
         [string]$AndroidUser, [int]$WaitSeconds = 12)
@@ -534,7 +541,14 @@ function Test-WalkSignedOut {
         $started = @(& $AdbExe -s $Serial shell am start @userArgs -n "$Package/.auth.StartScreenActivity" 2>&1) -join "`n"
         if ($started -cmatch 'Error|does not exist') { throw "Messenger didn't start: $started" }
         Start-Sleep -Seconds $WaitSeconds
-        return Test-WalkLoginActivity -Lines @(& $AdbExe -s $Serial shell dumpsys activity activities 2>$null) -Package $Package
+        if (Test-WalkLoginActivity -Lines @(& $AdbExe -s $Serial shell dumpsys activity activities 2>$null) -Package $Package) { return $true }
+        # A dump that fails (an animation, a busy screen) leaves the activity's answer standing.
+        $dump = '/sdcard/hm-walk-pick.xml'
+        & $AdbExe -s $Serial shell rm -f $dump 2>$null | Out-Null
+        & $AdbExe -s $Serial shell uiautomator dump $dump 2>$null | Out-Null
+        $xml = @(& $AdbExe -s $Serial exec-out cat $dump 2>$null) -join "`n"
+        & $AdbExe -s $Serial shell rm -f $dump 2>$null | Out-Null
+        return $xml -cmatch '<hierarchy' -and (Test-WalkLoginScreen $xml)
     } finally {
         Exit-WalkLease $lease
     }
