@@ -1198,7 +1198,7 @@ voice_autoplay.title	Riproduci il messaggio vocale successivo
 voice_autoplay.description	Quando un messaggio vocale che ascolti arriva alla fine, il messaggio vocale successivo più in basso nella chat parte da solo, così una serie di vocali si ascolta di fila. Si ferma dopo l'ultimo, e la pausa funziona come sempre.
 voice_keep_playing.title	Continua a riprodurre i messaggi vocali
 voice_keep_playing.description	Un messaggio vocale che stai ascoltando continua quando esci dalla chat o da Messenger, con Pausa e Interrompi in una notifica. Si ferma comunque alla fine, quando lo metti in pausa o quando un'altra app inizia a riprodurre audio.
-copy_transcript.title	Copia le trascrizioni dei messaggi vocali
+copy_transcript.title	Copia trascrizioni vocali
 copy_transcript.description	Tieni premuto un messaggio vocale e tocca Altro: quando Messenger mostra la trascrizione di quel messaggio, lì trovi Copia trascrizione, che mette le parole negli appunti così puoi incollarle dove vuoi.
 share_story.title	Nascondi La tua storia quando condividi
 share_story.description	Quando condividi una foto, un video o un link in Messenger da un'altra app, il menu di condivisione del telefono non offre più La tua storia di Messenger, quindi va dritto a Chat. Anche l'elenco Invia a perde La tua storia, così un tocco su Aggiungi non può pubblicarla per sbaglio. Le tue chat e i tuoi gruppi ci sono ancora.

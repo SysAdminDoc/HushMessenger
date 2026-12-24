@@ -1153,7 +1153,7 @@ translate_messages.title	Traducir mensajes
 translate_messages.description	Muestra los mensajes escritos en otro idioma en el idioma de tu teléfono, con las palabras originales debajo. La traducción la hace el propio teléfono, así que no se envía nada a ningún sitio, y un idioma que tu teléfono no sabe traducir se queda como está. Un mensaje que ya está en pantalla antes de que su traducción esté lista cambia la próxima vez que el chat lo dibuja, por ejemplo después de desplazarte y volver.
 chat_jump.title	Saltar al primer mensaje o a una fecha
 chat_jump.description	Mantén presionado el nombre de un chat en la parte superior para saltar a su primer mensaje o a un día que elijas. La flecha en la parte inferior izquierda del chat lleva a su primer mensaje, y si la mantienes presionada te pide un día. Tocar una de las fechas entre los mensajes abre el mismo selector en ese día. Messenger carga un chat página por página, así que va hacia atrás con un contador en pantalla hasta llegar, y Cancelar lo detiene. Solo puede llegar hasta donde Messenger pueda cargar. Si el chat tiene mensajes que no habías leído, al mantener presionado también te ofrece el primero de ellos.
-keep_emoticons.title	Mantener los emoticonos escritos como texto
+keep_emoticons.title	Emoticonos como texto
 keep_emoticons.description	Messenger dibuja :) :( :/ :D ;) :P y otros parecidos como emojis, en el cuadro de mensaje y en tus chats. Con esto activado, en tu teléfono se quedan tal como los escribiste. Lo que envías siempre fue el texto, así que la app de la otra persona los sigue dibujando a su manera.
 pinned_bar.title	Mostrar mensajes fijados
 pinned_bar.description	Muestra una barra debajo del nombre del chat con su mensaje fijado más reciente, en los chats con cifrado de extremo a extremo. Tócala para ir al mensaje.
@@ -1198,7 +1198,7 @@ voice_autoplay.title	Reproducir el siguiente mensaje de voz
 voice_autoplay.description	Cuando un mensaje de voz que escuchas llega al final, el siguiente mensaje de voz más abajo en el chat empieza solo, así una serie de ellos se escucha de corrido. Se detiene después del último, y la pausa funciona como siempre.
 voice_keep_playing.title	Seguir oyendo mensajes de voz
 voice_keep_playing.description	Un mensaje de voz que estás escuchando sigue sonando cuando sales del chat o de Messenger, con Pausa y Detener en una notificación. Igual se detiene al terminar, cuando lo pausas o cuando otra app empieza a reproducir sonido.
-copy_transcript.title	Copiar transcripciones de mensajes de voz
+copy_transcript.title	Copiar transcripciones de voz
 copy_transcript.description	Mantén presionado un mensaje de voz y toca Más: cuando Messenger muestra la transcripción de ese mensaje, ahí aparece Copiar transcripción, que pone sus palabras en el portapapeles para que las pegues donde quieras.
 share_story.title	Ocultar Tu historia al compartir
 share_story.description	Cuando compartes una foto, un video o un enlace en Messenger desde otra app, el menú para compartir de tu teléfono ya no ofrece Tu historia de Messenger, así que va directo a Chats. La lista Enviar a también quita Tu historia, así que tocar Añadir no puede publicarla por error. Tus chats y grupos siguen ahí.
