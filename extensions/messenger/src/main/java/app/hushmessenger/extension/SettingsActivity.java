@@ -1046,7 +1046,7 @@ public final class SettingsActivity extends Activity {
         } else if (GmsCore.patchedIn(this)) {
             // Added whenever the patch is in and shown only while microG-RE is missing, so installing it and coming
             // back clears the warning (onResume).
-            gmsCoreNotice = ui.text(text.get("gmscore_without_microg"), 13, ui.warning, false);
+            gmsCoreNotice = ui.text(text.get("gmscore_without_microg", GmsCore.microGName()), 13, ui.warning, false);
             gmsCoreNotice.setTag("gmscore_without_microg");
             ui.add(wordmarkColumn, gmsCoreNotice, 4);
             showGmsCoreNotice();

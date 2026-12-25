@@ -155,6 +155,29 @@ public class GmsCoreTest {
         }
     }
 
+    /**
+     * #423: patched for Morphe MicroG 8.0, only its app.morphe package counts. Morphe MicroG installs beside microG-RE
+     * instead of updating it, so Copy setup says when the other one is what the phone has.
+     */
+    @Test public void patchedForMorpheMicroGOnlyMorpheMicroGCounts() throws Exception {
+        GmsCore.vendorForTests = GmsCore.MORPHE_VENDOR;
+        try {
+            patchIn();
+            install(GmsCore.PACKAGE);
+            assertEquals("microG-RE doesn't stand in for Morphe MicroG", GmsCore.SERVICE_MISSING, GmsCore.availability(context));
+            assertTrue(GmsCore.withoutPush(context));
+            assertEquals("none, GmsCore support is patched in and Morphe MicroG isn't installed. microG-RE is, but this build "
+                    + "was patched for Morphe MicroG: patch again with GmsCore support's MicroG option on microG-RE, or install "
+                    + "Morphe MicroG", GmsCore.pushRoute(context));
+            install("app.morphe.android.gms");
+            assertEquals(GmsCore.SUCCESS, GmsCore.availability(context));
+            assertEquals("Morphe MicroG", GmsCore.pushRoute(context));
+        } finally {
+            GmsCore.vendorForTests = null;
+            shadowOf(context.getPackageManager()).removePackage("app.morphe.android.gms");
+        }
+    }
+
     @Test public void patchedInWithMicroGPushGoesThroughIt() throws Exception {
         patchIn();
         install(GmsCore.PACKAGE);

@@ -264,6 +264,41 @@ class GmsCoreSupportTest {
         }
     }
 
+    /** #423: with the MicroG option on Morphe MicroG 8.0, every rewritten name and the extension's mark say app.morphe. */
+    @Test fun theMicroGOptionCarriesMorpheMicroGsVendorThroughEveryEdit(@TempDir temporary: Path) {
+        val gmsCore = GMS_CORE_BUNDLED.substringBefore("->")
+        val flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value
+        val mark = fixtureClass(gmsCore, listOf(fixtureMethod(GMS_CORE_BUNDLED, "const/4 v0, 0x0\nreturn v0", 1, flags),
+            fixtureMethod(GMS_CORE_VENDOR_MARK, "const-string v0, \"$GMS_CORE_VENDOR\"\nreturn-object v0", 1, flags)))
+        val classes = supportedClasses() + mark
+        gmsCoreSupportPatch.options.set(GMS_CORE_VENDOR_OPTION, MORPHE_MICROG_VENDOR)
+        try {
+            withPatcherContext(lifecycleApk(temporary.resolve("input"), classes), temporary.resolve("work")) { _, context ->
+                context.useClasses(classes.toSet())
+                gmsCorePreflightPatch.execute(context)
+                gmsCoreSupportPatch.execute(context)
+                val texts = context.classDefBy("LX/3Ua;").methods.single().implementation!!.instructions
+                    .mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string }
+                assertEquals(listOf("app.morphe.android.c2dm.intent.REGISTER", "app.morphe.iid.TOKEN_REQUEST"), texts)
+                val vendor = context.classDefBy(gmsCore).methods.single { it.hookId() == GMS_CORE_VENDOR_MARK }
+                    .implementation!!.instructions.first()
+                assertEquals(MORPHE_MICROG_VENDOR, ((vendor as ReferenceInstruction).reference as StringReference).string)
+            }
+        } finally {
+            gmsCoreSupportPatch.options.set(GMS_CORE_VENDOR_OPTION, GMS_CORE_VENDOR)
+        }
+        // The manifest takes the same vendor, and one already pointed at either MicroG isn't rerouted again.
+        val document = xml(MANIFEST)
+        rerouteManifestToGmsCore(document, MORPHE_MICROG_VENDOR)
+        val names = document.elements("*").flatMap { element -> (0 until element.attributes.length).map { element.attributes.item(it).nodeValue } }
+        for (name in listOf("app.morphe.android.c2dm.permission.RECEIVE", "app.morphe.android.c2dm.intent.RECEIVE", "app.morphe.android.gms",
+            "app.morphe.android.gms.SPOOFED_PACKAGE_SIGNATURE")) assertContains(names, name)
+        assertTrue(names.none { it.startsWith("app.revanced.") }, document.text())
+        assertContains(assertFailsWith<PatchException> {
+            rerouteManifestToGmsCore(xml(MANIFEST.replace("com.facebook.katana", "app.morphe.android.gms")))
+        }.message!!, "already names app.morphe.android.gms")
+    }
+
     /** The check opens by asking the extension about microG-RE with its Context and returning that answer. */
     private fun assertAsksTheExtension(answered: List<Instruction>, contextRegister: Int) {
         assertEquals(Opcode.INVOKE_STATIC_RANGE, answered[0].opcode)

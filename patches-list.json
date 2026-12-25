@@ -1480,7 +1480,7 @@
         },
         {
             "name": "GmsCore support",
-            "description": "Gets Messenger's push notifications through microG-RE instead of Google Play services. It also gives microG-RE the signature of Meta's own Messenger for the Google services that check one. Only for phones with microG-RE installed, since Messenger stops asking Google Play services. Install microG-RE before you open the patched app. Pick it in Morphe Manager's Expert mode. Works as soon as you patch it in, with no switch.",
+            "description": "Gets Messenger's push notifications through microG-RE or Morphe MicroG instead of Google Play services. It also gives MicroG the signature of Meta's own Messenger for the Google services that check one. Only for phones with MicroG installed, since Messenger stops asking Google Play services. Install MicroG before you open the patched app, and pick which one under MicroG. Pick it in Morphe Manager's Expert mode. Works as soon as you patch it in, with no switch.",
             "default": false,
             "category": "Fixes",
             "dependencies": [
@@ -1533,7 +1533,20 @@
                     ]
                 }
             ],
-            "options": []
+            "options": [
+                {
+                    "key": "gmsCoreVendorGroupId",
+                    "title": "MicroG",
+                    "description": "Which MicroG the phone has. microG-RE (app.revanced.android.gms) is MicroG 7 and older. Morphe MicroG (app.morphe.android.gms) is 8.0 and newer, and installs beside microG-RE instead of updating it. Patch again if you move from one to the other.",
+                    "required": true,
+                    "type": "kotlin.String",
+                    "default": "app.revanced",
+                    "values": {
+                        "Morphe MicroG (8.0 and newer)": "app.morphe",
+                        "microG-RE (MicroG 7 and older)": "app.revanced"
+                    }
+                }
+            ]
         },
         {
             "name": "Group chat notifications",

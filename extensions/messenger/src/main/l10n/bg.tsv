@@ -24,7 +24,7 @@ settings	Настройки на HushMessenger
 preview_title	Преглед на интерфейса на HushMessenger
 preview_notice	Преглед на интерфейса. Тези функции не променят Messenger.
 mounted_build_mismatch	Корекциите са приложени към Messenger %1$d, но в Android е инсталиран %2$d. Приложете корекциите към %2$d за Root Mount, иначе чат главите и други екрани може да се сриват.
-gmscore_without_microg	Поддръжката на GmsCore е добавена, но microG-RE не е инсталиран или е изключен, затова Messenger не може да получава известия през push услугата на Google. Инсталирайте microG-RE или приложете корекциите отново без поддръжка на GmsCore.
+gmscore_without_microg	Поддръжката на GmsCore е добавена, но %1$s не е инсталиран или е изключен, затова Messenger не може да получава известия през push услугата на Google. Инсталирайте %1$s или приложете корекциите отново без поддръжка на GmsCore.
 open_messenger	Отваряне на Messenger
 back	Назад
 page_up	Страница нагоре
