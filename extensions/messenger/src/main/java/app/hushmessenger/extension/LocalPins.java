@@ -360,15 +360,23 @@ public final class LocalPins {
     }
 
     /** Null means an installed route/account could not be verified; share ordering then leaves Messenger alone. */
-    static synchronized Set<String> savedForShare(String user) {
-        if (HostScreens.pinnedChatRoute().isEmpty()) return Collections.emptySet();
+    static Set<String> savedForShare(String user) {
+        return savedForShare(user, HostScreens.pinnedChatRoute());
+    }
+
+    /** Read only the account's pins, accepting the legacy route and the new route with the proved inbox time. */
+    static synchronized Set<String> savedForShare(String user, String routeText) {
+        if (routeText == null) return null;
+        if (routeText.isEmpty()) return Collections.emptySet();
         if (user == null || Settings.appContext == null) return null;
         if (!user.equals(LocalSearchStore.currentUser(Settings.appContext.getDatabasePath(KEY).getParentFile()))) return null;
-        String[] parts = HostScreens.pinnedChatRoute().split("\\|", -1);
+        String[] parts = routeText.split("\\|", -1);
         String summary = "Lcom/facebook/messaging/model/threads/ThreadSummary;->";
-        if (parts.length != 6 || !parts[0].equals(summary + "A0f:Lcom/facebook/messaging/model/threadkey/ThreadKey;")
+        if ((parts.length != 6 && parts.length != 7)
+                || !parts[0].equals(summary + "A0f:Lcom/facebook/messaging/model/threadkey/ThreadKey;")
                 || !((parts[1].equals(summary + "A2T:Z") && parts[2].equals(summary + "A2S:Z"))
-                    || (parts[1].equals(summary + "A2S:Z") && parts[2].equals(summary + "A2T:Z")))) return null;
+                    || (parts[1].equals(summary + "A2S:Z") && parts[2].equals(summary + "A2T:Z")))
+                || (parts.length == 7 && !parts[6].equals(summary + "A0M:J"))) return null;
         Set<String> rows = saved();
         if (!user.equals(savedUnder) || rows.size() > 100) return null;
         return Collections.unmodifiableSet(new LinkedHashSet<>(rows));
