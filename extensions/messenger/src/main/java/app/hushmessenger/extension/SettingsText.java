@@ -366,7 +366,7 @@ final class SettingsText {
         ENGLISH.put("local_pin_kept", "Pinned on this phone");
         ENGLISH.put("local_pin_removed", "Unpinned");
         ENGLISH.put("pinned_chats_by_activity", "Sort pinned chats by latest message");
-        ENGLISH.put("pinned_chats_by_activity_help", "Puts your pinned chats in order of their latest message, newest first, the ones Messenger keeps and the ones kept on this phone alike. Your other chats stay where they are.");
+        ENGLISH.put("pinned_chats_by_activity_help", "Puts your pinned chats in order of their latest message, newest first, the ones Messenger keeps and the ones kept on this phone alike. Your other chats stay where they are. This works with Pin more chats off too, and then sorts the pins Messenger keeps.");
         ENGLISH.put("hidden_chats_hide", "Hide from chat list");
         ENGLISH.put("hidden_chats_show", "Show in chat list");
         ENGLISH.put("hidden_chats_hidden", "Hidden from your chat list");

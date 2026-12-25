@@ -213,7 +213,7 @@ copy_transcript_failed	Transkript kopyalanamadı
 local_pin_kept	Bu telefonda sabitlendi
 local_pin_removed	Sabitleme kaldırıldı
 pinned_chats_by_activity	Sabitlenen sohbetleri son mesaja göre sırala
-pinned_chats_by_activity_help	Sabitlenen sohbetlerini son mesajlarına göre, en yenisi başta olacak şekilde sıralar; hem Messenger'ın tuttuklarını hem bu telefonda sabitlenenleri. Diğer sohbetlerin yerinde kalır.
+pinned_chats_by_activity_help	Sabitlenen sohbetlerini son mesajlarına göre, en yenisi başta olacak şekilde sıralar; hem Messenger'ın tuttuklarını hem bu telefonda sabitlenenleri. Diğer sohbetlerin yerinde kalır. Bu, Daha fazla sohbet sabitle kapalıyken de çalışır ve o zaman Messenger'ın tuttuklarını sıralar.
 hidden_chats_hide	Sohbet listesinden gizle
 hidden_chats_show	Sohbet listesinde göster
 hidden_chats_hidden	Sohbet listenden gizlendi

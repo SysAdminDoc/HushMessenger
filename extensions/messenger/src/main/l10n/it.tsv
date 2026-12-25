@@ -213,7 +213,7 @@ copy_transcript_failed	Impossibile copiare la trascrizione
 local_pin_kept	Fissata su questo telefono
 local_pin_removed	Non più fissata
 pinned_chats_by_activity	Ordina le chat fissate per ultimo messaggio
-pinned_chats_by_activity_help	Mette le chat fissate in ordine di ultimo messaggio, dalla più recente, sia quelle che tiene Messenger sia quelle fissate su questo telefono. Le altre chat restano dove sono.
+pinned_chats_by_activity_help	Mette le chat fissate in ordine di ultimo messaggio, dalla più recente, sia quelle che tiene Messenger sia quelle fissate su questo telefono. Le altre chat restano dove sono. Funziona anche con Fissa più chat spento, e allora ordina quelle che tiene Messenger.
 hidden_chats_hide	Nascondi dall'elenco delle chat
 hidden_chats_show	Mostra nell'elenco delle chat
 hidden_chats_hidden	Nascosta dall'elenco delle chat
