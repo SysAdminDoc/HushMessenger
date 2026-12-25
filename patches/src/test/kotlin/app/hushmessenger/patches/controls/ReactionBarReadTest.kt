@@ -113,7 +113,9 @@ class ReactionBarReadTest {
                 val ids = activeProfile.hooks.getValue("reaction_bar_read")
                 val sends = recordedHooks(apk, "reaction_bar_read")
                 assertEquals(2, sends.size, code)
-                assertTrue(sends.all { it.name == "A9o" && it.parameterTypes.size == 7 }, code)
+                // Both implement the same interface method, whatever name the build gives it (590 A9o, 591 A9l).
+                assertEquals(1, sends.map { it.name }.toSet().size, code)
+                assertTrue(sends.all { it.parameterTypes.size == 7 && it.isReactionBarSend() }, code)
                 for (send in sends) {
                     val method = MutableMethod(send)
                     val before = method.implementation!!.instructions.map { it.opcode }
