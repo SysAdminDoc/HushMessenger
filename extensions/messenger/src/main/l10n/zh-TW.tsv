@@ -165,6 +165,9 @@ call_recording_notify	錄音存好後通知我
 call_recording_notify_help	錄音一寫好就發通知，並附上檔名。點一下可以播放，按「傳到聊天室」可以留在自己的聊天室，按「分享」可以傳到別的地方。
 call_recording_hide_buttons	錄音時隱藏暫停和停止
 call_recording_hide_buttons_help	通話錄音時，通話畫面上不會顯示暫停和停止。可以從錄音通知或掛斷電話來停止。如果 Messenger 無法顯示通知，或你滑掉了那則通知，按鈕就會回來。
+call_recording_video	同時錄製畫面
+call_recording_video_help	開始錄音時，也會請 Android 錄製畫面。如果你同意，通話會存成一部影片，包含雙方的聲音，放在 Movies/Messenger Calls 或你選的資料夾，取代音訊檔。Android 每次都會詢問，從 Android 14 起沒有任何方法能略過這個問題。如果你拒絕，或無法製作影片，你會照常拿到音訊檔。畫面上的所有內容都會錄進去，通知也一樣。Messenger 在背景時自動開始錄音的通話只會錄下聲音。
+call_recording_video_on	正在錄製畫面
 call_recording_saved_channel	已存的通話錄音
 call_recording_saved_title	通話錄音已存好
 call_recording_share	分享

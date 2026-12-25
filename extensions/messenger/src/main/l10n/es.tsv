@@ -165,6 +165,9 @@ call_recording_notify	Avisar cuando se guarde una llamada
 call_recording_notify_help	Una notificación en cuanto se escribe la grabación, con el nombre del archivo. Tócala para escucharla, Enviar a un chat para dejarla en un chat tuyo, o Compartir para enviarla a cualquier otro sitio.
 call_recording_hide_buttons	Ocultar Pausar y Detener mientras graba
 call_recording_hide_buttons_help	Pausar y Detener no aparecen en la pantalla de la llamada mientras se graba. Detén la grabación desde su notificación o colgando. Si Messenger no puede mostrar notificaciones, o descartas esa notificación, los botones vuelven.
+call_recording_video	Grabar también la pantalla
+call_recording_video_help	Al empezar una grabación, también se pide a Android que grabe la pantalla. Si aceptas, la llamada se guarda como un solo vídeo con el sonido de ambas partes, en Movies/Messenger Calls o en la carpeta que elegiste, en lugar del archivo de sonido. Android lo pregunta cada vez, y desde Android 14 nada puede saltarse esa pregunta. Si dices que no, o si no se puede crear el vídeo, obtienes el archivo de sonido como siempre. Todo lo que aparece en la pantalla queda grabado, también las notificaciones. Una llamada que se graba sola con Messenger en segundo plano solo guarda el sonido.
+call_recording_video_on	Grabando la pantalla
 call_recording_saved_channel	Grabaciones de llamadas guardadas
 call_recording_saved_title	Grabación de llamada guardada
 call_recording_share	Compartir

@@ -165,6 +165,9 @@ call_recording_notify	Bir arama kaydedilince bildir
 call_recording_notify_help	Kayıt yazılır yazılmaz dosya adıyla bir bildirim. Dinlemek için dokunun, kendi sohbetinize bırakmak için Bir sohbete gönder'e, başka bir yere göndermek için Paylaş'a basın.
 call_recording_hide_buttons	Kayıt sırasında Duraklat ve Durdur'u gizle
 call_recording_hide_buttons_help	Bir arama kaydedilirken Duraklat ve Durdur arama ekranında görünmez. Kaydı bildiriminden ya da aramayı kapatarak durdurun. Messenger bildirim gösteremiyorsa veya o bildirimi kaydırıp kapatırsanız düğmeler geri gelir.
+call_recording_video	Ekranı da kaydet
+call_recording_video_help	Bir kayıt başladığında Android'den ekranı da kaydetmesi istenir. Kabul ederseniz arama, ses dosyasının yerine her iki tarafın sesiyle tek bir video olarak Movies/Messenger Calls klasörüne veya seçtiğiniz klasöre kaydedilir. Android her seferinde sorar ve Android 14'ten itibaren bu soruyu hiçbir şey atlayamaz. Reddederseniz veya video oluşturulamazsa her zamanki gibi ses dosyasını alırsınız. Ekrandaki her şey kayda girer, bildirimler de. Messenger arka plandayken kendiliğinden kaydedilen bir arama yalnızca ses olarak kalır.
+call_recording_video_on	Ekran kaydediliyor
 call_recording_saved_channel	Kaydedilmiş arama kayıtları
 call_recording_saved_title	Arama kaydı kaydedildi
 call_recording_share	Paylaş

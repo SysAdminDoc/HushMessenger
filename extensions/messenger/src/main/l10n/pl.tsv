@@ -159,6 +159,9 @@ call_recording_notify	Powiadom o zapisaniu połączenia
 call_recording_notify_help	Powiadomienie z nazwą pliku, gdy nagranie zostanie zapisane. Stuknij je, żeby odtworzyć nagranie, Wyślij w czacie, żeby dodać je do własnego czatu, albo Udostępnij, żeby wysłać je gdzie indziej.
 call_recording_hide_buttons	Ukryj Wstrzymaj i Zatrzymaj podczas nagrywania
 call_recording_hide_buttons_help	Wstrzymaj i Zatrzymaj znikają z ekranu połączenia, gdy połączenie jest nagrywane. Zatrzymaj nagranie z jego powiadomienia albo rozłączając się. Jeśli Messenger nie może pokazywać powiadomień albo odsuniesz to powiadomienie, przyciski wrócą.
+call_recording_video	Nagrywaj też ekran
+call_recording_video_help	Gdy zaczyna się nagrywanie, Android jest też proszony o nagranie ekranu. Jeśli się zgodzisz, połączenie zostanie zapisane jako jeden film z dźwiękiem obu stron, w Movies/Messenger Calls albo w wybranym folderze, zamiast pliku dźwiękowego. Android pyta za każdym razem, a od Androida 14 nic nie może pominąć tego pytania. Jeśli odmówisz albo filmu nie da się utworzyć, dostaniesz plik dźwiękowy jak zwykle. Nagrywa się wszystko, co jest na ekranie, także powiadomienia. Połączenie, które nagrywa się samo, gdy Messenger działa w tle, zapisuje tylko dźwięk.
+call_recording_video_on	Nagrywanie ekranu
 call_recording_saved_channel	Zapisane nagrania połączeń
 call_recording_saved_title	Nagranie połączenia zapisane
 call_recording_share	Udostępnij

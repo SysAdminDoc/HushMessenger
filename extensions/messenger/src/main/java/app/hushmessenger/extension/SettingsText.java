@@ -321,6 +321,9 @@ final class SettingsText {
         ENGLISH.put("call_recording_notify_help", "A notification once the recording is written, with the name of the file. Tap it to play the recording, Send in a chat to put it in a chat of your own, or Share to send it anywhere else.");
         ENGLISH.put("call_recording_hide_buttons", "Hide Pause and Stop while recording");
         ENGLISH.put("call_recording_hide_buttons_help", "Pause and Stop stay off the call screen while a call records. Stop it from the recording notification or by hanging up. If Messenger can't show notifications, or you swipe that one away, the buttons come back.");
+        ENGLISH.put("call_recording_video", "Record the screen too");
+        ENGLISH.put("call_recording_video_help", "A recording that starts also asks Android to record the screen. Say yes and the call is saved as one video with both sides' sound, in Movies/Messenger Calls or the folder you picked, in place of the sound file. Android asks every time, and from Android 14 nothing can skip that question. Say no, or if the video can't be made, and you get the sound file as usual. Everything on the screen goes in, notifications too. A call that records itself while Messenger is in the background is sound only.");
+        ENGLISH.put("call_recording_video_on", "Recording the screen");
         ENGLISH.put("call_recording_saved_channel", "Saved call recordings");
         ENGLISH.put("call_recording_saved_title", "Call recording saved");
         ENGLISH.put("call_recording_share", "Share");
