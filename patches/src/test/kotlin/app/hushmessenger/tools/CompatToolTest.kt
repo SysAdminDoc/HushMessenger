@@ -2,6 +2,7 @@ package app.hushmessenger.tools
 
 import app.hushmessenger.patches.StockFixtureCache
 import app.hushmessenger.patches.controls.BASE_PROFILE
+import app.hushmessenger.patches.controls.ControlProfile
 import app.hushmessenger.patches.controls.controlHooks
 import app.hushmessenger.patches.controls.findControls
 import app.hushmessenger.patches.stockApksByProfile
@@ -44,6 +45,20 @@ class CompatToolTest {
     }
 
     private fun recorded(code: String) = BuildRecord.read(profiles.resolve("$code.txt")).hooks
+
+    /**
+     * release.ps1 runs CompatTool on the classpath `:patches:compatToolClasspath` prints: the tool and the patch classes
+     * whose finders it runs, without the tests.
+     */
+    @Test fun compatToolsClasspathHoldsTheToolAndThePatchesButNoTestClasses() {
+        val entries = requireNotNull(System.getProperty("hush.compatToolClasspath")) { "run this through :patches:test" }
+            .split(File.pathSeparator).map { File(it).canonicalFile }
+        fun home(type: Class<*>) = File(type.protectionDomain.codeSource.location.toURI()).canonicalFile
+        assertContains(entries, home(CompatTool::class.java))
+        assertContains(entries, home(ControlProfile::class.java))
+        val testOutput = Regex(".*/build/(classes/[^/]+|resources)/test")
+        assertEquals(emptyList(), entries.filter { testOutput.matches(it.invariantSeparatorsPath) })
+    }
 
     @Test fun everyRecordReadsBackAsItsOwnText() {
         for (file in profiles.listDirectoryEntries("*.txt")) assertEquals(file.text(), BuildRecord.read(file).text(), file.name)

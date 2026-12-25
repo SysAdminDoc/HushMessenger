@@ -1,6 +1,6 @@
 /**
  * Retired. The compat report, the record writer and the Kotlin printer are CompatTool now
- * (patches/src/test/kotlin/app/hushmessenger/tools/CompatTool.kt), which runs the patches' own finders and checks
+ * (patches/src/tools/kotlin/app/hushmessenger/tools/CompatTool.kt), which runs the patches' own finders and checks
  * instead of a Java copy of them:
  *
  *   gradlew :patches:compatReport -Papk=<apk> [-Psave=<profiles dir> -Pdesktop=<desktop.jar> -Pbundle=<bundle.mpp>]
