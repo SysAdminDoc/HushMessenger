@@ -525,6 +525,32 @@ public class LocalPinsTest {
         assertEquals(1, supplier.subscribed);
     }
 
+    @Test public void sharingKeepsStockPinOrderWhenTheInboxSortChanges() throws Exception {
+        sortOn();
+        Settings.preferences.edit().putBoolean(LocalPins.KEY, false).commit();
+        assertTrue(Settings.installed.contains(PinnedShareCompletion.SHARE));
+        Summary old = Summary.pinnedAt("old", 10);
+        Summary newer = Summary.pinnedAt("newer", 20);
+        Summary plain = Summary.at("plain", 40);
+        Supplier supplier = new Supplier(old, newer, plain);
+        LocalPins.arrange(supplier);
+        assertEquals(Arrays.asList("newer", "old", "plain"), order(supplier));
+        assertEquals(Arrays.asList(old, newer, plain), new ArrayList<>(ShareInboxOrder.original(supplier.list)));
+
+        old.time = 30;
+        LocalPins.arrange(supplier);
+        assertEquals(Arrays.asList("old", "newer", "plain"), order(supplier));
+        assertEquals(Arrays.asList(old, newer, plain), new ArrayList<>(ShareInboxOrder.original(supplier.list)));
+        LocalPins.arrange(supplier);
+        assertEquals(Arrays.asList(old, newer, plain), new ArrayList<>(ShareInboxOrder.original(supplier.list)));
+
+        // A new stock list (even with the same row identities) gets its own order.
+        supplier.list = Rows.copyOf(Arrays.asList(newer, old, plain));
+        LocalPins.arrange(supplier);
+        assertEquals(Arrays.asList("old", "newer", "plain"), order(supplier));
+        assertEquals(Arrays.asList(newer, old, plain), new ArrayList<>(ShareInboxOrder.original(supplier.list)));
+    }
+
     @Test public void theSortTakesThePinsKeptOnThisPhoneByTheirTimeNotTheOrderTheyWerePinned() throws Exception {
         sortOn();
         Summary first = Summary.at("first", 10);
@@ -578,7 +604,10 @@ public class LocalPinsTest {
         assertEquals("A tie keeps the order Messenger gave it", Arrays.asList("tieB", "tieA"), order(reversed));
     }
 
-    /** With the sort off, Pin more chats off, paused, in safe mode, missing, or on a route with no time, the order is today's. */
+    /**
+     * With the sort off, paused, in safe mode, missing, or on a route with no time, the order is today's. With Pin more
+     * chats off the sort still orders Messenger's own pins, and the pin kept on the phone stays an ordinary row (#422).
+     */
     @Test public void withTheSortOffOrPausedThePinsKeepTodaysOrder() throws Exception {
         for (String state : new String[] {"sort off", "no time", "off", "paused", "safe", "missing"}) {
             reset();
@@ -597,8 +626,9 @@ public class LocalPinsTest {
                 Summary.at("local", 99));
             LocalPins.arrange(supplier);
             boolean on = state.equals("sort off") || state.equals("no time");
-            assertEquals(state, on ? Arrays.asList("server", "server2", "local", "plain") : Arrays.asList("server", "server2", "plain", "local"),
-                order(supplier));
+            List<String> expected = on ? Arrays.asList("server", "server2", "local", "plain")
+                : state.equals("off") ? Arrays.asList("server2", "server", "plain", "local") : Arrays.asList("server", "server2", "plain", "local");
+            assertEquals(state, expected, order(supplier));
             Settings.installed = installed;
         }
         Settings.preferences.edit().putBoolean("paused", false).putBoolean("safe_mode", false).commit();

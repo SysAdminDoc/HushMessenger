@@ -26,7 +26,9 @@ public class PinnedShareSettingsTest {
             View root = screen.get().getWindow().getDecorView();
             Switch parent = root.findViewWithTag(PinnedShareCompletion.SHARE);
             Switch child = root.findViewWithTag(PinnedShareCompletion.SHARE_ORDER);
-            Switch inbox = root.findViewWithTag(PinnedShareCompletion.INBOX);
+            Switch inbox = root.findViewWithTag(LocalPins.SORT);
+            assertNotNull(inbox);
+            assertNull(root.findViewWithTag("sort_" + "pinned_inbox"));
             assertFalse(child.isEnabled());
             assertFalse(child.isChecked());
             assertFalse(((View) child.getParent()).isEnabled());

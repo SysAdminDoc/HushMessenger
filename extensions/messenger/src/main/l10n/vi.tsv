@@ -213,7 +213,7 @@ copy_transcript_failed	Không sao chép được bản chép lời
 local_pin_kept	Đã ghim trên điện thoại này
 local_pin_removed	Đã bỏ ghim
 pinned_chats_by_activity	Sắp xếp cuộc trò chuyện đã ghim theo tin nhắn mới nhất
-pinned_chats_by_activity_help	Xếp các cuộc trò chuyện đã ghim theo tin nhắn mới nhất, mới nhất lên đầu, cả những cuộc Messenger giữ lẫn những cuộc ghim trên điện thoại này. Các cuộc trò chuyện khác vẫn ở nguyên chỗ.
+pinned_chats_by_activity_help	Xếp các cuộc trò chuyện đã ghim theo tin nhắn mới nhất, mới nhất lên đầu, cả những cuộc Messenger giữ lẫn những cuộc ghim trên điện thoại này. Các cuộc trò chuyện khác vẫn ở nguyên chỗ. Tính năng này vẫn chạy khi Ghim nhiều cuộc trò chuyện hơn đang tắt, và khi đó xếp những cuộc Messenger giữ.
 hidden_chats_hide	Ẩn khỏi danh sách trò chuyện
 hidden_chats_show	Hiện trong danh sách trò chuyện
 hidden_chats_hidden	Đã ẩn khỏi danh sách trò chuyện
@@ -778,7 +778,7 @@ message_log_restore_failed	Không thể khôi phục nhật ký tin nhắn
 message_log_now	Vừa xong
 message_log_ago	Cách đây %s
 message_log_quiet_chats	Ghi lại các đoạn chat không thông báo
-message_log_quiet_chats_help	Ghi lại cả tin nhắn từ các đoạn chat đã tắt thông báo và các đoạn chat bạn đã hạn chế, mà không báo cho bạn. Đoạn chat mã hóa bạn đã hạn chế không gửi gì đến điện thoại, nên chỉ thấy được khi bạn tìm tên người đó.
+message_log_quiet_chats_help	Ghi lại cả tin nhắn từ các đoạn chat đã tắt thông báo và các đoạn chat bạn đã hạn chế, mà không báo cho bạn. Khi thông báo của Messenger bị tắt trong cài đặt Android, nó báo với Facebook là đang bật, nên tin nhắn vẫn đến điện thoại để ghi lại, còn Android vẫn không hiện gì. Đoạn chat mã hóa bạn đã hạn chế không gửi gì đến điện thoại, nên chỉ thấy được khi bạn tìm tên người đó.
 message_log_save_expiring	Lưu tin nhắn trước khi bị xóa
 message_log_save_expiring_help	Ngay trước khi nhật ký xóa một tin nhắn, tin nhắn đó được thêm vào một tệp văn bản trong Download/Messenger, mỗi tháng một tệp. Tệp này không được mã hóa nên các ứng dụng đọc được tệp của bạn cũng đọc được nó.
 message_log_search	Tìm tin nhắn và tên
@@ -1470,8 +1470,6 @@ forward_several_go	Chuyển tiếp
 forward_several_step	Tin nhắn %1$d/%2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Đã dừng ở %1$d/%2$d
-sort_pinned_inbox.title	Sắp xếp đoạn chat đã ghim trong hộp thư chính
-sort_pinned_inbox.description	Sắp xếp các đoạn chat đã ghim trong danh sách chính theo hoạt động gần nhất. Danh sách gửi đến có cài đặt riêng.
 pinned_recent_share.title	Đoạn chat đã ghim và gần đây khi chia sẻ
 pinned_recent_share.description	Hiển thị các đoạn chat đã ghim có sẵn trước, sau đó là các cuộc trò chuyện gần đây theo hoạt động. Giữ nguyên việc kiểm tra người nhận của Messenger.
 sort_pinned_share	Sắp xếp đoạn chat đã ghim khi chia sẻ

@@ -213,7 +213,7 @@ copy_transcript_failed	Transkript kopyalanamadı
 local_pin_kept	Bu telefonda sabitlendi
 local_pin_removed	Sabitleme kaldırıldı
 pinned_chats_by_activity	Sabitlenen sohbetleri son mesaja göre sırala
-pinned_chats_by_activity_help	Sabitlenen sohbetlerini son mesajlarına göre, en yenisi başta olacak şekilde sıralar; hem Messenger'ın tuttuklarını hem bu telefonda sabitlenenleri. Diğer sohbetlerin yerinde kalır.
+pinned_chats_by_activity_help	Sabitlenen sohbetlerini son mesajlarına göre, en yenisi başta olacak şekilde sıralar; hem Messenger'ın tuttuklarını hem bu telefonda sabitlenenleri. Diğer sohbetlerin yerinde kalır. Bu, Daha fazla sohbet sabitle kapalıyken de çalışır ve o zaman Messenger'ın tuttuklarını sıralar.
 hidden_chats_hide	Sohbet listesinden gizle
 hidden_chats_show	Sohbet listesinde göster
 hidden_chats_hidden	Sohbet listenden gizlendi
@@ -778,7 +778,7 @@ message_log_restore_failed	Kayıt geri getirilemedi
 message_log_now	Az önce
 message_log_ago	%s önce
 message_log_quiet_chats	Bildirim göndermeyen sohbetleri de kaydet
-message_log_quiet_chats_help	Sessize aldığın sohbetlerden ve kısıtladığın sohbetlerden gelen, bildirimsiz mesajları da kaydeder. Kısıtlanmış şifreli sohbetler telefonuna hiçbir şey göndermez, bu yüzden onlar hâlâ yalnızca kişiyi aradığında görünür.
+message_log_quiet_chats_help	Sessize aldığın sohbetlerden ve kısıtladığın sohbetlerden gelen, bildirimsiz mesajları da kaydeder. Messenger'ın bildirimleri Android ayarlarında kapalıysa Facebook'a açık olduklarını söyler, böylece mesajlar kayıt için telefonuna gelmeye devam eder ve Android yine hiçbir şey göstermez. Kısıtlanmış şifreli sohbetler telefonuna hiçbir şey göndermez, bu yüzden onlar hâlâ yalnızca kişiyi aradığında görünür.
 message_log_save_expiring	Mesajları silinmeden önce kaydet
 message_log_save_expiring_help	Kayıt bir mesajı silmeden hemen önce, mesaj Download/Messenger klasöründeki bir metin dosyasına eklenir, her ay için bir dosya. Bu dosya şifreli değildir, bu yüzden dosyalarını okuyabilen uygulamalar onu da okuyabilir.
 message_log_search	Mesajlarda ve adlarda ara
@@ -1470,8 +1470,6 @@ forward_several_go	İlet
 forward_several_step	Mesaj %1$d/%2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Durduruldu: %1$d/%2$d
-sort_pinned_inbox.title	Sabit sohbetleri sırala
-sort_pinned_inbox.description	Ana sohbet listenizdeki sabitlenmiş sohbetleri son etkinliğe göre sıralar. Gönderilecek kişiler listesinin ayrı bir ayarı vardır.
 pinned_recent_share.title	Paylaşırken sabitlenmiş ve son sohbetler
 pinned_recent_share.description	Önce kullanılabilir sabitlenmiş sohbetleri, ardından son etkinliğe göre son sohbetleri gösterir. Messenger’ın alıcı denetimlerini korur.
 sort_pinned_share	Paylaşırken sabitlenmiş sohbetleri sırala

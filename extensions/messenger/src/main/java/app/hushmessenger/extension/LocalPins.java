@@ -75,7 +75,9 @@ public final class LocalPins {
                 Set<String> saved = saved();
                 boolean on = (!saved.isEmpty() || sortWanted(target)) && Settings.enabled(KEY);
                 Set<String> showing = on && !saved.isEmpty() ? saved : Collections.<String>emptySet();
-                boolean sorting = on && sortWanted(target);
+                // #422: the sort also answers to its own switch alone, so it works with Pin more chats off and the pin
+                // limit stock. Only Pin more chats being on counts as the control running.
+                boolean sorting = sortWanted(target) && (on || Settings.installed.contains(KEY) && Settings.running());
                 settle(target, supplier, showing);
                 if ((!showing.isEmpty() || sorting) && reorder(target, supplier, showing, sorting) && remember(reloaded, supplier)) {
                     new Handler(Looper.getMainLooper()).postDelayed(() -> subscribe(target, supplier), RELOAD_MILLIS);
@@ -124,7 +126,14 @@ public final class LocalPins {
         if (ordered == null && !sorting) return false;
         if (ordered == null) ordered = new ArrayList<>(rows);
         if (sorting) newestFirst(target, ordered);
-        if (!sameRows(ordered, rows)) target.list.set(supplier, target.copyOf(ordered));
+        if (!sameRows(ordered, rows)) {
+            Object replacement = target.copyOf(ordered);
+            target.list.set(supplier, replacement);
+            // The share list has its own sorting switch; it must not inherit the inbox's
+            // latest-message sort. Remember only the original order of these same rows.
+            if (Settings.installed.contains(PinnedShareCompletion.SHARE) && replacement instanceof List)
+                ShareInboxOrder.remember(rows, (List<?>) replacement);
+        }
         return true;
     }
 

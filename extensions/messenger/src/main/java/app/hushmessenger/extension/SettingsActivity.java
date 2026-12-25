@@ -225,7 +225,6 @@ public final class SettingsActivity extends Activity {
         {"exact_time", "Exact times in your chat list", "Shows the time each chat's last message came in your chat list, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date.", "inbox"},
         {"confirm_strangers", "Ask before messaging people you don't know", "Holds the first Send in a chat with someone you aren't friends with and asks you to tap Send again. A second tap within 5 seconds sends it as a message request. Groups, pages and chats where they've written to you send right away.", "inbox"},
         {"longer_notes", "Write longer notes", "Lets the note box take up to 600 characters instead of 60. Facebook decides whether a long note goes through.", "inbox"},
-        {"sort_pinned_inbox", "Sort pinned chats in main inbox", "Sorts pinned chats in your main chat list by latest activity. The Send to list has its own setting.", "inbox"},
         {"inbox_search_bar", "Keep the search bar", "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger to see the change. Nothing changes if you never got the icon.", "search"},
         {"search_suggested", "Hide Suggested in search", "Hides the suggested people at the top of search before you type anything. People still come up when you search for them.", "search"},
         {"search_reels", "Hide recent reels in search", "Hides the reels you watched lately from search before you type anything.", "search"},

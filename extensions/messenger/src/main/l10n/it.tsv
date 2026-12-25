@@ -213,7 +213,7 @@ copy_transcript_failed	Impossibile copiare la trascrizione
 local_pin_kept	Fissata su questo telefono
 local_pin_removed	Non più fissata
 pinned_chats_by_activity	Ordina le chat fissate per ultimo messaggio
-pinned_chats_by_activity_help	Mette le chat fissate in ordine di ultimo messaggio, dalla più recente, sia quelle che tiene Messenger sia quelle fissate su questo telefono. Le altre chat restano dove sono.
+pinned_chats_by_activity_help	Mette le chat fissate in ordine di ultimo messaggio, dalla più recente, sia quelle che tiene Messenger sia quelle fissate su questo telefono. Le altre chat restano dove sono. Funziona anche con Fissa più chat spento, e allora ordina quelle che tiene Messenger.
 hidden_chats_hide	Nascondi dall'elenco delle chat
 hidden_chats_show	Mostra nell'elenco delle chat
 hidden_chats_hidden	Nascosta dall'elenco delle chat
@@ -778,7 +778,7 @@ message_log_restore_failed	Impossibile ripristinare il registro
 message_log_now	Proprio ora
 message_log_ago	%s fa
 message_log_quiet_chats	Registra le chat che non notificano
-message_log_quiet_chats_help	Registra anche i messaggi delle chat silenziate e di quelle che hai limitato, senza notifica. Le chat crittografate limitate non mandano niente al telefono, quindi compaiono solo quando cerchi la persona.
+message_log_quiet_chats_help	Registra anche i messaggi delle chat silenziate e di quelle che hai limitato, senza notifica. Se le notifiche di Messenger sono disattivate nelle impostazioni di Android, dice a Facebook che sono attive, così i messaggi continuano ad arrivare al telefono per il registro e Android comunque non mostra nulla. Le chat crittografate limitate non mandano niente al telefono, quindi compaiono solo quando cerchi la persona.
 message_log_save_expiring	Salva i messaggi prima che vengano rimossi
 message_log_save_expiring_help	Subito prima che il registro rimuova un messaggio, questo viene aggiunto a un file di testo in Download/Messenger, un file al mese. Quel file non è crittografato, quindi le app che possono leggere i tuoi file possono leggerlo.
 message_log_search	Cerca messaggi e nomi
@@ -1470,8 +1470,6 @@ forward_several_go	Inoltra
 forward_several_step	Messaggio %1$d di %2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Interrotto a %1$d di %2$d
-sort_pinned_inbox.title	Ordina chat fissate in elenco
-sort_pinned_inbox.description	Ordina le chat fissate nella lista principale per attività recente. L’elenco Invia a ha una propria impostazione.
 pinned_recent_share.title	Chat fissate e recenti in invio
 pinned_recent_share.description	Mostra prima le chat fissate disponibili, poi le conversazioni recenti per attività. Mantiene i controlli sui destinatari di Messenger.
 sort_pinned_share	Ordina le chat fissate durante la condivisione

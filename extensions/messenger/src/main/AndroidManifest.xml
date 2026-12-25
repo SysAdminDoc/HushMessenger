@@ -113,7 +113,6 @@
         <meta-data android:name="hush.feature.link_player" android:value="true" />
         <meta-data android:name="hush.feature.mqtt_telemetry" android:value="true" />
         <meta-data android:name="hush.feature.pinned_chats" android:value="true" />
-        <meta-data android:name="hush.feature.sort_pinned_inbox" android:value="true" />
         <meta-data android:name="hush.feature.pinned_recent_share" android:value="true" />
         <meta-data android:name="hush.feature.hidden_chats" android:value="true" />
         <meta-data android:name="hush.feature.scheduled_messages" android:value="true" />

@@ -213,7 +213,7 @@ copy_transcript_failed	無法複製轉錄文字
 local_pin_kept	已在這支手機上置頂
 local_pin_removed	已取消置頂
 pinned_chats_by_activity	依最新訊息排序置頂聊天室
-pinned_chats_by_activity_help	依最新訊息排列你的置頂聊天室，最新的在最前面，包括 Messenger 保存的置頂和只在這支手機上的置頂。其他聊天室維持原位。
+pinned_chats_by_activity_help	依最新訊息排列你的置頂聊天室，最新的在最前面，包括 Messenger 保存的置頂和只在這支手機上的置頂。其他聊天室維持原位。關閉置頂更多聊天室時也能用，這時只排列 Messenger 保存的置頂。
 hidden_chats_hide	從聊天清單隱藏
 hidden_chats_show	在聊天清單顯示
 hidden_chats_hidden	已從聊天清單隱藏
@@ -778,7 +778,7 @@ message_log_restore_failed	無法還原訊息紀錄
 message_log_now	剛剛
 message_log_ago	%s前
 message_log_quiet_chats	記錄不會通知的聊天室
-message_log_quiet_chats_help	也會記錄已關閉通知和你已限制的聊天室訊息，但不會通知你。你已限制的加密聊天室不會傳送任何內容到手機，所以只能搜尋對方名字來查看。
+message_log_quiet_chats_help	也會記錄已關閉通知和你已限制的聊天室訊息，但不會通知你。如果在 Android 設定中關閉了 Messenger 的通知，會告訴 Facebook 通知是開著的，讓訊息繼續傳到手機供記錄，而 Android 仍然不會顯示任何通知。你已限制的加密聊天室不會傳送任何內容到手機，所以只能搜尋對方名字來查看。
 message_log_save_expiring	在訊息被移除前先儲存
 message_log_save_expiring_help	記錄移除訊息之前，會先把訊息加入 Download/Messenger 裡的文字檔，每個月一個檔案。這個檔案沒有加密，能讀取你檔案的應用程式都能看到它。
 message_log_search	搜尋訊息和名稱
@@ -1470,8 +1470,6 @@ forward_several_go	轉寄
 forward_several_step	第 %1$d/%2$d 則訊息
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	已停在第 %1$d/%2$d 則
-sort_pinned_inbox.title	依活動排序主收件匣的置頂聊天室
-sort_pinned_inbox.description	依最近活動排序主要聊天清單的置頂聊天室。「傳送至」清單有獨立的設定。
 pinned_recent_share.title	分享時顯示置頂與最近的聊天室
 pinned_recent_share.description	先顯示可用的置頂聊天室，再依最近活動顯示近期對話。保留 Messenger 的收件者檢查機制。
 sort_pinned_share	分享時排序置頂聊天室

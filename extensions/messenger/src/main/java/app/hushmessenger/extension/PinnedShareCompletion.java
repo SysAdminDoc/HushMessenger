@@ -15,7 +15,7 @@ public final class PinnedShareCompletion {
     private static final String FUTURE="com.google.common.util.concurrent.SettableFuture";
     private static final int MAX_PINS=32, MAX_ROWS=100;
     private static final long MAX_AGE_MS=300000;
-    static final String INBOX = "sort_pinned_inbox", SHARE = "pinned_recent_share", SHARE_ORDER = "sort_pinned_share";
+    static final String SHARE = "pinned_recent_share", SHARE_ORDER = "sort_pinned_share";
     private PinnedShareCompletion() {}
 
     static boolean sortAvailable() {
@@ -65,7 +65,7 @@ public final class PinnedShareCompletion {
             Map<Object, Boolean> hints = new LinkedHashMap<>();
             Set<Object> keys = new HashSet<>();
             int index = 0, pins = 0;
-            for (Object summary : (Collection<?>) raw) {
+            for (Object summary : ShareInboxOrder.original((Collection<?>) raw)) {
                 Object key = key(summary);
                 if (key == null || !keys.add(key)) return;
                 boolean marked = pinned(summary);

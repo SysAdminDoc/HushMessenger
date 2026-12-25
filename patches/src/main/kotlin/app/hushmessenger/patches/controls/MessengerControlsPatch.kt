@@ -354,6 +354,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         PHOTO_DETAILS_CONFIG -> validatePhotoDetailsConfig()
         QUIET_LOG_CHECK -> validateQuietLogCheck()
         QUIET_LOG_DROP -> validateQuietLogDrop()
+        QUIET_LOG_PUSH -> validateQuietLogPush()
         "original_photo" -> validateOriginalPhoto()
         ORIGINAL_VIDEO -> validateOriginalVideo()
         SYSTEM_CAMERA -> validateSystemCamera()
@@ -581,6 +582,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             PHOTO_DETAILS_CONFIG -> method.injectPhotoDetailsConfig()
             QUIET_LOG_CHECK -> method.injectQuietLogCheck()
             QUIET_LOG_DROP -> method.injectQuietLogDrop()
+            QUIET_LOG_PUSH -> method.injectQuietLogPush()
             AUTO_REPLY -> method.injectAutoReply()
             "original_photo" -> method.injectOriginalPhoto()
             ORIGINAL_VIDEO -> method.injectOriginalVideo()
@@ -964,9 +966,6 @@ val previewTapsPatch = controlPatch("chat_preview_taps", "Keep taps in the chat 
 @Suppress("unused")
 val pinMoreChatsPatch = controlPatch("pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "Chat menu", PINNED_CHATS, PIN_ROWS, PIN_ASK, PIN_DROP, PIN_FULL, PIN_LIST, PIN_TIME)
 @Suppress("unused")
-val sortPinnedInboxPatch = pinOrderControl("sort_pinned_inbox", "Sort pinned chats in main inbox",
-    "Sorts pinned chats in the main inbox by latest activity without changing their saved pin order.")
-@Suppress("unused")
 val pinnedRecentSharePatch = pinOrderControl("pinned_recent_share", "Pinned and recent chats when sharing",
     "Puts eligible loaded pinned chats first, then recent conversations. Its settings include optional sorting inside the pinned group.")
 @Suppress("unused")
@@ -1140,7 +1139,7 @@ val hideShareStoryPatch = controlPatch("share_story", "Hide Your story when shar
 @Suppress("unused")
 val keepMessageLogPatch = controlPatch("message_log", "Keep a message log",
     "Saves each message when its notification arrives, so you can still read it if it's unsent, and marks the ones that were. Works in end-to-end encrypted chats too. Stays on your phone. A clock next to the new message button in Chats can open the log too, and so can a row in the menu you get when you press and hold a chat, which opens just that chat's messages. Log chats that don't notify, under it, adds muted and restricted chats without notifying you.", "Privacy",
-    MESSAGE_LOG, UNSENT_RECALL, UNSENT_CLEAR, MESSAGE_LOG_BUTTON, MESSAGE_LOG_CLICK, QUIET_LOG_CHECK, QUIET_LOG_DROP,
+    MESSAGE_LOG, UNSENT_RECALL, UNSENT_CLEAR, MESSAGE_LOG_BUTTON, MESSAGE_LOG_CLICK, QUIET_LOG_CHECK, QUIET_LOG_DROP, QUIET_LOG_PUSH,
     MESSAGE_LOG_MEDIA, MESSAGE_LOG_LOOKUP, MESSAGE_LOG_PREFETCH, MESSAGE_LOG_VOICE, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
 @Suppress("unused")
 val autoReplyPatch = controlPatch("auto_reply", "Auto reply",

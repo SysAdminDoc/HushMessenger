@@ -1246,6 +1246,12 @@ public final class Settings {
      */
     public static boolean logQuietChats() { return QuietChats.wanted() || HiddenWords.wanted(); }
 
+    /** The push token registration's answer to whether Android shows Messenger's notifications, on its way to Facebook. */
+    public static boolean pushShown(boolean shown) { return QuietChats.pushShown(shown); }
+
+    /** The same registration's importance for Messenger's messages channel. */
+    public static int pushImportance(int importance) { return QuietChats.pushImportance(importance); }
+
     /**
      * A new message's notification, right before it goes up. True drops it, since its chat was let on only for the log.
      * The sender's name goes to the log now: there's no notification to read it from later.

@@ -18,15 +18,12 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val SHARE = "Lapp/hushmessenger/extension/PinnedShareCompletion;"
-private const val ORDER = "Lapp/hushmessenger/extension/InboxPinnedOrder;"
 private const val LIST = "Lcom/google/common/collect/ImmutableList;"
 private const val RECENTS = "Lcom/facebook/messaging/sharing/broadcastflow/mutation/loader/plugins/sections/recentssectionloader/BroadcastFlowRecentsSectionLoader;"
 private const val MSYS = "Lcom/facebook/messaging/msys/threadlist/plugins/core/itemsupplier/ThreadListItemSupplierImplementation;"
 private const val MODULAR = "Lcom/facebook/messaging/modularsync/plugins/inbox/itemsupplier/ModularSyncThreadListItemSupplierImplementation;"
 private const val PUBLISH = "LX/RJb;"
 private val pinOrderTarget = MessengerTarget.compatibility(mapOf("591.1.0.72.94" to listOf(348119518)))
-private var completionRequested = false
-private var inboxOrderRequested = false
 
 private fun fail(detail: String): Nothing = throw PatchException("Pinned chat ordering: $detail")
 private data class Site(val method: MutableMethod, val at: Int, val code: List<String>)
@@ -51,24 +48,6 @@ private fun inboxSite(method: MutableMethod, modular: Boolean): Site {
     if (impl.registerCount != (if (modular) 15 else 32)) fail("inbox registers changed")
     return Site(method, fieldAt + if (modular) 1 else 2,
         listOf("invoke-static/range {v$register .. v$register}, $SHARE->observe(Ljava/lang/Object;)V"))
-}
-
-/** Sort the already built UI list, not the source list or the snapshot used by sharing. */
-private fun inboxOrderSite(method: MutableMethod, modular: Boolean): Site {
-    val impl = method.implementation ?: fail("missing inbox output implementation")
-    val ins = impl.instructions
-    fun ref(i: Int) = (ins.getOrNull(i) as? ReferenceInstruction)?.reference?.toString()
-    val reg = if (modular) 4 else 1
-    val at = ins.indices.singleOrNull { ins[it].opcode == Opcode.RETURN_OBJECT }
-        ?: fail("inbox output return not unique")
-    val exit = ins[at] as? OneRegisterInstruction ?: fail("inbox return changed")
-    val previous = if (modular) "Lcom/facebook/xapp/messaging/pre/tracer/PRETracerKt;->A03(Lcom/facebook/xapp/messaging/pre/event/PRELoggingEvent;LX/PRb;)V" else "LX/0Ci;->A00(I)V"
-    if (impl.registerCount != (if (modular) 15 else 32) || exit.registerA != reg ||
-        ins.getOrNull(at-1)?.opcode != Opcode.INVOKE_STATIC || ref(at-1) != previous)
-        fail("inbox output anchor changed (${method.definingClass})")
-    return Site(method, at, listOf(
-        "invoke-static/range {v$reg .. v$reg}, $ORDER->sort(Ljava/lang/Object;)Ljava/lang/Object;",
-        "move-result-object v$reg", "check-cast v$reg, $LIST"))
 }
 
 /** Exact 348119518 native mapper/filter contract. No diagnostic probes are needed in Hush. */
@@ -131,32 +110,22 @@ private fun publishSite(method: MutableMethod): Site {
 }
 
 /** Only an explicitly supported stock variant. No default selection on unverified variants. */
-internal val pinOrderCore = patch(description = "Install shared pinned chat ordering hooks") {
+internal val pinOrderCore = patch(description = "Install pinned share recipient hooks") {
     dependsOn(settingsExtension)
     execute {
-        completionRequested = false
-        inboxOrderRequested = false
         if (packageMetadata.versionCode.toString() != "348119518")
             fail("only stock Messenger 591.1.0.72.94 / 348119518 has been checked")
     }
     finalize {
-        val complete = completionRequested
-        val order = inboxOrderRequested
-        completionRequested = false
-        inboxOrderRequested = false
         val msys = mutableClassDefBy(MSYS).methods.single { it.name == "A0I" && it.parameterTypes.isEmpty() && it.returnType == LIST }
         val modular = mutableClassDefBy(MODULAR).methods.single { it.name == "A05" && it.parameterTypes.isEmpty() && it.returnType == LIST }
-        val sites = mutableListOf<Site>()
-        if (complete) {
-            val recents = mutableClassDefBy(RECENTS).methods.single { it.name == "A00" && it.parameterTypes.isEmpty() && it.returnType == "V" }
-            val publish = mutableClassDefBy(PUBLISH).methods.single { it.name == "A00" && it.parameterTypes.map { p -> p.toString() } == listOf(LIST) && it.returnType == "V" }
-            sites.addAll(listOf(inboxSite(msys, false), inboxSite(modular, true), publishSite(publish)) + recentsSites(recents))
-        }
-        if (order) sites.addAll(listOf(inboxOrderSite(msys, false), inboxOrderSite(modular, true)))
+        val recents = mutableClassDefBy(RECENTS).methods.single { it.name == "A00" && it.parameterTypes.isEmpty() && it.returnType == "V" }
+        val publish = mutableClassDefBy(PUBLISH).methods.single { it.name == "A00" && it.parameterTypes.map { p -> p.toString() } == listOf(LIST) && it.returnType == "V" }
+        val sites = listOf(inboxSite(msys, false), inboxSite(modular, true), publishSite(publish)) + recentsSites(recents)
         for (site in sites.sortedByDescending { it.at }) {
             site.code.forEachIndexed { i, code -> site.method.addInstruction(site.at + i, code) }
         }
-        Logger.getLogger("").info("Pinned chat ordering: share=$complete, inbox=$order")
+        Logger.getLogger("").info("Pinned share recipient hooks installed")
     }
 }
 
@@ -165,15 +134,10 @@ internal fun pinOrderControl(key: String, title: String, description: String) = 
     description = "$description Select in Expert mode. Starts off. Turn it on in HushMessenger settings > Controls.",
     default = false,
 ) {
-    category(if (key == "sort_pinned_inbox") "Inbox" else "Chat menu")
+    category("Chat menu")
     compatibleWith(pinOrderTarget)
     dependsOn(settingsExtension, pinOrderCore)
     execute {
-        when (key) {
-            "pinned_recent_share" -> completionRequested = true
-            "sort_pinned_inbox" -> inboxOrderRequested = true
-            else -> fail("unknown pinned chat control")
-        }
         document("AndroidManifest.xml").use { it.addFeature(key) }
         recordControl(key)
     }

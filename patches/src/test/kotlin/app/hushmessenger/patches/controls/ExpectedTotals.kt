@@ -6,9 +6,9 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 162
+    const val CONTROLS = 161
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 161
+    const val DIRECTED_CONTROLS = 160
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
     const val REPLAYED_CONTROLS = 155
     /**
@@ -54,9 +54,10 @@ internal object ExpectedTotals {
      * words ahead of its photos (#195), and two keep a chat's recent themes: the theme delta handler's call once the
      * chat's new theme is built, and the theme picker's list on its way in (#282), and one asks the extension before
      * the chat's forward screen opens (#398), and one hands Pin more chats the chat list's time, from the method the
-     * exact times hook writes it in (#422).
+     * exact times hook writes it in (#422), and one hands the push token registration's notifications answers to Log
+     * chats that don't notify (#377).
      */
-    const val HOOKS_591 = 429
+    const val HOOKS_591 = 430
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 390
+    const val DISCOVERY_FIXTURE_HOOKS = 391
 }

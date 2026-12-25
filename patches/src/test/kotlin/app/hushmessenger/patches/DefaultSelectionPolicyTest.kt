@@ -22,7 +22,6 @@ import kotlin.test.assertTrue
 class DefaultSelectionPolicyTest {
     /** The patches left out of the default selection, and why each one is. */
     private val keptOptIn = mapOf(
-        "Sort pinned chats in main inbox" to "The exact DEX anchors have only been verified for one stock APK variant.",
         "Pinned and recent chats when sharing" to "The exact recipient mapper and filter have only been verified for one stock APK variant.",
         "Clone install under another package name" to "It installs Messenger under a second package name and " +
             "app name, so it's a different app on the phone, with no switch to turn it back.",
