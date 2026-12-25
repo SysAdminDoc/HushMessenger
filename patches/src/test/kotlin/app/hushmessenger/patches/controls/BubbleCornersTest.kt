@@ -101,7 +101,7 @@ class BubbleCornersTest {
     @Test fun bothRadiiGoThroughTheExtensionBeforeTheHolderReturnsAndTheSecondSwitchFindsItInPlace() {
         val method = holder()
         assertEquals(listOf(SYNTHETIC_BUBBLE_CORNERS), findBubbleCorners(bubbleCornersFixture(method)).map { it.hookId() })
-        assertEquals(listOf(SYNTHETIC_BUBBLE_CORNERS), mirroredControls(bubbleCornersFixture()).getValue(BUBBLE_CORNERS).map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_BUBBLE_CORNERS), findControls(bubbleCornersFixture()).getValue(BUBBLE_CORNERS).map { it.hookId() })
         val before = method.code()
         val landings = method.landings()
         assertEquals(mapOf(8 to before.indexOfFirst { it.opcode == Opcode.RETURN_VOID }), landings)

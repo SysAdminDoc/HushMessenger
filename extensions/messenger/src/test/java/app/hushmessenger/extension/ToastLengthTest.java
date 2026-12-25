@@ -116,6 +116,8 @@ public class ToastLengthTest {
             check(cut, "own_chat_sounds_volume_picked " + volume, words.get("own_chat_sounds_volume_picked", words.get(OwnChatSounds.VOLUME + "_" + volume)));
         for (String size : TabIcons.SIZES)
             check(cut, "tab_icons_size_picked " + size, words.get("tab_icons_size_picked", words.percent(Integer.parseInt(size))));
+        for (String size : BubbleCorners.SIZES)
+            check(cut, "square_bubbles_size_picked " + size, words.get("square_bubbles_size_picked", words.format("square_bubbles_size_dp", Integer.parseInt(size))));
         for (String dim : ChatsBackground.DIMS)
             check(cut, "chats_background_dim_picked " + dim, words.get("chats_background_dim_picked", words.percent(Integer.parseInt(dim))));
         // A switch's toast names it the way its row does, so a translated row puts its translated name in the toast.

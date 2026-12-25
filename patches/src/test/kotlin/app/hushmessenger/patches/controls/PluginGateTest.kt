@@ -116,7 +116,7 @@ class PluginGateTest {
         val check = check()
         assertEquals(listOf(SYNTHETIC_PLUGIN_GATE), findPluginGate(pluginGateFixture(gate)).map { it.hookId() })
         assertEquals(listOf(SYNTHETIC_SEARCH_QR), findSearchQr(searchQrFixture(check)).map { it.hookId() })
-        val mirrored = mirroredControls(pluginGateFixture() + searchQrFixture())
+        val mirrored = findControls(pluginGateFixture() + searchQrFixture())
         assertEquals(listOf(SYNTHETIC_PLUGIN_GATE), mirrored.getValue(PLUGIN_GATE).map { it.hookId() })
         assertEquals(listOf(SYNTHETIC_SEARCH_QR), mirrored.getValue(SEARCH_QR).map { it.hookId() })
         val gateBefore = gate.code()

@@ -1337,6 +1337,7 @@ public class ChoiceBackupTest {
         assertEquals("90", ChoiceCodec.clean(ChoiceCodec.value(StoryRowSize.LEVEL), "90"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(Settings.THIN_RING_LEVEL), "99"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(TabIcons.SIZE), "999"));
+        assertNull(ChoiceCodec.clean(ChoiceCodec.value(BubbleCorners.SIZE), "16"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(CallRecordings.KEEP), "999"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(CallRecordings.SCOPE), "unknown"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(CallRecordings.FORMAT), "mp3"));

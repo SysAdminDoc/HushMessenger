@@ -1,9 +1,13 @@
 package app.hushmessenger.patches.misc
 
 import app.hushmessenger.patches.stockApksByCode
+import app.hushmessenger.patches.useClasses
+import app.hushmessenger.patches.withPatcherContext
+import app.hushmessenger.patches.controls.CountedClass
 import app.hushmessenger.patches.controls.fixtureClass
 import app.hushmessenger.patches.controls.fixtureMethod
 import app.hushmessenger.patches.controls.hookId
+import app.hushmessenger.patches.controls.lifecycleApk
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -18,6 +22,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.value.ImmutableStringEncodedValue
 import org.w3c.dom.Document
@@ -47,6 +52,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Tag
+import org.junit.jupiter.api.io.TempDir
 import app.hushmessenger.patches.StockFixtureCache
 
 private const val AVAILABILITY = "LX/1qi;->A01(Landroid/content/Context;I)I"
@@ -127,6 +133,28 @@ class GmsCoreSupportTest {
         for (kept in listOf("com.google.android.gms.version", "com.google.android.gms.ads.identifier.service.START",
             "com.google.android.gms.ads.identifier.internal.IAdvertisingIdService", "content://com.google.settingsx",
             "com.google.android.gmsx", "com.facebook.orca")) assertNull(gmsCoreText(kept), kept)
+    }
+
+    // GmsCore support applies the preflight's plan, since only the manifest reroute runs between the two, so the app
+    // is read for it once. The plan holds Messenger's methods, so nothing of it is kept once it's applied.
+    @Test fun theEditsArePlannedOnceAndAppliedAsPlanned(@TempDir temporary: Path) {
+        val probe = CountedClass(fixtureClass("LX/Probe;", listOf(fixtureMethod("LX/Probe;->A00()V", "return-void", 1))))
+        val mark = fixtureClass(GMS_CORE_BUNDLED.substringBefore("->"), listOf(fixtureMethod(GMS_CORE_BUNDLED, "const/4 v0, 0x0\nreturn v0", 1,
+            AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)))
+        val classes = supportedClasses() + mark + probe
+        withPatcherContext(lifecycleApk(temporary.resolve("input"), classes), temporary.resolve("work")) { _, context ->
+            context.useClasses(classes.toSet())
+            probe.reset()
+            gmsCorePreflightPatch.execute(context)
+            gmsCoreSupportPatch.execute(context)
+            assertEquals(1, probe.listed, "the app was read for the plan more than once")
+            assertNull(plannedGmsCore)
+            val texts = context.classDefBy("LX/3Ua;").methods.single().implementation!!.instructions
+                .mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string }
+            assertEquals(listOf("app.revanced.android.c2dm.intent.REGISTER", "app.revanced.iid.TOKEN_REQUEST"), texts)
+            val flipped = context.classDefBy(mark.type).methods.single().implementation!!.instructions.first()
+            assertEquals(1, (flipped as NarrowLiteralInstruction).narrowLiteral)
+        }
     }
 
     @Test fun planFindsTheTwoChecksAndEveryRewrittenText() {
@@ -234,6 +262,41 @@ class GmsCoreSupportTest {
         assertFailsWith<PatchException> {
             fixtureMethod("Lapp/hushmessenger/extension/GmsCore;->other()Z", "const/4 v0, 0x0\nreturn v0", 1).markGmsCoreBundled()
         }
+    }
+
+    /** #423: with the MicroG option on Morphe MicroG 8.0, every rewritten name and the extension's mark say app.morphe. */
+    @Test fun theMicroGOptionCarriesMorpheMicroGsVendorThroughEveryEdit(@TempDir temporary: Path) {
+        val gmsCore = GMS_CORE_BUNDLED.substringBefore("->")
+        val flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value
+        val mark = fixtureClass(gmsCore, listOf(fixtureMethod(GMS_CORE_BUNDLED, "const/4 v0, 0x0\nreturn v0", 1, flags),
+            fixtureMethod(GMS_CORE_VENDOR_MARK, "const-string v0, \"$GMS_CORE_VENDOR\"\nreturn-object v0", 1, flags)))
+        val classes = supportedClasses() + mark
+        gmsCoreSupportPatch.options.set(GMS_CORE_VENDOR_OPTION, MORPHE_MICROG_VENDOR)
+        try {
+            withPatcherContext(lifecycleApk(temporary.resolve("input"), classes), temporary.resolve("work")) { _, context ->
+                context.useClasses(classes.toSet())
+                gmsCorePreflightPatch.execute(context)
+                gmsCoreSupportPatch.execute(context)
+                val texts = context.classDefBy("LX/3Ua;").methods.single().implementation!!.instructions
+                    .mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string }
+                assertEquals(listOf("app.morphe.android.c2dm.intent.REGISTER", "app.morphe.iid.TOKEN_REQUEST"), texts)
+                val vendor = context.classDefBy(gmsCore).methods.single { it.hookId() == GMS_CORE_VENDOR_MARK }
+                    .implementation!!.instructions.first()
+                assertEquals(MORPHE_MICROG_VENDOR, ((vendor as ReferenceInstruction).reference as StringReference).string)
+            }
+        } finally {
+            gmsCoreSupportPatch.options.set(GMS_CORE_VENDOR_OPTION, GMS_CORE_VENDOR)
+        }
+        // The manifest takes the same vendor, and one already pointed at either MicroG isn't rerouted again.
+        val document = xml(MANIFEST)
+        rerouteManifestToGmsCore(document, MORPHE_MICROG_VENDOR)
+        val names = document.elements("*").flatMap { element -> (0 until element.attributes.length).map { element.attributes.item(it).nodeValue } }
+        for (name in listOf("app.morphe.android.c2dm.permission.RECEIVE", "app.morphe.android.c2dm.intent.RECEIVE", "app.morphe.android.gms",
+            "app.morphe.android.gms.SPOOFED_PACKAGE_SIGNATURE")) assertContains(names, name)
+        assertTrue(names.none { it.startsWith("app.revanced.") }, document.text())
+        assertContains(assertFailsWith<PatchException> {
+            rerouteManifestToGmsCore(xml(MANIFEST.replace("com.facebook.katana", "app.morphe.android.gms")))
+        }.message!!, "already names app.morphe.android.gms")
     }
 
     /** The check opens by asking the extension about microG-RE with its Context and returning that answer. */

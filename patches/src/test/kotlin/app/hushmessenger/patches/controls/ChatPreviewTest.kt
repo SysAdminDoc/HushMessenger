@@ -195,7 +195,7 @@ private fun gateClass(method: MutableMethod = gate()) = fixtureClass("LX/Cpg;", 
 private fun Method.code() = implementation!!.instructions.toList()
 
 private fun Instruction.helper() = (this as? ReferenceInstruction)?.reference?.toString()
-    ?.takeIf { it == CHAT_PREVIEW_HELPER || it == CHAT_PREVIEW_COLD_HELPER }
+    ?.takeIf { it == CHAT_PREVIEW_HELPER || it == CHAT_PREVIEW_COLD_HELPER || it == CHAT_PREVIEW_PRESS_HELPER }
 
 private fun Method.helperCalls() = code().indices.filter { code()[it].helper() != null }
 
@@ -204,11 +204,11 @@ class ChatPreviewTest {
         activeProfile = SYNTHETIC_PROFILE
     }
 
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(CHAT_PREVIEW).map { it.hookId() }.toSet()
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(CHAT_PREVIEW).map { it.hookId() }.toSet()
 
     @Test fun theLongPressHandlerIsFoundWhenItCallsTheBuilderBehindBothFlags() {
         assertEquals(setOf(SYNTHETIC_CHAT_PREVIEW), found(chatPreviewFixture()))
-        validateControls(mirroredControls(chatPreviewFixture()), setOf(CHAT_PREVIEW))
+        validateControls(findControls(chatPreviewFixture()), setOf(CHAT_PREVIEW))
         assertEquals(listOf(CHAT_PREVIEW_ENCRYPTED_FLAG, CHAT_PREVIEW_FLAG, COLD_FLAG, CHAT_PREVIEW_ENCRYPTED_FLAG),
             handler().chatPreviewSites().map { it.flag })
     }
@@ -223,7 +223,7 @@ class ChatPreviewTest {
     @Test fun everyOtherReaderOfThePreviewFlagIsTakenWithIt() {
         assertEquals(setOf(SYNTHETIC_CHAT_PREVIEW, GATE), found(chatPreviewFixture() + gateClass()))
         activeProfile = syntheticProfileWith(CHAT_PREVIEW to setOf(SYNTHETIC_CHAT_PREVIEW, GATE))
-        validateControls(mirroredControls(chatPreviewFixture() + gateClass()), setOf(CHAT_PREVIEW))
+        validateControls(findControls(chatPreviewFixture() + gateClass()), setOf(CHAT_PREVIEW))
         assertEquals(listOf(CHAT_PREVIEW_FLAG), gate().chatPreviewSites().map { it.flag })
     }
 
@@ -234,7 +234,7 @@ class ChatPreviewTest {
         val classes = chatPreviewFixture() + gateClass() + press()
         assertEquals(setOf(SYNTHETIC_CHAT_PREVIEW, GATE, PRESS_CHECK), found(classes))
         activeProfile = syntheticProfileWith(CHAT_PREVIEW to setOf(SYNTHETIC_CHAT_PREVIEW, GATE, PRESS_CHECK))
-        validateControls(mirroredControls(classes), setOf(CHAT_PREVIEW))
+        validateControls(findControls(classes), setOf(CHAT_PREVIEW))
         val check = classes.single { it.type == "LX/Cpa;" }.methods.single()
         val before = check.code()
         injectControl(CHAT_PREVIEW, mapOf(CHAT_PREVIEW to listOf(check)))
@@ -286,7 +286,7 @@ class ChatPreviewTest {
         )
         for ((case, classes) in cases) {
             assertTrue(found(classes).isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(CHAT_PREVIEW)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(CHAT_PREVIEW)) }
         }
     }
 
@@ -337,7 +337,7 @@ class ChatPreviewTest {
         val method = handler(ADOPTING_BODY)
         assertEquals(listOf(CHAT_PREVIEW_ENCRYPTED_FLAG, CHAT_PREVIEW_FLAG, COLD_FLAG, CHAT_PREVIEW_FLAG), method.chatPreviewSites().map { it.flag })
         assertEquals(setOf(SYNTHETIC_CHAT_PREVIEW), found(chatPreviewFixture(handler(ADOPTING_BODY))))
-        validateControls(mirroredControls(chatPreviewFixture(handler(ADOPTING_BODY))), setOf(CHAT_PREVIEW))
+        validateControls(findControls(chatPreviewFixture(handler(ADOPTING_BODY))), setOf(CHAT_PREVIEW))
         val before = method.code()
         injectControl(CHAT_PREVIEW, mapOf(CHAT_PREVIEW to listOf(method)))
         val code = method.code()

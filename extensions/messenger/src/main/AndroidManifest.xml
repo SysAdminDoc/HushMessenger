@@ -160,6 +160,9 @@
         <meta-data android:name="hush.feature.invisible_buttons" android:value="true" />
         <meta-data android:name="hush.feature.ios_bars" android:value="true" />
         <meta-data android:name="hush.feature.refresh_rate" android:value="true" />
+        <meta-data android:name="hush.feature.hide_status_bar" android:value="true" />
+        <meta-data android:name="hush.feature.enter_sends" android:value="true" />
+        <meta-data android:name="hush.feature.keep_old_icons" android:value="true" />
         <provider android:name="app.hushmessenger.extension.SettingsProvider" android:authorities="${applicationId}.hush.settings" android:exported="false" />
         <activity android:name="app.hushmessenger.extension.SettingsActivity" android:icon="@android:drawable/ic_menu_preferences" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="app.hushmessenger.settings" />
         <activity android:name="app.hushmessenger.extension.SettingsEntry" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity="app.hushmessenger.settings" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
@@ -170,6 +173,8 @@
         <activity android:name="app.hushmessenger.extension.LocalSearchActivity" android:exported="false" android:excludeFromRecents="true" android:process=":hushsearch" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" android:windowSoftInputMode="adjustResize" />
         <activity android:name="app.hushmessenger.extension.RestartActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:configChanges="orientation|screenSize|keyboardHidden" />
         <service android:name="app.hushmessenger.extension.VoiceKeepService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <activity android:name="app.hushmessenger.extension.CallVideoConsent" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+        <service android:name="app.hushmessenger.extension.CallVideoService" android:exported="false" android:foregroundServiceType="mediaProjection" />
         <receiver android:name="app.hushmessenger.extension.ScheduledSendReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

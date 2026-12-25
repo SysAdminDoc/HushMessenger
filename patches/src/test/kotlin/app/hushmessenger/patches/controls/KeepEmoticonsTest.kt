@@ -1,6 +1,6 @@
 package app.hushmessenger.patches.controls
 
-import app.hushmessenger.patches.CompatMirror
+import app.hushmessenger.tools.recordableHooks
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -36,7 +36,7 @@ internal fun emoticonTable(firstUse: String = "move-result v0") = fixtureMethod(
 """.trimIndent(), registers = 8)
 
 class KeepEmoticonsTest {
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(EMOTICON_TABLE).map { it.hookId() }
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(EMOTICON_TABLE).map { it.hookId() }
 
     // #306: the table asks the extension first and answers null, the "no face" answer, while the switch is on.
     @Test fun theTableAsksTheExtensionFirstAndKeepsItsOwnCode() {
@@ -78,10 +78,10 @@ class KeepEmoticonsTest {
     }
 
     // A table that reads v0 before writing it leaves nothing for the hook, so the patch stops before changing it, and
-    // CompatReport doesn't record a table the patch would refuse.
+    // CompatTool doesn't record a table the patch would refuse.
     @Test fun aTableReadingV0FirstIsRefused() {
         val changed: MutableMethod = emoticonTable(firstUse = "add-int/lit8 v0, v0, 0x1")
-        assertTrue(CompatMirror.controls(listOf(fixtureClass("LX/2kG;", listOf(changed, emoticonIndex()))))[EMOTICON_TABLE].orEmpty().isEmpty())
+        assertTrue(recordableHooks(listOf(fixtureClass("LX/2kG;", listOf(changed, emoticonIndex()))), EMOTICON_TABLE).isEmpty())
         val before = changed.implementation!!.instructions.toList()
         assertFailsWith<PatchException> { changed.injectKeepEmoticons() }
         assertEquals(before, changed.implementation!!.instructions.toList())

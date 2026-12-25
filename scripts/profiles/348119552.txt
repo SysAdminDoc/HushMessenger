@@ -1,4 +1,4 @@
-# Messenger 591.1.0.72.94 (348119552), written by CompatReport.java --save. Record the APK again instead of editing this.
+# Messenger 591.1.0.72.94 (348119552), written by CompatTool. Record the APK again instead of editing this.
 version 591.1.0.72.94
 code 348119552
 sha256 61a96b916294f7e76c24ad6601e433414221ed32dbf97346bcb1f2c029ea5495
@@ -219,6 +219,20 @@ hook instants_button LX/24H;->A0I(LX/24H;)V
 hook instants_button LX/Vny;->A0Y(LX/Vny;)V
 hook invisible_buttons LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook ios_bars LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
+hook keep_old_icons LX/22n;->A01(Lcom/facebook/auth/usersession/FbUserSession;LX/22n;Lcom/google/common/collect/ImmutableList;IZ)Lcom/google/common/collect/ImmutableList;
+hook keep_old_icons LX/235;->A05(LX/1qG;LX/4fE;)I
+hook keep_old_icons LX/236;->A00(Lcom/facebook/auth/usersession/FbUserSession;LX/1qG;LX/4fE;LX/236;)I
+hook keep_old_icons LX/236;->A0C(Lcom/facebook/auth/usersession/FbUserSession;LX/1pt;LX/234;)I
+hook keep_old_icons LX/236;->A0D(Lcom/facebook/auth/usersession/FbUserSession;LX/1pt;LX/234;Ljava/lang/Integer;)I
+hook keep_old_icons LX/23M;->A00(Lcom/facebook/mig/scheme/interfaces/MigColorScheme;)Z
+hook keep_old_icons LX/2u5;->render(LX/2KW;)LX/1HM;
+hook keep_old_icons LX/4fK;->A0q(LX/1Wa;)LX/1HM;
+hook keep_old_icons LX/78R;->A07(Landroid/widget/ImageView;LX/1pt;I)V
+hook keep_old_icons LX/92Z;->A00(Lcom/facebook/auth/usersession/FbUserSession;Ljava/lang/String;)LX/1pt;
+hook keep_old_icons LX/9ai;->A00(LX/Vds;LX/Vds;Lcom/facebook/mig/scheme/interfaces/MigColorScheme;)LX/9aX;
+hook keep_old_icons LX/Aoz;->A01(Lcom/facebook/rtc/fragments/statusbar/CallStatusBarViewState;)V
+hook keep_old_icons LX/PnN;->invoke()Ljava/lang/Object;
+hook keep_old_icons Lcom/facebook/mobileconfig/factory/MobileConfigUnsafeContext;->A09()Z
 hook keep_unsent LX/RRF;->A02(Landroid/content/Intent;Lcom/facebook/auth/usersession/FbUserSession;Ljava/lang/String;Ljava/util/Map;)V
 hook landscape_lock LX/08r;->A0G()Z
 hook landscape_media LX/71d;->A00(LX/71d;I)V
@@ -304,6 +318,7 @@ hook pin_full LX/PPQ;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 hook pin_list Lcom/facebook/messaging/msys/threadlist/plugins/core/itemsupplier/ThreadListItemSupplierImplementation;->A0I()Lcom/google/common/collect/ImmutableList;
 hook pin_rows Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/pinmenuitem/PinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z
 hook pin_rows Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/unpinmenuitem/UnpinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z
+hook pin_time Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;
 hook pinned_bar LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook pinned_chats LX/KEb;->onCompletion(Ljava/lang/Object;)V
 hook pinned_chats LX/MIL;->onCompletion(Ljava/lang/Object;)V

@@ -15,11 +15,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEncodedValue
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -44,12 +46,34 @@ internal const val GMS_CORE_PACKAGE = "app.revanced.android.gms"
 
 /** The vendor prefix microG-RE answers to wherever Play services would answer to com.google. */
 internal const val GMS_CORE_VENDOR = "app.revanced"
+
+/**
+ * Morphe MicroG's vendor. MicroG-RE was renamed Morphe MicroG for 8.0 (2026-12-24, #423), under app.morphe.android.gms,
+ * and installs beside microG-RE instead of updating it. It answers to app.morphe wherever microG-RE answers to app.revanced.
+ */
+internal const val MORPHE_MICROG_VENDOR = "app.morphe"
+
+/** GmsCore support's option naming the MicroG on the phone. Morphe's own patches call this the vendor group id. */
+internal const val GMS_CORE_VENDOR_OPTION = "gmsCoreVendorGroupId"
+
+/** Each MicroG the option offers, by the name Manager shows, and the vendor its names take. */
+internal val GMS_CORE_VENDORS = mapOf(
+    "microG-RE (MicroG 7 and older)" to GMS_CORE_VENDOR,
+    "Morphe MicroG (8.0 and newer)" to MORPHE_MICROG_VENDOR,
+)
+
+/** The MicroG package and Cloud Messaging prefix under [vendor]. */
+internal fun gmsCorePackage(vendor: String) = "$vendor.android.gms"
+private fun gmsCoreC2dm(vendor: String) = "$vendor.android.c2dm."
+
+/** The application meta-data [SPOOFED_SIGNATURE_METADATA] names, under [vendor]. */
+internal fun spoofedSignatureMetadata(vendor: String) = "${gmsCorePackage(vendor)}.SPOOFED_PACKAGE_SIGNATURE"
+
 private const val GOOGLE_VENDOR = "com.google"
 internal const val PLAY_SERVICES = "com.google.android.gms"
 
-/** Cloud Messaging's manifest names, and the ones microG-RE delivers to instead. */
+/** Cloud Messaging's manifest names, which MicroG takes under its own vendor ([gmsCoreC2dm]). */
 internal const val GOOGLE_C2DM = "com.google.android.c2dm."
-internal const val GMS_CORE_C2DM = "app.revanced.android.c2dm."
 
 /**
  * The application meta-data microG-RE reads for the certificate its Google API checks use in place of the app's own.
@@ -75,6 +99,9 @@ internal const val GMS_CORE_SIGNS_IN_THROUGH_MICROG = "Lapp/hushmessenger/extens
 
 /** The extension's mark that GmsCore support is in. The patch makes it answer true, which holds where the manifest stayed stock (Root Mount). */
 internal const val GMS_CORE_BUNDLED = "Lapp/hushmessenger/extension/GmsCore;->bundled()Z"
+
+/** The extension's mark naming the MicroG vendor it was patched for. It answers microG-RE's until the patch picks another. */
+internal const val GMS_CORE_VENDOR_MARK = "Lapp/hushmessenger/extension/GmsCore;->vendor()Ljava/lang/String;"
 
 /** Play services permissions microG-RE defines under its own vendor. Morphe's list. */
 internal val GMS_PERMISSIONS = setOf(
@@ -339,11 +366,13 @@ internal val GMS_AUTHORITIES = setOf(
     "com.google.settings",
 )
 
-/** Each exact text the reroute rewrites, and what it becomes. */
-internal val GMS_CORE_TEXTS: Map<String, String> = buildMap {
-    put(GOOGLE_VENDOR, GMS_CORE_VENDOR)
-    put(PLAY_SERVICES, GMS_CORE_PACKAGE)
-    for (text in GMS_PERMISSIONS + GMS_ACTIONS + GMS_AUTHORITIES) put(text, GMS_CORE_VENDOR + text.removePrefix(GOOGLE_VENDOR))
+/** Each exact text the reroute rewrites, and what it becomes, for each MicroG vendor. */
+private val GMS_CORE_TEXTS: Map<String, Map<String, String>> = GMS_CORE_VENDORS.values.associateWith { vendor ->
+    buildMap {
+        put(GOOGLE_VENDOR, vendor)
+        put(PLAY_SERVICES, gmsCorePackage(vendor))
+        for (text in GMS_PERMISSIONS + GMS_ACTIONS + GMS_AUTHORITIES) put(text, vendor + text.removePrefix(GOOGLE_VENDOR))
+    }
 }
 
 /**
@@ -354,15 +383,15 @@ internal val GMS_CORE_TEXTS: Map<String, String> = buildMap {
 internal val GMS_CORE_REQUIRED_TEXTS = listOf(PLAY_SERVICES, "com.google.android.c2dm.intent.REGISTER", "com.google.iid.TOKEN_REQUEST")
 
 /**
- * What [text] becomes under microG-RE, or null when it stays. An exact name from the lists, or a content:// address
- * whose authority is one of [GMS_AUTHORITIES], followed by nothing or a path.
+ * What [text] becomes under the MicroG of [vendor], or null when it stays. An exact name from the lists, or a content://
+ * address whose authority is one of [GMS_AUTHORITIES], followed by nothing or a path.
  */
-internal fun gmsCoreText(text: String): String? {
-    GMS_CORE_TEXTS[text]?.let { return it }
+internal fun gmsCoreText(text: String, vendor: String = GMS_CORE_VENDOR): String? {
+    GMS_CORE_TEXTS.getValue(vendor)[text]?.let { return it }
     if (!text.startsWith("content://")) return null
     val rest = text.removePrefix("content://")
     val authority = GMS_AUTHORITIES.firstOrNull { rest == it || rest.startsWith("$it/") } ?: return null
-    return "content://" + GMS_CORE_VENDOR + authority.removePrefix(GOOGLE_VENDOR) + rest.removePrefix(authority)
+    return "content://" + vendor + authority.removePrefix(GOOGLE_VENDOR) + rest.removePrefix(authority)
 }
 
 /** One const-string to rewrite: its method, its index, and the text it gets. */
@@ -377,6 +406,8 @@ internal data class GmsCorePlan(
     val frameworkProvider: Method,
     val texts: List<GmsCoreText>,
     val fields: List<GmsCoreField>,
+    /** The MicroG vendor every text was rewritten for. */
+    val vendor: String = GMS_CORE_VENDOR,
 )
 
 /**
@@ -392,10 +423,10 @@ internal data class GmsCorePlan(
  *   asks for, so while microG-RE is installed it answers unavailable and androidx falls back to the Play services
  *   provider the reroute points at microG-RE. Without microG-RE it answers for itself: the Play services provider is
  *   missing there too, and answering unavailable left androidx with no credential provider at all.
- * - Every const-string outside HushMessenger's own classes that [gmsCoreText] rewrites, and every static String
- *   field value it rewrites.
+ * - Every const-string outside HushMessenger's own classes that [gmsCoreText] rewrites for [vendor], and every static
+ *   String field value it rewrites.
  */
-internal fun planGmsCore(classes: Iterable<ClassDef>): GmsCorePlan {
+internal fun planGmsCore(classes: Iterable<ClassDef>, vendor: String = GMS_CORE_VENDOR): GmsCorePlan {
     val availability = mutableListOf<Method>()
     val providers = mutableListOf<Method>()
     val texts = mutableListOf<GmsCoreText>()
@@ -404,7 +435,7 @@ internal fun planGmsCore(classes: Iterable<ClassDef>): GmsCorePlan {
         if (owner.isExtension()) continue
         for (field in owner.staticFields) {
             val text = (field.initialValue as? StringEncodedValue)?.value ?: continue
-            gmsCoreText(text)?.let { fields += GmsCoreField(owner.type, field.name, it) }
+            gmsCoreText(text, vendor)?.let { fields += GmsCoreField(owner.type, field.name, it) }
         }
         val holdsCredentialManager = owner.fields.any { it.type == CREDENTIAL_MANAGER && !AccessFlags.STATIC.isSet(it.accessFlags) }
         for (method in owner.methods) {
@@ -414,7 +445,7 @@ internal fun planGmsCore(classes: Iterable<ClassDef>): GmsCorePlan {
                 val text = ((instruction as? ReferenceInstruction)?.reference as? StringReference)?.string ?: return@forEachIndexed
                 strings += text
                 if (instruction.opcode != Opcode.CONST_STRING && instruction.opcode != Opcode.CONST_STRING_JUMBO) return@forEachIndexed
-                gmsCoreText(text)?.let { texts += GmsCoreText(method, index, it) }
+                gmsCoreText(text, vendor)?.let { texts += GmsCoreText(method, index, it) }
             }
             if (method.returnType == "I" && method.parameterTypes.map(CharSequence::toString) == listOf(CONTEXT, "I") &&
                 "MetadataValueReader" in strings && "This should never happen." in strings && PLAY_SERVICES in strings
@@ -430,10 +461,10 @@ internal fun planGmsCore(classes: Iterable<ClassDef>): GmsCorePlan {
     shape(providers.single().implementation!!.registerCount > 1, "Credential Manager's framework provider has no local register")
     val rewritten = texts.map { text -> text.method.texts()[text.index] }.toSet()
     GMS_CORE_REQUIRED_TEXTS.firstOrNull { it !in rewritten }?.let { shape(false, "Messenger no longer names $it") }
-    return GmsCorePlan(availability.single(), providers.single(), texts, fields)
+    return GmsCorePlan(availability.single(), providers.single(), texts, fields, vendor)
 }
 
-private fun planGmsCore() = planGmsCore(messengerClasses())
+private fun planGmsCore(vendor: String) = planGmsCore(messengerClasses(), vendor)
 
 /** Rewrites every planned text and field, then answers the two checks. Texts go first: they keep every index. */
 internal fun applyGmsCore(plan: GmsCorePlan) {
@@ -456,7 +487,26 @@ internal fun applyGmsCore(plan: GmsCorePlan) {
     }
     mutableClassDefBy(plan.availability.definingClass).methods.single { it.same(plan.availability) }.answerFromMicroG()
     mutableClassDefBy(plan.frameworkProvider.definingClass).methods.single { it.same(plan.frameworkProvider) }.stepAsideForMicroG()
-    mutableClassDefBy(GMS_CORE_BUNDLED.substringBefore("->")).methods.single { it.hookId() == GMS_CORE_BUNDLED }.markGmsCoreBundled()
+    val gmsCore = mutableClassDefBy(GMS_CORE_BUNDLED.substringBefore("->"))
+    gmsCore.methods.single { it.hookId() == GMS_CORE_BUNDLED }.markGmsCoreBundled()
+    // The extension answers microG-RE's vendor as built, so only another MicroG rewrites it.
+    if (plan.vendor != GMS_CORE_VENDOR) {
+        (gmsCore.methods.singleOrNull { it.hookId() == GMS_CORE_VENDOR_MARK }
+            ?: throw PatchException("GmsCore support: the extension has no MicroG mark")).markGmsCoreVendor(plan.vendor)
+    }
+}
+
+/** The extension's `return "app.revanced"` mark answers [vendor], so its checks and Copy setup look for that MicroG. */
+internal fun MutableMethod.markGmsCoreVendor(vendor: String) {
+    val instructions = implementation?.instructions?.toList().orEmpty()
+    val constant = instructions.getOrNull(0)
+    val register = (constant as? OneRegisterInstruction)?.registerA
+    if (hookId() != GMS_CORE_VENDOR_MARK || instructions.size != 2 || constant?.opcode != Opcode.CONST_STRING ||
+        ((constant as ReferenceInstruction).reference as? StringReference)?.string != GMS_CORE_VENDOR ||
+        instructions[1].opcode != Opcode.RETURN_OBJECT || register != (instructions[1] as? OneRegisterInstruction)?.registerA) {
+        throw PatchException("GmsCore support: the extension's MicroG mark differs from this patch version")
+    }
+    replaceInstruction(0, BuilderInstruction21c(Opcode.CONST_STRING, register!!, ImmutableStringReference(vendor)))
 }
 
 /** The extension's `return false` mark answers true, so its settings know GmsCore support is in. */
@@ -501,7 +551,7 @@ internal fun MutableMethod.stepAsideForMicroG() = addInstructionsWithLabels(0, "
  * the first edit: a manifest that doesn't ask for the receive permission, or already names microG-RE or a spoofed
  * certificate, refuses unchanged.
  */
-internal fun rerouteManifestToGmsCore(document: Document) {
+internal fun rerouteManifestToGmsCore(document: Document, vendor: String = GMS_CORE_VENDOR) {
     val manifest = document.documentElement
     val elements = mutableListOf<Element>()
     fun walk(element: Element) {
@@ -514,39 +564,64 @@ internal fun rerouteManifestToGmsCore(document: Document) {
     val requested = elements.any { it.tagName == "uses-permission" &&
         it.getAttribute("android:name") == "com.google.android.c2dm.permission.RECEIVE" }
     if (!requested) throw PatchException("$GMS_CORE_PATCH: AndroidManifest.xml doesn't ask for Cloud Messaging's receive permission")
-    attributes.firstOrNull {
-        it.nodeValue.startsWith(GMS_CORE_C2DM) || (it.nodeName == "android:name" && it.nodeValue in setOf(GMS_CORE_PACKAGE, SPOOFED_SIGNATURE_METADATA))
+    val named = GMS_CORE_VENDORS.values.flatMap { listOf(gmsCorePackage(it), spoofedSignatureMetadata(it)) }.toSet()
+    attributes.firstOrNull { attribute ->
+        GMS_CORE_VENDORS.values.any { attribute.nodeValue.startsWith(gmsCoreC2dm(it)) } ||
+            (attribute.nodeName == "android:name" && attribute.nodeValue in named)
     }?.let { throw PatchException("$GMS_CORE_PATCH: AndroidManifest.xml already names ${it.nodeValue}") }
     val application = elements.firstOrNull { it.tagName == "application" && it.parentNode === manifest }
         ?: throw PatchException("$GMS_CORE_PATCH: AndroidManifest.xml has no application element")
 
-    attributes.filter { it.nodeValue.startsWith(GOOGLE_C2DM) }.forEach { it.nodeValue = GMS_CORE_C2DM + it.nodeValue.removePrefix(GOOGLE_C2DM) }
+    attributes.filter { it.nodeValue.startsWith(GOOGLE_C2DM) }.forEach { it.nodeValue = gmsCoreC2dm(vendor) + it.nodeValue.removePrefix(GOOGLE_C2DM) }
     val queries = elements.firstOrNull { it.tagName == "queries" && it.parentNode === manifest }
         ?: document.createElement("queries").also { manifest.insertBefore(it, application) }
-    queries.appendChild(document.createElement("package").apply { setAttribute("android:name", GMS_CORE_PACKAGE) })
+    queries.appendChild(document.createElement("package").apply { setAttribute("android:name", gmsCorePackage(vendor)) })
     application.appendChild(document.createElement("meta-data").apply {
-        setAttribute("android:name", SPOOFED_SIGNATURE_METADATA)
+        setAttribute("android:name", spoofedSignatureMetadata(vendor))
         setAttribute("android:value", MESSENGER_CERTIFICATE_SHA1)
     })
+}
+
+/**
+ * What the preflight planned, until GmsCore support applies it. Only the manifest reroute runs between the two, since
+ * the patcher runs a patch's dependencies in order right before it, and that edits no class. Cleared once applied, and
+ * at the end of every run, as it holds Messenger's methods.
+ */
+internal var plannedGmsCore: GmsCorePlan? = null
+
+/**
+ * GmsCore support's MicroG option. Its preflight and manifest patches run before it and read the choice here; the
+ * patch sets this when it's built, which is before any patch runs.
+ */
+private lateinit var gmsCoreVendorOption: Option<String>
+
+/** The MicroG vendor the option picked, refusing one it doesn't offer. */
+private fun chosenGmsCoreVendor(): String = gmsCoreVendorOption.value.let { vendor ->
+    vendor?.takeIf { it in GMS_CORE_VENDORS.values }
+        ?: throw PatchException("$GMS_CORE_PATCH: $vendor isn't a MicroG this patch knows. Pick ${GMS_CORE_VENDORS.values.joinToString(" or ")}")
 }
 
 /** Checks every bytecode edit first, so nothing refuses after the manifest changed. */
 internal val gmsCorePreflightPatch = patch(description = "Check GmsCore support's bytecode edits before the manifest changes") {
     execute {
         validateVersionCode(packageMetadata.versionCode)
-        planGmsCore()
+        plannedGmsCore = planGmsCore(chosenGmsCoreVendor())
     }
+    finalize { plannedGmsCore = null }
 }
 
 internal val gmsCoreManifestPatch = patch(description = "Point Messenger's manifest at microG-RE") {
     dependsOn(gmsCorePreflightPatch)
-    execute { document("AndroidManifest.xml").use(::rerouteManifestToGmsCore) }
+    execute {
+        val vendor = chosenGmsCoreVendor()
+        document("AndroidManifest.xml").use { rerouteManifestToGmsCore(it, vendor) }
+    }
 }
 
 @Suppress("unused")
 val gmsCoreSupportPatch = patch(
     name = GMS_CORE_PATCH,
-    description = "Gets Messenger's push notifications through microG-RE instead of Google Play services. It also gives microG-RE the signature of Meta's own Messenger for the Google services that check one. Only for phones with microG-RE installed, since Messenger stops asking Google Play services. Install microG-RE before you open the patched app. Pick it in Morphe Manager's Expert mode. Works as soon as you patch it in, with no switch.",
+    description = "Gets Messenger's push notifications through microG-RE or Morphe MicroG instead of Google Play services. It also gives MicroG the signature of Meta's own Messenger for the Google services that check one. Only for phones with MicroG installed, since Messenger stops asking Google Play services. Install MicroG before you open the patched app, and pick which one under MicroG. Pick it in Morphe Manager's Expert mode. Works as soon as you patch it in, with no switch.",
     default = false,
 ) {
     category("Fixes")
@@ -554,9 +629,20 @@ val gmsCoreSupportPatch = patch(
     // The checks call GmsCore, which comes with the extension, and read the Context its settings provider stores.
     dependsOn(settingsExtension, gmsCoreManifestPatch)
 
+    gmsCoreVendorOption = stringOption(
+        key = GMS_CORE_VENDOR_OPTION,
+        default = GMS_CORE_VENDOR,
+        values = GMS_CORE_VENDORS,
+        title = "MicroG",
+        description = "Which MicroG the phone has. microG-RE (app.revanced.android.gms) is MicroG 7 and older. Morphe MicroG (app.morphe.android.gms) is 8.0 and newer, and installs beside microG-RE instead of updating it. Patch again if you move from one to the other.",
+        required = true,
+    ) { it in GMS_CORE_VENDORS.values }
+
     execute {
-        // Found again rather than carried over: patches that ran since may have edited these classes.
-        applyGmsCore(planGmsCore())
+        // The preflight's plan, found right before the manifest reroute, which is all that ran since.
+        val plan = plannedGmsCore ?: planGmsCore(chosenGmsCoreVendor())
+        plannedGmsCore = null
+        applyGmsCore(plan)
     }
 }
 

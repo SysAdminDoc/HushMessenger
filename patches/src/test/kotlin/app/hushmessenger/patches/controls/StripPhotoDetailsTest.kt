@@ -14,10 +14,10 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import app.hushmessenger.patches.CompatMirror
 import app.hushmessenger.patches.StockFixtureCache
 import app.hushmessenger.patches.recordedHooks
 import app.hushmessenger.patches.stockApksByProfile
+import app.hushmessenger.tools.recordableHooks
 import org.junit.jupiter.api.Tag
 
 private const val PHOTO_RESIZER = "Lfixture/PhotoResizer;"
@@ -60,7 +60,7 @@ class StripPhotoDetailsTest {
     @Test fun thePhotosCopyGoesToTheExtensionRightBeforeItsTagsAreSaved() {
         val classes = stripPhotoDetailsFixture()
         assertEquals(listOf(SYNTHETIC_STRIP_PHOTO_DETAILS), findStripPhotoDetails(classes).map { it.hookId() })
-        assertEquals(listOf(SYNTHETIC_STRIP_PHOTO_DETAILS), mirroredControls(classes)[STRIP_PHOTO_DETAILS].orEmpty().map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_STRIP_PHOTO_DETAILS), findControls(classes)[STRIP_PHOTO_DETAILS].orEmpty().map { it.hookId() })
         val method = classes.single().methods.single() as MutableMethod
         val before = method.code()
         val save = before.indexOfFirst { (it as? ReferenceInstruction)?.reference?.toString() == "Landroid/media/ExifInterface;->saveAttributes()V" }
@@ -95,7 +95,7 @@ class StripPhotoDetailsTest {
         for ((case, method) in cases) {
             val classes = stripPhotoDetailsFixture(method)
             assertEquals(emptyList(), findStripPhotoDetails(classes).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(classes)[STRIP_PHOTO_DETAILS].orEmpty().map { it.hookId() }, case)
+            assertEquals(emptyList(), findControls(classes)[STRIP_PHOTO_DETAILS].orEmpty().map { it.hookId() }, case)
             val before = method.code()
             assertFailsWith<PatchException>(case) { injectControl("strip_photo_details", mapOf(STRIP_PHOTO_DETAILS to listOf(method))) }
             assertEquals(before, method.code(), case)
@@ -105,7 +105,7 @@ class StripPhotoDetailsTest {
     /** The config goes to the extension in the return's place, next to Send photos at original quality's call either way round. */
     @Test fun theTranscodeConfigGoesToTheExtensionBeforeItsReturned() {
         val transcoder = listOf(fixtureClass(MEDIA_TRANSCODER, listOf(config())))
-        assertEquals(listOf(TRANSCODE_CONFIG), mirroredControls(transcoder)[PHOTO_DETAILS_CONFIG].orEmpty().map { it.hookId() })
+        assertEquals(listOf(TRANSCODE_CONFIG), findControls(transcoder)[PHOTO_DETAILS_CONFIG].orEmpty().map { it.hookId() })
         for (originalFirst in listOf(false, true)) {
             val method = config()
             val before = method.code()
@@ -140,11 +140,11 @@ class StripPhotoDetailsTest {
             assertFailsWith<PatchException>(case) { injectControl("strip_photo_details", mapOf(PHOTO_DETAILS_CONFIG to listOf(method))) }
             assertEquals(before, method.code(), case)
         }
-        // The patch finds the stock config by its id and then refuses it before any edit, and CompatReport doesn't resolve it.
+        // The patch finds the stock config by its id and then refuses it before any edit, and CompatTool doesn't record it.
         val classes = listOf(fixtureClass(MEDIA_TRANSCODER, listOf(fixtureMethod(TRANSCODE_CONFIG, TRANSCODE_CONFIG_BODY, 16))))
-        val stock = mirroredControls(classes).getValue(PHOTO_DETAILS_CONFIG).single() as MutableMethod
+        val stock = findControls(classes).getValue(PHOTO_DETAILS_CONFIG).single() as MutableMethod
         assertFailsWith<PatchException> { stock.validateHook(PHOTO_DETAILS_CONFIG) }
-        assertEquals(null, CompatMirror.controls(classes)[PHOTO_DETAILS_CONFIG])
+        assertEquals(emptySet(), recordableHooks(classes, PHOTO_DETAILS_CONFIG))
     }
 
     /** Each build's resizer save and transcode config, by the ids the profile records, take their calls. */
@@ -176,12 +176,14 @@ class StripPhotoDetailsTest {
                 for (from in landings) assertEquals(at, saved.branchTarget(from), code)
                 val configured = config.implementation!!.instructions.toList()
                 assertEquals(stockConfig.size + 1, configured.size, code)
-                val call = configured[configured.size - 2]
+                // The one return needn't be the last instruction: a branch can jump back to it from code placed after it.
+                val ret = stockConfig.indices.single { stockConfig[it].opcode == Opcode.RETURN_OBJECT }
+                val call = configured[ret]
                 assertEquals("Lapp/hushmessenger/extension/PhotoDetails;->transcodeConfig(Ljava/util/Map;)V",
                     (call as ReferenceInstruction).reference.toString(), code)
-                assertEquals((stockConfig.single { it.opcode == Opcode.RETURN_OBJECT } as OneRegisterInstruction).registerA,
+                assertEquals((stockConfig[ret] as OneRegisterInstruction).registerA,
                     (call as RegisterRangeInstruction).startRegister, code)
-                assertEquals(Opcode.RETURN_OBJECT, configured.last().opcode, code)
+                assertEquals(Opcode.RETURN_OBJECT, configured[ret + 1].opcode, code)
                 assertEquals(setOf(saveId), activeProfile.hooks["strip_photo_details"], code)
                 assertEquals(setOf(configId), activeProfile.hooks["photo_details_config"], code)
                 assertEquals(listOf(saveId), findStripPhotoDetails(classes).map { it.hookId() }, code)

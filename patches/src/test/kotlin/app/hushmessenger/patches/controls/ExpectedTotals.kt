@@ -6,13 +6,14 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 159
+    const val CONTROLS = 162
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 158
+    const val DIRECTED_CONTROLS = 161
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 152
+    const val REPLAYED_CONTROLS = 155
     /**
-     * Hook methods per 591 build, as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth
+     * Hook methods per 591 build, not counting Keep the old icons, whose 14 or 15 follow where Redex copied one flag read
+     * (#386), as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth
      * banners from one gate (590: two) and has no Turn off row left on the storage page (590: one). 590 reads the emoji drawer flag in one instance getter the renderer calls
      * straight (589: three readers). 589 read the inbox search icon flag in one shared getter (588: five readers), added
      * a static builder to the instant capture (588: one hook) and hooked six message row classes for each of the two
@@ -52,9 +53,10 @@ internal object ExpectedTotals {
      * one keeps typed emoticons as text at Messenger's table of typed faces (#306), and one sends the gallery tray's
      * words ahead of its photos (#195), and two keep a chat's recent themes: the theme delta handler's call once the
      * chat's new theme is built, and the theme picker's list on its way in (#282), and one asks the extension before
-     * the chat's forward screen opens (#398).
+     * the chat's forward screen opens (#398), and one hands Pin more chats the chat list's time, from the method the
+     * exact times hook writes it in (#422).
      */
-    const val HOOKS_591 = 428
+    const val HOOKS_591 = 429
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 388
+    const val DISCOVERY_FIXTURE_HOOKS = 390
 }

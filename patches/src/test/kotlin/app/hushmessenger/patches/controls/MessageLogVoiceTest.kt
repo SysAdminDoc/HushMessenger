@@ -112,7 +112,7 @@ class MessageLogVoiceTest {
      */
     @Test fun theFinishedVoiceBubbleGoesToTheExtensionBeforeItsConstructorReturns() {
         val classes = voiceBubbleFixture()
-        val found = mirroredControls(classes)
+        val found = findControls(classes)
         assertEquals(activeProfile.hooks.getValue(MESSAGE_LOG_VOICE).toList(), found.getValue(MESSAGE_LOG_VOICE).map { it.hookId() })
         validateControls(found, setOf(MESSAGE_LOG_VOICE))
         val method = constructorOf(classes)
@@ -157,8 +157,7 @@ class MessageLogVoiceTest {
             "a static constructor" to voiceBubbleFixture(voiceBubbleModel(flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)),
         )
         for ((case, classes) in shapes) {
-            // The Java mirror refuses it too: mirroredControls holds the two finders to the same answer.
-            assertEquals(emptyList(), mirroredControls(classes)[MESSAGE_LOG_VOICE].orEmpty(), case)
+            assertEquals(emptyList(), findControls(classes)[MESSAGE_LOG_VOICE].orEmpty(), case)
             val method = constructorOf(classes)
             val before = method.code()
             assertFailsWith<PatchException>(case) { injectControl(MESSAGE_LOG_VOICE, mapOf(MESSAGE_LOG_VOICE to listOf(method))) }
@@ -180,7 +179,7 @@ class MessageLogVoiceTest {
             "nothing casts to it" to voiceBubbleFixture(casters = emptyList()),
         )
         for ((case, classes) in models) {
-            assertEquals(emptyList(), mirroredControls(classes)[MESSAGE_LOG_VOICE].orEmpty(), case)
+            assertEquals(emptyList(), findControls(classes)[MESSAGE_LOG_VOICE].orEmpty(), case)
             assertEquals(emptyList(), findMessageLogVoice(classes), case)
         }
     }
@@ -192,6 +191,8 @@ class MessageLogVoiceTest {
                 val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
                 activeProfile = controlProfileFor(code)
                 val classes = StockFixtureCache.classes(apk)
+                // 591 names the voice cast through its string tables, which a patch run reads in before any finder.
+                activeStringTables = redexStringTables(classes)
                 val method = MutableMethod(recordedHooks(apk, "message_log_voice").single())
                 val id = method.hookId()
                 val before = method.implementation!!.instructions.toList()
@@ -218,6 +219,7 @@ class MessageLogVoiceTest {
             }
         } finally {
             activeProfile = SYNTHETIC_PROFILE
+            activeStringTables = emptyMap()
         }
     }
 }

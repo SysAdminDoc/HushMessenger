@@ -165,7 +165,7 @@ final class SettingsText {
         ENGLISH.put("preview_title", "HushMessenger UI preview");
         ENGLISH.put("preview_notice", "UI preview. These controls don't change Messenger.");
         ENGLISH.put("mounted_build_mismatch", "This was patched from Messenger %1$d, but Android has %2$d installed. Patch %2$d for Root Mount, or chat heads and other screens can crash.");
-        ENGLISH.put("gmscore_without_microg", "GmsCore support is patched in, but microG-RE isn't installed or is turned off, so Messenger can't get notifications through Google's push service. Install microG-RE, or patch again without GmsCore support.");
+        ENGLISH.put("gmscore_without_microg", "GmsCore support is patched in, but %1$s isn't installed or is turned off, so Messenger can't get notifications through Google's push service. Install %1$s, or patch again without GmsCore support.");
         ENGLISH.put("open_messenger", "Open Messenger");
         ENGLISH.put("back", "Back");
         ENGLISH.put("page_up", "Page up");
@@ -321,6 +321,9 @@ final class SettingsText {
         ENGLISH.put("call_recording_notify_help", "A notification once the recording is written, with the name of the file. Tap it to play the recording, Send in a chat to put it in a chat of your own, or Share to send it anywhere else.");
         ENGLISH.put("call_recording_hide_buttons", "Hide Pause and Stop while recording");
         ENGLISH.put("call_recording_hide_buttons_help", "Pause and Stop stay off the call screen while a call records. Stop it from the recording notification or by hanging up. If Messenger can't show notifications, or you swipe that one away, the buttons come back.");
+        ENGLISH.put("call_recording_video", "Record the screen too");
+        ENGLISH.put("call_recording_video_help", "A recording that starts also asks Android to record the screen. Say yes and the call is saved as one video with both sides' sound, in Movies/Messenger Calls or the folder you picked, in place of the sound file. Android asks every time, and from Android 14 nothing can skip that question. Say no, or if the video can't be made, and you get the sound file as usual. Everything on the screen goes in, notifications too. A call that records itself while Messenger is in the background is sound only.");
+        ENGLISH.put("call_recording_video_on", "Recording the screen");
         ENGLISH.put("call_recording_saved_channel", "Saved call recordings");
         ENGLISH.put("call_recording_saved_title", "Call recording saved");
         ENGLISH.put("call_recording_share", "Share");
@@ -362,6 +365,8 @@ final class SettingsText {
         ENGLISH.put("copy_transcript_failed", "Couldn't copy the transcript");
         ENGLISH.put("local_pin_kept", "Pinned on this phone");
         ENGLISH.put("local_pin_removed", "Unpinned");
+        ENGLISH.put("pinned_chats_by_activity", "Sort pinned chats by latest message");
+        ENGLISH.put("pinned_chats_by_activity_help", "Puts your pinned chats in order of their latest message, newest first, the ones Messenger keeps and the ones kept on this phone alike. Your other chats stay where they are.");
         ENGLISH.put("hidden_chats_hide", "Hide from chat list");
         ENGLISH.put("hidden_chats_show", "Show in chat list");
         ENGLISH.put("hidden_chats_hidden", "Hidden from your chat list");
@@ -614,6 +619,10 @@ final class SettingsText {
         ENGLISH.put("chats_background_dim", "Dim the picture");
         ENGLISH.put("chats_background_dim_help", "Darker in dark mode and lighter in light mode, so names and messages stay easy to read. Restart Messenger to see the change.");
         ENGLISH.put("chats_background_dim_picked", "Picture dimmed %1$s once Messenger restarts");
+        ENGLISH.put("square_bubbles_size", "Corner size");
+        ENGLISH.put("square_bubbles_size_dp", "%1$d dp");
+        ENGLISH.put("square_bubbles_size_help", "Every corner of your bubbles draws at this size. %1$s is the squarest, and %2$s is as round as the small corners Messenger draws where messages sent one after another meet. Restart Messenger to see the change.");
+        ENGLISH.put("square_bubbles_size_picked", "Bubble corners at %1$s once Messenger restarts");
         ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Delivered plays when your message is delivered in the chat you have open. Messenger has no sound for that, so it stays quiet until you pick one. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. New message notification rings when a message notification comes in, at your notification volume, from a channel of its own in Android's notification settings. The others play at the volume picked above, your phone's system volume unless you change it, and that counts for Messenger's own sounds too.");
         ENGLISH.put("own_chat_sounds_sound_send", "Sending");
         ENGLISH.put("own_chat_sounds_sound_sent", "Sent");
@@ -1132,6 +1141,15 @@ final class SettingsText {
         ENGLISH.put("keep_seen_on_reply_help", "A reply normally sends the Seen you held back for that chat. With this on, the chat stays unseen after you reply, though your reply still shows you read it.");
         ENGLISH.put("keep_seen_on_react", "Stay unseen when I react");
         ENGLISH.put("keep_seen_on_react_help", "A reaction normally sends the Seen you held back for that chat. With this on, the chat stays unseen after you react.");
+        // Which chats Hide read receipts keeps unseen, and the chats to pick for it.
+        ENGLISH.put("hide_read_receipts_scope", "Chats to keep unseen");
+        ENGLISH.put("hide_read_receipts_scope_all", "Every chat");
+        ENGLISH.put("hide_read_receipts_scope_except", "Every chat except the ones picked below");
+        ENGLISH.put("hide_read_receipts_scope_only", "Only the chats picked below");
+        ENGLISH.put("hide_read_receipts_scope_help", "A chat this leaves out sends Seen when you open it, as Messenger does. Hide typing indicator and Hide Delivered still cover every chat, whichever you pick.");
+        ENGLISH.put("hide_read_receipts_scope_picked", "Chats to keep unseen: %1$s");
+        ENGLISH.put("hide_read_receipts_chats_empty", "Chats show up here once your chat list has shown them, newest first.");
+        ENGLISH.put("hide_read_receipts_chats_unlisted", "This build can't read your chat list, so no chats show up here. To pick chats, patch in Hide chosen chats or Special contacts too.");
         ENGLISH.put("mark_read", "Mark as read");
         ENGLISH.put("mark_read_done", "Marked as read");
         ENGLISH.put("mark_read_nothing", "Nothing new to mark as read");

@@ -54,9 +54,9 @@ class ReactionBarReadTest {
     @Test fun theTwoSendersThatSendAReactionThemselvesAreFound() {
         val classes = reactionBarFixture()
         assertEquals(listOf(SYNTHETIC_REACTION_BAR, SYNTHETIC_REACTION_BAR_E2EE), findReactionBarRead(classes).map { it.hookId() })
-        // The Java mirror finds the same two: mirroredControls holds the two finders to the same answer.
-        assertEquals(listOf(SYNTHETIC_REACTION_BAR, SYNTHETIC_REACTION_BAR_E2EE), mirroredControls(classes)[REACTION_BAR_READ].orEmpty().map { it.hookId() })
-        validateControls(mirroredControls(classes), setOf(REACTION_BAR_READ))
+        // Discovery finds the same two.
+        assertEquals(listOf(SYNTHETIC_REACTION_BAR, SYNTHETIC_REACTION_BAR_E2EE), findControls(classes)[REACTION_BAR_READ].orEmpty().map { it.hookId() })
+        validateControls(findControls(classes), setOf(REACTION_BAR_READ))
     }
 
     @Test fun theSenderGoesToTheExtensionBeforeTheReactionLeaves() {
@@ -88,7 +88,7 @@ class ReactionBarReadTest {
         for ((case, method) in cases) {
             val classes = listOf(fixtureClass(method.definingClass, listOf(method)))
             assertEquals(emptyList(), findReactionBarRead(classes).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(classes)[REACTION_BAR_READ].orEmpty().map { it.hookId() }, case)
+            assertEquals(emptyList(), findControls(classes)[REACTION_BAR_READ].orEmpty().map { it.hookId() }, case)
             val before = method.code()
             assertFailsWith<PatchException>(case) { injectControl("hide_read_receipts", mapOf(REACTION_BAR_READ to listOf(method))) }
             assertEquals(before, method.code(), case)
@@ -113,7 +113,9 @@ class ReactionBarReadTest {
                 val ids = activeProfile.hooks.getValue("reaction_bar_read")
                 val sends = recordedHooks(apk, "reaction_bar_read")
                 assertEquals(2, sends.size, code)
-                assertTrue(sends.all { it.name == "A9o" && it.parameterTypes.size == 7 }, code)
+                // Both implement the same interface method, whatever name the build gives it (590 A9o, 591 A9l).
+                assertEquals(1, sends.map { it.name }.toSet().size, code)
+                assertTrue(sends.all { it.parameterTypes.size == 7 && it.isReactionBarSend() }, code)
                 for (send in sends) {
                     val method = MutableMethod(send)
                     val before = method.implementation!!.instructions.map { it.opcode }

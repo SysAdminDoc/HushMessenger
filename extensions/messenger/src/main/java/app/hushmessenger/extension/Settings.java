@@ -587,6 +587,7 @@ public final class Settings {
         owners.put(HomeHeader.CENTER, HomeHeader.KEY);
         owners.put(StoryEye.KEY, StoryEye.OWNER);
         owners.put(CallRecordings.HIDE_BUTTONS, CallRecording.KEY);
+        owners.put(CallRecordings.VIDEO, CallRecording.KEY);
         owners.put(CallCaptions.SPEAK, CallCaptions.KEY);
         owners.put(CallCaptions.DUCK, CallCaptions.KEY);
         owners.put(ViewOnceSave.KEY, "allow_screenshot");
@@ -598,6 +599,7 @@ public final class Settings {
         owners.put(InvisibleButtonsPick.KEY, InvisibleButtons.KEY);
         owners.put(TabSlide.KEY, TabSwipe.KEY);
         owners.put(TabFollow.KEY, TabSwipe.KEY);
+        owners.put(LocalPins.SORT, LocalPins.KEY);
         SUB_SWITCHES = Collections.unmodifiableMap(owners);
     }
 
@@ -986,6 +988,13 @@ public final class Settings {
      * other person types. Off, Pause and safe mode keep Meta's answer, which is no on the builds we patch.
      */
     public static boolean inboxTyping(boolean stock) { return enabled("inbox_typing") || stock; }
+
+    /**
+     * Asked with Meta's answer wherever Messenger reads the flag that picks its redrawn icon set (#386): both icon
+     * lookups, the tab bar, the colors that go with the new icons, and the getter Redex kept for the other callers.
+     * False keeps the icons people know. Off, Pause and safe mode keep Meta's answer.
+     */
+    public static boolean redrawnIcons(boolean stock) { return stock && !enabled("keep_old_icons"); }
 
     /**
      * Asked by the composer's send when something is attached, with the words that were typed. True sends those words
@@ -2034,6 +2043,7 @@ public final class Settings {
     /**
      * Hide read receipts: whether the open chat skips the job that marks it read and sends Seen. Right after you send
      * something from it, only that chat in the same session may run the job, since a reply shows you read it anyway.
+     * A chat the picked scope leaves out runs the job as Messenger does.
      */
     public static boolean hideChatSeen(Object session, Object thread) {
         if (!wouldUse("hide_read_receipts")) return false;
@@ -2044,6 +2054,7 @@ public final class Settings {
             long since = SystemClock.elapsedRealtime() - reply.sentAt;
             if (sentThread != null && since >= 0 && since < REPLY_READ_MS && sentThread.equals(thread)) return false;
         }
+        if (!ReadReceiptChats.covers(thread)) return false;
         return enabled("hide_read_receipts");
     }
 

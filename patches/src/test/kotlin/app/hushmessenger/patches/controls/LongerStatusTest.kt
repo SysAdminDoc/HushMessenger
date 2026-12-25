@@ -108,7 +108,7 @@ class LongerStatusTest {
     @Test fun theFinderAndItsMirrorTakeBothHalvesOfTheStatusScreen() {
         val expected = setOf(SYNTHETIC_STATUS_STATE, SYNTHETIC_STATUS_STATE_COPY, SYNTHETIC_STATUS_BOX)
         assertEquals(expected, findLongerStatus(longerStatusFixture()).map { it.hookId() }.toSet())
-        assertEquals(expected, mirroredControls(longerStatusFixture()).getValue(LONGER_STATUS).map { it.hookId() }.toSet())
+        assertEquals(expected, findControls(longerStatusFixture()).getValue(LONGER_STATUS).map { it.hookId() }.toSet())
     }
 
     @Test fun theScreenStatesSixtyGoesThroughTheExtensionRightAfterItLoads() {
@@ -167,7 +167,7 @@ class LongerStatusTest {
         val site = assertNotNull(box.statusLimitSite())
         assertEquals(1 to 0, site.at to site.register)
         assertEquals(3, findLongerStatus(longerStatusFixture(box = boxCopyBody())).size)
-        assertEquals(3, mirroredControls(longerStatusFixture(box = boxCopyBody())).getValue(LONGER_STATUS).size)
+        assertEquals(3, findControls(longerStatusFixture(box = boxCopyBody())).getValue(LONGER_STATUS).size)
         for (copy in listOf("move-object/from16 v0, v26", "move-object/from16 v10, v26")) {
             assertNull(longerStatusFixture(box = boxCopyBody(copy)).statusMethod(SYNTHETIC_STATUS_BOX).statusLimitSite(), copy)
         }
@@ -177,7 +177,7 @@ class LongerStatusTest {
         assertEquals(emptyList(), findLongerStatus(longerStatusFixture(box = boxBody(textBox = "SomeOtherTextInput"))))
         val noStates = longerStatusFixture(state = stateBody(number = 0x50), stateCopy = stateCopyBody().replace("0x3c", "0x50"))
         assertEquals(emptyList(), findLongerStatus(noStates))
-        assertEquals(emptyList(), mirroredControls(noStates).getValue(LONGER_STATUS))
+        assertEquals(emptyList(), findControls(noStates).getValue(LONGER_STATUS))
     }
 
     @Test fun aChangedScreenRefusesTheSwitchBeforeAnyEdit() {

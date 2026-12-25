@@ -1480,7 +1480,7 @@
         },
         {
             "name": "GmsCore support",
-            "description": "Gets Messenger's push notifications through microG-RE instead of Google Play services. It also gives microG-RE the signature of Meta's own Messenger for the Google services that check one. Only for phones with microG-RE installed, since Messenger stops asking Google Play services. Install microG-RE before you open the patched app. Pick it in Morphe Manager's Expert mode. Works as soon as you patch it in, with no switch.",
+            "description": "Gets Messenger's push notifications through microG-RE or Morphe MicroG instead of Google Play services. It also gives MicroG the signature of Meta's own Messenger for the Google services that check one. Only for phones with MicroG installed, since Messenger stops asking Google Play services. Install MicroG before you open the patched app, and pick which one under MicroG. Pick it in Morphe Manager's Expert mode. Works as soon as you patch it in, with no switch.",
             "default": false,
             "category": "Fixes",
             "dependencies": [
@@ -1533,7 +1533,20 @@
                     ]
                 }
             ],
-            "options": []
+            "options": [
+                {
+                    "key": "gmsCoreVendorGroupId",
+                    "title": "MicroG",
+                    "description": "Which MicroG the phone has. microG-RE (app.revanced.android.gms) is MicroG 7 and older. Morphe MicroG (app.morphe.android.gms) is 8.0 and newer, and installs beside microG-RE instead of updating it. Patch again if you move from one to the other.",
+                    "required": true,
+                    "type": "kotlin.String",
+                    "default": "app.revanced",
+                    "values": {
+                        "Morphe MicroG (8.0 and newer)": "app.morphe",
+                        "microG-RE (MicroG 7 and older)": "app.revanced"
+                    }
+                }
+            ]
         },
         {
             "name": "Group chat notifications",
@@ -4272,6 +4285,63 @@
             "options": []
         },
         {
+            "name": "Hide the status bar",
+            "description": "Hides Android's status bar, with the clock and battery, while you use Messenger. A swipe down from the top of the screen shows it for a moment. Android's navigation bar stays as it is. Starts off. Turn it on in HushMessenger settings > Controls.",
+            "default": true,
+            "category": "Fonts and screen",
+            "dependencies": [
+                {
+                    "type": "Patch",
+                    "name": null,
+                    "description": "Load HushMessenger runtime controls",
+                    "dependencies": [
+                        {
+                            "type": "Patch",
+                            "name": null,
+                            "description": "Install HushMessenger settings",
+                            "dependencies": []
+                        }
+                    ]
+                },
+                {
+                    "type": "Patch",
+                    "name": null,
+                    "description": "Record HushMessenger capability: hide_status_bar",
+                    "dependencies": [
+                        {
+                            "type": "Patch",
+                            "name": null,
+                            "description": "Install HushMessenger settings",
+                            "dependencies": []
+                        }
+                    ]
+                }
+            ],
+            "compatiblePackages": [
+                {
+                    "packageName": "com.facebook.orca",
+                    "name": "Messenger",
+                    "description": null,
+                    "apkFileType": "APK",
+                    "appIconColor": "#0084FF",
+                    "signatures": [
+                        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+                        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+                    ],
+                    "targets": [
+                        {
+                            "version": "591.1.0.72.94",
+                            "versionCodes": null,
+                            "isExperimental": false,
+                            "minSdk": 28,
+                            "description": "Stock builds 348119478, 348119480, 348119483, 348119484, 348119485, 348119494, 348119500, 348119501, 348119511, 348119513, 348119515, 348119517, 348119518, 348119547, 348119550, 348119552, 348119553, 348119568, 348119570, 348119571, 348119572, 348119575 and 348119580; checked again during patching"
+                        }
+                    ]
+                }
+            ],
+            "options": []
+        },
+        {
             "name": "Hide the tab bar while scrolling",
             "description": "Slides the tab bar at the bottom out of the way as you scroll down your chats and brings it back when you scroll up. Restart Messenger to see the change. Starts off. Turn it on in HushMessenger settings > Controls.",
             "default": true,
@@ -4882,6 +4952,63 @@
                     "type": "Patch",
                     "name": null,
                     "description": "Record HushMessenger capability: chat_preview_taps",
+                    "dependencies": [
+                        {
+                            "type": "Patch",
+                            "name": null,
+                            "description": "Install HushMessenger settings",
+                            "dependencies": []
+                        }
+                    ]
+                }
+            ],
+            "compatiblePackages": [
+                {
+                    "packageName": "com.facebook.orca",
+                    "name": "Messenger",
+                    "description": null,
+                    "apkFileType": "APK",
+                    "appIconColor": "#0084FF",
+                    "signatures": [
+                        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+                        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+                    ],
+                    "targets": [
+                        {
+                            "version": "591.1.0.72.94",
+                            "versionCodes": null,
+                            "isExperimental": false,
+                            "minSdk": 28,
+                            "description": "Stock builds 348119478, 348119480, 348119483, 348119484, 348119485, 348119494, 348119500, 348119501, 348119511, 348119513, 348119515, 348119517, 348119518, 348119547, 348119550, 348119552, 348119553, 348119568, 348119570, 348119571, 348119572, 348119575 and 348119580; checked again during patching"
+                        }
+                    ]
+                }
+            ],
+            "options": []
+        },
+        {
+            "name": "Keep the old icons",
+            "description": "Keeps Messenger's old icons in the tab bar, chats and menus when Meta tries its redrawn icon set on your account. If you never got the new icons, nothing changes. Restart Messenger after you change it. Starts off. Turn it on in HushMessenger settings > Controls.",
+            "default": true,
+            "category": "Theme",
+            "dependencies": [
+                {
+                    "type": "Patch",
+                    "name": null,
+                    "description": "Load HushMessenger runtime controls",
+                    "dependencies": [
+                        {
+                            "type": "Patch",
+                            "name": null,
+                            "description": "Install HushMessenger settings",
+                            "dependencies": []
+                        }
+                    ]
+                },
+                {
+                    "type": "Patch",
+                    "name": null,
+                    "description": "Record HushMessenger capability: keep_old_icons",
                     "dependencies": [
                         {
                             "type": "Patch",
@@ -7535,6 +7662,63 @@
             "options": []
         },
         {
+            "name": "Send with Enter on a keyboard",
+            "description": "In a chat, the Enter key of a keyboard you plugged in or paired sends your message, and Shift+Enter starts a new line. The on-screen keyboard's Enter stays as it is. Starts off. Turn it on in HushMessenger settings > Controls.",
+            "default": true,
+            "category": "Fonts and screen",
+            "dependencies": [
+                {
+                    "type": "Patch",
+                    "name": null,
+                    "description": "Load HushMessenger runtime controls",
+                    "dependencies": [
+                        {
+                            "type": "Patch",
+                            "name": null,
+                            "description": "Install HushMessenger settings",
+                            "dependencies": []
+                        }
+                    ]
+                },
+                {
+                    "type": "Patch",
+                    "name": null,
+                    "description": "Record HushMessenger capability: enter_sends",
+                    "dependencies": [
+                        {
+                            "type": "Patch",
+                            "name": null,
+                            "description": "Install HushMessenger settings",
+                            "dependencies": []
+                        }
+                    ]
+                }
+            ],
+            "compatiblePackages": [
+                {
+                    "packageName": "com.facebook.orca",
+                    "name": "Messenger",
+                    "description": null,
+                    "apkFileType": "APK",
+                    "appIconColor": "#0084FF",
+                    "signatures": [
+                        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+                        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+                    ],
+                    "targets": [
+                        {
+                            "version": "591.1.0.72.94",
+                            "versionCodes": null,
+                            "isExperimental": false,
+                            "minSdk": 28,
+                            "description": "Stock builds 348119478, 348119480, 348119483, 348119484, 348119485, 348119494, 348119500, 348119501, 348119511, 348119513, 348119515, 348119517, 348119518, 348119547, 348119550, 348119552, 348119553, 348119568, 348119570, 348119571, 348119572, 348119575 and 348119580; checked again during patching"
+                        }
+                    ]
+                }
+            ],
+            "options": []
+        },
+        {
             "name": "Show Instants tab",
             "description": "Puts Instants in the middle of the bar at the bottom, where Messenger has it on some accounts. Turn on Hide the Instants button too to take the + out of Chats. Restart Messenger to see the tab. Starts off. Turn it on in HushMessenger settings > Controls.",
             "default": true,
@@ -8347,7 +8531,7 @@
         },
         {
             "name": "Square chat bubbles",
-            "description": "Draws message bubbles with nearly square corners, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it. Starts off. Turn it on in HushMessenger settings > Controls.",
+            "description": "Draws message bubbles with squarer corners, all at a size you pick in HushMessenger settings, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it. Starts off. Turn it on in HushMessenger settings > Controls.",
             "default": true,
             "category": "Theme",
             "dependencies": [

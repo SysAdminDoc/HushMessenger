@@ -4,6 +4,7 @@ import app.hushmessenger.patches.MessengerTarget
 import app.hushmessenger.patches.coexist.lowDensityWarning
 import app.hushmessenger.patches.coexist.validateVersionCode
 import app.hushmessenger.patches.messengerClasses
+import app.hushmessenger.patches.misc.plannedGmsCore
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -95,6 +96,8 @@ internal var nativeBubbleRoutesVerified = false
 internal var communityInboxContract: CommunityInboxContract? = null
 /** Each control's hooks, filled as the control patches below are declared. HookInjectionReplayTest replays them. */
 internal val controlHooks = linkedMapOf<String, Set<String>>()
+/** Each control's patch name, by key, so CompatTool's report names the patch a hook belongs to. */
+internal val controlTitles = linkedMapOf<String, String>()
 
 internal val settingsExtension = patch(description = "Load HushMessenger runtime controls") {
     dependsOn(settingsResources)
@@ -166,6 +169,8 @@ internal fun resetDiscovery() {
     tileShapeSetter = ""
     shareStoryRow = ""
     screenshotViewerRefusal = null
+    walkedShortcutWriters = null
+    plannedGmsCore = null
     messageTextGetterName = ""
     messageIdGetterName = ""
     messageIsUnsentGetterName = ""
@@ -272,6 +277,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         PIN_DROP -> if (!isPinDrop() || pinStepKey() == null) throw PatchException("Messenger controls: the unpin call changed (${hookId()})")
         PIN_FULL -> pinFullSite() ?: throw PatchException("Messenger controls: the pin limit's answer changed (${hookId()})")
         PIN_LIST -> pinListTrace() ?: throw PatchException("Messenger controls: the chat list's read changed (${hookId()})")
+        PIN_TIME -> pinTimeField() ?: throw PatchException("Messenger controls: the chat list's time changed (${hookId()})")
         // Hide chosen chats and Special contacts share these; the second finds the first's hook already in.
         HIDDEN_CHAT_LIST -> if (!hiddenChatHooked(hook)) hiddenListSite() ?: throw PatchException("Messenger controls: the chat list's walk changed (${hookId()})")
         HIDDEN_CHAT_ROW -> if (!hiddenChatHooked(hook)) hiddenRowSite() ?: throw PatchException("Messenger controls: the chat menu's rows changed (${hookId()})")
@@ -388,6 +394,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         THEME_HISTORY -> validateThemeHistory()
         THEME_HISTORY_PICKER -> validateThemeHistoryPicker()
         FORWARD_SEVERAL -> validateForwardSeveral()
+        OLD_ICONS -> validateOldIcons()
         else -> validateSwitch()
     }
 }
@@ -480,6 +487,8 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             PIN_DROP -> method.injectPinStep(UNPINNING_CALL)
             PIN_FULL -> method.injectPinFull()
             PIN_LIST -> method.injectPinList()
+            // Only read: its summary field goes into the pinned chat route, and the method stays as it is.
+            PIN_TIME -> Unit
             HIDDEN_CHAT_LIST -> method.injectHiddenChatList()
             HIDDEN_CHAT_ROW -> method.injectHiddenChatRow()
             HIDDEN_CHAT_TAP -> method.injectHiddenChatTap()
@@ -555,6 +564,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             THEME_HISTORY -> method.injectThemeHistory()
             THEME_HISTORY_PICKER -> method.injectThemeHistoryPicker()
             FORWARD_SEVERAL -> method.injectForwardSeveral()
+            OLD_ICONS -> method.injectOldIcons()
             CALL_RECORDING -> method.injectCallRecording()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
@@ -610,6 +620,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
     var nativeRoutesApplied = false
     val selected = hooks.toSet().ifEmpty { setOf(key) }
     controlHooks[key] = selected
+    controlTitles[key] = title
     val featureResources = patch(description = "Record HushMessenger capability: $key") {
         dependsOn(settingsResources)
         execute {
@@ -639,10 +650,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
             val inboxRoute = if (INBOX_REFRESH_HOOK in selected) {
                 resolveInboxRefresh(discoveredControls.getValue(INBOX_REFRESH_HOOK).single()) { classDefByOrNull(it) } to inboxRefreshStub()
             } else null
-            val pinRoute = if (PIN_LIST in selected) {
-                val row = discoveredControls.getValue(PIN_ROWS).first { it.definingClass == PIN_MENU_ITEM }
-                resolvePinnedChatRoute(row, discoveredControls.getValue(PIN_LIST).single()) { classDefByOrNull(it) } to pinnedChatStub()
-            } else null
+            val pinRoute = if (PIN_LIST in selected) provePinnedChatRoute(discoveredControls) else null
             val hiddenRoute = if (HIDDEN_CHAT_LIST in selected) {
                 resolveHiddenChatRoute(discoveredControls.getValue(HIDDEN_CHAT_LIST).single(), discoveredControls.getValue(HIDDEN_CHAT_ROW).single(),
                     discoveredControls.getValue(HIDDEN_CHAT_TAP).single()) { classDefByOrNull(it) } to hiddenChatStub()
@@ -670,20 +678,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                     stub(SCHEDULED_SENDS).let { it to scheduledSendsFlag(it) })
             }.orEmpty()
             if (key == COMMUNITY_INBOX) {
-                val contract = communityInboxContract ?: throw PatchException("Messenger controls: the native community inbox route is missing")
-                val host = mutableClassDefBy(HOST_SCREENS)
-                val helpers = host.methods
-                val joined = helpers.singleOrNull { it.hookId() == JOINED_COMMUNITY_ROW }
-                    ?: throw PatchException("Messenger controls: the joined-community helper is missing")
-                val scope = helpers.singleOrNull { it.hookId() == MAIN_INBOX_SCOPE }
-                    ?: throw PatchException("Messenger controls: the Main inbox helper is missing")
-                val replacements = injectCommunityInbox(contract, methods.getValue(COMMUNITY_INBOX).single(), joined, scope)
-                // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
-                val direct = host.directMethods
-                helpers.removeAll(listOf(joined, scope))
-                direct.removeAll(listOf(joined, scope))
-                helpers.addAll(replacements)
-                direct.addAll(replacements)
+                injectCommunityInboxControl(methods)
             } else if (key == "bubbles") {
                 val capability = mutableClassDefBy(HOST_SCREENS).methods.singleOrNull { it.hookId() == NATIVE_BUBBLE_ROUTES }
                     ?: throw PatchException("Messenger controls: the extension has no native bubble capability")
@@ -748,18 +743,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 injectControl(key, methods)
                 host.replaceDirectMethod(stub, built)
             } else if (key == UNSEND_MORE) {
-                val recipe = unsendMoreRecipe ?: throw PatchException("Messenger controls: the Unsend several messages recipe is missing")
-                val host = mutableClassDefBy(UNSEND_MORE_HOST)
-                // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
-                val shipped = { id: String -> host.methods.singleOrNull { it.hookId() == id } }
-                // #207: Delete messages' Select all fills its own host's stubs, from the circle tap's call.
-                val picking = unsendPickingRecipe ?: throw PatchException("Messenger controls: the Delete messages Select all recipe is missing")
-                val pickingHost = mutableClassDefBy(UNSEND_PICKING_HOST)
-                val pickingBuilt = unsendPickingBuilders(picking) { id -> pickingHost.methods.singleOrNull { it.hookId() == id } }
-                val built = unsendMoreBuilders(recipe, shipped)
-                injectControl(key, methods)
-                for ((old, new) in pickingBuilt) pickingHost.replaceDirectMethod(old, new)
-                for ((old, new) in built) host.replaceDirectMethod(old, new)
+                injectUnsendMore(key, methods)
             } else if (key == FORWARD_SEVERAL) {
                 val recipe = forwardSeveralRecipe ?: throw PatchException("Messenger controls: the Forward several messages recipe is missing")
                 val host = mutableClassDefBy(FORWARD_SEVERAL_HOST)
@@ -778,55 +762,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 injectControl(key, methods)
                 for ((row, helper) in helpers) row.addUnsentRowHelper(helper)
             } else if (key == MEDIA_CAPTION) {
-                // Built before the first edit, so a compose fragment that can't take the helper stops the patch with
-                // Messenger untouched.
-                val sends = methods.getValue(MEDIA_CAPTION)
-                val calls = sends.map { it.definingClass to it.validateMediaCaption().calls }.distinct()
-                if (calls.map { it.first }.distinct().size != calls.size)
-                    throw PatchException("Messenger controls: two different composer sends in one compose fragment")
-                val helpers = calls.map { (host, send) -> mutableClassDefBy(host) to mediaCaptionHelper(host, send) }
-                // #236: the editor's send, and the send of the editor's result, hand their fragment to a second helper,
-                // which checks the composer view the first one's reader of the typed text needs.
-                val helperHosts = (methods[MEDIA_CAPTION_EDITOR].orEmpty() + methods[MEDIA_CAPTION_RESULT].orEmpty()).map { it.definingClass }
-                val editorHelpers = helperHosts.distinct().map { host ->
-                    val send = calls.singleOrNull { it.first == host }?.second
-                        ?: throw PatchException("Messenger controls: the editor's send or result in $host has no composer send beside it")
-                    val view = mutableClassDefBy(host).methods.singleOrNull { it.hookId() == send.typedText }?.composerViewField()
-                        ?: throw PatchException("Messenger controls: the composer's reader of the typed text changed in $host")
-                    mutableClassDefBy(host) to mediaCaptionEditorHelper(host, view)
-                }
-                // A chat in a bubble gets the editor's own send instead, and the extension reaches the chat's compose
-                // fragment through the field that holds it, by the editor helper above, so each chat has to hold one.
-                val editorHosts = editorHelpers.map { it.first.type }.toSet()
-                for (chat in methods[MEDIA_CAPTION_CHAT].orEmpty().map { it.definingClass }.distinct())
-                    if (mutableClassDefBy(chat).instanceFields.none { it.type in editorHosts })
-                        throw PatchException("Messenger controls: the chat in $chat holds no compose fragment the editor's send was found in")
-                // The msys composer's attachment chip opens the editor from its preview plugin, and the editor's result
-                // goes out through the camera plugin's batch send. Each plugin class gets the helper that hands the
-                // extension the composer's bus and typed text, and each batch send's class the one that sends the words.
-                val chipHelpers = methods[MEDIA_CAPTION_CHIP].orEmpty().groupBy { it.definingClass }.map { (host, handlers) ->
-                    val handler = handlers.singleOrNull()
-                        ?: throw PatchException("Messenger controls: two openings of the editor from the attachment chip in $host")
-                    val text = mutableClassDefBy(host).chipTextField { classDefByOrNull(it) }
-                        ?: throw PatchException("Messenger controls: the attachment chip's plugin in $host holds no composer text")
-                    mutableClassDefBy(host) to mediaCaptionChipHelper(host, handler.parameterTypes.map { it.toString() }, text)
-                }
-                val chipSendHelpers = methods[MEDIA_CAPTION_CHIP_SEND].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
-                    val site = sends.singleOrNull()?.mediaCaptionChipSendSite()
-                        ?: throw PatchException("Messenger controls: the batch send of the editor's result changed in $host")
-                    mutableClassDefBy(host) to mediaCaptionChipSendHelper(host, site)
-                }
-                // The gallery tray's own send (#195) gets the helper that sends the words ahead of its photos, built from
-                // the send before its hook moves anything.
-                val galleryHelpers = methods[MEDIA_CAPTION_GALLERY].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
-                    val site = sends.singleOrNull()?.mediaCaptionGallerySite()
-                        ?: throw PatchException("Messenger controls: the gallery's send changed in $host")
-                    mutableClassDefBy(host) to mediaCaptionGalleryHelper(host, site)
-                }
-                val added = helpers + editorHelpers + chipHelpers + chipSendHelpers + galleryHelpers
-                for ((host, helper) in added) host.checkMediaCaptionHelper(helper.name)
-                injectControl(key, methods)
-                for ((host, helper) in added) host.addMediaCaptionHelper(helper)
+                injectMediaCaption(key, methods)
             } else if (key == INBOX_SEARCH_BAR) {
                 val host = mutableClassDefBy(SETTINGS)
                 val stub = host.methods.singleOrNull { it.hookId() == SEARCH_ICON_STUB }
@@ -887,6 +823,93 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
     }
 }
 
+/** One branch of [controlPatch]'s execute, kept out of its lambda so that stays under the JIT's size cap. */
+private fun injectCommunityInboxControl(methods: Map<String, List<MutableMethod>>) {
+    val contract = communityInboxContract ?: throw PatchException("Messenger controls: the native community inbox route is missing")
+    val host = mutableClassDefBy(HOST_SCREENS)
+    val helpers = host.methods
+    val joined = helpers.singleOrNull { it.hookId() == JOINED_COMMUNITY_ROW }
+        ?: throw PatchException("Messenger controls: the joined-community helper is missing")
+    val scope = helpers.singleOrNull { it.hookId() == MAIN_INBOX_SCOPE }
+        ?: throw PatchException("Messenger controls: the Main inbox helper is missing")
+    val replacements = injectCommunityInbox(contract, methods.getValue(COMMUNITY_INBOX).single(), joined, scope)
+    // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
+    val direct = host.directMethods
+    helpers.removeAll(listOf(joined, scope))
+    direct.removeAll(listOf(joined, scope))
+    helpers.addAll(replacements)
+    direct.addAll(replacements)
+}
+
+/** One branch of [controlPatch]'s execute, kept out of its lambda so that stays under the JIT's size cap. */
+private fun injectUnsendMore(key: String, methods: Map<String, List<MutableMethod>>) {
+    val recipe = unsendMoreRecipe ?: throw PatchException("Messenger controls: the Unsend several messages recipe is missing")
+    val host = mutableClassDefBy(UNSEND_MORE_HOST)
+    // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
+    val shipped = { id: String -> host.methods.singleOrNull { it.hookId() == id } }
+    // #207: Delete messages' Select all fills its own host's stubs, from the circle tap's call.
+    val picking = unsendPickingRecipe ?: throw PatchException("Messenger controls: the Delete messages Select all recipe is missing")
+    val pickingHost = mutableClassDefBy(UNSEND_PICKING_HOST)
+    val pickingBuilt = unsendPickingBuilders(picking) { id -> pickingHost.methods.singleOrNull { it.hookId() == id } }
+    val built = unsendMoreBuilders(recipe, shipped)
+    injectControl(key, methods)
+    for ((old, new) in pickingBuilt) pickingHost.replaceDirectMethod(old, new)
+    for ((old, new) in built) host.replaceDirectMethod(old, new)
+}
+
+/** One branch of [controlPatch]'s execute, kept out of its lambda so that stays under the JIT's size cap. */
+private fun injectMediaCaption(key: String, methods: Map<String, List<MutableMethod>>) {
+    // Built before the first edit, so a compose fragment that can't take the helper stops the patch with
+    // Messenger untouched.
+    val sends = methods.getValue(MEDIA_CAPTION)
+    val calls = sends.map { it.definingClass to it.validateMediaCaption().calls }.distinct()
+    if (calls.map { it.first }.distinct().size != calls.size)
+        throw PatchException("Messenger controls: two different composer sends in one compose fragment")
+    val helpers = calls.map { (host, send) -> mutableClassDefBy(host) to mediaCaptionHelper(host, send) }
+    // #236: the editor's send, and the send of the editor's result, hand their fragment to a second helper,
+    // which checks the composer view the first one's reader of the typed text needs.
+    val helperHosts = (methods[MEDIA_CAPTION_EDITOR].orEmpty() + methods[MEDIA_CAPTION_RESULT].orEmpty()).map { it.definingClass }
+    val editorHelpers = helperHosts.distinct().map { host ->
+        val send = calls.singleOrNull { it.first == host }?.second
+            ?: throw PatchException("Messenger controls: the editor's send or result in $host has no composer send beside it")
+        val view = mutableClassDefBy(host).methods.singleOrNull { it.hookId() == send.typedText }?.composerViewField()
+            ?: throw PatchException("Messenger controls: the composer's reader of the typed text changed in $host")
+        mutableClassDefBy(host) to mediaCaptionEditorHelper(host, view)
+    }
+    // A chat in a bubble gets the editor's own send instead, and the extension reaches the chat's compose
+    // fragment through the field that holds it, by the editor helper above, so each chat has to hold one.
+    val editorHosts = editorHelpers.map { it.first.type }.toSet()
+    for (chat in methods[MEDIA_CAPTION_CHAT].orEmpty().map { it.definingClass }.distinct())
+        if (mutableClassDefBy(chat).instanceFields.none { it.type in editorHosts })
+            throw PatchException("Messenger controls: the chat in $chat holds no compose fragment the editor's send was found in")
+    // The msys composer's attachment chip opens the editor from its preview plugin, and the editor's result
+    // goes out through the camera plugin's batch send. Each plugin class gets the helper that hands the
+    // extension the composer's bus and typed text, and each batch send's class the one that sends the words.
+    val chipHelpers = methods[MEDIA_CAPTION_CHIP].orEmpty().groupBy { it.definingClass }.map { (host, handlers) ->
+        val handler = handlers.singleOrNull()
+            ?: throw PatchException("Messenger controls: two openings of the editor from the attachment chip in $host")
+        val text = mutableClassDefBy(host).chipTextField { classDefByOrNull(it) }
+            ?: throw PatchException("Messenger controls: the attachment chip's plugin in $host holds no composer text")
+        mutableClassDefBy(host) to mediaCaptionChipHelper(host, handler.parameterTypes.map { it.toString() }, text)
+    }
+    val chipSendHelpers = methods[MEDIA_CAPTION_CHIP_SEND].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
+        val site = sends.singleOrNull()?.mediaCaptionChipSendSite()
+            ?: throw PatchException("Messenger controls: the batch send of the editor's result changed in $host")
+        mutableClassDefBy(host) to mediaCaptionChipSendHelper(host, site)
+    }
+    // The gallery tray's own send (#195) gets the helper that sends the words ahead of its photos, built from
+    // the send before its hook moves anything.
+    val galleryHelpers = methods[MEDIA_CAPTION_GALLERY].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
+        val site = sends.singleOrNull()?.mediaCaptionGallerySite()
+            ?: throw PatchException("Messenger controls: the gallery's send changed in $host")
+        mutableClassDefBy(host) to mediaCaptionGalleryHelper(host, site)
+    }
+    val added = helpers + editorHelpers + chipHelpers + chipSendHelpers + galleryHelpers
+    for ((host, helper) in added) host.checkMediaCaptionHelper(helper.name)
+    injectControl(key, methods)
+    for ((host, helper) in added) host.addMediaCaptionHelper(helper)
+}
+
 @Suppress("unused")
 val hidePeoplePatch = controlPatch("people", "Hide People You May Know", "Hides suggested people in chats, search and stories, and on the People and Notifications tabs, so you only see people you know.", "Inbox", "people", "people_list_end", "people_jewel", "people_tab", "people_search", "people_story", INBOX_REFRESH_HOOK)
 @Suppress("unused")
@@ -939,7 +962,7 @@ val previewTapsPatch = controlPatch("chat_preview_taps", "Keep taps in the chat 
     "A tap on the chat in the preview you get when you press and hold a chat no longer opens it. Your taps go to the chat itself, so its arrow down to the newest message works, and Open chat at the top of the menu under it opens the chat.",
     "Chat preview", CHAT_PREVIEW_SIZE, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
 @Suppress("unused")
-val pinMoreChatsPatch = controlPatch("pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "Chat menu", PINNED_CHATS, PIN_ROWS, PIN_ASK, PIN_DROP, PIN_FULL, PIN_LIST)
+val pinMoreChatsPatch = controlPatch("pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "Chat menu", PINNED_CHATS, PIN_ROWS, PIN_ASK, PIN_DROP, PIN_FULL, PIN_LIST, PIN_TIME)
 @Suppress("unused")
 val sortPinnedInboxPatch = pinOrderControl("sort_pinned_inbox", "Sort pinned chats in main inbox",
     "Sorts pinned chats in the main inbox by latest activity without changing their saved pin order.")
@@ -1169,7 +1192,8 @@ val quickReactionPatch = controlPatch("quick_reaction", "Hide the quick reaction
     "Takes the like, or the emoji your chat uses instead, off the end of the message box, so a slip of the thumb can't send it. Start typing and Send shows up there as usual.", "Conversations", QUICK_REACTION)
 @Suppress("unused")
 val callRecordingPatch = controlPatch("call_recording", "Record calls",
-    "Adds a Record button over Messenger during a call. The call goes into one sound file in Recordings/Messenger Calls on your phone (Music/Messenger Calls on Android 10 and 11). While it's on, calls use Android's regular audio path instead of Messenger's own, and Messenger needs a restart after you change it. Messenger doesn't tell the other people, and recording laws differ from place to place, so get everyone's OK first.", "Calls")
+    "Adds a Record button over Messenger during a call. The call goes into one sound file in Recordings/Messenger Calls on your phone (Music/Messenger Calls on Android 10 and 11). While it's on, calls use Android's regular audio path instead of Messenger's own, and Messenger needs a restart after you change it. Messenger doesn't tell the other people, and recording laws differ from place to place, so get everyone's OK first.", "Calls",
+    manifest = { addCallVideo() })
 @Suppress("unused")
 val callCaptionsPatch = controlPatch("call_captions", "Live captions on calls",
     "Shows what the other people say during a call as captions over Messenger. Your phone makes them itself, and it can translate them into your language and read them aloud. It needs Android 13 or newer with speech recognition on the phone. While it's on, calls use Android's regular audio path instead of Messenger's own, and Messenger needs a restart after you change it.", "Calls",
@@ -1302,7 +1326,11 @@ val roundBubblesPatch = controlPatch("round_bubbles", "Round chat bubbles",
     "Gives every message bubble full round corners, so messages sent one after another don't get tighter corners where they meet. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
 @Suppress("unused")
 val squareBubblesPatch = controlPatch("square_bubbles", "Square chat bubbles",
-    "Draws message bubbles with nearly square corners, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
+    "Draws message bubbles with squarer corners, all at a size you pick in HushMessenger settings, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
+@Suppress("unused")
+val keepOldIconsPatch = controlPatch("keep_old_icons", "Keep the old icons",
+    "Keeps Messenger's old icons in the tab bar, chats and menus when Meta tries its redrawn icon set on your account. If you never got the new icons, nothing changes. Restart Messenger after you change it.",
+    "Theme", OLD_ICONS)
 @Suppress("unused")
 val themeHistoryPatch = controlPatch("theme_history", "Recent themes first",
     "Remembers the themes each chat has had on this phone and puts that chat's recent ones first in Messenger's theme picker, so a theme you changed by accident is one tap away. A theme Messenger no longer offers stays gone.", "Theme", THEME_HISTORY, THEME_HISTORY_PICKER)
@@ -1360,6 +1388,22 @@ val iosBarsPatch = controlPatch("ios_bars", "Translucent chat bars",
 @Suppress("unused")
 val refreshRatePatch = controlPatch("refresh_rate", "Screen refresh rate",
     "Pick the refresh rate Messenger asks your screen for.", "Fonts and screen", REFRESH_RATE)
+/**
+ * No hook of its own: Messenger's screens reach it through the activity callbacks HostScreens.applicationCreated registers
+ * on every build, and the sheets and viewers with a window of their own through Blur behind menus' DialogFragment hook.
+ */
+@Suppress("unused")
+val hideStatusBarPatch = controlPatch("hide_status_bar", "Hide the status bar",
+    "Hides Android's status bar, with the clock and battery, while you use Messenger. A swipe down from the top of the screen shows it for a moment. Android's navigation bar stays as it is.",
+    "Fonts and screen", MENU_BLUR)
+/**
+ * No hook of its own: the chat fragment's view handover Jump to and Lock chosen chats use tells the extension a chat
+ * opened, and the message box in it gets a key listener as it takes the focus.
+ */
+@Suppress("unused")
+val enterSendsPatch = controlPatch("enter_sends", "Send with Enter on a keyboard",
+    "In a chat, the Enter key of a keyboard you plugged in or paired sends your message, and Shift+Enter starts a new line. The on-screen keyboard's Enter stays as it is.",
+    "Fonts and screen", CHAT_JUMP)
 @Suppress("unused")
 val storyRowSizePatch = controlPatch("story_row_size", "Smaller stories row",
     "Draws the row of stories and notes above your chats smaller, by the size you pick in HushMessenger's settings, so more of it fits across the screen.",

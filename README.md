@@ -77,7 +77,7 @@ These start unselected:
 - **Custom new-message sound** plays a sound file you pick at patch time (.ogg, .mp3, .m4a or .wav, 1 MB or less).
 - **Custom chat sounds** does the same for the sounds as you send a message, once it has gone through, and for a new message while Messenger is open. Pick a file for any of the three.
 - **Custom launcher icon** makes the home screen icon white on black or black on white, or a square .png or .jpg of your own (1 MB or less).
-- **GmsCore support** is only for phones that run [microG-RE](https://github.com/MorpheApp/MicroG-RE) instead of Google Play services. Leave it out on a phone with Play services, or Messenger gets no notifications.
+- **GmsCore support** is only for phones that run [MicroG](https://github.com/MorpheApp/MicroG-RE) instead of Google Play services. Leave it out on a phone with Play services, or Messenger gets no notifications. Its `MicroG` option says which one you have: microG-RE (`app.revanced.android.gms`, 7 and older) or Morphe MicroG (`app.morphe.android.gms`, 8.0 and newer). Morphe MicroG installs beside microG-RE instead of updating it, so patch again if you move to it.
 
 ## Help
 

@@ -82,7 +82,7 @@ class ChatReadStateTest {
     }
 
     @Test fun theListHandsOverTheReadPointItPrintsBeforeItReturns() {
-        assertEquals(listOf(SYNTHETIC_CHAT_READ_STATE), mirroredControls(chatReadStateFixture()).getValue(CHAT_READ_STATE).map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_CHAT_READ_STATE), findControls(chatReadStateFixture()).getValue(CHAT_READ_STATE).map { it.hookId() })
         assertEquals("$STREAM->A01:J", chatReadField)
         // A branch onto the return has to go through the hand-over as well.
         val branching = constructor(CONSTRUCTOR_BODY.replace("iget-wide v0, p1, LX/5oU;->A01:J\n",
@@ -105,11 +105,11 @@ class ChatReadStateTest {
                 "iput-wide v0, p0, LX/5ot;->A01:J\n", ""))),
         )) {
             assertEquals(emptyList(), findChatReadState(fixture).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(fixture).getValue(CHAT_READ_STATE), case)
+            assertEquals(emptyList(), findControls(fixture).getValue(CHAT_READ_STATE), case)
         }
-        // With this at v1 there's no pair below it for the long, so the patch stops first, and CompatReport agrees.
+        // With this at v1 there's no pair below it for the long, so the patch stops first.
         val tight = fixtureMethod(SYNTHETIC_CHAT_READ_STATE, CONSTRUCTOR_BODY, 3, AccessFlags.PUBLIC.value or AccessFlags.CONSTRUCTOR.value)
-        assertEquals(listOf(SYNTHETIC_CHAT_READ_STATE), mirroredControls(chatReadStateFixture(init = tight)).getValue(CHAT_READ_STATE).map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_CHAT_READ_STATE), findControls(chatReadStateFixture(init = tight)).getValue(CHAT_READ_STATE).map { it.hookId() })
         val before = tight.code()
         findChatReadState(chatReadStateFixture(init = tight))
         assertFailsWith<PatchException> { injectControl("chat_jump", mapOf(CHAT_READ_STATE to listOf(tight))) }

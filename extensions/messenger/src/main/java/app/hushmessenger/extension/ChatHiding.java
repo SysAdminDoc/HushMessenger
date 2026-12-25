@@ -70,6 +70,8 @@ public final class ChatHiding {
             synchronized (ChatHiding.class) {
                 remember(supplier);
                 Map<String, String> saved = saved();
+                // The newest chats are the ones Hide read receipts can be told to keep unseen or not, named without this account.
+                ReadReceiptChats.listed(target, list, savedUnder);
                 if (saved.isEmpty() || list.isEmpty() || !Settings.enabled(KEY)) return rows;
                 List<Object> kept = new ArrayList<>(list.size());
                 for (Object row : list) {
@@ -322,6 +324,15 @@ public final class ChatHiding {
         List<String> lines = new ArrayList<>();
         for (Map.Entry<String, String> chat : hidden.entrySet()) lines.add(chat.getKey() + "\t" + chat.getValue());
         Settings.preferences.edit().putString(SAVED + savedUnder, String.join("\n", lines)).apply();
+    }
+
+    /** Whether this build proved the chat list's route, without which no chat list read reaches the extension. */
+    static boolean readsChatList() {
+        try {
+            return route() != null;
+        } catch (Throwable unproven) {
+            return false;
+        }
     }
 
     private static Route route() throws ReflectiveOperationException {

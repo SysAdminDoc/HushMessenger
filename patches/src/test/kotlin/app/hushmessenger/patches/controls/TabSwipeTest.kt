@@ -83,7 +83,7 @@ internal fun tabSwipeFixture(
 private fun Method.code() = implementation!!.instructions.toList()
 
 class TabSwipeTest {
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(TAB_SWIPE).map { it.hookId() }
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(TAB_SWIPE).map { it.hookId() }
 
     private fun string(stub: Method) =
         ((stub.implementation!!.instructions.first() as ReferenceInstruction).reference as StringReference).string
@@ -93,7 +93,7 @@ class TabSwipeTest {
     @Test fun theHomeScreensViewBuilderIsTheHook() {
         val classes = tabSwipeFixture()
         assertEquals(listOf(SYNTHETIC_TAB_SWIPE), found(classes))
-        validateControls(mirroredControls(classes), setOf(TAB_SWIPE))
+        validateControls(findControls(classes), setOf(TAB_SWIPE))
         assertEquals(SYNTHETIC_SWIPE_ROUTE, resolveTabSwipe(classes.single().methods.single { it.hookId() == SYNTHETIC_TAB_SWIPE },
             classOf(classes)))
     }
@@ -171,7 +171,7 @@ class TabSwipeTest {
         assertEquals(view.parameterRegister(0), (after[exit + 1] as TwoRegisterInstruction).registerB)
         assertEquals(0, (after[exit + 4] as OneRegisterInstruction).registerA)
         // Your own Chats background shares the hook (#326): whichever control goes second finds the frame already in.
-        validateControls(mirroredControls(classes), setOf(TAB_SWIPE))
+        validateControls(findControls(classes), setOf(TAB_SWIPE))
         injectControl(TAB_SWIPE, mapOf(TAB_SWIPE to listOf(view)))
         assertEquals(after.map { it.opcode }, view.code().map { it.opcode })
         assertEquals(1, view.code().count { (it as? ReferenceInstruction)?.reference?.toString() == TAB_SWIPE_WRAP })

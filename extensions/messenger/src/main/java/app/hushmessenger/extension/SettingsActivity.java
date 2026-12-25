@@ -105,10 +105,12 @@ public final class SettingsActivity extends Activity {
     private final SeeThroughTabBarRow seeThroughLevels = new SeeThroughTabBarRow(this);
     private final StoryRowSizeRow storyRowSizes = new StoryRowSizeRow(this);
     private final ThinStoryRingsRow thinRingWidths = new ThinStoryRingsRow(this);
+    private final BubbleCornersRow bubbleCorners = new BubbleCornersRow(this);
     private final AutoReplyWaitRow autoReplyWaits = new AutoReplyWaitRow(this);
     private final AutoReplyPickRow autoReplyPicks = new AutoReplyPickRow(this);
     private final EmojiFontRow emojiFont = new EmojiFontRow(this);
     private final CallRecordingRow callRecording = new CallRecordingRow(this);
+    private final ReadReceiptChatsRow readReceiptChats = new ReadReceiptChatsRow(this);
     private final SpecialContactsRow specialContacts = new SpecialContactsRow(this);
     final ScheduledMessagesRow scheduledMessages = new ScheduledMessagesRow(this);
     private final QuietModeRow quietMode = new QuietModeRow(this);
@@ -128,6 +130,9 @@ public final class SettingsActivity extends Activity {
     private final List<Switch> quietCallerSwitches = new ArrayList<>();
     private LinearLayout recordCallers;
     private final List<Switch> recordCallerSwitches = new ArrayList<>();
+    /** The switch for each chat under Hide read receipts, or null while the page isn't built. */
+    private LinearLayout seenChats;
+    private final List<Switch> seenChatSwitches = new ArrayList<>();
     /** The switch for each chat that wrote lately under Auto reply, or null while the page isn't built (#332). */
     private LinearLayout autoReplyChats;
     private final List<Switch> autoReplyChatSwitches = new ArrayList<>();
@@ -204,7 +209,7 @@ public final class SettingsActivity extends Activity {
     /** The switches that take a way into these settings away, each with a reason when it can't turn on. */
     static final Set<String> WAYS_IN = Set.of("hide_menu_row", Settings.HIDE_ICON_SHORTCUTS, Settings.HIDE_LOGO_PRESS);
     /** Switches whose effect hasn't been confirmed on a phone. Each shows the Experimental badge. */
-    static final Set<String> EXPERIMENTAL = Set.of("pinned_chats", "hidden_chats", ScheduledMessages.KEY, "nearby_scans", "phone_id_sync", "mark_read_button", "story_hold", "chat_preview", "chat_preview_size", PreviewTaps.KEY, "chat_menu_items", "quiet_calls", QuietMode.KEY, "save_voice", "gallery_to_chat", PastePhoto.KEY, InstantGallery.KEY, "call_recording", "inbox_search_bar", "inbox_typing", "media_caption", "landscape", "restricted_notify", "tab_bar_scroll_away", TabSwipe.KEY, StoryEye.KEY, SpecialContacts.KEY, CallCaptions.KEY, TabIcons.KEY, LinkPlayer.KEY, "profile_menu_items", "chat_bar_plus", "recovery_code_row", "longer_notes", "refresh_rate", "thin_story_rings", SearchSections.SUGGESTED, SearchSections.REELS, SearchSections.STRANGERS, SearchSections.AI_CHATS, StoryTray.KEY, StoryRowSize.KEY, PinnedBar.KEY, OpenChatSound.KEY, OwnChatSounds.KEY, Settings.SHOW_INSTANTS_TAB, "mark_read_locally", StrangerSend.KEY, "remove_contact", Settings.SHOW_MENU_TAB, FriendButton.KEY, SelectAllChats.KEY, UnsendMore.KEY, "hide_call_games", "quiet_chat_head_notice", ChatTranslate.KEY, ChatLock.KEY, NotificationChatList.KEY, "hide_call_invite", "voice_autoplay", "voice_keep_playing", ChatGroups.KEY, RequestNotify.KEY, "quick_reaction", PluginGate.QR_CODE, PluginGate.GET_STARTED_TIP, StoryReactions.KEY, BubbleCorners.ROUND, BubbleCorners.SQUARE, ChatsBackground.KEY, ExactTime.KEY, "strip_photo_details", ThemeHistory.KEY, ForwardSeveral.KEY);
+    static final Set<String> EXPERIMENTAL = Set.of("pinned_chats", "hidden_chats", ScheduledMessages.KEY, "nearby_scans", "phone_id_sync", "mark_read_button", "story_hold", "chat_preview", "chat_preview_size", PreviewTaps.KEY, "chat_menu_items", "quiet_calls", QuietMode.KEY, "save_voice", "gallery_to_chat", PastePhoto.KEY, InstantGallery.KEY, "call_recording", "inbox_search_bar", "inbox_typing", "media_caption", "landscape", "restricted_notify", "tab_bar_scroll_away", TabSwipe.KEY, StoryEye.KEY, SpecialContacts.KEY, CallCaptions.KEY, TabIcons.KEY, LinkPlayer.KEY, "profile_menu_items", "chat_bar_plus", "recovery_code_row", "longer_notes", "refresh_rate", "thin_story_rings", SearchSections.SUGGESTED, SearchSections.REELS, SearchSections.STRANGERS, SearchSections.AI_CHATS, StoryTray.KEY, StoryRowSize.KEY, PinnedBar.KEY, OpenChatSound.KEY, OwnChatSounds.KEY, Settings.SHOW_INSTANTS_TAB, "mark_read_locally", StrangerSend.KEY, "remove_contact", Settings.SHOW_MENU_TAB, FriendButton.KEY, SelectAllChats.KEY, UnsendMore.KEY, "hide_call_games", "quiet_chat_head_notice", ChatTranslate.KEY, ChatLock.KEY, NotificationChatList.KEY, "hide_call_invite", "voice_autoplay", "voice_keep_playing", ChatGroups.KEY, RequestNotify.KEY, "quick_reaction", PluginGate.QR_CODE, PluginGate.GET_STARTED_TIP, StoryReactions.KEY, BubbleCorners.ROUND, BubbleCorners.SQUARE, ChatsBackground.KEY, ExactTime.KEY, "strip_photo_details", ThemeHistory.KEY, ForwardSeveral.KEY, StatusBar.KEY, EnterSends.KEY, "keep_old_icons", CallRecordings.VIDEO);
     static final String[][] CONTROLS = {
         {"people", "Hide People You May Know", "Hides suggested people in chats, search and stories, and on the People and Notifications tabs. Good if you only want people you know.", "inbox"},
         {"friend_requests", "Hide friend request cards", "Hides friend request cards in your chat list. It doesn't accept or decline anyone.", "inbox"},
@@ -351,7 +356,7 @@ public final class SettingsActivity extends Activity {
         {"material_you", "Material You theme", "Colors Messenger's dark mode with your wallpaper colors on Android 12 and newer, and a fixed blue on Android 11. Turn on dark mode in Messenger first. Light mode keeps its colors unless you turn on Light mode accent.", "theme"},
         {"avatar_shape", "Square profile pictures", "Shows people's profile pictures as squares instead of circles. Turn on Round the corners below for rounded squares. Restart Messenger to see the change.", "theme"},
         {"round_bubbles", "Round chat bubbles", "Gives every message bubble full round corners, so messages sent one after another don't get tighter corners where they meet. Restart Messenger to see it.", "theme"},
-        {"square_bubbles", "Square chat bubbles", "Draws message bubbles with nearly square corners, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "theme"},
+        {"square_bubbles", "Square chat bubbles", "Draws message bubbles with squarer corners, all at the size you pick below, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "theme"},
         {"theme_history", "Recent themes first", "Remembers the themes each chat has had on this phone and puts that chat's recent ones first in Messenger's theme picker, so a theme you changed by accident is one tap away. A theme Messenger no longer offers stays gone.", "theme"},
         {"chats_background", "Your own Chats background", "Puts a picture you pick here behind your chat list, dimmed as much as you choose so names and messages stay easy to read. Other tabs keep Messenger's background. Restart Messenger to see the change.", "theme"},
         {"thin_story_rings", "Thin story rings", "Draws the colored ring around a profile picture with a story thinner, at the width you pick below, so it takes less room.", "theme"},
@@ -361,10 +366,13 @@ public final class SettingsActivity extends Activity {
         {"menu_blur", "Blur behind menus", "Blurs the screen behind the menu you get when you press and hold a chat or a message, and behind Messenger's other pop-up menus and sheets, like on an iPhone. It needs Android 12 or newer.", "theme"},
         {"invisible_buttons", "Invisible buttons", "Makes buttons you pick below invisible or partly see-through while they keep their place, their size and what they do, so a tap still lands on them. Works on the chat list, inside chats and in menus, HushMessenger's own buttons included. Every button Messenger has shown you is listed by the name a screen reader says for it, so use Messenger for a bit to fill the list.", "theme"},
         {"ios_bars", "Translucent chat bars", "The chat's top bar and message box go see-through, with the messages scrolling under them and showing through blurred, the way the bars on an iPhone do it. Needs Android 12 or newer.", "theme"},
+        {"keep_old_icons", "Keep the old icons", "Keeps the icons you know in the tab bar, chats and menus when Meta tries its redrawn icons on your account. If Messenger never gave you the new icons, nothing changes. Restart Messenger after you change it.", "theme"},
         {"custom_font", "Use your own font", "Shows Messenger's text in your phone's font instead of Meta's, or in a .ttf or .otf font file you choose below, which you can also make larger or smaller and move up or down. Emoji don't change. Restart Messenger to see a change.", "fonts_screen"},
         {"use_system_emoji", "Use system emoji", "Shows emoji in your phone's own style instead of Messenger's built-in set.", "fonts_screen"},
         {"refresh_rate", "Screen refresh rate", "Asks your screen for the refresh rate you pick below every time a Messenger screen opens, like 60 Hz to save battery or the fastest your screen does for smoother scrolling. Your phone can still overrule it, for example in power saving mode or when its own motion smoothness setting caps the rate.", "fonts_screen"},
         {"landscape", "Allow landscape", "Lets Messenger turn sideways with your phone, for a wider keyboard and bigger photos and videos. It follows your phone's auto-rotate setting. Calls, the camera, payments and a few other screens stay upright. Restart Messenger after you change it.", "fonts_screen"},
+        {"hide_status_bar", "Hide the status bar", "Hides Android's status bar, with the clock and battery, on Messenger's screens, chats, calls and these settings included. Swipe down from the top of the screen to see it for a moment. Android's navigation bar at the bottom stays as it is.", "fonts_screen"},
+        {"enter_sends", "Send with Enter on a keyboard", "In a chat, the Enter key of a keyboard you plugged in or paired sends your message, and Shift+Enter starts a new line. The on-screen keyboard's Enter stays as it is.", "fonts_screen"},
     };
 
     static final String DRAWER_ALIAS = "app.hushmessenger.extension.SettingsLauncher";
@@ -645,6 +653,7 @@ public final class SettingsActivity extends Activity {
         if (hiddenChats != null) fillHiddenChats();
         if (quietCallers != null) fillQuietCallers();
         fillRecordCallers();
+        fillReadReceiptChats();
         if (autoReplyChats != null) fillAutoReplyChats();
         messageLog.showKeptMedia();
         messageActions.fill(null);
@@ -889,6 +898,7 @@ public final class SettingsActivity extends Activity {
         }
         fontFile.refreshFontFile();
         callRecording.fill();
+        readReceiptChats.fill();
         updateSetup();
     }
 
@@ -1051,7 +1061,7 @@ public final class SettingsActivity extends Activity {
         } else if (GmsCore.patchedIn(this)) {
             // Added whenever the patch is in and shown only while microG-RE is missing, so installing it and coming
             // back clears the warning (onResume).
-            gmsCoreNotice = ui.text(text.get("gmscore_without_microg"), 13, ui.warning, false);
+            gmsCoreNotice = ui.text(text.get("gmscore_without_microg", GmsCore.microGName()), 13, ui.warning, false);
             gmsCoreNotice.setTag("gmscore_without_microg");
             ui.add(wordmarkColumn, gmsCoreNotice, 4);
             showGmsCoreNotice();
@@ -1229,6 +1239,9 @@ public final class SettingsActivity extends Activity {
         if (Settings.installed.contains(TabIcons.KEY)) values.put(TabIcons.KEY, TabIcons.inUse(this));
         // So is the home screen, which reads the Chats background and its dim as it's built.
         if (Settings.installed.contains(ChatsBackground.KEY)) values.put(ChatsBackground.KEY, ChatsBackground.inUse(this));
+        // Messenger reads its bubble corners once a run, so a new corner size waits for a restart while Square is in use.
+        if (Settings.installed.contains(BubbleCorners.SQUARE) && Settings.wouldUse(BubbleCorners.SQUARE))
+            values.put(BubbleCorners.SIZE, BubbleCorners.picked());
         // Messenger reads the encrypted chats' mute check as it starts, so Log chats that don't notify waits for one there.
         if (Settings.installed.contains(MessageLog.KEY)) values.put(MuteQuery.RESTART_KEY, QuietChats.wanted());
         return values;
@@ -1415,7 +1428,7 @@ public final class SettingsActivity extends Activity {
                     || MenuBlur.KEY.equals(spec[0]) || "hide_read_receipts".equals(spec[0]) || CallRecording.KEY.equals(spec[0])
                     || RefreshRate.KEY.equals(spec[0]) || ChatJump.KEY.equals(spec[0]) || SeeThroughTabBar.KEY.equals(spec[0])
                     || StoryRowSize.KEY.equals(spec[0]) || TabSwipe.KEY.equals(spec[0]) || "use_system_emoji".equals(spec[0])
-                    || Settings.THIN_STORY_RINGS.equals(spec[0]) || ScheduledMessages.KEY.equals(spec[0])
+                    || Settings.THIN_STORY_RINGS.equals(spec[0]) || ScheduledMessages.KEY.equals(spec[0]) || LocalPins.KEY.equals(spec[0]) || BubbleCorners.SQUARE.equals(spec[0])
                     || ("allow_screenshot".equals(spec[0]) && Build.VERSION.SDK_INT >= 29)) {
                 // Below the row, where TalkBack reaches them: the row's label column hides its descendants.
                 LinearLayout wrapper = ui.column();
@@ -1443,9 +1456,14 @@ public final class SettingsActivity extends Activity {
                     // #365: whether a reply, and a reaction, lets the held Seen go out.
                     ui.add(wrapper, controlRow(Settings.KEEP_SEEN_REPLY, text.format(Settings.KEEP_SEEN_REPLY), text.format("keep_seen_on_reply_help"), false), 8);
                     ui.add(wrapper, controlRow(Settings.KEEP_SEEN_REACT, text.format(Settings.KEEP_SEEN_REACT), text.format("keep_seen_on_react_help"), false), 8);
+                    // Which chats it keeps unseen, with the chats to pick under it.
+                    readReceiptChats.addTo(wrapper);
+                    addReadReceiptChats(wrapper);
                 }
                 else if (ChatJump.KEY.equals(spec[0])) ui.add(wrapper, controlRow(ChatJump.PAGES,
                     text.format(ChatJump.PAGES), text.format("chat_page_buttons_help"), false), 8);
+                else if (LocalPins.KEY.equals(spec[0])) ui.add(wrapper, controlRow(LocalPins.SORT,
+                    text.format(LocalPins.SORT), text.format("pinned_chats_by_activity_help"), false), 8);
                 else if (Settings.TAB_BADGES.equals(spec[0])) {
                     for (String keep : Settings.KEEP_BADGES.values()) ui.add(wrapper, controlRow(keep, text.format(keep), "", false), 8);
                 }
@@ -1477,6 +1495,7 @@ public final class SettingsActivity extends Activity {
                 else if (SeeThroughTabBar.KEY.equals(spec[0])) seeThroughLevels.addTo(wrapper);
                 else if (StoryRowSize.KEY.equals(spec[0])) storyRowSizes.addTo(wrapper);
                 else if (Settings.THIN_STORY_RINGS.equals(spec[0])) thinRingWidths.addTo(wrapper);
+                else if (BubbleCorners.SQUARE.equals(spec[0])) bubbleCorners.addTo(wrapper);
                 else if ("use_system_emoji".equals(spec[0])) emojiFont.addTo(wrapper);
                 else if (TabSwipe.KEY.equals(spec[0])) {
                     ui.add(wrapper, controlRow(TabFollow.KEY, text.format(TabFollow.KEY), text.format("tab_swipe_follow_help"), false), 8);
@@ -1493,6 +1512,8 @@ public final class SettingsActivity extends Activity {
                         text.format("call_recording_notify_help"), false), 8);
                     ui.add(wrapper, controlRow(CallRecordings.HIDE_BUTTONS, text.format(CallRecordings.HIDE_BUTTONS),
                         text.format("call_recording_hide_buttons_help"), false), 8);
+                    ui.add(wrapper, controlRow(CallRecordings.VIDEO, text.format(CallRecordings.VIDEO),
+                        text.format("call_recording_video_help"), false), 8);
                 }
                 else if (CallCaptions.KEY.equals(spec[0])) {
                     callCaptions.addTo(wrapper);
@@ -1643,6 +1664,40 @@ public final class SettingsActivity extends Activity {
             int before = switches.size();
             ui.add(recordCallers, controlRow(CallRecordings.CHAT_PREFIX + chat[0], chat[1], "", false), 8);
             recordCallerSwitches.addAll(switches.subList(before, switches.size()));
+        }
+    }
+
+    /** A switch for each chat the chat list showed lately, shown only while the scope picked is one that picks chats. */
+    private void addReadReceiptChats(LinearLayout content) {
+        seenChats = ui.column();
+        seenChats.setTag("hide_read_receipts_chats_list");
+        ui.add(content, seenChats, 0);
+        fillReadReceiptChats();
+    }
+
+    /** Filled again on every return, so a chat the list showed while settings sat behind Messenger shows up here too. */
+    void fillReadReceiptChats() {
+        if (seenChats == null) return;
+        switches.removeAll(seenChatSwitches);
+        seenChatSwitches.clear();
+        seenChats.removeAllViews();
+        if (ReadReceiptChats.ALL.equals(ReadReceiptChats.scope())) {
+            seenChats.setVisibility(View.GONE);
+            return;
+        }
+        seenChats.setVisibility(View.VISIBLE);
+        List<String[]> chats = ReadReceiptChats.recent();
+        if (chats.isEmpty()) {
+            // The list comes from the chat list's hook, which a build without Hide chosen chats or Special contacts lacks.
+            String none = ChatHiding.readsChatList() ? "hide_read_receipts_chats_empty" : "hide_read_receipts_chats_unlisted";
+            TextView line = ui.text(text.get(none), 13, ui.muted, false);
+            line.setTag(none);
+            ui.add(seenChats, line, 8);
+        }
+        for (String[] chat : chats) {
+            int before = switches.size();
+            ui.add(seenChats, controlRow(ReadReceiptChats.CHAT_PREFIX + chat[0], chat[1], "", false), 8);
+            seenChatSwitches.addAll(switches.subList(before, switches.size()));
         }
     }
 
@@ -1907,6 +1962,8 @@ public final class SettingsActivity extends Activity {
             feedback("paused".equals(key) ? text.get(checked ? "changes_paused" : "changes_resumed")
                 : text.get(checked ? "choice_on" : "choice_off", title), Toast.LENGTH_SHORT);
             if ("hide_drawer_icon".equals(key)) applyDrawerIcon(this, checked);
+            // This screen hides or gives back its own status bar now. Messenger's screens follow as they come back.
+            if (StatusBar.KEY.equals(key) || "paused".equals(key)) StatusBar.screenShown(this);
             // Another app's share sheet reads the Your story target as it opens, so it follows the switch and Pause now.
             if (Settings.SHARE_STORY.equals(key) || "paused".equals(key)) Settings.syncStoryShareTarget(this);
             // The icon shortcuts follow their switch now, and stand in when another way in goes while they're hidden.
@@ -1976,6 +2033,7 @@ public final class SettingsActivity extends Activity {
             : CallRecordings.NOTIFY.equals(key) || key.startsWith(CallRecordings.CHAT_PREFIX) ? CallRecording.KEY
             : key.startsWith(QuietCalls.CHAT_PREFIX) ? QuietCalls.KEY
             : key.startsWith(AutoReply.CHAT_PREFIX) ? AutoReply.KEY
+            : key.startsWith(ReadReceiptChats.CHAT_PREFIX) ? ReadReceiptChats.KEY
             : key;
         for (String[] spec : CONTROLS) if (spec[0].equals(parent)) return spec[3];
         return "";
@@ -2359,6 +2417,9 @@ public final class SettingsActivity extends Activity {
             child.setVisibility(shown ? View.VISIBLE : View.GONE);
             any |= shown;
         }
+        // The long list puts the view switches back under Search when a search ends, outside this block, so they come
+        // back here and not only while they sit in it.
+        viewCard.setVisibility(searching ? View.GONE : View.VISIBLE);
         return any;
     }
 
@@ -2571,8 +2632,8 @@ public final class SettingsActivity extends Activity {
 
     /**
      * Reset to defaults: every switch on [id]'s page that's on goes off at once, sub-switches included, and Undo turns
-     * the same ones back on. A switch that can't be used here and a chat's own call recording switch stay as they are, and
-     * so do the page's levels, times, picked files and typed words.
+     * the same ones back on. A switch that can't be used here and a chat's own call recording or read receipt switch stay
+     * as they are, and so do the page's levels, times, picked files and typed words.
      */
     private void resetPage(String id) {
         LinearLayout[] parts = sections.get(id);
@@ -2580,7 +2641,8 @@ public final class SettingsActivity extends Activity {
         Set<String> reset = new java.util.LinkedHashSet<>();
         for (Switch control : switches) {
             String key = (String) control.getTag();
-            if (key == null || key.startsWith(CallRecordings.CHAT_PREFIX) || !control.isEnabled() || !within(control, parts[0])) continue;
+            if (key == null || key.startsWith(CallRecordings.CHAT_PREFIX) || key.startsWith(ReadReceiptChats.CHAT_PREFIX)
+                || !control.isEnabled() || !within(control, parts[0])) continue;
             if (Settings.preferences.getBoolean(key, false)) reset.add(key);
         }
         if (reset.isEmpty()) {
@@ -2904,8 +2966,11 @@ public final class SettingsActivity extends Activity {
             if (MenuBlur.KEY.equals(spec[0])) inside = text.get(FloatingMenu.KEY) + " " + text.get("floating_menu_help");
             if ("hide_read_receipts".equals(spec[0])) inside = text.get(Settings.HIDE_DELIVERED) + " " + text.get("hide_delivered_help") + " "
                 + text.get(Settings.KEEP_SEEN_REPLY) + " " + text.get("keep_seen_on_reply_help") + " " + text.get(Settings.KEEP_SEEN_REACT) + " "
-                + text.get("keep_seen_on_react_help");
+                + text.get("keep_seen_on_react_help") + " " + text.get(ReadReceiptChats.SCOPE) + " "
+                + text.get(ReadReceiptChats.SCOPE + "_" + ReadReceiptChats.EXCEPT) + " " + text.get(ReadReceiptChats.SCOPE + "_" + ReadReceiptChats.ONLY)
+                + " " + text.get("hide_read_receipts_scope_help");
             if (ChatJump.KEY.equals(spec[0])) inside = text.get(ChatJump.PAGES) + " " + text.get("chat_page_buttons_help");
+            if (LocalPins.KEY.equals(spec[0])) inside = text.get(LocalPins.SORT) + " " + text.get("pinned_chats_by_activity_help");
             if (InvisibleButtons.KEY.equals(spec[0])) inside = text.get(InvisibleButtonsPick.KEY) + " " + text.get("invisible_buttons_pick_help");
             if (TabSwipe.KEY.equals(spec[0])) inside = text.get(TabFollow.KEY) + " " + text.get("tab_swipe_follow_help") + " "
                 + text.get(TabSlide.KEY) + " " + text.get("tab_bar_slide_help");
@@ -2925,6 +2990,7 @@ public final class SettingsActivity extends Activity {
                 inside += " " + text.get(TabIcons.SIZE) + " " + text.get("tab_icons_size_help",
                     text.percent(Integer.parseInt(TabIcons.SIZES[0])), text.percent(Integer.parseInt(TabIcons.STANDARD)));
             }
+            if (BubbleCorners.SQUARE.equals(spec[0])) inside = text.get(BubbleCorners.SIZE) + " " + BubbleCornersRow.help(text);
             if (OwnChatSounds.KEY.equals(spec[0])) {
                 inside = text.get("own_chat_sounds_choose") + " " + text.get("own_chat_sounds_silent") + " "
                     + text.get("own_chat_sounds_help", OwnChatSounds.MAX_MEGABYTES);
@@ -2959,6 +3025,7 @@ public final class SettingsActivity extends Activity {
                     inside += " " + text.get("0".equals(days) ? "call_recording_keep_all" : "call_recording_keep_days", days);
                 inside += " " + text.get(CallRecordings.NOTIFY) + " " + text.get("call_recording_notify_help");
                 inside += " " + text.get(CallRecordings.HIDE_BUTTONS) + " " + text.get("call_recording_hide_buttons_help");
+                inside += " " + text.get(CallRecordings.VIDEO) + " " + text.get("call_recording_video_help");
             }
             if (QuietMode.KEY.equals(spec[0])) {
                 inside = text.get("quiet_mode_break") + " " + text.get(QuietMode.DAILY) + " " + text.get("quiet_mode_daily_help");

@@ -325,11 +325,11 @@ class SaveVoiceMenuTest {
         activeStringTables = emptyMap()
     }
 
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(SAVE_VOICE_MENU).map { it.hookId() }.toSet()
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(SAVE_VOICE_MENU).map { it.hookId() }.toSet()
 
     @Test fun theMenuAndItsTapAreFoundByTheirShape() {
         assertEquals(setOf(MENU_ROWS_CTOR, MENU_TAP, MENU_SHEET, MENU_SHEET_TAP), found(saveVoiceMenuFixture()))
-        validateControls(mirroredControls(saveVoiceMenuFixture()), setOf(SAVE_VOICE_MENU))
+        validateControls(findControls(saveVoiceMenuFixture()), setOf(SAVE_VOICE_MENU))
     }
 
     @Test fun everyPieceComesFromMessengersOwnCode() {
@@ -452,7 +452,7 @@ class SaveVoiceMenuTest {
         )
         for ((case, classes) in cases) {
             assertEquals(emptySet(), found(classes), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(SAVE_VOICE_MENU)) }
         }
     }
 
@@ -480,7 +480,7 @@ class SaveVoiceMenuTest {
     @Test fun anArmv7MergedCallbackThatAlsoNamesTheCastDoesntHideTheRealOne() {
         val classes = saveVoiceMenuFixture() + mergedTake()
         assertEquals(setOf(MENU_ROWS_CTOR, MENU_TAP, MENU_SHEET, MENU_SHEET_TAP), found(classes))
-        validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU))
+        validateControls(findControls(classes), setOf(SAVE_VOICE_MENU))
         // The menu's pieces still come from the method that asks the held message, not from the merged one's own cast.
         val recipe = assertNotNull(saveVoiceMenuRecipe)
         assertEquals(listOf(MODEL_GETTER, HOLD_TYPE, AUDIO_MESSAGE), listOf(recipe.rowModel, recipe.holdClass, recipe.audioMessage))
@@ -497,7 +497,7 @@ class SaveVoiceMenuTest {
         )
         for ((case, refused) in cases) {
             assertEquals(emptySet(), found(refused), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(refused), setOf(SAVE_VOICE_MENU)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(refused), setOf(SAVE_VOICE_MENU)) }
         }
     }
 
@@ -515,7 +515,7 @@ class SaveVoiceMenuTest {
         val recipe = assertNotNull(resolveSaveVoiceMenu(classes))
         assertEquals("$TAP_OWNER->A00:$OBJECT", recipe.tapHandler)
         assertEquals(HANDLER, recipe.handler)
-        validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU))
+        validateControls(findControls(classes), setOf(SAVE_VOICE_MENU))
 
         // The cast has to be of what was just read, and nothing may come between them.
         val cases = mapOf(
@@ -525,7 +525,7 @@ class SaveVoiceMenuTest {
         for ((case, changedBody) in cases) {
             val refused = saveVoiceMenuFixture(tapClass(tapMethod(body = changedBody), handler = OBJECT))
             assertEquals(emptySet(), found(refused), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(refused), setOf(SAVE_VOICE_MENU)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(refused), setOf(SAVE_VOICE_MENU)) }
         }
     }
 
@@ -569,7 +569,7 @@ class SaveVoiceMenuTest {
     @Test fun aTapCanTakeItsBundleKeyFromAStringPool() {
         val tap = tapClass(tapMethod(body = pooledTapBody()))
         assertEquals(setOf(MENU_ROWS_CTOR, MENU_TAP, MENU_SHEET, MENU_SHEET_TAP), found(saveVoiceMenuFixture(tap) + rowPoolClass()))
-        validateControls(mirroredControls(saveVoiceMenuFixture(tap) + rowPoolClass()), setOf(SAVE_VOICE_MENU))
+        validateControls(findControls(saveVoiceMenuFixture(tap) + rowPoolClass()), setOf(SAVE_VOICE_MENU))
 
         // The hook still goes in ahead of the handler's name, and the pooled read stays as it was.
         val method = tapMethod(body = pooledTapBody())
@@ -589,7 +589,7 @@ class SaveVoiceMenuTest {
         )
         for ((case, classes) in cases) {
             assertEquals(emptySet(), found(classes), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(SAVE_VOICE_MENU)) }
         }
     }
 
@@ -619,14 +619,14 @@ class SaveVoiceMenuTest {
     // shared walk, so the walk's row check can't hang on the tag, or a patch run would find no row on 590.
     @Test fun aSaveVideoRowWhoseTagComesFromAStringTableIsFoundByAWholeScan() {
         assertEquals(setOf(MENU_ROWS_CTOR, MENU_TAP, MENU_SHEET, MENU_SHEET_TAP), found(saveVoiceMenuFixture(pooledSaveRow(0x931)) + tagPoolClass()))
-        validateControls(mirroredControls(saveVoiceMenuFixture(pooledSaveRow(0x931)) + tagPoolClass()), setOf(SAVE_VOICE_MENU))
+        validateControls(findControls(saveVoiceMenuFixture(pooledSaveRow(0x931)) + tagPoolClass()), setOf(SAVE_VOICE_MENU))
         val cases = mapOf(
             "a key for another tag" to saveVoiceMenuFixture(pooledSaveRow(0x930)) + tagPoolClass(),
             "no table" to saveVoiceMenuFixture(pooledSaveRow(0x931)),
         )
         for ((case, classes) in cases) {
             assertEquals(emptySet(), found(classes), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(SAVE_VOICE_MENU)) }
         }
     }
 
@@ -655,7 +655,7 @@ class SaveVoiceMenuTest {
     @Test fun a591CastWhoseMessageComesFromAStringTableIsFoundByAWholeScan() {
         val classes = saveVoiceMenuFixture(pooledCaster()) + castPoolClass()
         assertEquals(setOf(MENU_ROWS_CTOR, MENU_TAP, MENU_SHEET, MENU_SHEET_TAP), found(classes))
-        validateControls(mirroredControls(classes), setOf(SAVE_VOICE_MENU))
+        validateControls(findControls(classes), setOf(SAVE_VOICE_MENU))
         val recipe = assertNotNull(saveVoiceMenuRecipe)
         assertEquals(listOf(MODEL_GETTER, HOLD_TYPE, AUDIO_MESSAGE), listOf(recipe.rowModel, recipe.holdClass, recipe.audioMessage))
         val other = "LX/COr;"
@@ -669,7 +669,7 @@ class SaveVoiceMenuTest {
         )
         for ((case, refused) in cases) {
             assertEquals(emptySet(), found(refused), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(refused), setOf(SAVE_VOICE_MENU)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(refused), setOf(SAVE_VOICE_MENU)) }
         }
     }
 

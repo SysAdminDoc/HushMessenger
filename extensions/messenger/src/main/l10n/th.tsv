@@ -24,7 +24,7 @@ settings	การตั้งค่า HushMessenger
 preview_title	ตัวอย่างหน้าตา HushMessenger
 preview_notice	ตัวอย่างหน้าตา UI ตัวควบคุมเหล่านี้จะไม่เปลี่ยนแปลง Messenger จริง
 mounted_build_mismatch	เวอร์ชันนี้ได้รับการแพตช์จาก Messenger %1$d แต่ใน Android ติดตั้งเวอร์ชัน %2$d ไว้ โปรดแพตช์เวอร์ชัน %2$d สำหรับ Root Mount มิฉะนั้นฟองสบู่แชทและหน้าจออื่นๆ อาจขัดข้องได้
-gmscore_without_microg	แพตช์ GmsCore support ไว้แล้ว แต่ไม่ได้ติดตั้ง microG-RE หรือปิดไว้อยู่ Messenger จึงรับการแจ้งเตือนผ่านบริการพุชของ Google ไม่ได้ ติดตั้ง microG-RE หรือแพตช์ใหม่โดยไม่เลือก GmsCore support
+gmscore_without_microg	แพตช์ GmsCore support ไว้แล้ว แต่ไม่ได้ติดตั้ง %1$s หรือปิดไว้อยู่ Messenger จึงรับการแจ้งเตือนผ่านบริการพุชของ Google ไม่ได้ ติดตั้ง %1$s หรือแพตช์ใหม่โดยไม่เลือก GmsCore support
 open_messenger	เปิด Messenger
 back	ย้อนกลับ
 page_up	เลื่อนขึ้นหนึ่งหน้า
@@ -165,6 +165,9 @@ call_recording_notify	แจ้งเตือนเมื่อบันทึ�
 call_recording_notify_help	แจ้งเตือนทันทีที่เขียนไฟล์เสร็จ พร้อมชื่อไฟล์ แตะเพื่อเล่น กด "ส่งในแชท" เพื่อเก็บไว้ในแชทของคุณเอง หรือแชร์เพื่อส่งไปที่อื่น
 call_recording_hide_buttons	ซ่อนหยุดชั่วคราวและหยุดขณะบันทึก
 call_recording_hide_buttons_help	ปุ่มหยุดชั่วคราวและหยุดจะไม่แสดงบนหน้าจอการโทรขณะกำลังบันทึก หยุดการบันทึกได้จากการแจ้งเตือนการบันทึกหรือวางสาย หาก Messenger แสดงการแจ้งเตือนไม่ได้ หรือคุณปัดการแจ้งเตือนนั้นออก ปุ่มจะกลับมา
+call_recording_video	บันทึกหน้าจอด้วย
+call_recording_video_help	เมื่อเริ่มบันทึก ระบบจะขอให้ Android บันทึกหน้าจอด้วย หากคุณตกลง การโทรจะถูกบันทึกเป็นวิดีโอเดียวที่มีเสียงของทั้งสองฝ่าย ใน Movies/Messenger Calls หรือโฟลเดอร์ที่คุณเลือก แทนไฟล์เสียง Android จะถามทุกครั้ง และตั้งแต่ Android 14 ไม่มีทางข้ามคำถามนี้ได้ หากคุณปฏิเสธ หรือสร้างวิดีโอไม่ได้ คุณจะได้ไฟล์เสียงตามปกติ ทุกอย่างบนหน้าจอจะถูกบันทึก รวมถึงการแจ้งเตือนด้วย การโทรที่เริ่มบันทึกเองขณะ Messenger ทำงานอยู่เบื้องหลังจะบันทึกแค่เสียง
+call_recording_video_on	กำลังบันทึกหน้าจอ
 call_recording_saved_channel	ไฟล์บันทึกเสียงการโทรที่บันทึกไว้
 call_recording_saved_title	บันทึกเสียงการโทรแล้ว
 call_recording_share	แชร์
@@ -209,6 +212,8 @@ copy_transcript_copied	คัดลอกข้อความถอดเสี
 copy_transcript_failed	ไม่สามารถคัดลอกข้อความถอดเสียงได้
 local_pin_kept	ปักหมุดไว้ในโทรศัพท์เครื่องนี้แล้ว
 local_pin_removed	เลิกปักหมุดแล้ว
+pinned_chats_by_activity	เรียงแชทที่ปักหมุดตามข้อความล่าสุด
+pinned_chats_by_activity_help	เรียงแชทที่ปักหมุดไว้ตามข้อความล่าสุด โดยแชทล่าสุดอยู่บนสุด ทั้งแชทที่ Messenger ปักหมุดไว้และแชทที่ปักหมุดไว้ในโทรศัพท์เครื่องนี้ แชทอื่นๆ อยู่ที่เดิม
 hidden_chats_hide	ซ่อนจากรายการแชท
 hidden_chats_show	แสดงในรายการแชท
 hidden_chats_hidden	ซ่อนจากรายการแชทของคุณแล้ว
@@ -932,6 +937,14 @@ keep_seen_on_reply	ไม่ขึ้นอ่านแล้วเมื่อ�
 keep_seen_on_reply_help	ปกติการตอบกลับจะส่งสถานะอ่านแล้วที่ยับยั้งไว้ของแชทนั้นไป เมื่อเปิดตัวเลือกนี้ แชทจะยังไม่ขึ้นอ่านแล้วหลังจากคุณตอบกลับ แต่ข้อความตอบกลับของคุณก็ยังบอกได้ว่าคุณอ่านแล้ว
 keep_seen_on_react	ไม่ขึ้นอ่านแล้วเมื่อแสดงความรู้สึก
 keep_seen_on_react_help	ปกติการแสดงความรู้สึกต่อข้อความจะส่งสถานะอ่านแล้วที่ยับยั้งไว้ของแชทนั้นไป เมื่อเปิดตัวเลือกนี้ แชทจะยังไม่ขึ้นอ่านแล้วหลังจากคุณแสดงความรู้สึก
+hide_read_receipts_scope	แชทที่ไม่ขึ้นอ่านแล้ว
+hide_read_receipts_scope_all	ทุกแชท
+hide_read_receipts_scope_except	ทุกแชท ยกเว้นแชทที่เลือกด้านล่าง
+hide_read_receipts_scope_only	เฉพาะแชทที่เลือกด้านล่าง
+hide_read_receipts_scope_help	แชทที่อยู่นอกตัวเลือกนี้จะส่งสถานะอ่านแล้วเมื่อคุณเปิด เหมือนที่ Messenger ทำตามปกติ ซ่อนสถานะกำลังพิมพ์และซ่อนสถานะส่งถึงแล้วยังมีผลกับทุกแชท ไม่ว่าคุณจะเลือกแบบใด
+hide_read_receipts_scope_picked	แชทที่ไม่ขึ้นอ่านแล้ว: %1$s
+hide_read_receipts_chats_empty	แชทจะแสดงขึ้นที่นี่เมื่อรายการแชทแสดงแชทนั้นแล้ว โดยเรียงจากใหม่สุดไปเก่าสุด
+hide_read_receipts_chats_unlisted	เวอร์ชันนี้อ่านรายการแชทไม่ได้ จึงไม่มีแชทแสดงที่นี่ หากต้องการเลือกแชท ให้แพตช์โดยรวมซ่อนแชทที่เลือกหรือรายชื่อพิเศษไว้ด้วย
 mark_read	ทำเครื่องหมายว่าอ่านแล้ว
 mark_read_done	ทำเครื่องหมายว่าอ่านแล้วเรียบร้อย
 mark_read_nothing	ไม่มีข้อความใหม่ให้ทำเครื่องหมายว่าอ่านแล้ว
@@ -1286,7 +1299,12 @@ avatar_shape.description	แสดงรูปโปรไฟล์เป็น�
 round_bubbles.title	บับเบิลข้อความทรงมน
 round_bubbles.description	ทำให้บับเบิลข้อความทุกอันมีมุมมนเต็มที่ ข้อความที่ส่งต่อกันจึงไม่มีมุมที่แคบลงตรงจุดที่ชนกัน มีผลหลังจากเริ่มต้น Messenger ใหม่
 square_bubbles.title	บับเบิลข้อความทรงเหลี่ยม
-square_bubbles.description	วาดบับเบิลข้อความให้มีมุมเกือบเป็นเหลี่ยม เหมือน LINE หรือ KakaoTalk ถ้าเปิดทั้งสองอย่าง อันนี้จะใช้แทนบับเบิลข้อความทรงมน มีผลหลังจากเริ่มต้น Messenger ใหม่
+square_bubbles.description	วาดบับเบิลข้อความให้มีมุมเหลี่ยมขึ้น ทุกมุมมีขนาดตามที่คุณเลือกด้านล่าง เหมือน LINE หรือ KakaoTalk ถ้าเปิดทั้งสองอย่าง อันนี้จะใช้แทนบับเบิลข้อความทรงมน มีผลหลังจากเริ่มต้น Messenger ใหม่
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	ขนาดมุม
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	ทุกมุมของบับเบิลจะวาดตามขนาดนี้ %1$s เป็นเหลี่ยมที่สุด และ %2$s มนเท่ากับมุมเล็กที่ Messenger วาดตรงจุดที่ข้อความที่ส่งต่อกันมาชนกัน มีผลหลังจากเริ่มต้น Messenger ใหม่
+square_bubbles_size_picked	มุมบับเบิลจะเป็น %1$s หลังจาก Messenger รีสตาร์ท
 thin_story_rings.title	วงแหวนสตอรี่แบบบาง
 thin_story_rings.description	วาดวงแหวนสีรอบรูปโปรไฟล์ที่มีสตอรี่ให้บางลงตามความกว้างที่คุณเลือกด้านล่าง เพื่อให้ใช้พื้นที่น้อยลง
 story_row_size.title	แถวสตอรี่ขนาดเล็กลง
@@ -1305,6 +1323,12 @@ ios_bars.title	แถบแชทแบบโปร่งแสง
 ios_bars.description	แถบด้านบนของแชทและกล่องข้อความจะกลายเป็นโปร่งแสง ข้อความเลื่อนอยู่ใต้แถบและเห็นเบลอ ๆ ผ่านแถบ เหมือนแถบบน iPhone ต้องใช้ Android 12 หรือใหม่กว่า
 refresh_rate.title	อัตรารีเฟรชหน้าจอ
 refresh_rate.description	ขอให้หน้าจอใช้อัตรารีเฟรชที่คุณเลือกด้านล่างทุกครั้งที่หน้าจอของ Messenger เปิดขึ้น เช่น 60 Hz เพื่อประหยัดแบตเตอรี่ หรืออัตราสูงสุดที่หน้าจอทำได้เพื่อให้เลื่อนได้ลื่นขึ้น โทรศัพท์อาจยังไม่ทำตาม เช่น ในโหมดประหยัดพลังงาน หรือเมื่อการตั้งค่าความลื่นไหลของภาพเคลื่อนไหวในโทรศัพท์จำกัดอัตราไว้
+hide_status_bar.title	ซ่อนแถบสถานะ
+hide_status_bar.description	ซ่อนแถบสถานะของ Android ที่มีนาฬิกาและแบตเตอรี่บนหน้าจอของ Messenger รวมถึงแชท การโทร และการตั้งค่านี้ ปัดลงจากขอบบนของหน้าจอเพื่อดูแถบสถานะสักครู่ แถบนำทางของ Android ด้านล่างยังคงเหมือนเดิม
+enter_sends.title	ส่งด้วยปุ่ม Enter บนแป้นพิมพ์
+enter_sends.description	ในแชท ปุ่ม Enter ของแป้นพิมพ์ที่เสียบสายหรือจับคู่ไว้จะส่งข้อความ และ Shift+Enter จะขึ้นบรรทัดใหม่ ปุ่ม Enter ของแป้นพิมพ์บนหน้าจอยังคงเหมือนเดิม
+keep_old_icons.title	ใช้ไอคอนแบบเดิม
+keep_old_icons.description	คงไอคอนที่คุณคุ้นเคยไว้ในแถบแท็บ แชท และเมนู เมื่อ Meta ทดลองไอคอนที่ออกแบบใหม่กับบัญชีของคุณ หาก Messenger ไม่เคยแสดงไอคอนใหม่ให้คุณ จะไม่มีอะไรเปลี่ยนแปลง เริ่มต้น Messenger ใหม่หลังจากเปลี่ยน
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	เนื้อหา
 # context: group_media, a small-caps label over the Photos and videos page on the main page

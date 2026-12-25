@@ -164,28 +164,27 @@ internal fun findControls(classes: Iterable<ClassDef>, community: CommunityInbox
     // The walk runs every shared check as it starts, so this build's string tables are in place first: a check that read
     // them would otherwise see the last run's. The message getters stay inside, since naming them asks a shared check.
     activeStringTables = redexStringTables(classes)
-    return withSharedWalk(classes, sharedChecks()) { findControlsIn(classes, community) }
+    // The scan of every method rides the walk too, so what it reads is found before the walk, by passes over the classes
+    // that decode at most their class initializers. The message getters it waits for are named after the walk.
+    val scan = ControlScan(findPeopleJewelKeys(classes), findPeopleTabHandlers(classes), findStoryCardKeys(classes), activeStringTables)
+    val scanned = scan.check()
+    return withSharedWalk(classes, sharedChecks() + scanned) { findControlsIn(classes, community, scan, scanned) }
 }
 
-private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInboxContract?): Map<String, List<Method>> {
+private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInboxContract?, walked: ControlScan,
+    scanned: VisitCheck): Map<String, List<Method>> {
     // Every build lists the base profile's controls (ControlProfileTest), so these keys are the active build's too. Only
-    // the hook ids differ by build, and validateControls compares what's found here with the active build's.
-    val found = BASE_PROFILE.hooks.keys.associateWith { mutableListOf<Method>() }
+    // the hook ids differ by build, and validateControls compares what's found here with the active build's. A hook a
+    // control patch declares before any profile records it is searched too, so CompatTool can record its first ids.
+    val found = (BASE_PROFILE.hooks.keys + controlHooks.values.flatten()).associateWith { mutableListOf<Method>() }
     community?.let { found.getValue(COMMUNITY_INBOX).add(it.render) }
     found.getValue("ai_sticker_cell").addAll(findAiStickerCells(classes))
     found.getValue("ai_sticker_grid").addAll(findAiStickerGrids(classes, aiStickerCells))
-    val peopleJewelKeys = findPeopleJewelKeys(classes)
-    val peopleTabHandlers = classes.filter { it.type == PEOPLE_TAB_LOAD_MORE }.flatMap { it.methods }
-        .filter { it.name == "<init>" }.mapNotNull { it.parameterTypes.lastOrNull()?.toString() }.toSet()
-    val storyCardKeys = findStoryCardKeys(classes)
     resolveMessageGetterNames(classes)
     val stringTables = activeStringTables
-    val scan = ControlScan(found, peopleJewelKeys, peopleTabHandlers, storyCardKeys, stringTables)
-    for (cls in classes) {
-        val original = cls.fields.firstOrNull { it.name == "__redex_internal_original_name" }
-            ?.initialValue.let { (it as? StringEncodedValue)?.value }
-        for (method in cls.methods) scan.visit(cls, original, method)
-    }
+    // A scan the walk couldn't finish starts over on its own walk, which finds the same in the same order.
+    val scan = if (scanned.ran(classes)) walked else walked.again().also { it.walk(classes) }
+    scan.finish(found)
     scan.quicksnapHelper?.let { id ->
         try {
             found.getValue("screenshot_viewers").add(resolveQuicksnapSecureHelper(classes, id))
@@ -398,6 +397,9 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(THEME_HISTORY).addAll(findThemeHistory(classes))
     found.getValue(THEME_HISTORY_PICKER).addAll(findThemeHistoryPicker(classes))
     found.getValue(FORWARD_SEVERAL).addAll(findForwardSeveral(classes))
+    found.getValue(OLD_ICONS).addAll(findOldIcons(classes))
+    // The launcher shortcut writers aren't a control, but they're found while the walk can say who may write one.
+    keepShortcutWriters(classes)
     return found
 }
 
@@ -410,6 +412,10 @@ private fun findPeopleJewelKeys(classes: Iterable<ClassDef>): Set<String> = clas
         if (code.none { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == PEOPLE_JEWEL_KEY }) emptyList()
         else code.filter { it.opcode == Opcode.SPUT_OBJECT }.map { (it as ReferenceInstruction).reference.toString() }
 }.toSet()
+
+/** The suggestion handlers the People tab's load-more error handler reports for, by type. */
+private fun findPeopleTabHandlers(classes: Iterable<ClassDef>): Set<String> = classes.filter { it.type == PEOPLE_TAB_LOAD_MORE }
+    .flatMap { it.methods }.filter { it.name == "<init>" }.mapNotNull { it.parameterTypes.lastOrNull()?.toString() }.toSet()
 
 /** The static field each class initializer stores the story card's last-shown date key in. */
 private fun findStoryCardKeys(classes: Iterable<ClassDef>): Set<String> = classes.flatMap { cls ->
@@ -494,12 +500,16 @@ private fun resolveMessageGetterNames(classes: Iterable<ClassDef>) {
     messageRowInterface = rowInterface
 }
 
-/** One method findControls looks at, with what its checks read taken out once. */
+/**
+ * One method findControls looks at, with what its checks read taken out once. The checks read [method], which in the
+ * shared walk is its stand-in, and what they find is [own], Messenger's method.
+ */
 private class ScannedMethod(
     val found: Map<String, MutableList<Method>>,
     val cls: ClassDef,
     val original: String?,
     val method: Method,
+    val own: Method,
     val instructions: List<Instruction>,
 ) {
     val refs = instructions.mapNotNull { (it as? ReferenceInstruction)?.reference }
@@ -510,24 +520,31 @@ private class ScannedMethod(
     val params: List<CharSequence> = method.parameterTypes.toList()
     val gate = ret == "Z" && params.isEmpty()
 
-    fun add(key: String) { found.getValue(key).add(method) }
+    fun add(key: String) { found.getValue(key).add(own) }
 }
 
 /**
  * The checks findControls runs on every method in the app, split over a few functions. Held in findControls itself they
  * made it over 8000 bytes of bytecode, which the JVM never compiles (ART skips methods that size too), so the whole
  * scan ran in the interpreter and took many minutes on a phone (#148, #150).
+ *
+ * It runs in findControls' shared walk ([check]), which decodes each method once for every check, and keeps what it
+ * finds to itself until [finish] adds it to the found hooks where the scan always did. A scan the walk didn't finish
+ * starts [again] and [walk]s the classes on its own.
  */
 private class ControlScan(
-    val found: Map<String, MutableList<Method>>,
     val peopleJewelKeys: Set<String>,
     val peopleTabHandlers: Set<String>,
     val storyCardKeys: Set<String>,
     val stringTables: Map<String, Map<Int, String>>,
 ) {
+    val found = BASE_PROFILE.hooks.keys.associateWith { mutableListOf<Method>() }
     var searchFieldRender: Method? = null
     var changedViewer = false
     var quicksnapHelper: String? = null
+    var viewerRefusal: String? = null
+    /** The message row getters' candidates, which wait for the getter names; their checks read no code. */
+    val rowGetters = mutableListOf<Pair<ClassDef, Method>>()
     val drawerReaders = mutableListOf<Method>()
     val drawerAnchors = mutableListOf<Method>()
     val drawerInterfaces = mutableMapOf<String, List<String>>()
@@ -545,7 +562,48 @@ private class ControlScan(
     val updateAppState = StringMatch(UPDATE_APP_STATE)
     val foregroundAvailability = StringMatch(FOREGROUND_AVAILABILITY)
 
-    fun visit(cls: ClassDef, original: String?, method: Method) {
+    /** The scan as the shared walk runs it: shown every method in walk order, it keeps Messenger's own and answers no. */
+    fun check(): VisitCheck = VisitCheck {
+        var last: ClassDef? = null
+        var original: String? = null
+        val test: MethodTest = { cls, method ->
+            if (cls !== last) {
+                last = cls
+                original = cls.redexOriginal()
+            }
+            visit(cls, original, method, method.ownMethod())
+            false
+        }
+        test
+    }
+
+    /** The scan on its own walk, for when the shared one couldn't take it to the end. */
+    fun walk(classes: Iterable<ClassDef>) {
+        for (cls in classes) {
+            val original = cls.redexOriginal()
+            for (method in cls.methods) visit(cls, original, method, method)
+        }
+    }
+
+    /** A scan with the same inputs that has found nothing yet. */
+    fun again() = ControlScan(peopleJewelKeys, peopleTabHandlers, storyCardKeys, stringTables)
+
+    /**
+     * Adds what the scan found to [into], where the scan used to add it as it went: nothing else adds these keys before it.
+     * The message row getters are checked now that they're named, in walk order, and the viewer's refusal is told.
+     */
+    fun finish(into: Map<String, MutableList<Method>>) {
+        for ((key, methods) in found) into.getValue(key).addAll(methods)
+        for ((cls, method) in rowGetters) {
+            if (messageTextGetterName.isNotEmpty() && method.name == messageTextGetterName && method.returnType == "Ljava/lang/String;" &&
+                cls.isMessageRow()) into.getValue("unsent_indicator").add(method)
+            if (messageIsUnsentGetterName.isNotEmpty() && method.name == messageIsUnsentGetterName && method.returnType == "Z" &&
+                cls.isMessageRow()) into.getValue("delta_unsent").add(method)
+        }
+        if (changedViewer) screenshotViewerRefusal = viewerRefusal
+    }
+
+    fun visit(cls: ClassDef, original: String?, method: Method, own: Method) {
         if ((cls.type == EPHEMERAL_VIEWER && (method.isEphemeralDialog() || method.name == "onResume")) ||
             (cls.type == QUICKSNAP_VIEWER && method.name == "onCreateView")) {
             try {
@@ -554,16 +612,17 @@ private class ControlScan(
                 if (helper != null) quicksnapHelper = helper
                 else {
                     method.screenshotViewerSites()
-                    found.getValue("screenshot_viewers").add(method)
+                    found.getValue("screenshot_viewers").add(own)
                 }
             } catch (refusal: PatchException) {
                 // The reason would be lost behind the generic "hooks differ", so validateControls repeats it.
                 changedViewer = true
-                screenshotViewerRefusal = refusal.message
+                viewerRefusal = refusal.message
             }
         }
-        val instructions = method.implementation?.instructions?.toList() ?: return
-        val scanned = ScannedMethod(found, cls, original, method, instructions)
+        val code = method.implementation?.instructions ?: return
+        // The walk's stand-in decoded its code into a list the other checks read too, so it isn't copied again.
+        val scanned = ScannedMethod(found, cls, original, method, own, code as? List<Instruction> ?: code.toList())
         flagsAndGates(scanned)
         privacyAndMenus(scanned)
         storiesAndChats(scanned)
@@ -571,12 +630,12 @@ private class ControlScan(
 
     private fun flagsAndGates(scanned: ScannedMethod): Unit = with(scanned) {
         if (instructions.any { it.isEmojiDrawerFlag() }) {
-            drawerReaders.add(method)
+            drawerReaders.add(own)
             drawerInterfaces[cls.type] = cls.interfaces.toList()
         }
-        if (refs.any { drawerAnchor.matches(it) }) drawerAnchors.add(method)
-        if (instructions.any { it.isSearchIconFlag() }) searchIconReaders.add(method)
-        if (refs.any { searchAnchor.matches(it) }) searchIconAnchors.add(method)
+        if (refs.any { drawerAnchor.matches(it) }) drawerAnchors.add(own)
+        if (instructions.any { it.isSearchIconFlag() }) searchIconReaders.add(own)
+        if (refs.any { searchAnchor.matches(it) }) searchIconAnchors.add(own)
         if (ret == "Z" && (params.isEmpty() ||
             (AccessFlags.STATIC.isSet(method.accessFlags) && params == listOf(cls.type)))) {
             val anchors = strings + method.tableStrings(stringTables)
@@ -673,14 +732,9 @@ private class ControlScan(
         // 590 looks the revoke action up in a string table.
         if (ret == "V" && method.isKeepUnsentShape() &&
             (strings.any { "ACTION_REVOKE_MESSAGE" in it } || method.tableStrings(activeStringTables).any { "ACTION_REVOKE_MESSAGE" in it })) add("keep_unsent")
-        // Both unsent hooks call the wrapper's own message id getter, so the wrapper that holds them has to have one.
-        // Encrypted chats read their rows straight from a CQL result set, so those row classes get the same hooks.
-        if (messageTextGetterName.isNotEmpty() && method.name == messageTextGetterName &&
-            ret == "Ljava/lang/String;" && params == listOf("I") &&
-            (cls.isRowWrapper() || cls.isCqlRowWrapper()) && cls.hasMessageIdGetter()) add("unsent_indicator")
-        if (messageIsUnsentGetterName.isNotEmpty() && method.name == messageIsUnsentGetterName &&
-            ret == "Z" && params == listOf("I") &&
-            (cls.isRowWrapper() || cls.isCqlRowWrapper()) && cls.hasMessageIdGetter()) add("delta_unsent")
+        // The unsent hooks are a message row's text and unsent getters, named once the walk is done, so finish checks these.
+        // Both row shapes serve one interface.
+        if (params == listOf("I") && (ret == "Ljava/lang/String;" || ret == "Z") && cls.interfaces.size == 1) rowGetters.add(cls to own)
         // The gates are private instance methods with no parameter.
         if (ret == "Z" && params.isEmpty() && !AccessFlags.STATIC.isSet(method.accessFlags) &&
             strings.any { "SearchAiagentImplementationsKillSwitch" in it }) add("ai_search")
@@ -706,7 +760,7 @@ private class ControlScan(
         if ((ret == IMMUTABLE_LIST || ret == "V") && cls.type == COMPOSER_FACTORY &&
             refs.any { it.toString().startsWith("$AVATAR_TAB_EVENT->") } &&
             refs.any { it.toString().startsWith("$IMMUTABLE_LIST->builder()") }) add("avatar_tabs")
-        if (method.name == "render" && SEARCH_CLEAR_TAG in strings) searchFieldRender = method
+        if (method.name == "render" && SEARCH_CLEAR_TAG in strings) searchFieldRender = own
         // Encrypted chats send typing through this msys mailbox call (thread id, typing).
         if (params == listOf("Ljava/lang/String;", "Z") && TYPING_MAILBOX_CALL in strings) add("typing_mailbox")
         // An open chat marks itself read, which also sends Seen, only through the job its seen handler schedules here.
@@ -1281,6 +1335,16 @@ internal fun ClassDef.isCqlRowWrapper(): Boolean =
 /** The unsent hooks are assembled with the message id getter's name, so an empty or missing one stops discovery. */
 internal fun ClassDef.hasMessageIdGetter(): Boolean = messageIdGetterName.isNotEmpty() &&
     methods.any { it.name == messageIdGetterName && it.returnType == "Ljava/lang/String;" && it.parameterTypes == listOf("I") }
+
+/**
+ * A class the unsent hooks go in. Both call the wrapper's own message id getter, so the wrapper that holds them has to
+ * have one. Encrypted chats read their rows straight from a CQL result set, so those row classes get the same hooks.
+ */
+private fun ClassDef.isMessageRow(): Boolean = (isRowWrapper() || isCqlRowWrapper()) && hasMessageIdGetter()
+
+/** The class's name before Redex renamed it, which Redex keeps in a field. */
+private fun ClassDef.redexOriginal(): String? = fields.firstOrNull { it.name == "__redex_internal_original_name" }
+    ?.initialValue.let { (it as? StringEncodedValue)?.value }
 
 /** The Notifications tab's server flag ID as 591 numbers it (590 read 72344098421423677). Meta may renumber it with a release. */
 private const val PEOPLE_SERVER_FLAG = 72344081241554544L

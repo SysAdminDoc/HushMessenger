@@ -24,7 +24,7 @@ settings	HushMessenger ayarları
 preview_title	HushMessenger arayüz önizlemesi
 preview_notice	Arayüz önizlemesi. Bu kontroller Messenger'ı değiştirmez.
 mounted_build_mismatch	Bu, Messenger %1$d sürümünden yamalandı ama Android'de %2$d yüklü. Root Mount için %2$d sürümünü yamala, yoksa sohbet balonları ve diğer ekranlar çökebilir.
-gmscore_without_microg	GmsCore support yamalı ama microG-RE yüklü değil ya da kapalı. Messenger bu yüzden Google'ın anlık bildirim hizmetinden bildirim alamaz. microG-RE'yi yükle ya da GmsCore support olmadan yeniden yamala.
+gmscore_without_microg	GmsCore support yamalı ama %1$s yüklü değil ya da kapalı. Messenger bu yüzden Google'ın anlık bildirim hizmetinden bildirim alamaz. %1$s'yi yükle ya da GmsCore support olmadan yeniden yamala.
 open_messenger	Messenger'ı aç
 back	Geri
 page_up	Sayfa yukarı
@@ -165,6 +165,9 @@ call_recording_notify	Bir arama kaydedilince bildir
 call_recording_notify_help	Kayıt yazılır yazılmaz dosya adıyla bir bildirim. Dinlemek için dokunun, kendi sohbetinize bırakmak için Bir sohbete gönder'e, başka bir yere göndermek için Paylaş'a basın.
 call_recording_hide_buttons	Kayıt sırasında Duraklat ve Durdur'u gizle
 call_recording_hide_buttons_help	Bir arama kaydedilirken Duraklat ve Durdur arama ekranında görünmez. Kaydı bildiriminden ya da aramayı kapatarak durdurun. Messenger bildirim gösteremiyorsa veya o bildirimi kaydırıp kapatırsanız düğmeler geri gelir.
+call_recording_video	Ekranı da kaydet
+call_recording_video_help	Bir kayıt başladığında Android'den ekranı da kaydetmesi istenir. Kabul ederseniz arama, ses dosyasının yerine her iki tarafın sesiyle tek bir video olarak Movies/Messenger Calls klasörüne veya seçtiğiniz klasöre kaydedilir. Android her seferinde sorar ve Android 14'ten itibaren bu soruyu hiçbir şey atlayamaz. Reddederseniz veya video oluşturulamazsa her zamanki gibi ses dosyasını alırsınız. Ekrandaki her şey kayda girer, bildirimler de. Messenger arka plandayken kendiliğinden kaydedilen bir arama yalnızca ses olarak kalır.
+call_recording_video_on	Ekran kaydediliyor
 call_recording_saved_channel	Kaydedilmiş arama kayıtları
 call_recording_saved_title	Arama kaydı kaydedildi
 call_recording_share	Paylaş
@@ -209,6 +212,8 @@ copy_transcript_copied	Transkript kopyalandı
 copy_transcript_failed	Transkript kopyalanamadı
 local_pin_kept	Bu telefonda sabitlendi
 local_pin_removed	Sabitleme kaldırıldı
+pinned_chats_by_activity	Sabitlenen sohbetleri son mesaja göre sırala
+pinned_chats_by_activity_help	Sabitlenen sohbetlerini son mesajlarına göre, en yenisi başta olacak şekilde sıralar; hem Messenger'ın tuttuklarını hem bu telefonda sabitlenenleri. Diğer sohbetlerin yerinde kalır.
 hidden_chats_hide	Sohbet listesinden gizle
 hidden_chats_show	Sohbet listesinde göster
 hidden_chats_hidden	Sohbet listenden gizlendi
@@ -932,6 +937,14 @@ keep_seen_on_reply	Yanıt verince Görüldü gönderme
 keep_seen_on_reply_help	Yanıt vermek normalde o sohbet için tutulan Görüldü bilgisini gönderir. Bu açıkken sohbet, yanıt verdikten sonra da görülmemiş kalır, ama yanıtın okuduğunu yine de gösterir.
 keep_seen_on_react	Tepki verince Görüldü gönderme
 keep_seen_on_react_help	Bir mesaja tepki vermek normalde o sohbet için tutulan Görüldü bilgisini gönderir. Bu açıkken sohbet, tepki verdikten sonra da görülmemiş kalır.
+hide_read_receipts_scope	Görüldü gönderilmeyecek sohbetler
+hide_read_receipts_scope_all	Tüm sohbetler
+hide_read_receipts_scope_except	Aşağıda seçilenler dışındaki tüm sohbetler
+hide_read_receipts_scope_only	Yalnızca aşağıda seçilen sohbetler
+hide_read_receipts_scope_help	Bunun dışında kalan bir sohbet, açtığınızda Messenger'daki gibi Görüldü gönderir. Yazıyor göstergesini gizle ve İletildi bilgisini gizle, ne seçerseniz seçin tüm sohbetlerde geçerli olmaya devam eder.
+hide_read_receipts_scope_picked	Görüldü gönderilmeyecek sohbetler: %1$s
+hide_read_receipts_chats_empty	Sohbetler, sohbet listeniz onları gösterdikçe burada görünür, en yenisi en üstte.
+hide_read_receipts_chats_unlisted	Bu sürüm sohbet listenizi okuyamıyor, bu yüzden burada sohbet görünmez. Sohbet seçebilmek için yamaya Seçilen sohbetleri gizle veya Özel kişiler'i ekleyin.
 mark_read	Okundu olarak işaretle
 mark_read_done	Okundu olarak işaretlendi
 mark_read_nothing	Okundu olarak işaretlenecek yeni bir şey yok
@@ -1286,7 +1299,12 @@ avatar_shape.description	Kişilerin profil resimlerini daire yerine kare olarak 
 round_bubbles.title	Yuvarlak mesaj balonları
 round_bubbles.description	Her mesaj balonuna tamamen yuvarlak köşeler verir, böylece art arda gönderilen mesajlar birleştikleri yerde daha dar köşeler almaz. Değişikliği görmek için Messenger'ı yeniden başlat.
 square_bubbles.title	Köşeli mesaj balonları
-square_bubbles.description	Mesaj balonlarını LINE veya KakaoTalk'taki gibi neredeyse köşeli çizer. İkisi de açıksa Yuvarlak mesaj balonları yerine bu geçerli olur. Değişikliği görmek için Messenger'ı yeniden başlat.
+square_bubbles.description	Mesaj balonlarını LINE veya KakaoTalk'taki gibi daha köşeli çizer; tüm köşeler aşağıda seçtiğin boyutta olur. İkisi de açıksa Yuvarlak mesaj balonları yerine bu geçerli olur. Değişikliği görmek için Messenger'ı yeniden başlat.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Köşe boyutu
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Balonlarının tüm köşeleri bu boyutta çizilir. %1$s en köşeli olanıdır, %2$s ise Messenger'ın art arda gönderilen mesajların birleştiği yerde çizdiği küçük köşeler kadar yuvarlaktır. Değişikliği görmek için Messenger'ı yeniden başlat.
+square_bubbles_size_picked	Köşeler, Messenger yeniden başlayınca %1$s olur
 thin_story_rings.title	İnce hikaye halkaları
 thin_story_rings.description	Hikayesi olan bir profil resminin etrafındaki renkli halkayı aşağıda seçtiğin kalınlıkta daha ince çizer, böylece daha az yer kaplar.
 story_row_size.title	Daha küçük hikaye satırı
@@ -1305,6 +1323,12 @@ ios_bars.title	Yarı saydam sohbet çubukları
 ios_bars.description	Sohbetin üst çubuğu ve mesaj kutusu yarı saydam olur, mesajlar altlarından kayar ve bulanık görünür, iPhone'daki çubuklar gibi. Android 12 veya sonrası gerekir.
 refresh_rate.title	Ekran yenileme hızı
 refresh_rate.description	Bir Messenger ekranı her açıldığında ekrandan aşağıda seçtiğin yenileme hızını ister, örneğin pil tasarrufu için 60 Hz ya da daha akıcı kaydırma için ekranının en yüksek hızı. Telefonun yine de bunu yok sayabilir, örneğin güç tasarrufu modunda ya da kendi hareket akıcılığı ayarı hızı sınırladığında.
+hide_status_bar.title	Durum çubuğunu gizle
+hide_status_bar.description	Android'in saatin ve pilin bulunduğu durum çubuğunu sohbetler, aramalar ve bu ayarlar dahil Messenger ekranlarında gizler. Bir anlığına görmek için ekranın üstünden aşağı kaydır. Alttaki Android gezinme çubuğu olduğu gibi kalır.
+enter_sends.title	Klavyede Enter ile gönder
+enter_sends.description	Sohbette, taktığın veya eşlediğin bir klavyenin Enter tuşu mesajını gönderir, Shift+Enter ise yeni bir satır başlatır. Ekran klavyesinin Enter tuşu olduğu gibi kalır.
+keep_old_icons.title	Eski simgeleri koru
+keep_old_icons.description	Meta hesabında yeniden çizilmiş simgelerini denediğinde sekme çubuğunda, sohbetlerde ve menülerde bildiğin simgeleri korur. Messenger sana yeni simgeleri hiç göstermediyse hiçbir şey değişmez. Değiştirdikten sonra Messenger'ı yeniden başlat.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	İçerik
 # context: group_media, a small-caps label over the Photos and videos page on the main page

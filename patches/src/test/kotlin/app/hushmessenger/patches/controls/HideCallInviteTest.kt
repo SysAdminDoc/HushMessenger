@@ -79,7 +79,7 @@ class HideCallInviteTest {
     }
 
     @Test fun theSwitchAnswersTheHeaderButtonFlagRightAfterTheRenderReadsIt() {
-        assertEquals(setOf(SYNTHETIC_HIDE_CALL_INVITE), mirroredControls(hideCallInviteFixture()).getValue(HIDE_CALL_INVITE).map { it.hookId() }.toSet())
+        assertEquals(setOf(SYNTHETIC_HIDE_CALL_INVITE), findControls(hideCallInviteFixture()).getValue(HIDE_CALL_INVITE).map { it.hookId() }.toSet())
         val render = inviteRender()
         val before = render.inviteCode()
         injectControl(HIDE_CALL_INVITE, mapOf(HIDE_CALL_INVITE to listOf(render)))
@@ -99,14 +99,13 @@ class HideCallInviteTest {
         )
         for ((case, body) in cases) {
             assertEquals(emptyList(), findHideCallInvite(hideCallInviteFixture(inviteRender(body))).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(hideCallInviteFixture(inviteRender(body))).getValue(HIDE_CALL_INVITE), case)
+            assertEquals(emptyList(), findControls(hideCallInviteFixture(inviteRender(body))).getValue(HIDE_CALL_INVITE), case)
         }
-        // A branch that lands between the flag read and the button would skip the switch, so the patch stops first, and
-        // CompatReport agrees there's nothing it can hook.
+        // A branch that lands between the flag read and the button would skip the switch, so the patch stops first.
         val landing = inviteRender(changed("check-cast v13, LX/ATd;\niget-boolean v1, v13, LX/ATd;->A0T:Z\n",
             "check-cast v13, LX/ATd;\nif-nez v5, :button\niget-boolean v1, v13, LX/ATd;->A0T:Z\n:button\n"))
         val before = landing.inviteCode()
-        assertEquals(listOf(SYNTHETIC_HIDE_CALL_INVITE), mirroredControls(hideCallInviteFixture(landing)).getValue(HIDE_CALL_INVITE).map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_HIDE_CALL_INVITE), findControls(hideCallInviteFixture(landing)).getValue(HIDE_CALL_INVITE).map { it.hookId() })
         assertFailsWith<PatchException> { injectControl(HIDE_CALL_INVITE, mapOf(HIDE_CALL_INVITE to listOf(landing))) }
         assertEquals(before, landing.inviteCode())
     }

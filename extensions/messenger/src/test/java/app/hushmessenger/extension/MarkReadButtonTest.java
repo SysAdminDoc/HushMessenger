@@ -194,6 +194,23 @@ public class MarkReadButtonTest {
         assertEquals("Nothing new to mark as read", lastToast());
     }
 
+    @Test public void theButtonIsBuiltOnlyInChatsHideReadReceiptsKeepsUnseen() {
+        // Both top bars' generated button() asks tag() first and builds nothing for null. The older bar's add() gets
+        // only the plugin socket, so this is where Chats to keep unseen reaches its button too (#365).
+        on(true, true);
+        ThreadKey picked = new ThreadKey("picked");
+        Settings.preferences.edit().putString(ReadReceiptChats.SCOPE, ReadReceiptChats.ONLY)
+            .putBoolean(ReadReceiptChats.CHAT_PREFIX + picked, true).commit();
+        assertNotNull(MarkReadButton.tag(session, picked));
+        assertNull(MarkReadButton.tag(session, thread));
+        Settings.preferences.edit().putString(ReadReceiptChats.SCOPE, ReadReceiptChats.EXCEPT).commit();
+        assertNull(MarkReadButton.tag(session, picked));
+        assertNotNull(MarkReadButton.tag(session, thread));
+        Settings.preferences.edit().putString(ReadReceiptChats.SCOPE, ReadReceiptChats.ALL).commit();
+        assertNotNull(MarkReadButton.tag(session, picked));
+        assertNotNull(MarkReadButton.tag(session, thread));
+    }
+
     @Test public void messengersOwnButtonsGoOnAsBefore() {
         assertFalse(MarkReadButton.clicked(null, null));
         assertFalse(MarkReadButton.clicked(new Object(), null));
@@ -445,5 +462,8 @@ public class MarkReadButtonTest {
         }
 
         @Override public int hashCode() { return id.hashCode(); }
+
+        /** The chat's key as Hide read receipts' per-chat switches spell it, like Messenger's own ThreadKey. */
+        @Override public String toString() { return id; }
     }
 }

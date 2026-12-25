@@ -127,7 +127,7 @@ class ForwardSeveralTest {
         val recipe = assertNotNull(forwardSeveralRecipe)
         assertEquals(listOf("$FORWARD_EVENT->A00:$FORWARD_TRIGGER", "$FORWARD_EVENT->A01:$FS_MESSAGE", FS_FACTORY, FS_MESSAGE, FS_GET_ID, FS_BASE, "$FS_BASE->A02:J"),
             listOf(recipe.trigger, recipe.message, recipe.factory, recipe.messageType, recipe.messageId, recipe.base, recipe.timeSent))
-        assertEquals(listOf(SYNTHETIC_FORWARD_SEVERAL), mirroredControls(forwardSeveralFixture()).getValue(FORWARD_SEVERAL).map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_FORWARD_SEVERAL), findControls(forwardSeveralFixture()).getValue(FORWARD_SEVERAL).map { it.hookId() })
         val before = method.code()
         injectControl("forward_several", mapOf(FORWARD_SEVERAL to listOf(method)))
         assertForwardHook(method, before, "first")
@@ -176,8 +176,6 @@ class ForwardSeveralTest {
         // A branch back onto the opener's first instruction would land on the hook.
         val looped = opener(OPENER_BODY.replace("move-object v2, p0\n", ":top\nmove-object v2, p0\nif-eqz v2, :top\n"))
         assertEquals(listOf(SYNTHETIC_FORWARD_SEVERAL), findForwardSeveral(forwardSeveralFixture(looped)).map { it.hookId() })
-        // CompatReport leaves it out too, which mirroredControls checks against the patch's refusal.
-        mirroredControls(forwardSeveralFixture(looped))
         val before = looped.code()
         assertFailsWith<PatchException> { injectControl("forward_several", mapOf(FORWARD_SEVERAL to listOf(looped))) }
         assertEquals(before, looped.code())

@@ -24,7 +24,7 @@ settings	Ajustes de HushMessenger
 preview_title	Vista previa de la interfaz de HushMessenger
 preview_notice	Vista previa de la interfaz. Estos controles no cambian Messenger.
 mounted_build_mismatch	Esto se parcheó a partir de Messenger %1$d, pero Android tiene instalada la versión %2$d. Parchea la %2$d para Root Mount, o las burbujas de chat y otras pantallas pueden fallar.
-gmscore_without_microg	GmsCore support está parcheado, pero microG-RE no está instalado o está desactivado, así que Messenger no puede recibir notificaciones a través del servicio push de Google. Instala microG-RE o vuelve a parchear sin GmsCore support.
+gmscore_without_microg	GmsCore support está parcheado, pero %1$s no está instalado o está desactivado, así que Messenger no puede recibir notificaciones a través del servicio push de Google. Instala %1$s o vuelve a parchear sin GmsCore support.
 open_messenger	Abrir Messenger
 back	Atrás
 page_up	Subir una página
@@ -165,6 +165,9 @@ call_recording_notify	Avisar cuando se guarde una llamada
 call_recording_notify_help	Una notificación en cuanto se escribe la grabación, con el nombre del archivo. Tócala para escucharla, Enviar a un chat para dejarla en un chat tuyo, o Compartir para enviarla a cualquier otro sitio.
 call_recording_hide_buttons	Ocultar Pausar y Detener mientras graba
 call_recording_hide_buttons_help	Pausar y Detener no aparecen en la pantalla de la llamada mientras se graba. Detén la grabación desde su notificación o colgando. Si Messenger no puede mostrar notificaciones, o descartas esa notificación, los botones vuelven.
+call_recording_video	Grabar también la pantalla
+call_recording_video_help	Al empezar una grabación, también se pide a Android que grabe la pantalla. Si aceptas, la llamada se guarda como un solo vídeo con el sonido de ambas partes, en Movies/Messenger Calls o en la carpeta que elegiste, en lugar del archivo de sonido. Android lo pregunta cada vez, y desde Android 14 nada puede saltarse esa pregunta. Si dices que no, o si no se puede crear el vídeo, obtienes el archivo de sonido como siempre. Todo lo que aparece en la pantalla queda grabado, también las notificaciones. Una llamada que se graba sola con Messenger en segundo plano solo guarda el sonido.
+call_recording_video_on	Grabando la pantalla
 call_recording_saved_channel	Grabaciones de llamadas guardadas
 call_recording_saved_title	Grabación de llamada guardada
 call_recording_share	Compartir
@@ -209,6 +212,8 @@ copy_transcript_copied	Transcripción copiada
 copy_transcript_failed	No se pudo copiar la transcripción
 local_pin_kept	Fijado en este teléfono
 local_pin_removed	Ya no está fijado
+pinned_chats_by_activity	Ordenar los chats fijados por el último mensaje
+pinned_chats_by_activity_help	Ordena tus chats fijados por su último mensaje, primero los más recientes, tanto los que guarda Messenger como los fijados en este teléfono. Tus otros chats se quedan donde están.
 hidden_chats_hide	Ocultar de la lista de chats
 hidden_chats_show	Mostrar en la lista de chats
 hidden_chats_hidden	Se ocultó de tu lista de chats
@@ -932,6 +937,14 @@ keep_seen_on_reply	Seguir sin Visto al responder
 keep_seen_on_reply_help	Al responder, normalmente se envía el Visto que retuviste en ese chat. Con esto activado, el chat sigue sin Visto después de responder, aunque tu respuesta ya muestra que lo leíste.
 keep_seen_on_react	Seguir sin Visto al reaccionar
 keep_seen_on_react_help	Al reaccionar, normalmente se envía el Visto que retuviste en ese chat. Con esto activado, el chat sigue sin Visto después de reaccionar.
+hide_read_receipts_scope	Chats que siguen sin Visto
+hide_read_receipts_scope_all	Todos los chats
+hide_read_receipts_scope_except	Todos los chats menos los elegidos abajo
+hide_read_receipts_scope_only	Solo los chats elegidos abajo
+hide_read_receipts_scope_help	Un chat que quede fuera envía el Visto al abrirlo, como hace Messenger. Ocultar el indicador de escritura y Ocultar Entregado siguen cubriendo todos los chats, elijas lo que elijas.
+hide_read_receipts_scope_picked	Chats que siguen sin Visto: %1$s
+hide_read_receipts_chats_empty	Los chats aparecen aquí en cuanto tu lista de chats los muestra, los más recientes primero.
+hide_read_receipts_chats_unlisted	Esta versión no puede leer tu lista de chats, así que aquí no aparece ninguno. Para elegir chats, incluye Ocultar chats elegidos o Contactos especiales al parchear.
 mark_read	Marcar como leído
 mark_read_done	Marcado como leído
 mark_read_nothing	No hay nada nuevo que marcar como leído
@@ -1286,7 +1299,12 @@ avatar_shape.description	Muestra las fotos de perfil de la gente como cuadrados 
 round_bubbles.title	Burbujas de mensajes redondas
 round_bubbles.description	Da esquinas totalmente redondas a cada burbuja de mensaje, así los mensajes enviados uno tras otro no tienen esquinas más cerradas donde se juntan. Reinicia Messenger para ver el cambio.
 square_bubbles.title	Burbujas de mensajes cuadradas
-square_bubbles.description	Dibuja las burbujas de mensajes con esquinas casi cuadradas, como en LINE o KakaoTalk. Tiene prioridad sobre Burbujas de mensajes redondas si las dos están activadas. Reinicia Messenger para ver el cambio.
+square_bubbles.description	Dibuja las burbujas de mensajes con esquinas más cuadradas, todas del tamaño que elijas abajo, como en LINE o KakaoTalk. Tiene prioridad sobre Burbujas de mensajes redondas si las dos están activadas. Reinicia Messenger para ver el cambio.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Tamaño de las esquinas
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Todas las esquinas de tus burbujas se dibujan a este tamaño. %1$s es la más cuadrada, y %2$s es tan redonda como las esquinas pequeñas que Messenger dibuja donde se juntan los mensajes enviados uno tras otro. Reinicia Messenger para ver el cambio.
+square_bubbles_size_picked	Esquinas a %1$s cuando Messenger se reinicie
 thin_story_rings.title	Anillos de historias finos
 thin_story_rings.description	Dibuja más fino el anillo de color alrededor de una foto de perfil con historia, con el ancho que elijas abajo, para que ocupe menos espacio.
 story_row_size.title	Fila de historias más pequeña
@@ -1305,6 +1323,12 @@ ios_bars.title	Barras del chat translúcidas
 ios_bars.description	La barra de arriba del chat y la caja de mensajes se vuelven translúcidas, con los mensajes pasando por debajo y asomando borrosos, como lo hacen las barras de un iPhone. Necesita Android 12 o posterior.
 refresh_rate.title	Frecuencia de actualización de la pantalla
 refresh_rate.description	Pide a la pantalla la frecuencia de actualización que elijas abajo cada vez que se abre una pantalla de Messenger, como 60 Hz para ahorrar batería o la más rápida de tu pantalla para un desplazamiento más fluido. El teléfono aún puede ignorarla, por ejemplo en modo de ahorro de energía o cuando su propio ajuste de fluidez de movimiento limita la frecuencia.
+hide_status_bar.title	Ocultar la barra de estado
+hide_status_bar.description	Oculta la barra de estado de Android, con la hora y la batería, en las pantallas de Messenger, incluidos los chats, las llamadas y estos ajustes. Desliza hacia abajo desde la parte superior de la pantalla para verla un momento. La barra de navegación de Android, abajo, se queda como está.
+enter_sends.title	Enviar con Enter en un teclado
+enter_sends.description	En un chat, la tecla Enter de un teclado que conectaste o vinculaste envía tu mensaje, y Mayús+Enter empieza una línea nueva. El Enter del teclado en pantalla se queda como está.
+keep_old_icons.title	Mantener los iconos antiguos
+keep_old_icons.description	Mantiene los iconos que conoces en la barra de pestañas, los chats y los menús cuando Meta prueba sus iconos rediseñados en tu cuenta. Si Messenger nunca te mostró los iconos nuevos, no cambia nada. Reinicia Messenger después de cambiarlo.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Contenido
 # context: group_media, a small-caps label over the Photos and videos page on the main page

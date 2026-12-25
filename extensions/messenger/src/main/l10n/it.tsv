@@ -24,7 +24,7 @@ settings	Impostazioni di HushMessenger
 preview_title	Anteprima dell'interfaccia di HushMessenger
 preview_notice	Anteprima dell'interfaccia. Questi controlli non cambiano Messenger.
 mounted_build_mismatch	È stato patchato da Messenger %1$d, ma Android ha installato %2$d. Patcha %2$d per Root Mount, altrimenti le bolle di chat e altre schermate possono andare in crash.
-gmscore_without_microg	Il supporto GmsCore è stato aggiunto con la patch, ma microG-RE non è installato o è disattivato, quindi Messenger non può ricevere notifiche tramite il servizio push di Google. Installa microG-RE, oppure patcha di nuovo senza il supporto GmsCore.
+gmscore_without_microg	Il supporto GmsCore è stato aggiunto con la patch, ma %1$s non è installato o è disattivato, quindi Messenger non può ricevere notifiche tramite il servizio push di Google. Installa %1$s, oppure patcha di nuovo senza il supporto GmsCore.
 open_messenger	Apri Messenger
 back	Indietro
 page_up	Pagina su
@@ -165,6 +165,9 @@ call_recording_notify	Avvisa quando una chiamata viene salvata
 call_recording_notify_help	Una notifica quando la registrazione è scritta, con il nome del file. Toccala per ascoltare la registrazione, Invia in una chat per metterla in una tua chat, o Condividi per mandarla altrove.
 call_recording_hide_buttons	Nascondi Pausa e Ferma durante la registrazione
 call_recording_hide_buttons_help	Pausa e Ferma non compaiono sulla schermata della chiamata mentre viene registrata. Ferma la registrazione dalla sua notifica o riattaccando. Se Messenger non può mostrare notifiche, o scorri via quella notifica, i pulsanti tornano.
+call_recording_video	Registra anche lo schermo
+call_recording_video_help	Quando inizia una registrazione, viene chiesto ad Android anche di registrare lo schermo. Se accetti, la chiamata viene salvata come un unico video con l'audio di entrambe le parti, in Movies/Messenger Calls o nella cartella che hai scelto, al posto del file audio. Android lo chiede ogni volta, e da Android 14 niente può saltare questa domanda. Se rifiuti, o se il video non si può creare, ottieni il file audio come sempre. Viene registrato tutto ciò che è sullo schermo, anche le notifiche. Una chiamata che si registra da sola con Messenger in background salva solo l'audio.
+call_recording_video_on	Registrazione dello schermo in corso
 call_recording_saved_channel	Registrazioni delle chiamate salvate
 call_recording_saved_title	Registrazione della chiamata salvata
 call_recording_share	Condividi
@@ -209,6 +212,8 @@ copy_transcript_copied	Trascrizione copiata
 copy_transcript_failed	Impossibile copiare la trascrizione
 local_pin_kept	Fissata su questo telefono
 local_pin_removed	Non più fissata
+pinned_chats_by_activity	Ordina le chat fissate per ultimo messaggio
+pinned_chats_by_activity_help	Mette le chat fissate in ordine di ultimo messaggio, dalla più recente, sia quelle che tiene Messenger sia quelle fissate su questo telefono. Le altre chat restano dove sono.
 hidden_chats_hide	Nascondi dall'elenco delle chat
 hidden_chats_show	Mostra nell'elenco delle chat
 hidden_chats_hidden	Nascosta dall'elenco delle chat
@@ -932,6 +937,14 @@ keep_seen_on_reply	Niente Visualizzato quando rispondo
 keep_seen_on_reply_help	Di solito una risposta invia il Visualizzato trattenuto per quella chat. Con questa opzione attiva, la chat resta senza Visualizzato anche dopo la tua risposta, che comunque mostra che l'hai letta.
 keep_seen_on_react	Niente Visualizzato quando reagisco
 keep_seen_on_react_help	Di solito una reazione invia il Visualizzato trattenuto per quella chat. Con questa opzione attiva, la chat resta senza Visualizzato anche dopo la tua reazione.
+hide_read_receipts_scope	Chat senza Visualizzato
+hide_read_receipts_scope_all	Tutte le chat
+hide_read_receipts_scope_except	Tutte le chat tranne quelle scelte qui sotto
+hide_read_receipts_scope_only	Solo le chat scelte qui sotto
+hide_read_receipts_scope_help	Una chat esclusa invia il Visualizzato quando la apri, come fa Messenger. Nascondi l'indicatore di scrittura e Nascondi Consegnato valgono comunque per tutte le chat, qualunque cosa tu scelga.
+hide_read_receipts_scope_picked	Chat senza Visualizzato: %1$s
+hide_read_receipts_chats_empty	Le chat compaiono qui quando l'elenco delle chat le mostra, dalla più recente.
+hide_read_receipts_chats_unlisted	Questa versione non può leggere l'elenco delle chat, quindi qui non ne compare nessuna. Per sceglierle, includi Nascondi le chat scelte o Contatti speciali nella patch.
 mark_read	Segna come letto
 mark_read_done	Segnato come letto
 mark_read_nothing	Niente di nuovo da segnare come letto
@@ -1286,7 +1299,12 @@ avatar_shape.description	Mostra le immagini del profilo delle persone come quadr
 round_bubbles.title	Fumetti dei messaggi arrotondati
 round_bubbles.description	Dà a ogni fumetto dei messaggi angoli completamente arrotondati, così i messaggi inviati uno dopo l'altro non hanno angoli più stretti dove si toccano. Riavvia Messenger per vedere la modifica.
 square_bubbles.title	Fumetti dei messaggi quadrati
-square_bubbles.description	Disegna i fumetti dei messaggi con angoli quasi squadrati, come LINE o KakaoTalk. Ha la precedenza su Fumetti dei messaggi arrotondati quando sono attivi entrambi. Riavvia Messenger per vedere la modifica.
+square_bubbles.description	Disegna i fumetti dei messaggi con angoli più squadrati, tutti della dimensione che scegli qui sotto, come LINE o KakaoTalk. Ha la precedenza su Fumetti dei messaggi arrotondati quando sono attivi entrambi. Riavvia Messenger per vedere la modifica.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Dimensione degli angoli
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Tutti gli angoli dei tuoi fumetti vengono disegnati a questa dimensione. %1$s è il più squadrato, e %2$s è arrotondato come gli angoli piccoli che Messenger disegna dove si toccano i messaggi inviati uno dopo l'altro. Riavvia Messenger per vedere la modifica.
+square_bubbles_size_picked	Angoli dei fumetti a %1$s dopo il riavvio di Messenger
 thin_story_rings.title	Anelli delle storie sottili
 thin_story_rings.description	Disegna più sottile l'anello colorato intorno a un'immagine del profilo con una storia, con la larghezza che scegli qui sotto, così occupa meno spazio.
 story_row_size.title	Fila delle storie più piccola
@@ -1305,6 +1323,12 @@ ios_bars.title	Barre della chat traslucide
 ios_bars.description	La barra in alto della chat e la casella del messaggio diventano trasparenti, con i messaggi che scorrono sotto e si vedono sfocati, come fanno le barre su iPhone. Serve Android 12 o versioni successive.
 refresh_rate.title	Frequenza di aggiornamento dello schermo
 refresh_rate.description	Chiede allo schermo la frequenza di aggiornamento che scegli qui sotto ogni volta che si apre una schermata di Messenger, come 60 Hz per risparmiare batteria o la più alta che lo schermo supporta per uno scorrimento più fluido. Il telefono può comunque ignorarla, per esempio in modalità risparmio energetico o quando la sua impostazione di fluidità del movimento limita la frequenza.
+hide_status_bar.title	Nascondi la barra di stato
+hide_status_bar.description	Nasconde la barra di stato di Android, con l'ora e la batteria, nelle schermate di Messenger, comprese chat, chiamate e queste impostazioni. Scorri verso il basso dal bordo superiore dello schermo per vederla per un momento. La barra di navigazione di Android in basso resta com'è.
+enter_sends.title	Invia con Invio da tastiera
+enter_sends.description	In una chat, il tasto Invio di una tastiera collegata o abbinata invia il messaggio, e Maiusc+Invio va a capo. L'Invio della tastiera sullo schermo resta com'è.
+keep_old_icons.title	Mantieni le vecchie icone
+keep_old_icons.description	Mantiene le icone che conosci nella barra delle schede, nelle chat e nei menu quando Meta prova le sue icone ridisegnate sul tuo account. Se Messenger non ti ha mai mostrato le nuove icone, non cambia nulla. Riavvia Messenger dopo averlo cambiato.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Contenuti
 # context: group_media, a small-caps label over the Photos and videos page on the main page

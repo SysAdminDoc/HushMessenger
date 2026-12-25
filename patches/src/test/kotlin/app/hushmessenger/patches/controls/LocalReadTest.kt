@@ -109,11 +109,11 @@ internal fun localReadFixture(
     .map { (type, methods) -> fixtureClass(type, methods) }
 
 class LocalReadTest {
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(LOCAL_READ).map { it.hookId() }.toSet()
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(LOCAL_READ).map { it.hookId() }.toSet()
 
     @Test fun theSnippetNamesTheOneUnreadAnswerTheChatListShares() {
         assertEquals(setOf(SYNTHETIC_LOCAL_READ), found(localReadFixture()))
-        validateControls(mirroredControls(localReadFixture()), setOf(LOCAL_READ))
+        validateControls(findControls(localReadFixture()), setOf(LOCAL_READ))
         assertEquals(setOf(SYNTHETIC_LOCAL_READ), SYNTHETIC_PROFILE.hooks.getValue(LOCAL_READ))
         assertEquals(1, BASE_PROFILE.hooks.getValue(LOCAL_READ).size)
     }
@@ -139,7 +139,7 @@ class LocalReadTest {
         )
         for ((case, classes) in cases) {
             assertTrue(found(classes).isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(LOCAL_READ)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(LOCAL_READ)) }
         }
     }
 

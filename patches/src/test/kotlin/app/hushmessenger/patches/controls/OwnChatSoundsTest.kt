@@ -174,7 +174,7 @@ class OwnChatSoundsTest {
 
     @Test fun theFinderAndItsMirrorTakeThePlayer() {
         assertEquals(setOf(SYNTHETIC_OWN_CHAT_SOUNDS), findOwnChatSounds(ownChatSoundsFixture()).map { it.hookId() }.toSet())
-        assertEquals(setOf(SYNTHETIC_OWN_CHAT_SOUNDS), mirroredControls(ownChatSoundsFixture()).getValue(OWN_CHAT_SOUNDS).map { it.hookId() }.toSet())
+        assertEquals(setOf(SYNTHETIC_OWN_CHAT_SOUNDS), findControls(ownChatSoundsFixture()).getValue(OWN_CHAT_SOUNDS).map { it.hookId() }.toSet())
     }
 
     /**
@@ -244,7 +244,7 @@ class OwnChatSoundsTest {
         val classes = ownChatSoundsFixture()
         assertEquals(listOf(SYNTHETIC_OWN_CHAT_SOUNDS_PREPARED), findPreparedChatSounds(classes).map { it.hookId() })
         assertEquals(listOf(SYNTHETIC_OWN_CHAT_SOUNDS_DELIVERED), findDeliveredChatSound(classes).map { it.hookId() })
-        val mirrored = mirroredControls(classes)
+        val mirrored = findControls(classes)
         assertEquals(listOf(SYNTHETIC_OWN_CHAT_SOUNDS_PREPARED), mirrored.getValue(OWN_CHAT_SOUNDS_PREPARED).map { it.hookId() })
         assertEquals(listOf(SYNTHETIC_OWN_CHAT_SOUNDS_DELIVERED), mirrored.getValue(OWN_CHAT_SOUNDS_DELIVERED).map { it.hookId() })
     }
@@ -281,7 +281,7 @@ class OwnChatSoundsTest {
             assertEquals(before, method.ocxCode().map { it.opcode })
         }
         assertTrue(findPreparedChatSounds(listOf(fixtureClass(OCX_PREPARED, listOf(ocxPrepared(streamWritten = true))))).isEmpty())
-        assertTrue(mirroredControls(listOf(fixtureClass(OCX_PREPARED, listOf(ocxPrepared(attributes = false))))).getValue(OWN_CHAT_SOUNDS_PREPARED).isEmpty())
+        assertTrue(findControls(listOf(fixtureClass(OCX_PREPARED, listOf(ocxPrepared(attributes = false))))).getValue(OWN_CHAT_SOUNDS_PREPARED).isEmpty())
     }
 
     /** The Delivered sound plays right before the delivery receipt's trace entry, and a jump onto the trace runs it too. */
@@ -307,7 +307,7 @@ class OwnChatSoundsTest {
         for (method in listOf(ocxReceiver(value = "read_receipt_rendered"), ocxReceiver(traces = 2))) {
             assertNull(method.deliveredSoundSite())
             assertTrue(findDeliveredChatSound(listOf(fixtureClass(OCX_RECEIVER, listOf(method)))).isEmpty())
-            assertTrue(mirroredControls(listOf(fixtureClass(OCX_RECEIVER, listOf(method)))).getValue(OWN_CHAT_SOUNDS_DELIVERED).isEmpty())
+            assertTrue(findControls(listOf(fixtureClass(OCX_RECEIVER, listOf(method)))).getValue(OWN_CHAT_SOUNDS_DELIVERED).isEmpty())
             val before = method.ocxCode().map { it.opcode }
             assertFailsWith<PatchException> { injectControl(OWN_CHAT_SOUNDS, mapOf(OWN_CHAT_SOUNDS_DELIVERED to listOf(method))) }
             assertEquals(before, method.ocxCode().map { it.opcode })

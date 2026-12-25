@@ -24,7 +24,7 @@ settings	Ustawienia HushMessenger
 preview_title	Podgląd interfejsu HushMessenger
 preview_notice	Podgląd interfejsu. Te ustawienia nie zmieniają Messengera.
 mounted_build_mismatch	Ta kopia została spatchowana z Messengera %1$d, a Android ma zainstalowaną wersję %2$d. Spatchuj %2$d dla Root Mount, bo inaczej dymki czatu i inne ekrany mogą się zawieszać.
-gmscore_without_microg	Obsługa GmsCore jest wgrana, ale microG-RE nie jest zainstalowany albo jest wyłączony, więc Messenger nie dostaje powiadomień przez usługę push Google. Zainstaluj microG-RE albo spatchuj ponownie bez obsługi GmsCore.
+gmscore_without_microg	Obsługa GmsCore jest wgrana, ale %1$s nie jest zainstalowany albo jest wyłączony, więc Messenger nie dostaje powiadomień przez usługę push Google. Zainstaluj %1$s albo spatchuj ponownie bez obsługi GmsCore.
 open_messenger	Otwórz Messengera
 back	Wstecz
 page_up	Strona w górę
@@ -159,6 +159,9 @@ call_recording_notify	Powiadom o zapisaniu połączenia
 call_recording_notify_help	Powiadomienie z nazwą pliku, gdy nagranie zostanie zapisane. Stuknij je, żeby odtworzyć nagranie, Wyślij w czacie, żeby dodać je do własnego czatu, albo Udostępnij, żeby wysłać je gdzie indziej.
 call_recording_hide_buttons	Ukryj Wstrzymaj i Zatrzymaj podczas nagrywania
 call_recording_hide_buttons_help	Wstrzymaj i Zatrzymaj znikają z ekranu połączenia, gdy połączenie jest nagrywane. Zatrzymaj nagranie z jego powiadomienia albo rozłączając się. Jeśli Messenger nie może pokazywać powiadomień albo odsuniesz to powiadomienie, przyciski wrócą.
+call_recording_video	Nagrywaj też ekran
+call_recording_video_help	Gdy zaczyna się nagrywanie, Android jest też proszony o nagranie ekranu. Jeśli się zgodzisz, połączenie zostanie zapisane jako jeden film z dźwiękiem obu stron, w Movies/Messenger Calls albo w wybranym folderze, zamiast pliku dźwiękowego. Android pyta za każdym razem, a od Androida 14 nic nie może pominąć tego pytania. Jeśli odmówisz albo filmu nie da się utworzyć, dostaniesz plik dźwiękowy jak zwykle. Nagrywa się wszystko, co jest na ekranie, także powiadomienia. Połączenie, które nagrywa się samo, gdy Messenger działa w tle, zapisuje tylko dźwięk.
+call_recording_video_on	Nagrywanie ekranu
 call_recording_saved_channel	Zapisane nagrania połączeń
 call_recording_saved_title	Nagranie połączenia zapisane
 call_recording_share	Udostępnij
@@ -203,6 +206,8 @@ copy_transcript_copied	Skopiowano transkrypcję
 copy_transcript_failed	Nie udało się skopiować transkrypcji
 local_pin_kept	Przypięty na tym telefonie
 local_pin_removed	Odpięty
+pinned_chats_by_activity	Sortuj przypięte czaty według ostatniej wiadomości
+pinned_chats_by_activity_help	Układa przypięte czaty według ich ostatniej wiadomości, od najnowszej, zarówno te, które trzyma Messenger, jak i te przypięte na tym telefonie. Pozostałe czaty zostają na swoim miejscu.
 hidden_chats_hide	Ukryj na liście czatów
 hidden_chats_show	Pokaż na liście czatów
 hidden_chats_hidden	Ukryty na Twojej liście czatów
@@ -928,6 +933,14 @@ keep_seen_on_reply	Bez Wyświetlono po odpowiedzi
 keep_seen_on_reply_help	Odpowiedź zwykle wysyła wstrzymane Wyświetlono dla tego czatu. Gdy to jest włączone, czat zostaje bez Wyświetlono także po odpowiedzi, choć sama odpowiedź i tak pokazuje, że go przeczytałeś.
 keep_seen_on_react	Bez Wyświetlono po reakcji
 keep_seen_on_react_help	Reakcja zwykle wysyła wstrzymane Wyświetlono dla tego czatu. Gdy to jest włączone, czat zostaje bez Wyświetlono także po reakcji.
+hide_read_receipts_scope	Czaty bez Wyświetlono
+hide_read_receipts_scope_all	Wszystkie czaty
+hide_read_receipts_scope_except	Wszystkie czaty oprócz wybranych poniżej
+hide_read_receipts_scope_only	Tylko czaty wybrane poniżej
+hide_read_receipts_scope_help	Czat spoza wyboru wysyła Wyświetlono po otwarciu, tak jak robi to Messenger. Ukryj wskaźnik pisania i Ukryj Dostarczono nadal działają we wszystkich czatach, niezależnie od wyboru.
+hide_read_receipts_scope_picked	Czaty bez Wyświetlono: %1$s
+hide_read_receipts_chats_empty	Czaty pojawią się tutaj, gdy pokaże je lista czatów, od najnowszych.
+hide_read_receipts_chats_unlisted	Ta wersja nie może odczytać listy czatów, więc nie pojawią się tu żadne czaty. Aby je wybierać, dołącz do łatki Ukryj wybrane czaty albo Specjalne kontakty.
 mark_read	Oznacz jako przeczytane
 mark_read_done	Oznaczono jako przeczytane
 mark_read_nothing	Nic nowego do oznaczenia jako przeczytane
@@ -1264,6 +1277,12 @@ ios_bars.title	Półprzezroczyste paski czatu
 ios_bars.description	Górny pasek czatu i pole wiadomości robią się przezroczyste, a wiadomości przewijają się pod nimi i prześwitują rozmyte, tak jak paski na iPhonie. Wymaga Androida 12 lub nowszego.
 refresh_rate.title	Częstotliwość odświeżania ekranu
 refresh_rate.description	Prosi ekran o częstotliwość odświeżania wybraną poniżej za każdym razem, gdy otwiera się ekran Messengera, na przykład 60 Hz dla oszczędzania baterii albo najwyższą, jaką ma ekran, dla płynniejszego przewijania. Telefon dalej może to zmienić, na przykład w trybie oszczędzania energii albo gdy jego własne ustawienie płynności ruchu ogranicza częstotliwość.
+hide_status_bar.title	Ukryj pasek stanu
+hide_status_bar.description	Ukrywa pasek stanu Androida, z zegarem i baterią, na ekranach Messengera, także w czatach, połączeniach i tych ustawieniach. Przesuń palcem w dół od górnej krawędzi ekranu, aby zobaczyć go na chwilę. Pasek nawigacji Androida na dole zostaje bez zmian.
+enter_sends.title	Wysyłaj Enterem z klawiatury
+enter_sends.description	W czacie klawisz Enter podłączonej lub sparowanej klawiatury wysyła wiadomość, a Shift+Enter zaczyna nowy wiersz. Enter klawiatury ekranowej zostaje bez zmian.
+keep_old_icons.title	Zachowaj stare ikony
+keep_old_icons.description	Zachowuje znane ci ikony na pasku kart, w czatach i menu, gdy Meta testuje na twoim koncie swoje przerysowane ikony. Jeśli Messenger nigdy nie pokazał ci nowych ikon, nic się nie zmienia. Po zmianie uruchom Messengera ponownie.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Treść
 # context: group_media, a small-caps label over the Photos and videos page on the main page
@@ -1412,7 +1431,12 @@ request_notify.description	Wiadomości od osób, których nie masz w znajomych, 
 round_bubbles.title	Okrągłe dymki czatu
 round_bubbles.description	Nadaje każdemu dymkowi wiadomości w pełni zaokrąglone rogi, więc wiadomości wysłane jedna po drugiej nie mają ciaśniejszych rogów tam, gdzie się stykają. Uruchom ponownie Messengera, żeby to zobaczyć.
 square_bubbles.title	Kwadratowe dymki czatu
-square_bubbles.description	Rysuje dymki wiadomości z prawie kwadratowymi rogami, jak w LINE czy KakaoTalk. Wygrywa z Okrągłymi dymkami czatu, gdy oba są włączone. Uruchom ponownie Messengera, żeby to zobaczyć.
+square_bubbles.description	Rysuje dymki wiadomości z bardziej kwadratowymi rogami, wszystkimi w rozmiarze wybranym poniżej, jak w LINE czy KakaoTalk. Wygrywa z Okrągłymi dymkami czatu, gdy oba są włączone. Uruchom ponownie Messengera, żeby to zobaczyć.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Rozmiar rogów
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Wszystkie rogi dymków mają ten rozmiar. %1$s daje najbardziej kwadratowe rogi, a %2$s zaokrągla je tak jak małe rogi, które Messenger rysuje tam, gdzie stykają się wiadomości wysłane jedna po drugiej. Uruchom Messengera ponownie, żeby zobaczyć zmianę.
+square_bubbles_size_picked	Rogi dymków %1$s po restarcie Messengera
 # context: chats_background_*, the picture behind the Chats list; %1$d is a size in MB, %1$s in _dim_picked is a share such as 40%
 chats_background_help	Twój obrazek wypełnia ekran za czatami, przycięty do rozmiaru. Najlepiej sprawdza się wysokie zdjęcie. Obrazek może mieć do %1$d MB.
 chats_background_none	Nie ma jeszcze obrazka, więc Czaty mają tło Messengera.
