@@ -124,9 +124,10 @@ internal const val PERMISSION_LOADS = "Install beside Meta apps"
 
 /**
  * Controls whose hook count follows how Redex inlined one flag read, so it differs between releases and between
- * builds of one release. A new release needs only one hook or more for them.
+ * builds of one release. A new release needs only one hook or more for them. 591 reads the redrawn icon set's flag in
+ * 14 methods on four of its mappings and 15 on the other two (#386).
  */
-private val RELEASE_HOOK_COUNTS = setOf("chat_preview", "emoji_drawer", "font_roboto", "inbox_search_bar", "pinned_chats")
+private val RELEASE_HOOK_COUNTS = setOf("chat_preview", "emoji_drawer", "font_roboto", "inbox_search_bar", "keep_old_icons", "pinned_chats")
 
 /** The Kotlin constant InstallBesideMetaAppsPatch.kt writes each shared name as. */
 private val DEX_NAME_CONSTANTS = mapOf(
