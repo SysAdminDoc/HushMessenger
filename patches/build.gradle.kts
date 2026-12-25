@@ -293,6 +293,32 @@ tasks.register<JavaExec>("inspectDex") {
     args(listOfNotNull(apkPath, target))
 }
 
+// CompatTool writes scripts/profiles and ControlProfiles.kt's profiles from the stock APKs through the patches' own finders
+// and validateHook (patches/src/test/kotlin/app/hushmessenger/tools/CompatTool.kt). -PapkDir names the stock APK folder
+// and defaults to HUSH_NATIVE_FIXTURES.
+//   recordControl -Pcontrols=<key>[,<key>...]   writes the controls' hooks into every record and profile
+//   recordProfiles -Pout=<dir> [-Pcodes=<code>,...]   writes every record and ControlProfiles.kt again into <dir>, then
+//                                               compares them with the committed ones (exit 1 when they differ)
+//   profileKotlin -Precord=<record.txt>        prints the Kotlin a recorded build needs
+for (taskName in listOf("recordControl", "recordProfiles", "profileKotlin")) tasks.register<JavaExec>(taskName) {
+    group = "verification"
+    description = "Write build records and control profiles from stock APKs with the patches' own finders."
+    dependsOn("testClasses")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("app.hushmessenger.tools.CompatTool")
+    maxHeapSize = "2g"
+    jvmArgs("-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8")
+    workingDir(rootDir)
+    val root = rootDir.absolutePath
+    val apkDir = providers.gradleProperty("apkDir").orElse(providers.environmentVariable("HUSH_NATIVE_FIXTURES")).getOrElse("")
+    args(when (taskName) {
+        "recordControl" -> listOf("record-control", providers.gradleProperty("controls").getOrElse(""), apkDir, root)
+        "recordProfiles" -> listOf("record", apkDir, providers.gradleProperty("out").getOrElse(""), root) +
+            providers.gradleProperty("codes").getOrElse("").split(',').filter { it.isNotBlank() }
+        else -> listOf("kotlin", providers.gradleProperty("record").getOrElse(""), root)
+    })
+}
+
 tasks.register<JavaExec>("benchmarkWifiIdentity") {
     group = "verification"
     description = "Compare Wi-Fi finder time, allocation and heap peaks on one exact stock APK."

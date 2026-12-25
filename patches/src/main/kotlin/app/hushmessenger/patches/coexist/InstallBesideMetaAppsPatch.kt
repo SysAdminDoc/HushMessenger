@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -266,6 +267,12 @@ private fun Method.hasSharedName(): Boolean =
 
 private fun Method.siteId(index: Int): String =
     "$definingClass->$name(${parameterTypes.joinToString("")})$returnType@$index"
+
+/** Every load of a shared name in [classes] outside the extension, as site id to name, the way a build's record lists them. */
+internal fun permissionLoads(classes: Iterable<ClassDef>): Map<String, String> = classes.filterNot { it.isExtension() }
+    .flatMap { it.methods }.filter { it.hasSharedName() }.flatMap { method ->
+        method.implementation!!.instructions.withIndex().mapNotNull { (index, instruction) -> instruction.sharedName()?.let { method.siteId(index) to it } }
+    }.toMap()
 
 /** Checks the loads against the tested build, and each site's register in [registers] too, before any site is renamed. */
 internal fun validateDexSites(

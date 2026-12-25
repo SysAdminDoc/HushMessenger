@@ -174,8 +174,9 @@ internal fun findControls(classes: Iterable<ClassDef>, community: CommunityInbox
 private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInboxContract?, walked: ControlScan,
     scanned: VisitCheck): Map<String, List<Method>> {
     // Every build lists the base profile's controls (ControlProfileTest), so these keys are the active build's too. Only
-    // the hook ids differ by build, and validateControls compares what's found here with the active build's.
-    val found = BASE_PROFILE.hooks.keys.associateWith { mutableListOf<Method>() }
+    // the hook ids differ by build, and validateControls compares what's found here with the active build's. A hook a
+    // control patch declares before any profile records it is searched too, so CompatTool can record its first ids.
+    val found = (BASE_PROFILE.hooks.keys + controlHooks.values.flatten()).associateWith { mutableListOf<Method>() }
     community?.let { found.getValue(COMMUNITY_INBOX).add(it.render) }
     found.getValue("ai_sticker_cell").addAll(findAiStickerCells(classes))
     found.getValue("ai_sticker_grid").addAll(findAiStickerGrids(classes, aiStickerCells))
