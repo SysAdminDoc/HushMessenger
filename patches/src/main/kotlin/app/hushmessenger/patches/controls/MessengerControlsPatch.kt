@@ -96,6 +96,8 @@ internal var nativeBubbleRoutesVerified = false
 internal var communityInboxContract: CommunityInboxContract? = null
 /** Each control's hooks, filled as the control patches below are declared. HookInjectionReplayTest replays them. */
 internal val controlHooks = linkedMapOf<String, Set<String>>()
+/** Each control's patch name, by key, so CompatTool's report names the patch a hook belongs to. */
+internal val controlTitles = linkedMapOf<String, String>()
 
 internal val settingsExtension = patch(description = "Load HushMessenger runtime controls") {
     dependsOn(settingsResources)
@@ -618,6 +620,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
     var nativeRoutesApplied = false
     val selected = hooks.toSet().ifEmpty { setOf(key) }
     controlHooks[key] = selected
+    controlTitles[key] = title
     val featureResources = patch(description = "Record HushMessenger capability: $key") {
         dependsOn(settingsResources)
         execute {

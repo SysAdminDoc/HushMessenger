@@ -193,6 +193,17 @@ internal fun discover(classes: List<ClassDef>, code: String?, withFields: Boolea
     }
 }
 
+/**
+ * The hooks of [key] the patches' finder resolves in [classes] and validateHook takes, as CompatTool records them:
+ * empty when the finder finds none or validateHook refuses any. The patch tests use it on their own fixtures.
+ */
+internal fun recordableHooks(classes: List<ClassDef>, key: String): Set<String> {
+    val byType = classes.associateBy { it.type }
+    val methods = findControls(classes)[key].orEmpty()
+    if (methods.isEmpty() || key in PROVED_BY_VALIDATE_HOOK && !methods.all { proves(key, it, byType::get) }) return emptySet()
+    return methods.map { it.hookId() }.toSortedSet()
+}
+
 private fun Method.code() = implementation?.instructions?.toList().orEmpty()
 
 private fun Method.refsOf(vararg opcodes: Opcode): List<String> =
@@ -587,6 +598,7 @@ internal fun recordProfiles(apks: Map<String, File>, outDir: Path, root: Path, o
  *   record-control <control>[,<control>...] <stock APK dir> <repository root>
  *   record <stock APK dir> <output dir> <repository root> [<version code>...]
  *   kotlin <record.txt> <repository root>
+ *   report <apk> <repository root> [--save <profiles dir> [<desktop.jar> <bundle.mpp>]]
  */
 object CompatTool {
     /** Runs one command, writing to [out] and [err], and returns its exit code: 0 done, 1 incompatible, 2 refused or unreadable. */
@@ -602,10 +614,14 @@ object CompatTool {
                     text.lineSequence().toList().dropLast(1).forEach(out)
                 }
             }
+            args.size in setOf(3, 5, 7) && args[0] == "report" && (args.size == 3 || args[3] == "--save") ->
+                report(File(args[1]), Path.of(args[2]), if (args.size == 3) null else
+                    SaveTo(Path.of(args[4]), args.getOrNull(5)?.let(Path::of), args.getOrNull(6)?.let(Path::of)), out, err)
             else -> {
                 err("Usage: CompatTool record-control <control>[,<control>...] <stock APK dir> <repository root>")
                 err("       CompatTool record <stock APK dir> <output dir> <repository root> [<version code>...]")
                 err("       CompatTool kotlin <record.txt> <repository root>")
+                err("       CompatTool report <apk> <repository root> [--save <profiles dir> [<desktop.jar> <bundle.mpp>]]")
                 2
             }
         }

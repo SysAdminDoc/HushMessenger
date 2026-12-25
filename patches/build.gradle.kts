@@ -300,13 +300,17 @@ tasks.register<JavaExec>("inspectDex") {
 //   recordProfiles -Pout=<dir> [-Pcodes=<code>,...]   writes every record and ControlProfiles.kt again into <dir>, then
 //                                               compares them with the committed ones (exit 1 when they differ)
 //   profileKotlin -Precord=<record.txt>        prints the Kotlin a recorded build needs
-for (taskName in listOf("recordControl", "recordProfiles", "profileKotlin")) tasks.register<JavaExec>(taskName) {
+//   compatReport -Papk=<apk> [-Psave=<profiles dir> -Pdesktop=<desktop.jar> -Pbundle=<bundle.mpp>]
+//                                               checks every patch against one APK, with the 1 GB heap releases use
+// compatToolClasspath prints the classpath that runs CompatTool outside Gradle (release.ps1 -CompatClasspath).
+for (taskName in listOf("recordControl", "recordProfiles", "profileKotlin", "compatReport")) tasks.register<JavaExec>(taskName) {
     group = "verification"
-    description = "Write build records and control profiles from stock APKs with the patches' own finders."
+    description = if (taskName == "compatReport") "Check every patch against one stock APK with the patches' own checks."
+        else "Write build records and control profiles from stock APKs with the patches' own finders."
     dependsOn("testClasses")
     classpath = sourceSets["test"].runtimeClasspath
     mainClass.set("app.hushmessenger.tools.CompatTool")
-    maxHeapSize = "2g"
+    maxHeapSize = if (taskName == "compatReport") "1024m" else "2g"
     jvmArgs("-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8")
     workingDir(rootDir)
     val root = rootDir.absolutePath
@@ -315,8 +319,19 @@ for (taskName in listOf("recordControl", "recordProfiles", "profileKotlin")) tas
         "recordControl" -> listOf("record-control", providers.gradleProperty("controls").getOrElse(""), apkDir, root)
         "recordProfiles" -> listOf("record", apkDir, providers.gradleProperty("out").getOrElse(""), root) +
             providers.gradleProperty("codes").getOrElse("").split(',').filter { it.isNotBlank() }
-        else -> listOf("kotlin", providers.gradleProperty("record").getOrElse(""), root)
+        "profileKotlin" -> listOf("kotlin", providers.gradleProperty("record").getOrElse(""), root)
+        else -> listOf("report", providers.gradleProperty("apk").getOrElse(""), root) +
+            listOf("save", "desktop", "bundle").mapNotNull { providers.gradleProperty(it).orNull }
+                .let { if (it.isEmpty()) it else listOf("--save") + it }
     })
+}
+
+tasks.register("compatToolClasspath") {
+    group = "help"
+    description = "Print the classpath that runs app.hushmessenger.tools.CompatTool outside Gradle."
+    dependsOn("testClasses")
+    val classpath = sourceSets["test"].runtimeClasspath
+    doLast { println(classpath.asPath) }
 }
 
 tasks.register<JavaExec>("benchmarkWifiIdentity") {
