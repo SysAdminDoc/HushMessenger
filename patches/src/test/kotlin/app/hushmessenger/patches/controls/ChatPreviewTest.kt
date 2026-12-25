@@ -195,7 +195,7 @@ private fun gateClass(method: MutableMethod = gate()) = fixtureClass("LX/Cpg;", 
 private fun Method.code() = implementation!!.instructions.toList()
 
 private fun Instruction.helper() = (this as? ReferenceInstruction)?.reference?.toString()
-    ?.takeIf { it == CHAT_PREVIEW_HELPER || it == CHAT_PREVIEW_COLD_HELPER }
+    ?.takeIf { it == CHAT_PREVIEW_HELPER || it == CHAT_PREVIEW_COLD_HELPER || it == CHAT_PREVIEW_PRESS_HELPER }
 
 private fun Method.helperCalls() = code().indices.filter { code()[it].helper() != null }
 
