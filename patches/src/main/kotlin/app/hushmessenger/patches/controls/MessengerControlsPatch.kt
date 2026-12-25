@@ -1377,6 +1377,14 @@ val refreshRatePatch = controlPatch("refresh_rate", "Screen refresh rate",
 val hideStatusBarPatch = controlPatch("hide_status_bar", "Hide the status bar",
     "Hides Android's status bar, with the clock and battery, while you use Messenger. A swipe down from the top of the screen shows it for a moment. Android's navigation bar stays as it is.",
     "Fonts and screen", MENU_BLUR)
+/**
+ * No hook of its own: the chat fragment's view handover Jump to and Lock chosen chats use tells the extension a chat
+ * opened, and the message box in it gets a key listener as it takes the focus.
+ */
+@Suppress("unused")
+val enterSendsPatch = controlPatch("enter_sends", "Send with Enter on a keyboard",
+    "In a chat, the Enter key of a keyboard you plugged in or paired sends your message, and Shift+Enter starts a new line. The on-screen keyboard's Enter stays as it is.",
+    "Fonts and screen", CHAT_JUMP)
 @Suppress("unused")
 val storyRowSizePatch = controlPatch("story_row_size", "Smaller stories row",
     "Draws the row of stories and notes above your chats smaller, by the size you pick in HushMessenger's settings, so more of it fits across the screen.",

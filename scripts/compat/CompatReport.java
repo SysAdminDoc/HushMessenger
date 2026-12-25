@@ -303,6 +303,8 @@ public class CompatReport {
         PATCHES.put("Screen refresh rate", List.of("refresh_rate"));
         // No hook of its own: activity callbacks reach the screens, and Blur behind menus' hook the sheets and viewers.
         PATCHES.put("Hide the status bar", List.of("menu_blur"));
+        // No hook of its own either: the chat fragment's view handover reaches the message box.
+        PATCHES.put("Send with Enter on a keyboard", List.of("chat_jump"));
         PATCHES.put("Smaller stories row", List.of("story_row_size", "story_row_mount"));
         PATCHES.put("Appear offline", List.of("appear_offline", "availability_setting"));
         PATCHES.put("Hide read receipts", List.of("hide_read_receipts", "reply_read", "delivery_receipt", "reaction_read", "reaction_bar_read"));

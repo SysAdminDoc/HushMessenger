@@ -1322,6 +1322,8 @@ refresh_rate.title	Частота обновления экрана
 refresh_rate.description	Запрашивает у экрана выбранную ниже частоту обновления каждый раз, когда открывается экран Messenger, например 60 Гц для экономии батареи или самую высокую, которую поддерживает экран, для более плавной прокрутки. Телефон всё равно может её переопределить, например в режиме энергосбережения или когда его собственная настройка плавности движений ограничивает частоту.
 hide_status_bar.title	Скрыть строку состояния
 hide_status_bar.description	Скрывает строку состояния Android с часами и зарядом батареи на экранах Messenger, включая чаты, звонки и эти настройки. Проведите вниз от верхнего края экрана, чтобы ненадолго её увидеть. Панель навигации Android внизу остаётся как есть.
+enter_sends.title	Отправка клавишей Enter на клавиатуре
+enter_sends.description	В чате клавиша Enter подключённой или сопряжённой клавиатуры отправляет сообщение, а Shift+Enter начинает новую строку. Enter экранной клавиатуры остаётся как есть.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Контент
 # context: group_media, a small-caps label over the Photos and videos page on the main page

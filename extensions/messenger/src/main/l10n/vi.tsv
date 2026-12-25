@@ -1322,6 +1322,8 @@ refresh_rate.title	Tần số quét màn hình
 refresh_rate.description	Yêu cầu màn hình dùng tần số quét bạn chọn bên dưới mỗi khi một màn hình của Messenger mở ra, chẳng hạn 60 Hz để tiết kiệm pin hoặc mức nhanh nhất màn hình làm được để cuộn mượt hơn. Điện thoại vẫn có thể bỏ qua yêu cầu này, ví dụ khi ở chế độ tiết kiệm pin hoặc khi cài đặt độ mượt chuyển động của máy giới hạn tần số.
 hide_status_bar.title	Ẩn thanh trạng thái
 hide_status_bar.description	Ẩn thanh trạng thái của Android, có đồng hồ và pin, trên các màn hình của Messenger, kể cả cuộc trò chuyện, cuộc gọi và phần cài đặt này. Vuốt xuống từ cạnh trên màn hình để xem nó trong giây lát. Thanh điều hướng của Android ở dưới cùng vẫn giữ nguyên.
+enter_sends.title	Gửi bằng phím Enter trên bàn phím
+enter_sends.description	Trong cuộc trò chuyện, phím Enter của bàn phím đã cắm hoặc ghép nối sẽ gửi tin nhắn, còn Shift+Enter sẽ xuống dòng. Phím Enter của bàn phím ảo vẫn giữ nguyên.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Nội dung
 # context: group_media, a small-caps label over the Photos and videos page on the main page

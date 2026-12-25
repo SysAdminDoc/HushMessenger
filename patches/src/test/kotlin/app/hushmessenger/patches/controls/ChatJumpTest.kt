@@ -97,6 +97,21 @@ class ChatJumpTest {
         assertEquals(before.map { it.opcode }, code.drop(1).map { it.opcode })
     }
 
+    @Test fun sendWithEnterSharesTheHandoverAndAddsNothing() {
+        assertEquals("Send with Enter on a keyboard", enterSendsPatch.name)
+        assertEquals(setOf(CHAT_JUMP), controlHooks.getValue("enter_sends"))
+        val method = chatView()
+        val before = method.code()
+        // Either control can come first; whichever comes second finds the call in place.
+        injectControl("enter_sends", mapOf(CHAT_JUMP to listOf(method)))
+        injectControl(CHAT_JUMP, mapOf(CHAT_JUMP to listOf(method)))
+        injectControl("chat_lock", mapOf(CHAT_JUMP to listOf(method)))
+        val code = method.code()
+        assertEquals(before.size + 1, code.size)
+        assertEquals(1, code.count { (it as? ReferenceInstruction)?.reference?.toString() == CHAT_JUMP_CALL })
+        assertEquals(before.map { it.opcode }, code.drop(1).map { it.opcode })
+    }
+
     @Test fun anUnusableMethodRefusesTheSwitchBeforeAnyEdit() {
         val cases = mapOf(
             "the constructor" to fixtureMethod("$CHAT-><init>()V", "return-void", registers = 1),

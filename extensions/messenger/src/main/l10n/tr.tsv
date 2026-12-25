@@ -1322,6 +1322,8 @@ refresh_rate.title	Ekran yenileme hızı
 refresh_rate.description	Bir Messenger ekranı her açıldığında ekrandan aşağıda seçtiğin yenileme hızını ister, örneğin pil tasarrufu için 60 Hz ya da daha akıcı kaydırma için ekranının en yüksek hızı. Telefonun yine de bunu yok sayabilir, örneğin güç tasarrufu modunda ya da kendi hareket akıcılığı ayarı hızı sınırladığında.
 hide_status_bar.title	Durum çubuğunu gizle
 hide_status_bar.description	Android'in saatin ve pilin bulunduğu durum çubuğunu sohbetler, aramalar ve bu ayarlar dahil Messenger ekranlarında gizler. Bir anlığına görmek için ekranın üstünden aşağı kaydır. Alttaki Android gezinme çubuğu olduğu gibi kalır.
+enter_sends.title	Klavyede Enter ile gönder
+enter_sends.description	Sohbette, taktığın veya eşlediğin bir klavyenin Enter tuşu mesajını gönderir, Shift+Enter ise yeni bir satır başlatır. Ekran klavyesinin Enter tuşu olduğu gibi kalır.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	İçerik
 # context: group_media, a small-caps label over the Photos and videos page on the main page

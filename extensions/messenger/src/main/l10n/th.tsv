@@ -1322,6 +1322,8 @@ refresh_rate.title	อัตรารีเฟรชหน้าจอ
 refresh_rate.description	ขอให้หน้าจอใช้อัตรารีเฟรชที่คุณเลือกด้านล่างทุกครั้งที่หน้าจอของ Messenger เปิดขึ้น เช่น 60 Hz เพื่อประหยัดแบตเตอรี่ หรืออัตราสูงสุดที่หน้าจอทำได้เพื่อให้เลื่อนได้ลื่นขึ้น โทรศัพท์อาจยังไม่ทำตาม เช่น ในโหมดประหยัดพลังงาน หรือเมื่อการตั้งค่าความลื่นไหลของภาพเคลื่อนไหวในโทรศัพท์จำกัดอัตราไว้
 hide_status_bar.title	ซ่อนแถบสถานะ
 hide_status_bar.description	ซ่อนแถบสถานะของ Android ที่มีนาฬิกาและแบตเตอรี่บนหน้าจอของ Messenger รวมถึงแชท การโทร และการตั้งค่านี้ ปัดลงจากขอบบนของหน้าจอเพื่อดูแถบสถานะสักครู่ แถบนำทางของ Android ด้านล่างยังคงเหมือนเดิม
+enter_sends.title	ส่งด้วยปุ่ม Enter บนแป้นพิมพ์
+enter_sends.description	ในแชท ปุ่ม Enter ของแป้นพิมพ์ที่เสียบสายหรือจับคู่ไว้จะส่งข้อความ และ Shift+Enter จะขึ้นบรรทัดใหม่ ปุ่ม Enter ของแป้นพิมพ์บนหน้าจอยังคงเหมือนเดิม
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	เนื้อหา
 # context: group_media, a small-caps label over the Photos and videos page on the main page
