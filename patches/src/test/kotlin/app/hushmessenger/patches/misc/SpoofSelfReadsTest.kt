@@ -205,6 +205,15 @@ class SpoofSelfReadsTest {
         assertContains(shape.message.orEmpty(), "LX/odd;->A00(Landroid/content/Context;)J reads its version with")
     }
 
+    /** Only a field or method reference reads the version: a string that spells one out is no read. */
+    @Test fun aStringThatSpellsTheFieldIsNoRead() {
+        val spelled = fixtureMethod("LX/spelled;->A00()Ljava/lang/String;", """
+            const-string v0, "$VERSION_FIELD"
+            return-object v0
+        """.trimIndent(), 1, static)
+        assertEquals(emptyMap(), ids(listOf(spelled)))
+    }
+
     @Test fun spoofBringsTheSelfReadsWithIt() {
         assertTrue(spoofSelfReadsPatch in spoofPackageVersionPatch.dependencies)
     }
