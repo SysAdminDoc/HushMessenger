@@ -295,9 +295,12 @@ public final class MarkReadButton {
     /** Builds the button from this Messenger's own top bar classes, or null. The patch writes its body. */
     static Object button(Object session, Object thread, Object mig) { return null; }
 
-    /** What the button's listener holds, or null when the chat isn't known yet. Called by the patched button(). */
+    /**
+     * What the button's listener holds, or null when the chat isn't known yet or Hide read receipts doesn't keep it
+     * unseen, so there is nothing to mark. Called by the patched button() of both top bars, which then builds nothing.
+     */
     public static Object tag(Object session, Object thread) {
-        return session == null || thread == null ? null : new Tag(session, thread);
+        return session == null || thread == null || !ReadReceiptChats.covers(thread) ? null : new Tag(session, thread);
     }
 
     /** The button's label, which TalkBack reads out. */
