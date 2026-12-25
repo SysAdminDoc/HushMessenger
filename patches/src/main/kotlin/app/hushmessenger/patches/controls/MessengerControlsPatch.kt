@@ -4,6 +4,7 @@ import app.hushmessenger.patches.MessengerTarget
 import app.hushmessenger.patches.coexist.lowDensityWarning
 import app.hushmessenger.patches.coexist.validateVersionCode
 import app.hushmessenger.patches.messengerClasses
+import app.hushmessenger.patches.misc.plannedGmsCore
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -167,6 +168,7 @@ internal fun resetDiscovery() {
     shareStoryRow = ""
     screenshotViewerRefusal = null
     walkedShortcutWriters = null
+    plannedGmsCore = null
     messageTextGetterName = ""
     messageIdGetterName = ""
     messageIsUnsentGetterName = ""
