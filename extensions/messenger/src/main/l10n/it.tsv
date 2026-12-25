@@ -1320,6 +1320,8 @@ ios_bars.title	Barre della chat traslucide
 ios_bars.description	La barra in alto della chat e la casella del messaggio diventano trasparenti, con i messaggi che scorrono sotto e si vedono sfocati, come fanno le barre su iPhone. Serve Android 12 o versioni successive.
 refresh_rate.title	Frequenza di aggiornamento dello schermo
 refresh_rate.description	Chiede allo schermo la frequenza di aggiornamento che scegli qui sotto ogni volta che si apre una schermata di Messenger, come 60 Hz per risparmiare batteria o la più alta che lo schermo supporta per uno scorrimento più fluido. Il telefono può comunque ignorarla, per esempio in modalità risparmio energetico o quando la sua impostazione di fluidità del movimento limita la frequenza.
+hide_status_bar.title	Nascondi la barra di stato
+hide_status_bar.description	Nasconde la barra di stato di Android, con l'ora e la batteria, nelle schermate di Messenger, comprese chat, chiamate e queste impostazioni. Scorri verso il basso dal bordo superiore dello schermo per vederla per un momento. La barra di navigazione di Android in basso resta com'è.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Contenuti
 # context: group_media, a small-caps label over the Photos and videos page on the main page

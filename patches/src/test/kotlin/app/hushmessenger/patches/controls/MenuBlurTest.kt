@@ -164,6 +164,20 @@ class MenuBlurTest {
         assertStockKept(before, code.filterIndexed { i, _ -> i != show + 1 }, "onStart")
     }
 
+    @Test fun hideTheStatusBarSharesTheHookAndEitherControlSecondAddsNothing() {
+        // #418: its windows come through the same DialogFragment.onStart, with no hook of its own.
+        assertEquals(setOf(MENU_BLUR), controlHooks.getValue("hide_status_bar"))
+        val onStart = onStart()
+        val inChat = reactionsView()
+        val methods = mapOf(MENU_BLUR to listOf(onStart, inChat))
+        injectControl("hide_status_bar", methods)
+        val once = onStart.code() to inChat.code()
+        injectControl(MENU_BLUR, methods)
+        assertEquals(once, onStart.code() to inChat.code())
+        assertEquals(1, onStart.code().count { it.reference() == MENU_BLUR_CALL })
+        assertEquals(1, inChat.code().count { it.reference() == MENU_BLUR_IN_CHAT_CALL })
+    }
+
     @Tag("native") @Test fun everySupportedBuildHooksDialogFragmentsOnStart() {
         val apks = stockApksByProfile()
         for (apk in apks) {

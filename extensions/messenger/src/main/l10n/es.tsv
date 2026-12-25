@@ -1320,6 +1320,8 @@ ios_bars.title	Barras del chat translúcidas
 ios_bars.description	La barra de arriba del chat y la caja de mensajes se vuelven translúcidas, con los mensajes pasando por debajo y asomando borrosos, como lo hacen las barras de un iPhone. Necesita Android 12 o posterior.
 refresh_rate.title	Frecuencia de actualización de la pantalla
 refresh_rate.description	Pide a la pantalla la frecuencia de actualización que elijas abajo cada vez que se abre una pantalla de Messenger, como 60 Hz para ahorrar batería o la más rápida de tu pantalla para un desplazamiento más fluido. El teléfono aún puede ignorarla, por ejemplo en modo de ahorro de energía o cuando su propio ajuste de fluidez de movimiento limita la frecuencia.
+hide_status_bar.title	Ocultar la barra de estado
+hide_status_bar.description	Oculta la barra de estado de Android, con la hora y la batería, en las pantallas de Messenger, incluidos los chats, las llamadas y estos ajustes. Desliza hacia abajo desde la parte superior de la pantalla para verla un momento. La barra de navegación de Android, abajo, se queda como está.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Contenido
 # context: group_media, a small-caps label over the Photos and videos page on the main page

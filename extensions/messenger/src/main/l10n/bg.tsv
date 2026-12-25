@@ -1320,6 +1320,8 @@ ios_bars.title	Полупрозрачни ленти в чата
 ios_bars.description	Горната лента на чата и полето за съобщение стават прозрачни, а съобщенията се превъртат под тях и прозират размазани, както при лентите на iPhone. Нужен е Android 12 или по-нов.
 refresh_rate.title	Честота на опресняване
 refresh_rate.description	Иска от екрана честотата на опресняване, която изберете по-долу, всеки път, когато се отвори екран на Messenger, например 60 Hz за пестене на батерия или най-високата, която екранът поддържа, за по-плавно превъртане. Телефонът ви пак може да я отмени, например в режим за пестене на енергия или когато собствената му настройка за плавност на движението ограничава честотата.
+hide_status_bar.title	Скриване на лентата на състоянието
+hide_status_bar.description	Скрива лентата на състоянието на Android, с часовника и батерията, на екраните на Messenger, включително чатовете, обажданията и тези настройки. Плъзнете надолу от горния край на екрана, за да я видите за момент. Лентата за навигация на Android долу остава същата.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Съдържание
 # context: group_media, a small-caps label over the Photos and videos page on the main page

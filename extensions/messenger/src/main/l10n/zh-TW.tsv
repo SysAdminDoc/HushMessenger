@@ -1320,6 +1320,8 @@ ios_bars.title	半透明聊天列
 ios_bars.description	聊天室的頂端列和訊息框變成半透明，訊息會從下面滑過並透出模糊的樣子，就像 iPhone 的列一樣。需要 Android 12 或更新版本。
 refresh_rate.title	螢幕更新頻率
 refresh_rate.description	每次開啟 Messenger 的畫面時，都會向螢幕要求你在下方選擇的更新頻率，例如用 60 Hz 省電，或用螢幕最高的頻率讓捲動更流暢。手機仍可能不採用，例如在省電模式下，或手機本身的動態流暢度設定限制了頻率時。
+hide_status_bar.title	隱藏狀態列
+hide_status_bar.description	在 Messenger 的畫面上隱藏 Android 的狀態列（時鐘和電池），包括聊天、通話和這些設定。從螢幕頂端向下滑動，就能暫時看到它。畫面底部的 Android 系統導覽列維持不變。
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	內容
 # context: group_media, a small-caps label over the Photos and videos page on the main page

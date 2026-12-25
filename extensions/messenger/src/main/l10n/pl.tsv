@@ -1274,6 +1274,8 @@ ios_bars.title	Półprzezroczyste paski czatu
 ios_bars.description	Górny pasek czatu i pole wiadomości robią się przezroczyste, a wiadomości przewijają się pod nimi i prześwitują rozmyte, tak jak paski na iPhonie. Wymaga Androida 12 lub nowszego.
 refresh_rate.title	Częstotliwość odświeżania ekranu
 refresh_rate.description	Prosi ekran o częstotliwość odświeżania wybraną poniżej za każdym razem, gdy otwiera się ekran Messengera, na przykład 60 Hz dla oszczędzania baterii albo najwyższą, jaką ma ekran, dla płynniejszego przewijania. Telefon dalej może to zmienić, na przykład w trybie oszczędzania energii albo gdy jego własne ustawienie płynności ruchu ogranicza częstotliwość.
+hide_status_bar.title	Ukryj pasek stanu
+hide_status_bar.description	Ukrywa pasek stanu Androida, z zegarem i baterią, na ekranach Messengera, także w czatach, połączeniach i tych ustawieniach. Przesuń palcem w dół od górnej krawędzi ekranu, aby zobaczyć go na chwilę. Pasek nawigacji Androida na dole zostaje bez zmian.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Treść
 # context: group_media, a small-caps label over the Photos and videos page on the main page

@@ -301,6 +301,8 @@ public class CompatReport {
         PATCHES.put("Invisible buttons", List.of("invisible_buttons"));
         PATCHES.put("Translucent chat bars", List.of("ios_bars"));
         PATCHES.put("Screen refresh rate", List.of("refresh_rate"));
+        // No hook of its own: activity callbacks reach the screens, and Blur behind menus' hook the sheets and viewers.
+        PATCHES.put("Hide the status bar", List.of("menu_blur"));
         PATCHES.put("Smaller stories row", List.of("story_row_size", "story_row_mount"));
         PATCHES.put("Appear offline", List.of("appear_offline", "availability_setting"));
         PATCHES.put("Hide read receipts", List.of("hide_read_receipts", "reply_read", "delivery_receipt", "reaction_read", "reaction_bar_read"));

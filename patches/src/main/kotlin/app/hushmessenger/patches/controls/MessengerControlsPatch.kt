@@ -1369,6 +1369,14 @@ val iosBarsPatch = controlPatch("ios_bars", "Translucent chat bars",
 @Suppress("unused")
 val refreshRatePatch = controlPatch("refresh_rate", "Screen refresh rate",
     "Pick the refresh rate Messenger asks your screen for.", "Fonts and screen", REFRESH_RATE)
+/**
+ * No hook of its own: Messenger's screens reach it through the activity callbacks HostScreens.applicationCreated registers
+ * on every build, and the sheets and viewers with a window of their own through Blur behind menus' DialogFragment hook.
+ */
+@Suppress("unused")
+val hideStatusBarPatch = controlPatch("hide_status_bar", "Hide the status bar",
+    "Hides Android's status bar, with the clock and battery, while you use Messenger. A swipe down from the top of the screen shows it for a moment. Android's navigation bar stays as it is.",
+    "Fonts and screen", MENU_BLUR)
 @Suppress("unused")
 val storyRowSizePatch = controlPatch("story_row_size", "Smaller stories row",
     "Draws the row of stories and notes above your chats smaller, by the size you pick in HushMessenger's settings, so more of it fits across the screen.",
