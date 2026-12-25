@@ -304,6 +304,7 @@ hook pin_full LX/PNs;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 hook pin_list Lcom/facebook/messaging/msys/threadlist/plugins/core/itemsupplier/ThreadListItemSupplierImplementation;->A0I()Lcom/google/common/collect/ImmutableList;
 hook pin_rows Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/pinmenuitem/PinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z
 hook pin_rows Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/unpinmenuitem/UnpinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z
+hook pin_time Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;
 hook pinned_bar LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook pinned_chats LX/KCM;->onCompletion(Ljava/lang/Object;)V
 hook pinned_chats LX/MGQ;->onCompletion(Ljava/lang/Object;)V

@@ -1308,7 +1308,51 @@ final class Menus {
             if (checks.size() == 1 && pinRowProved(checks.get(0))) rows.add(checks.get(0));
         }
         hooks.put("pin_rows", rows.size() == 2 ? rows : List.of());
+        var times = new ArrayList<Method>();
+        var timestamp = pinClass(classes, THREAD_TIMESTAMP);
+        if (timestamp != null) for (var m : timestamp.getMethods()) if (pinTimeField(m) != null) times.add(m);
+        hooks.put("pin_time", times.size() == 1 ? times : List.of());
         return hooks;
+    }
+
+    static final String THREAD_TIMESTAMP = "Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;";
+    static final Set<Opcode> WIDE_ZEROS = EnumSet.of(Opcode.CONST_WIDE_16, Opcode.CONST_WIDE_32, Opcode.CONST_WIDE, Opcode.CONST_WIDE_HIGH16);
+
+    /**
+     * pin_time: the one long the chat list's timestamp reads off its summary parameter, shown only above zero and handed
+     * as a pair to a static (Object, J) String formatter. Null for any other shape. Mirrors pinTimeField in PinnedChats.kt.
+     */
+    static String pinTimeField(Method m) {
+        var impl = m.getImplementation();
+        if (impl == null || !THREAD_TIMESTAMP.equals(m.getDefiningClass()) || AccessFlags.STATIC.isSet(m.getAccessFlags()) ||
+            !"Ljava/lang/String;".equals(m.getReturnType()) || !params(m).equals(List.of(THREAD_SUMMARY_TYPE))) return null;
+        var code = instructions(m);
+        int at = -1;
+        for (int i = 0; i < code.size(); i++) {
+            if (code.get(i).getOpcode() != Opcode.IGET_WIDE || !THREAD_SUMMARY_TYPE.equals(((FieldReference) ((ReferenceInstruction) code.get(i)).getReference()).getDefiningClass())) continue;
+            if (at >= 0) return null;
+            at = i;
+        }
+        if (at < 0 || at + 3 >= code.size()) return null;
+        var field = (FieldReference) ((ReferenceInstruction) code.get(at)).getReference();
+        var read = (TwoRegisterInstruction) code.get(at);
+        int summary = impl.getRegisterCount() - 1, time = read.getRegisterA();
+        if (!"J".equals(field.getType()) || read.getRegisterB() != summary) return null;
+        for (int i = 0; i < at; i++) if (writes(code.get(i), summary)) return null;
+        var zero = code.get(at + 1);
+        if (!WIDE_ZEROS.contains(zero.getOpcode()) || ((WideLiteralInstruction) zero).getWideLiteral() != 0L) return null;
+        if (code.get(at + 2).getOpcode() != Opcode.CMP_LONG || !(code.get(at + 2) instanceof ThreeRegisterInstruction compare) ||
+            compare.getRegisterB() != time || compare.getRegisterC() != register(zero)) return null;
+        if (code.get(at + 3).getOpcode() != Opcode.IF_LEZ || register(code.get(at + 3)) != compare.getRegisterA()) return null;
+        for (int i = at + 4; i < code.size(); i++) {
+            var step = code.get(i);
+            if (step.getOpcode() != Opcode.INVOKE_STATIC || !(((ReferenceInstruction) step).getReference() instanceof MethodReference call)) continue;
+            var types = call.getParameterTypes().stream().map(Object::toString).toList();
+            var regs = (FiveRegisterInstruction) step;
+            if ("Ljava/lang/String;".equals(call.getReturnType()) && types.size() == 2 && types.get(1).equals("J") && regs.getRegisterCount() == 3 &&
+                regs.getRegisterD() == time && regs.getRegisterE() == time + 1) return field.toString();
+        }
+        return null;
     }
 
     static ClassDef pinClass(List<ClassDef> classes, String type) {

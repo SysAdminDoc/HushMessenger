@@ -351,6 +351,7 @@ internal val PROFILE_348119500 = ControlProfile(
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/pinmenuitem/PinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z",
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/unpinmenuitem/UnpinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z",
         ),
+        "pin_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "pinned_bar" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "pinned_chats" to setOf(
             "LX/KCP;->onCompletion(Ljava/lang/Object;)V", "LX/MGP;->onCompletion(Ljava/lang/Object;)V",
@@ -829,6 +830,7 @@ internal val PROFILE_348119478 = ControlProfile(
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/pinmenuitem/PinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/25F;)Z",
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/unpinmenuitem/UnpinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/25F;)Z",
         ),
+        "pin_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "pinned_bar" to setOf("LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "pinned_chats" to setOf(
             "LX/JsP;->onCompletion(Ljava/lang/Object;)V", "LX/Jur;->onCompletion(Ljava/lang/Object;)V",
@@ -1308,6 +1310,7 @@ internal val PROFILE_348119480 = ControlProfile(
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/pinmenuitem/PinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z",
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/unpinmenuitem/UnpinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z",
         ),
+        "pin_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "pinned_bar" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "pinned_chats" to setOf(
             "LX/KEb;->onCompletion(Ljava/lang/Object;)V", "LX/MIL;->onCompletion(Ljava/lang/Object;)V",
@@ -1787,6 +1790,7 @@ internal val PROFILE_348119485 = ControlProfile(
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/pinmenuitem/PinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z",
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/unpinmenuitem/UnpinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z",
         ),
+        "pin_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "pinned_bar" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "pinned_chats" to setOf(
             "LX/KEZ;->onCompletion(Ljava/lang/Object;)V", "LX/MIS;->onCompletion(Ljava/lang/Object;)V",
@@ -2264,6 +2268,7 @@ internal val PROFILE_348119494 = ControlProfile(
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/pinmenuitem/PinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/25F;)Z",
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/unpinmenuitem/UnpinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/25F;)Z",
         ),
+        "pin_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "pinned_bar" to setOf("LX/1uq;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "pinned_chats" to setOf(
             "LX/Jps;->onCompletion(Ljava/lang/Object;)V", "LX/JsK;->onCompletion(Ljava/lang/Object;)V",
@@ -2742,6 +2747,7 @@ internal val PROFILE_348119501 = ControlProfile(
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/pinmenuitem/PinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z",
             "Lcom/facebook/messaging/threadlist/threaditemmenu/plugins/core/unpinmenuitem/UnpinMenuItemImplementation;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/24p;)Z",
         ),
+        "pin_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
         "pinned_bar" to setOf("LX/1uQ;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"),
         "pinned_chats" to setOf(
             "LX/KCM;->onCompletion(Ljava/lang/Object;)V", "LX/MGQ;->onCompletion(Ljava/lang/Object;)V",
