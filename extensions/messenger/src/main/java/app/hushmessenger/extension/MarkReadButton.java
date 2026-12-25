@@ -63,6 +63,9 @@ public final class MarkReadButton {
     /** Whether the button shows: both switches on, and not paused or in safe mode. */
     static boolean shown() { return Settings.wouldUse("hide_read_receipts") && Settings.enabled(KEY); }
 
+    /** Whether the button shows in [thread]: only where Hide read receipts holds its Seen back. */
+    static boolean shownIn(Object thread) { return ReadReceiptChats.covers(thread) && shown(); }
+
     /** True while a tap is sending the held Seen, so Hide read receipts lets that one call through. */
     static boolean replaying() { return Boolean.TRUE.equals(replaying.get()); }
 
@@ -148,7 +151,7 @@ public final class MarkReadButton {
         buttons = FriendButton.without(CallButtons.without(buttons));
         CallConfirm.guard(buttons);
         try {
-            if (buttons == null || session == null || thread == null || !shown()) return buttons;
+            if (buttons == null || session == null || thread == null || !shownIn(thread)) return buttons;
             Object button = button(session, thread, mig);
             if (button == null) return buttons;
             List<Object> copy = new ArrayList<>(buttons);

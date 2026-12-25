@@ -1130,6 +1130,15 @@ final class SettingsText {
         ENGLISH.put("keep_seen_on_reply_help", "A reply normally sends the Seen you held back for that chat. With this on, the chat stays unseen after you reply, though your reply still shows you read it.");
         ENGLISH.put("keep_seen_on_react", "Stay unseen when I react");
         ENGLISH.put("keep_seen_on_react_help", "A reaction normally sends the Seen you held back for that chat. With this on, the chat stays unseen after you react.");
+        // Which chats Hide read receipts keeps unseen, and the chats to pick for it.
+        ENGLISH.put("hide_read_receipts_scope", "Chats to keep unseen");
+        ENGLISH.put("hide_read_receipts_scope_all", "Every chat");
+        ENGLISH.put("hide_read_receipts_scope_except", "Every chat except the ones picked below");
+        ENGLISH.put("hide_read_receipts_scope_only", "Only the chats picked below");
+        ENGLISH.put("hide_read_receipts_scope_help", "A chat this leaves out sends Seen when you open it, as Messenger does. Hide typing indicator and Hide Delivered still cover every chat, whichever you pick.");
+        ENGLISH.put("hide_read_receipts_scope_picked", "Chats to keep unseen: %1$s");
+        ENGLISH.put("hide_read_receipts_chats_empty", "Chats show up here once your chat list has shown them, newest first.");
+        ENGLISH.put("hide_read_receipts_chats_unlisted", "This build can't read your chat list, so no chats show up here. To pick chats, patch in Hide chosen chats or Special contacts too.");
         ENGLISH.put("mark_read", "Mark as read");
         ENGLISH.put("mark_read_done", "Marked as read");
         ENGLISH.put("mark_read_nothing", "Nothing new to mark as read");

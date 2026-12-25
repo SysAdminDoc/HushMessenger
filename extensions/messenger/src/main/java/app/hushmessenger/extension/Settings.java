@@ -2032,6 +2032,7 @@ public final class Settings {
     /**
      * Hide read receipts: whether the open chat skips the job that marks it read and sends Seen. Right after you send
      * something from it, only that chat in the same session may run the job, since a reply shows you read it anyway.
+     * A chat the picked scope leaves out runs the job as Messenger does.
      */
     public static boolean hideChatSeen(Object session, Object thread) {
         if (!wouldUse("hide_read_receipts")) return false;
@@ -2042,6 +2043,7 @@ public final class Settings {
             long since = SystemClock.elapsedRealtime() - reply.sentAt;
             if (sentThread != null && since >= 0 && since < REPLY_READ_MS && sentThread.equals(thread)) return false;
         }
+        if (!ReadReceiptChats.covers(thread)) return false;
         return enabled("hide_read_receipts");
     }
 

@@ -932,6 +932,14 @@ keep_seen_on_reply	Vẫn ẩn đã đọc khi trả lời
 keep_seen_on_reply_help	Thông thường, khi bạn trả lời, trạng thái đã đọc đang được giữ lại của phòng chat đó sẽ được gửi đi. Khi bật tùy chọn này, phòng chat vẫn chưa hiện đã đọc sau khi bạn trả lời, dù câu trả lời của bạn vẫn cho thấy bạn đã đọc.
 keep_seen_on_react	Vẫn ẩn đã đọc khi bày tỏ cảm xúc
 keep_seen_on_react_help	Thông thường, khi bạn bày tỏ cảm xúc với tin nhắn, trạng thái đã đọc đang được giữ lại của phòng chat đó sẽ được gửi đi. Khi bật tùy chọn này, phòng chat vẫn chưa hiện đã đọc sau khi bạn bày tỏ cảm xúc.
+hide_read_receipts_scope	Các phòng chat vẫn ẩn đã đọc
+hide_read_receipts_scope_all	Mọi phòng chat
+hide_read_receipts_scope_except	Mọi phòng chat trừ những phòng chọn bên dưới
+hide_read_receipts_scope_only	Chỉ những phòng chat chọn bên dưới
+hide_read_receipts_scope_help	Phòng chat nằm ngoài lựa chọn này sẽ gửi trạng thái đã đọc khi bạn mở, như Messenger vẫn làm. Ẩn trạng thái 'Đang nhập…' và Ẩn trạng thái Đã nhận vẫn áp dụng cho mọi phòng chat, dù bạn chọn gì.
+hide_read_receipts_scope_picked	Các phòng chat vẫn ẩn đã đọc: %1$s
+hide_read_receipts_chats_empty	Các phòng chat sẽ hiện ở đây khi danh sách chat đã hiển thị chúng, mới nhất ở trên cùng.
+hide_read_receipts_chats_unlisted	Bản này không đọc được danh sách chat nên không có phòng chat nào hiện ở đây. Để chọn phòng chat, hãy vá kèm Ẩn các phòng chat đã chọn hoặc Liên hệ đặc biệt.
 mark_read	Đánh dấu là đã đọc
 mark_read_done	Đã đánh dấu là đã đọc
 mark_read_nothing	Không có tin nhắn mới nào để đánh dấu là đã đọc

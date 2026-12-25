@@ -107,7 +107,9 @@ final class ChoiceCodec {
         texts(MessageActions.HIDDEN, MessageActions.KEY),
         texts(ChatHiding.SAVED, ChatHiding.KEY),
         texts(LocalPins.SAVED, LocalPins.KEY),
-        bools(QuietCalls.CHAT_PREFIX, QuietCalls.KEY)));
+        bools(QuietCalls.CHAT_PREFIX, QuietCalls.KEY),
+        text(ReadReceiptChats.SCOPE, ReadReceiptChats.KEY),
+        bools(ReadReceiptChats.CHAT_PREFIX, ReadReceiptChats.KEY)));
 
     /** The spec for [key], or null when it's a switch or nothing this version keeps. */
     static Value value(String key) {
@@ -261,6 +263,8 @@ final class ChoiceCodec {
                     return CallRecordings.KEEP_CHOICES.contains(text) ? text : null;
                 if (CallRecordings.SCOPE.equals(spec.key))
                     return CallRecordings.SCOPES.contains(text) ? text : null;
+                if (ReadReceiptChats.SCOPE.equals(spec.key))
+                    return ReadReceiptChats.SCOPES.contains(text) ? text : null;
                 if (CallRecordings.FORMAT.equals(spec.key))
                     return CallRecordings.FORMATS.contains(text) ? text : null;
                 if (CallRecordings.TRACKS.equals(spec.key))

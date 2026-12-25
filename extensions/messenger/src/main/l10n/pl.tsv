@@ -928,6 +928,14 @@ keep_seen_on_reply	Bez Wyświetlono po odpowiedzi
 keep_seen_on_reply_help	Odpowiedź zwykle wysyła wstrzymane Wyświetlono dla tego czatu. Gdy to jest włączone, czat zostaje bez Wyświetlono także po odpowiedzi, choć sama odpowiedź i tak pokazuje, że go przeczytałeś.
 keep_seen_on_react	Bez Wyświetlono po reakcji
 keep_seen_on_react_help	Reakcja zwykle wysyła wstrzymane Wyświetlono dla tego czatu. Gdy to jest włączone, czat zostaje bez Wyświetlono także po reakcji.
+hide_read_receipts_scope	Czaty bez Wyświetlono
+hide_read_receipts_scope_all	Wszystkie czaty
+hide_read_receipts_scope_except	Wszystkie czaty oprócz wybranych poniżej
+hide_read_receipts_scope_only	Tylko czaty wybrane poniżej
+hide_read_receipts_scope_help	Czat spoza wyboru wysyła Wyświetlono po otwarciu, tak jak robi to Messenger. Ukryj wskaźnik pisania i Ukryj Dostarczono nadal działają we wszystkich czatach, niezależnie od wyboru.
+hide_read_receipts_scope_picked	Czaty bez Wyświetlono: %1$s
+hide_read_receipts_chats_empty	Czaty pojawią się tutaj, gdy pokaże je lista czatów, od najnowszych.
+hide_read_receipts_chats_unlisted	Ta wersja nie może odczytać listy czatów, więc nie pojawią się tu żadne czaty. Aby je wybierać, dołącz do łatki Ukryj wybrane czaty albo Specjalne kontakty.
 mark_read	Oznacz jako przeczytane
 mark_read_done	Oznaczono jako przeczytane
 mark_read_nothing	Nic nowego do oznaczenia jako przeczytane

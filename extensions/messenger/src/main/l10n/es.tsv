@@ -932,6 +932,14 @@ keep_seen_on_reply	Seguir sin Visto al responder
 keep_seen_on_reply_help	Al responder, normalmente se envía el Visto que retuviste en ese chat. Con esto activado, el chat sigue sin Visto después de responder, aunque tu respuesta ya muestra que lo leíste.
 keep_seen_on_react	Seguir sin Visto al reaccionar
 keep_seen_on_react_help	Al reaccionar, normalmente se envía el Visto que retuviste en ese chat. Con esto activado, el chat sigue sin Visto después de reaccionar.
+hide_read_receipts_scope	Chats que siguen sin Visto
+hide_read_receipts_scope_all	Todos los chats
+hide_read_receipts_scope_except	Todos los chats menos los elegidos abajo
+hide_read_receipts_scope_only	Solo los chats elegidos abajo
+hide_read_receipts_scope_help	Un chat que quede fuera envía el Visto al abrirlo, como hace Messenger. Ocultar el indicador de escritura y Ocultar Entregado siguen cubriendo todos los chats, elijas lo que elijas.
+hide_read_receipts_scope_picked	Chats que siguen sin Visto: %1$s
+hide_read_receipts_chats_empty	Los chats aparecen aquí en cuanto tu lista de chats los muestra, los más recientes primero.
+hide_read_receipts_chats_unlisted	Esta versión no puede leer tu lista de chats, así que aquí no aparece ninguno. Para elegir chats, incluye Ocultar chats elegidos o Contactos especiales al parchear.
 mark_read	Marcar como leído
 mark_read_done	Marcado como leído
 mark_read_nothing	No hay nada nuevo que marcar como leído

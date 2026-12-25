@@ -932,6 +932,14 @@ keep_seen_on_reply	Niente Visualizzato quando rispondo
 keep_seen_on_reply_help	Di solito una risposta invia il Visualizzato trattenuto per quella chat. Con questa opzione attiva, la chat resta senza Visualizzato anche dopo la tua risposta, che comunque mostra che l'hai letta.
 keep_seen_on_react	Niente Visualizzato quando reagisco
 keep_seen_on_react_help	Di solito una reazione invia il Visualizzato trattenuto per quella chat. Con questa opzione attiva, la chat resta senza Visualizzato anche dopo la tua reazione.
+hide_read_receipts_scope	Chat senza Visualizzato
+hide_read_receipts_scope_all	Tutte le chat
+hide_read_receipts_scope_except	Tutte le chat tranne quelle scelte qui sotto
+hide_read_receipts_scope_only	Solo le chat scelte qui sotto
+hide_read_receipts_scope_help	Una chat esclusa invia il Visualizzato quando la apri, come fa Messenger. Nascondi l'indicatore di scrittura e Nascondi Consegnato valgono comunque per tutte le chat, qualunque cosa tu scelga.
+hide_read_receipts_scope_picked	Chat senza Visualizzato: %1$s
+hide_read_receipts_chats_empty	Le chat compaiono qui quando l'elenco delle chat le mostra, dalla più recente.
+hide_read_receipts_chats_unlisted	Questa versione non può leggere l'elenco delle chat, quindi qui non ne compare nessuna. Per sceglierle, includi Nascondi le chat scelte o Contatti speciali nella patch.
 mark_read	Segna come letto
 mark_read_done	Segnato come letto
 mark_read_nothing	Niente di nuovo da segnare come letto

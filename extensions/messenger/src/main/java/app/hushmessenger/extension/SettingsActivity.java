@@ -109,6 +109,7 @@ public final class SettingsActivity extends Activity {
     private final AutoReplyPickRow autoReplyPicks = new AutoReplyPickRow(this);
     private final EmojiFontRow emojiFont = new EmojiFontRow(this);
     private final CallRecordingRow callRecording = new CallRecordingRow(this);
+    private final ReadReceiptChatsRow readReceiptChats = new ReadReceiptChatsRow(this);
     private final SpecialContactsRow specialContacts = new SpecialContactsRow(this);
     final ScheduledMessagesRow scheduledMessages = new ScheduledMessagesRow(this);
     private final QuietModeRow quietMode = new QuietModeRow(this);
@@ -128,6 +129,9 @@ public final class SettingsActivity extends Activity {
     private final List<Switch> quietCallerSwitches = new ArrayList<>();
     private LinearLayout recordCallers;
     private final List<Switch> recordCallerSwitches = new ArrayList<>();
+    /** The switch for each chat under Hide read receipts, or null while the page isn't built. */
+    private LinearLayout seenChats;
+    private final List<Switch> seenChatSwitches = new ArrayList<>();
     /** The switch for each chat that wrote lately under Auto reply, or null while the page isn't built (#332). */
     private LinearLayout autoReplyChats;
     private final List<Switch> autoReplyChatSwitches = new ArrayList<>();
@@ -643,6 +647,7 @@ public final class SettingsActivity extends Activity {
         if (hiddenChats != null) fillHiddenChats();
         if (quietCallers != null) fillQuietCallers();
         fillRecordCallers();
+        fillReadReceiptChats();
         if (autoReplyChats != null) fillAutoReplyChats();
         messageLog.showKeptMedia();
         messageActions.fill(null);
@@ -885,6 +890,7 @@ public final class SettingsActivity extends Activity {
         }
         fontFile.refreshFontFile();
         callRecording.fill();
+        readReceiptChats.fill();
         updateSetup();
     }
 
@@ -1423,6 +1429,9 @@ public final class SettingsActivity extends Activity {
                     // #365: whether a reply, and a reaction, lets the held Seen go out.
                     ui.add(wrapper, controlRow(Settings.KEEP_SEEN_REPLY, text.format(Settings.KEEP_SEEN_REPLY), text.format("keep_seen_on_reply_help"), false), 8);
                     ui.add(wrapper, controlRow(Settings.KEEP_SEEN_REACT, text.format(Settings.KEEP_SEEN_REACT), text.format("keep_seen_on_react_help"), false), 8);
+                    // Which chats it keeps unseen, with the chats to pick under it.
+                    readReceiptChats.addTo(wrapper);
+                    addReadReceiptChats(wrapper);
                 }
                 else if (ChatJump.KEY.equals(spec[0])) ui.add(wrapper, controlRow(ChatJump.PAGES,
                     text.format(ChatJump.PAGES), text.format("chat_page_buttons_help"), false), 8);
@@ -1623,6 +1632,40 @@ public final class SettingsActivity extends Activity {
             int before = switches.size();
             ui.add(recordCallers, controlRow(CallRecordings.CHAT_PREFIX + chat[0], chat[1], "", false), 8);
             recordCallerSwitches.addAll(switches.subList(before, switches.size()));
+        }
+    }
+
+    /** A switch for each chat the chat list showed lately, shown only while the scope picked is one that picks chats. */
+    private void addReadReceiptChats(LinearLayout content) {
+        seenChats = ui.column();
+        seenChats.setTag("hide_read_receipts_chats_list");
+        ui.add(content, seenChats, 0);
+        fillReadReceiptChats();
+    }
+
+    /** Filled again on every return, so a chat the list showed while settings sat behind Messenger shows up here too. */
+    void fillReadReceiptChats() {
+        if (seenChats == null) return;
+        switches.removeAll(seenChatSwitches);
+        seenChatSwitches.clear();
+        seenChats.removeAllViews();
+        if (ReadReceiptChats.ALL.equals(ReadReceiptChats.scope())) {
+            seenChats.setVisibility(View.GONE);
+            return;
+        }
+        seenChats.setVisibility(View.VISIBLE);
+        List<String[]> chats = ReadReceiptChats.recent();
+        if (chats.isEmpty()) {
+            // The list comes from the chat list's hook, which a build without Hide chosen chats or Special contacts lacks.
+            String none = ChatHiding.readsChatList() ? "hide_read_receipts_chats_empty" : "hide_read_receipts_chats_unlisted";
+            TextView line = ui.text(text.get(none), 13, ui.muted, false);
+            line.setTag(none);
+            ui.add(seenChats, line, 8);
+        }
+        for (String[] chat : chats) {
+            int before = switches.size();
+            ui.add(seenChats, controlRow(ReadReceiptChats.CHAT_PREFIX + chat[0], chat[1], "", false), 8);
+            seenChatSwitches.addAll(switches.subList(before, switches.size()));
         }
     }
 
@@ -1956,6 +1999,7 @@ public final class SettingsActivity extends Activity {
             : CallRecordings.NOTIFY.equals(key) || key.startsWith(CallRecordings.CHAT_PREFIX) ? CallRecording.KEY
             : key.startsWith(QuietCalls.CHAT_PREFIX) ? QuietCalls.KEY
             : key.startsWith(AutoReply.CHAT_PREFIX) ? AutoReply.KEY
+            : key.startsWith(ReadReceiptChats.CHAT_PREFIX) ? ReadReceiptChats.KEY
             : key;
         for (String[] spec : CONTROLS) if (spec[0].equals(parent)) return spec[3];
         return "";
@@ -2551,8 +2595,8 @@ public final class SettingsActivity extends Activity {
 
     /**
      * Reset to defaults: every switch on [id]'s page that's on goes off at once, sub-switches included, and Undo turns
-     * the same ones back on. A switch that can't be used here and a chat's own call recording switch stay as they are, and
-     * so do the page's levels, times, picked files and typed words.
+     * the same ones back on. A switch that can't be used here and a chat's own call recording or read receipt switch stay
+     * as they are, and so do the page's levels, times, picked files and typed words.
      */
     private void resetPage(String id) {
         LinearLayout[] parts = sections.get(id);
@@ -2560,7 +2604,8 @@ public final class SettingsActivity extends Activity {
         Set<String> reset = new java.util.LinkedHashSet<>();
         for (Switch control : switches) {
             String key = (String) control.getTag();
-            if (key == null || key.startsWith(CallRecordings.CHAT_PREFIX) || !control.isEnabled() || !within(control, parts[0])) continue;
+            if (key == null || key.startsWith(CallRecordings.CHAT_PREFIX) || key.startsWith(ReadReceiptChats.CHAT_PREFIX)
+                || !control.isEnabled() || !within(control, parts[0])) continue;
             if (Settings.preferences.getBoolean(key, false)) reset.add(key);
         }
         if (reset.isEmpty()) {
@@ -2884,7 +2929,9 @@ public final class SettingsActivity extends Activity {
             if (MenuBlur.KEY.equals(spec[0])) inside = text.get(FloatingMenu.KEY) + " " + text.get("floating_menu_help");
             if ("hide_read_receipts".equals(spec[0])) inside = text.get(Settings.HIDE_DELIVERED) + " " + text.get("hide_delivered_help") + " "
                 + text.get(Settings.KEEP_SEEN_REPLY) + " " + text.get("keep_seen_on_reply_help") + " " + text.get(Settings.KEEP_SEEN_REACT) + " "
-                + text.get("keep_seen_on_react_help");
+                + text.get("keep_seen_on_react_help") + " " + text.get(ReadReceiptChats.SCOPE) + " "
+                + text.get(ReadReceiptChats.SCOPE + "_" + ReadReceiptChats.EXCEPT) + " " + text.get(ReadReceiptChats.SCOPE + "_" + ReadReceiptChats.ONLY)
+                + " " + text.get("hide_read_receipts_scope_help");
             if (ChatJump.KEY.equals(spec[0])) inside = text.get(ChatJump.PAGES) + " " + text.get("chat_page_buttons_help");
             if (InvisibleButtons.KEY.equals(spec[0])) inside = text.get(InvisibleButtonsPick.KEY) + " " + text.get("invisible_buttons_pick_help");
             if (TabSwipe.KEY.equals(spec[0])) inside = text.get(TabFollow.KEY) + " " + text.get("tab_swipe_follow_help") + " "

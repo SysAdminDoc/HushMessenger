@@ -932,6 +932,14 @@ keep_seen_on_reply	回覆時仍不顯示已讀
 keep_seen_on_reply_help	回覆通常會送出這個聊天室被擋下的已讀。開啟後，你回覆後聊天室仍不會顯示已讀，不過你的回覆本身還是會讓對方知道你看過了。
 keep_seen_on_react	傳送心情時仍不顯示已讀
 keep_seen_on_react_help	傳送心情通常會送出這個聊天室被擋下的已讀。開啟後，你傳送心情後聊天室仍不會顯示已讀。
+hide_read_receipts_scope	不顯示已讀的聊天室
+hide_read_receipts_scope_all	所有聊天室
+hide_read_receipts_scope_except	除了下方選定的聊天室以外的所有聊天室
+hide_read_receipts_scope_only	只限下方選定的聊天室
+hide_read_receipts_scope_help	不在範圍內的聊天室會在你開啟時送出已讀，就像 Messenger 原本那樣。無論你選擇哪一項，隱藏「正在輸入…」狀態和隱藏「已送達」仍會套用到所有聊天室。
+hide_read_receipts_scope_picked	不顯示已讀的聊天室：%1$s
+hide_read_receipts_chats_empty	聊天室出現在你的聊天室清單之後就會顯示在這裡，最新的在最上面。
+hide_read_receipts_chats_unlisted	這個版本無法讀取你的聊天室清單，所以這裡不會顯示聊天室。若要選擇聊天室，請在修補時加入隱藏選定的聊天室或特別聯絡人。
 mark_read	標示為已讀
 mark_read_done	已標示為已讀
 mark_read_nothing	沒有可標示為已讀的新訊息
