@@ -166,6 +166,7 @@ internal fun resetDiscovery() {
     tileShapeSetter = ""
     shareStoryRow = ""
     screenshotViewerRefusal = null
+    walkedShortcutWriters = null
     messageTextGetterName = ""
     messageIdGetterName = ""
     messageIsUnsentGetterName = ""

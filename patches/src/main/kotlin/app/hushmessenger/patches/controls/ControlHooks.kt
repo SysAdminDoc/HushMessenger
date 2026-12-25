@@ -397,6 +397,8 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(THEME_HISTORY_PICKER).addAll(findThemeHistoryPicker(classes))
     found.getValue(FORWARD_SEVERAL).addAll(findForwardSeveral(classes))
     found.getValue(OLD_ICONS).addAll(findOldIcons(classes))
+    // The launcher shortcut writers aren't a control, but they're found while the walk can say who may write one.
+    keepShortcutWriters(classes)
     return found
 }
 
