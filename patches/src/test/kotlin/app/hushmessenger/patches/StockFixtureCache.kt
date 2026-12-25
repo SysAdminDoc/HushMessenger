@@ -54,8 +54,13 @@ internal fun recordedHooks(apk: Path, key: String): List<Method> {
  * immutable dexlib2 structures are reused across tests (and evicted automatically under heap pressure).
  */
 internal object StockFixtureCache {
-    /** Builds besides the ones standing for a profile, for the tests that go through all 23 in turn. */
-    private const val MAX_CACHED_APKS = 4
+    /**
+     * Builds besides the ones standing for a profile, kept for the calls a test makes on one build in a row. The tests that
+     * go through all 23 visit each once, in the same order, so a longer list never hits again and only fills the heap: with
+     * four, a 2 GB nativeTest fork ran short and G1 cleared every soft reference here, the profile builds and their walks
+     * included, and three later tests walked all six builds again.
+     */
+    private const val MAX_CACHED_APKS = 1
 
     private data class FileStamp(val path: Path, val size: Long, val lastModifiedMillis: Long)
 
@@ -77,7 +82,7 @@ internal object StockFixtureCache {
 
     /**
      * The build standing for each profile ([stockApksByProfile]). The native tests that walk a build per profile go through
-     * all six in turn, which the four builds above never held, so each walk parsed its build again and lost its controls.
+     * all six in turn, which the list above never held, so each walk parsed its build again and lost its controls.
      * Every build has dex bytes of its own (the version code is in them), so no two share a parse.
      */
     private val profileBuilds = HashMap<String, SoftReference<CachedApk>>()

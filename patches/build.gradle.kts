@@ -109,10 +109,12 @@ val nativeTest = tasks.register<Test>("nativeTest") {
     useJUnitPlatform {
         includeTags("native")
     }
-    // Native replay caches parsed stock DEXes across tests and runs full Patcher replays in WholePatchTest.
-    maxHeapSize = "3g"
-    maxParallelForks = 1
-    jvmArgs("-XX:ActiveProcessorCount=2")
+    // Native replay caches parsed stock DEXes across tests and runs full Patcher replays in WholePatchTest. Each fork walks
+    // the six profile builds once and keeps them with their walks (StockFixtureCache, about 1.2 GB); their soft references
+    // are cleared only when the heap runs short, not after about a second per free MB, which would lose them between tests.
+    maxHeapSize = "2g"
+    maxParallelForks = 2
+    jvmArgs("-XX:ActiveProcessorCount=2", "-XX:SoftRefLRUPolicyMSPerMB=100000")
     dependsOn(requireNativeFixtures)
     mustRunAfter(tasks.test)
     inputs.property("nativeFixtureRoot", nativeFixtureRoot)
