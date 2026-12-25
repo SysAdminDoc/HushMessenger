@@ -192,6 +192,8 @@ class MessageLogVoiceTest {
                 val code = apk.fileName.toString().substringBeforeLast(".apk").substringAfterLast('-')
                 activeProfile = controlProfileFor(code)
                 val classes = StockFixtureCache.classes(apk)
+                // 591 names the voice cast through its string tables, which a patch run reads in before any finder.
+                activeStringTables = redexStringTables(classes)
                 val method = MutableMethod(recordedHooks(apk, "message_log_voice").single())
                 val id = method.hookId()
                 val before = method.implementation!!.instructions.toList()
@@ -218,6 +220,7 @@ class MessageLogVoiceTest {
             }
         } finally {
             activeProfile = SYNTHETIC_PROFILE
+            activeStringTables = emptyMap()
         }
     }
 }
