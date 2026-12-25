@@ -188,8 +188,8 @@ internal object ControlsMemo {
     private fun Map<String, List<Method>>.copied(): Map<String, List<Method>> = mapValues { it.value.toMutableList() }
 }
 
-/** Every top-level var in the patch's classes: a Kotlin file's `var` is a static field of its `Kt` class, a `val` a final one. */
-internal val patchVars: List<Field> by lazy {
+/** Every Kotlin file's `Kt` class in the patch, where its top-level vals and vars live as static fields. */
+internal val patchKtClasses: List<Class<*>> by lazy {
     val anchor = Class.forName("app.hushmessenger.patches.controls.ControlHooksKt")
     val root = Path.of(anchor.protectionDomain.codeSource.location.toURI())
     val names = if (Files.isDirectory(root)) {
@@ -199,6 +199,10 @@ internal val patchVars: List<Field> by lazy {
     }
     names.filter { it.startsWith("app/hushmessenger/patches/") && it.endsWith("Kt.class") }.sorted()
         .map { Class.forName(it.removeSuffix(".class").replace('/', '.'), false, anchor.classLoader) }
-        .flatMap { cls -> cls.declaredFields.filter { Modifier.isStatic(it.modifiers) && !Modifier.isFinal(it.modifiers) && !it.isSynthetic } }
+}
+
+/** Every top-level var in the patch's classes: a Kotlin file's `var` is a static field of its `Kt` class, a `val` a final one. */
+internal val patchVars: List<Field> by lazy {
+    patchKtClasses.flatMap { cls -> cls.declaredFields.filter { Modifier.isStatic(it.modifiers) && !Modifier.isFinal(it.modifiers) && !it.isSynthetic } }
         .onEach { it.isAccessible = true }
 }

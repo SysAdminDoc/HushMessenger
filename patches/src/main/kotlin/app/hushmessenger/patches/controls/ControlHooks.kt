@@ -132,7 +132,7 @@ internal fun Method.hookId() = "$definingClass->$name(${parameterTypes.joinToStr
  * The finders' per-method checks that one shared walk answers, so a method's code is decoded once for all of them
  * instead of once per finder. A finder called outside [findControls] walks on its own and finds the same methods.
  */
-private fun sharedChecks(): List<WalkCheck> = listOf(
+internal fun sharedChecks(): List<WalkCheck> = listOf(
     chatPreviewBuilders, chatPreviewReaders, chatBarMenuReaders, storyFinishedLoggers, blockedListBuilders, phoneIdRequesters, phoneIdSenders,
     nearbyScanSites, wifiIdentitySites, markReadBars, markIconSetters, voiceDownloads, menuTaps, saveVideoRows, moreSheets,
     audioCasters, trayInsertBuilders, trayPluginClasses, landscapeFlagReaders, mediaOrientationClasses, fontSites,
@@ -158,6 +158,17 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     themeDeltaHandlers,
     forwardOpeners,
     pushRegistrations,
+    encryptedTranslatorClasses,
+    lookupFetcherClasses,
+    mediaCaptionSends,
+    preparedSoundRunners,
+    deliveredSoundReceivers,
+    tabRenderInfos,
+    floatingPillLogs,
+    oldIconsReaders,
+    inboxTypingReaders,
+    bubbleKeyboardClasses,
+    photoDetailsSaves,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */

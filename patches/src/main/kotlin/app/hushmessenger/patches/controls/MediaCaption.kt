@@ -1020,8 +1020,14 @@ internal fun mediaCaptionGalleryHelper(host: String, site: MediaCaptionGallerySi
  * The one send whose words go out after its media. A build whose send no longer reads like that gets no hook, and the
  * switch shows as unavailable instead of moving a message somewhere it doesn't belong.
  */
-internal fun findMediaCaption(classes: Iterable<ClassDef>): List<Method> =
-    classes.flatMap { it.methods }.filter { it.mediaCaptionSite() != null }
+internal fun findMediaCaption(classes: Iterable<ClassDef>): List<Method> = mediaCaptionSends.methods(classes)
+
+/** The sends [findMediaCaption] finds, from findControls' walk; a site always loads SEND_CLICKED, so that index goes first. */
+internal val mediaCaptionSends = MethodCheck {
+    val clicked = StringMatch(SEND_CLICKED)
+    val test: MethodTest = { _, method -> clicked.inCode(method) && method.mediaCaptionSite() != null }
+    test
+}
 
 internal fun MutableMethod.validateMediaCaption(): MediaCaptionSite =
     mediaCaptionSite() ?: mediaCaptionChanged("no plain media send ahead of the text send in ${hookId()}")
