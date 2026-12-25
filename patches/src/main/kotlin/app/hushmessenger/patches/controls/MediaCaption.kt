@@ -514,7 +514,10 @@ internal fun findMediaCaptionDirect(classes: Iterable<ClassDef>): List<Method> {
     val sites = methods.mapNotNull { m -> m.mediaCaptionDirectSite()?.let { m to it } }
     val helpers = sites.filter { it.second.flag == null }.map { it.first }.filter { send ->
         val id = send.hookId()
-        val callers = methods.filter { m -> m.implementation?.instructions?.any { it.method()?.id() == id } == true }
+        // The name and class go first, so the walk spells out only the calls that could be this one.
+        val callers = methods.filter { m ->
+            m.implementation?.instructions?.any { val call = it.method(); call != null && call.name == send.name && call.definingClass == send.definingClass && call.id() == id } == true
+        }
         callers.count { it.captionHelperGuard(id) == flag } == 1
     }
     return sites.filter { it.second.flag == flag }.map { it.first } + helpers
