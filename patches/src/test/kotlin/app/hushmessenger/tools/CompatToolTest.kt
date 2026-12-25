@@ -49,6 +49,15 @@ class CompatToolTest {
         for (file in profiles.listDirectoryEntries("*.txt")) assertEquals(file.text(), BuildRecord.read(file).text(), file.name)
     }
 
+    /**
+     * The report and record hold a build to the other recorded builds' hook counts, so each recorded build must pass
+     * that check against the rest: Keep the old icons' 14 or 15 hooks differ between 591's mappings (#386).
+     */
+    @Test fun everyRecordedBuildResolvesAgainstTheOtherRecords() {
+        val builds = records(profiles).values.map { it.second }
+        for (build in builds) assertEquals(emptyList(), unresolved(build, builds.filter { it.code != build.code }), build.code)
+    }
+
     @Test fun aHookAControlPatchDeclaresIsSearchedBeforeAnyProfileRecordsIt() {
         controlHooks["unrecorded_control"] = setOf("unrecorded_hook")
         try {
