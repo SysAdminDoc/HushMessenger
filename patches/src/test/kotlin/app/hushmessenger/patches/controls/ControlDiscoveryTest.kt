@@ -223,6 +223,22 @@ class ControlDiscoveryTest {
         assertTrue(withoutField.getValue("ai_search_chip").isEmpty())
     }
 
+    // The scan of every method rides findControls' shared walk, so it reads no method's code itself: it reads what the walk
+    // decoded for every check. Every hook found is still Messenger's own method, never the walk's stand-in for it.
+    @Test fun theScanReadsOnlyWhatTheWalkDecoded() {
+        val probe = CountedClass(dexBacked(fixtureClass("LX/Probe;", listOf(fixtureMethod("LX/Probe;->A00(I)Ljava/lang/String;",
+            "const-string v0, \"probe\"\nreturn-object v0", 2, AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)))))
+        val classes = completeFixture() + probe
+        val own = classes.flatMap { it.methods }.toCollection(java.util.Collections.newSetFromMap(java.util.IdentityHashMap()))
+        probe.reset()
+        val found = findControls(classes)
+        val strangers = found.values.flatten().filter { it !in own }
+        assertTrue(strangers.isEmpty(), "Not Messenger's own methods: ${strangers.map { "${it.javaClass.simpleName} $it" }}")
+        assertTrue(probe.codeReads > 0, "findControls never read the probe")
+        val scanReads = probe.codeReaders.filter { "ControlScan" in it && "SharedCode" !in it }
+        assertTrue(scanReads.isEmpty(), "The scan read code itself ${scanReads.size} times: ${scanReads.firstOrNull()?.take(8)}")
+    }
+
     @Test fun discoversTheCompleteHookUnionThroughRealClassDefinitions() {
         val found = mirroredControls(completeFixture())
         validateControls(found)
