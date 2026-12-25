@@ -157,6 +157,7 @@ private fun sharedChecks(): List<WalkCheck> = listOf(
     bubbleCornerTracers,
     themeDeltaHandlers,
     forwardOpeners,
+    pushRegistrations,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
@@ -341,6 +342,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(MESSAGE_LOG_VOICE).addAll(findMessageLogVoice(classes))
     found.getValue(QUIET_LOG_CHECK).addAll(findQuietLogCheck(classes))
     found.getValue(QUIET_LOG_DROP).addAll(findQuietLogDrop(classes))
+    found.getValue(QUIET_LOG_PUSH).addAll(findQuietLogPush(classes))
     found.getValue(CHAT_CHANNEL_KEEP).addAll(findChatChannelKeep(classes))
     found.getValue(CHAT_CHANNEL_RAISE).addAll(findChatChannelRaise(classes))
     found.getValue(CHAT_HEAD_VIDEO).addAll(findChatHeadVideo(classes))

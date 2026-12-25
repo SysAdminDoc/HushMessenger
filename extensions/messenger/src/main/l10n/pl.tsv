@@ -774,7 +774,7 @@ message_log_restore_failed	Nie udało się przywrócić dziennika
 message_log_now	Przed chwilą
 message_log_ago	%s temu
 message_log_quiet_chats	Zapisuj czaty bez powiadomień
-message_log_quiet_chats_help	Zapisuje też wiadomości z wyciszonych czatów i czatów, które ograniczyłeś, bez powiadomienia. Ograniczone czaty szyfrowane nic nie wysyłają na telefon, więc te nadal widać tylko wtedy, gdy wyszukasz tę osobę.
+message_log_quiet_chats_help	Zapisuje też wiadomości z wyciszonych czatów i czatów, które ograniczyłeś, bez powiadomienia. Gdy powiadomienia Messengera są wyłączone w ustawieniach Androida, mówi Facebookowi, że są włączone, więc wiadomości dalej docierają na telefon do dziennika, a Android nadal nic nie pokazuje. Ograniczone czaty szyfrowane nic nie wysyłają na telefon, więc te nadal widać tylko wtedy, gdy wyszukasz tę osobę.
 message_log_save_expiring	Zapisuj wiadomości, zanim znikną
 message_log_save_expiring_help	Tuż przed usunięciem wiadomości z dziennika trafia ona do pliku tekstowego w Download/Messenger, jeden plik na miesiąc. Ten plik nie jest zaszyfrowany, więc aplikacje, które mogą czytać Twoje pliki, mogą go przeczytać.
 message_log_search	Szukaj wiadomości i nazw

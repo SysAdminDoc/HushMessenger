@@ -778,7 +778,7 @@ message_log_restore_failed	No se pudo restaurar el registro
 message_log_now	Ahora mismo
 message_log_ago	Hace %s
 message_log_quiet_chats	Registrar chats que no notifican
-message_log_quiet_chats_help	También registra mensajes de chats silenciados y de chats que restringiste, sin notificación. Los chats cifrados restringidos no envían nada a tu teléfono, así que esos solo aparecen cuando buscas a la persona.
+message_log_quiet_chats_help	También registra mensajes de chats silenciados y de chats que restringiste, sin notificación. Si las notificaciones de Messenger están desactivadas en los ajustes de Android, le dice a Facebook que están activadas, así los mensajes siguen llegando al teléfono para el registro y Android sigue sin mostrar nada. Los chats cifrados restringidos no envían nada a tu teléfono, así que esos solo aparecen cuando buscas a la persona.
 message_log_save_expiring	Guardar los mensajes antes de que se quiten
 message_log_save_expiring_help	Justo antes de que el registro quite un mensaje, se añade a un archivo de texto en Download/Messenger, un archivo por mes. Ese archivo no está cifrado, así que las apps que pueden leer tus archivos pueden leerlo.
 message_log_search	Buscar mensajes y nombres
