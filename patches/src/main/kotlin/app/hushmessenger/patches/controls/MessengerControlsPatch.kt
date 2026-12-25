@@ -670,20 +670,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                     stub(SCHEDULED_SENDS).let { it to scheduledSendsFlag(it) })
             }.orEmpty()
             if (key == COMMUNITY_INBOX) {
-                val contract = communityInboxContract ?: throw PatchException("Messenger controls: the native community inbox route is missing")
-                val host = mutableClassDefBy(HOST_SCREENS)
-                val helpers = host.methods
-                val joined = helpers.singleOrNull { it.hookId() == JOINED_COMMUNITY_ROW }
-                    ?: throw PatchException("Messenger controls: the joined-community helper is missing")
-                val scope = helpers.singleOrNull { it.hookId() == MAIN_INBOX_SCOPE }
-                    ?: throw PatchException("Messenger controls: the Main inbox helper is missing")
-                val replacements = injectCommunityInbox(contract, methods.getValue(COMMUNITY_INBOX).single(), joined, scope)
-                // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
-                val direct = host.directMethods
-                helpers.removeAll(listOf(joined, scope))
-                direct.removeAll(listOf(joined, scope))
-                helpers.addAll(replacements)
-                direct.addAll(replacements)
+                injectCommunityInboxControl(methods)
             } else if (key == "bubbles") {
                 val capability = mutableClassDefBy(HOST_SCREENS).methods.singleOrNull { it.hookId() == NATIVE_BUBBLE_ROUTES }
                     ?: throw PatchException("Messenger controls: the extension has no native bubble capability")
@@ -748,18 +735,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 injectControl(key, methods)
                 host.replaceDirectMethod(stub, built)
             } else if (key == UNSEND_MORE) {
-                val recipe = unsendMoreRecipe ?: throw PatchException("Messenger controls: the Unsend several messages recipe is missing")
-                val host = mutableClassDefBy(UNSEND_MORE_HOST)
-                // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
-                val shipped = { id: String -> host.methods.singleOrNull { it.hookId() == id } }
-                // #207: Delete messages' Select all fills its own host's stubs, from the circle tap's call.
-                val picking = unsendPickingRecipe ?: throw PatchException("Messenger controls: the Delete messages Select all recipe is missing")
-                val pickingHost = mutableClassDefBy(UNSEND_PICKING_HOST)
-                val pickingBuilt = unsendPickingBuilders(picking) { id -> pickingHost.methods.singleOrNull { it.hookId() == id } }
-                val built = unsendMoreBuilders(recipe, shipped)
-                injectControl(key, methods)
-                for ((old, new) in pickingBuilt) pickingHost.replaceDirectMethod(old, new)
-                for ((old, new) in built) host.replaceDirectMethod(old, new)
+                injectUnsendMore(key, methods)
             } else if (key == FORWARD_SEVERAL) {
                 val recipe = forwardSeveralRecipe ?: throw PatchException("Messenger controls: the Forward several messages recipe is missing")
                 val host = mutableClassDefBy(FORWARD_SEVERAL_HOST)
@@ -778,55 +754,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 injectControl(key, methods)
                 for ((row, helper) in helpers) row.addUnsentRowHelper(helper)
             } else if (key == MEDIA_CAPTION) {
-                // Built before the first edit, so a compose fragment that can't take the helper stops the patch with
-                // Messenger untouched.
-                val sends = methods.getValue(MEDIA_CAPTION)
-                val calls = sends.map { it.definingClass to it.validateMediaCaption().calls }.distinct()
-                if (calls.map { it.first }.distinct().size != calls.size)
-                    throw PatchException("Messenger controls: two different composer sends in one compose fragment")
-                val helpers = calls.map { (host, send) -> mutableClassDefBy(host) to mediaCaptionHelper(host, send) }
-                // #236: the editor's send, and the send of the editor's result, hand their fragment to a second helper,
-                // which checks the composer view the first one's reader of the typed text needs.
-                val helperHosts = (methods[MEDIA_CAPTION_EDITOR].orEmpty() + methods[MEDIA_CAPTION_RESULT].orEmpty()).map { it.definingClass }
-                val editorHelpers = helperHosts.distinct().map { host ->
-                    val send = calls.singleOrNull { it.first == host }?.second
-                        ?: throw PatchException("Messenger controls: the editor's send or result in $host has no composer send beside it")
-                    val view = mutableClassDefBy(host).methods.singleOrNull { it.hookId() == send.typedText }?.composerViewField()
-                        ?: throw PatchException("Messenger controls: the composer's reader of the typed text changed in $host")
-                    mutableClassDefBy(host) to mediaCaptionEditorHelper(host, view)
-                }
-                // A chat in a bubble gets the editor's own send instead, and the extension reaches the chat's compose
-                // fragment through the field that holds it, by the editor helper above, so each chat has to hold one.
-                val editorHosts = editorHelpers.map { it.first.type }.toSet()
-                for (chat in methods[MEDIA_CAPTION_CHAT].orEmpty().map { it.definingClass }.distinct())
-                    if (mutableClassDefBy(chat).instanceFields.none { it.type in editorHosts })
-                        throw PatchException("Messenger controls: the chat in $chat holds no compose fragment the editor's send was found in")
-                // The msys composer's attachment chip opens the editor from its preview plugin, and the editor's result
-                // goes out through the camera plugin's batch send. Each plugin class gets the helper that hands the
-                // extension the composer's bus and typed text, and each batch send's class the one that sends the words.
-                val chipHelpers = methods[MEDIA_CAPTION_CHIP].orEmpty().groupBy { it.definingClass }.map { (host, handlers) ->
-                    val handler = handlers.singleOrNull()
-                        ?: throw PatchException("Messenger controls: two openings of the editor from the attachment chip in $host")
-                    val text = mutableClassDefBy(host).chipTextField { classDefByOrNull(it) }
-                        ?: throw PatchException("Messenger controls: the attachment chip's plugin in $host holds no composer text")
-                    mutableClassDefBy(host) to mediaCaptionChipHelper(host, handler.parameterTypes.map { it.toString() }, text)
-                }
-                val chipSendHelpers = methods[MEDIA_CAPTION_CHIP_SEND].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
-                    val site = sends.singleOrNull()?.mediaCaptionChipSendSite()
-                        ?: throw PatchException("Messenger controls: the batch send of the editor's result changed in $host")
-                    mutableClassDefBy(host) to mediaCaptionChipSendHelper(host, site)
-                }
-                // The gallery tray's own send (#195) gets the helper that sends the words ahead of its photos, built from
-                // the send before its hook moves anything.
-                val galleryHelpers = methods[MEDIA_CAPTION_GALLERY].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
-                    val site = sends.singleOrNull()?.mediaCaptionGallerySite()
-                        ?: throw PatchException("Messenger controls: the gallery's send changed in $host")
-                    mutableClassDefBy(host) to mediaCaptionGalleryHelper(host, site)
-                }
-                val added = helpers + editorHelpers + chipHelpers + chipSendHelpers + galleryHelpers
-                for ((host, helper) in added) host.checkMediaCaptionHelper(helper.name)
-                injectControl(key, methods)
-                for ((host, helper) in added) host.addMediaCaptionHelper(helper)
+                injectMediaCaption(key, methods)
             } else if (key == INBOX_SEARCH_BAR) {
                 val host = mutableClassDefBy(SETTINGS)
                 val stub = host.methods.singleOrNull { it.hookId() == SEARCH_ICON_STUB }
@@ -885,6 +813,93 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
             applied = true
         }
     }
+}
+
+/** One branch of [controlPatch]'s execute, kept out of its lambda so that stays under the JIT's size cap. */
+private fun injectCommunityInboxControl(methods: Map<String, List<MutableMethod>>) {
+    val contract = communityInboxContract ?: throw PatchException("Messenger controls: the native community inbox route is missing")
+    val host = mutableClassDefBy(HOST_SCREENS)
+    val helpers = host.methods
+    val joined = helpers.singleOrNull { it.hookId() == JOINED_COMMUNITY_ROW }
+        ?: throw PatchException("Messenger controls: the joined-community helper is missing")
+    val scope = helpers.singleOrNull { it.hookId() == MAIN_INBOX_SCOPE }
+        ?: throw PatchException("Messenger controls: the Main inbox helper is missing")
+    val replacements = injectCommunityInbox(contract, methods.getValue(COMMUNITY_INBOX).single(), joined, scope)
+    // MutableMethod.implementation has no setter. Keep both method indexes in sync when replacing it.
+    val direct = host.directMethods
+    helpers.removeAll(listOf(joined, scope))
+    direct.removeAll(listOf(joined, scope))
+    helpers.addAll(replacements)
+    direct.addAll(replacements)
+}
+
+/** One branch of [controlPatch]'s execute, kept out of its lambda so that stays under the JIT's size cap. */
+private fun injectUnsendMore(key: String, methods: Map<String, List<MutableMethod>>) {
+    val recipe = unsendMoreRecipe ?: throw PatchException("Messenger controls: the Unsend several messages recipe is missing")
+    val host = mutableClassDefBy(UNSEND_MORE_HOST)
+    // Built before the first edit, so a changed stub stops the patch with Messenger untouched.
+    val shipped = { id: String -> host.methods.singleOrNull { it.hookId() == id } }
+    // #207: Delete messages' Select all fills its own host's stubs, from the circle tap's call.
+    val picking = unsendPickingRecipe ?: throw PatchException("Messenger controls: the Delete messages Select all recipe is missing")
+    val pickingHost = mutableClassDefBy(UNSEND_PICKING_HOST)
+    val pickingBuilt = unsendPickingBuilders(picking) { id -> pickingHost.methods.singleOrNull { it.hookId() == id } }
+    val built = unsendMoreBuilders(recipe, shipped)
+    injectControl(key, methods)
+    for ((old, new) in pickingBuilt) pickingHost.replaceDirectMethod(old, new)
+    for ((old, new) in built) host.replaceDirectMethod(old, new)
+}
+
+/** One branch of [controlPatch]'s execute, kept out of its lambda so that stays under the JIT's size cap. */
+private fun injectMediaCaption(key: String, methods: Map<String, List<MutableMethod>>) {
+    // Built before the first edit, so a compose fragment that can't take the helper stops the patch with
+    // Messenger untouched.
+    val sends = methods.getValue(MEDIA_CAPTION)
+    val calls = sends.map { it.definingClass to it.validateMediaCaption().calls }.distinct()
+    if (calls.map { it.first }.distinct().size != calls.size)
+        throw PatchException("Messenger controls: two different composer sends in one compose fragment")
+    val helpers = calls.map { (host, send) -> mutableClassDefBy(host) to mediaCaptionHelper(host, send) }
+    // #236: the editor's send, and the send of the editor's result, hand their fragment to a second helper,
+    // which checks the composer view the first one's reader of the typed text needs.
+    val helperHosts = (methods[MEDIA_CAPTION_EDITOR].orEmpty() + methods[MEDIA_CAPTION_RESULT].orEmpty()).map { it.definingClass }
+    val editorHelpers = helperHosts.distinct().map { host ->
+        val send = calls.singleOrNull { it.first == host }?.second
+            ?: throw PatchException("Messenger controls: the editor's send or result in $host has no composer send beside it")
+        val view = mutableClassDefBy(host).methods.singleOrNull { it.hookId() == send.typedText }?.composerViewField()
+            ?: throw PatchException("Messenger controls: the composer's reader of the typed text changed in $host")
+        mutableClassDefBy(host) to mediaCaptionEditorHelper(host, view)
+    }
+    // A chat in a bubble gets the editor's own send instead, and the extension reaches the chat's compose
+    // fragment through the field that holds it, by the editor helper above, so each chat has to hold one.
+    val editorHosts = editorHelpers.map { it.first.type }.toSet()
+    for (chat in methods[MEDIA_CAPTION_CHAT].orEmpty().map { it.definingClass }.distinct())
+        if (mutableClassDefBy(chat).instanceFields.none { it.type in editorHosts })
+            throw PatchException("Messenger controls: the chat in $chat holds no compose fragment the editor's send was found in")
+    // The msys composer's attachment chip opens the editor from its preview plugin, and the editor's result
+    // goes out through the camera plugin's batch send. Each plugin class gets the helper that hands the
+    // extension the composer's bus and typed text, and each batch send's class the one that sends the words.
+    val chipHelpers = methods[MEDIA_CAPTION_CHIP].orEmpty().groupBy { it.definingClass }.map { (host, handlers) ->
+        val handler = handlers.singleOrNull()
+            ?: throw PatchException("Messenger controls: two openings of the editor from the attachment chip in $host")
+        val text = mutableClassDefBy(host).chipTextField { classDefByOrNull(it) }
+            ?: throw PatchException("Messenger controls: the attachment chip's plugin in $host holds no composer text")
+        mutableClassDefBy(host) to mediaCaptionChipHelper(host, handler.parameterTypes.map { it.toString() }, text)
+    }
+    val chipSendHelpers = methods[MEDIA_CAPTION_CHIP_SEND].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
+        val site = sends.singleOrNull()?.mediaCaptionChipSendSite()
+            ?: throw PatchException("Messenger controls: the batch send of the editor's result changed in $host")
+        mutableClassDefBy(host) to mediaCaptionChipSendHelper(host, site)
+    }
+    // The gallery tray's own send (#195) gets the helper that sends the words ahead of its photos, built from
+    // the send before its hook moves anything.
+    val galleryHelpers = methods[MEDIA_CAPTION_GALLERY].orEmpty().groupBy { it.definingClass }.map { (host, sends) ->
+        val site = sends.singleOrNull()?.mediaCaptionGallerySite()
+            ?: throw PatchException("Messenger controls: the gallery's send changed in $host")
+        mutableClassDefBy(host) to mediaCaptionGalleryHelper(host, site)
+    }
+    val added = helpers + editorHelpers + chipHelpers + chipSendHelpers + galleryHelpers
+    for ((host, helper) in added) host.checkMediaCaptionHelper(helper.name)
+    injectControl(key, methods)
+    for ((host, helper) in added) host.addMediaCaptionHelper(helper)
 }
 
 @Suppress("unused")
