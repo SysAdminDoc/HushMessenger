@@ -5,6 +5,7 @@
 ### New
 
 - `Record calls` has a new switch, `Hide Pause and Stop while recording`. While a call records, the two buttons stay off the call screen, and the recording notification (or hanging up) stops it. If Messenger can't show that notification, or you swipe it away, the buttons come back. Refs #341.
+- `Record calls` has a `Record the screen too` choice under it, marked Experimental and off to start with. With it on, a recording that starts, by a tap or on its own, asks Android to record the screen as well. Say yes and the call is saved as one MP4 video, with the screen and both sides' sound in step, in `Movies/Messenger Calls` or the folder you picked, in place of the sound file. It's named like the sound file would have been, the Notify when a call is saved notification opens and shares it as a video, and Keep recordings tidies old videos away with the old recordings. Android asks every time, and from Android 14 nothing can skip that question. Say no, or if the video can't be made or breaks during the call, and you get the sound file as usual, with what went wrong under the switch. Pause holds the picture along with the sound. A call that records itself while Messenger is in the background stays sound only, since Android asks from a screen in front. Refs #411.
 - The main page of HushMessenger's settings opens with a short note about your account: Meta doesn't allow changed versions of Messenger, we haven't seen any bans reported for these patches, and switches marked with a red ! are ones Meta can see. `Got it` puts the note away for good.
 - `If your account gets suspended` at the bottom of the main page opens the steps to get it back, with a button to Facebook's help page for appeals.
 - `Show all settings as a list` puts every category's settings on one long page, the way they used to look. Tap it again for the categories. Settings open the way you left them.
@@ -104,6 +105,7 @@
 - The compatibility report's Desktop check now enables every default patch of the bundle it's given, so "Lock chosen chats" is applied there too.
 - CompatTool and its report have a source set of their own (patches/src/tools), so `gradlew :patches:compatReport`, `:patches:recordProfiles` and the other record tasks no longer compile the tests, and `gradlew -q :patches:compatToolClasspath` prints a classpath with only the tool, the patch classes and their dependencies. Set HUSHMESSENGER_COMPAT_CLASSPATH (release.ps1 -CompatClasspath, verify_patch_heap.py --compat-classpath) again from it: an old value names the test classes, where CompatTool no longer is.
 - The build records in scripts/profiles now say they're written by CompatTool.
+- CatalogTool, DexScanner and DexInspector moved into the tools source set beside CompatTool, so `gradlew :patches:checkPatchCatalog`, `:patches:generatePatchCatalog`, `:patches:checkFrozenPatchCatalog`, `:patches:checkRebuiltApk`, `:patches:scanDex` and `:patches:inspectDex` no longer compile the tests first. The catalog check still reads the built bundle and still refuses loose patch classes.
 
 ## 0.34.0 (2026-12-23)
 
