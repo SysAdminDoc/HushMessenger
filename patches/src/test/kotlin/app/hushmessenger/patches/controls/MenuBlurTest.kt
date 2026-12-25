@@ -80,11 +80,11 @@ class MenuBlurTest {
         activeProfile = SYNTHETIC_PROFILE
     }
 
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(MENU_BLUR)
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(MENU_BLUR)
 
     @Test fun findsDialogFragmentsOnStartAndTheInChatMenusView() {
         assertEquals(listOf(SYNTHETIC_MENU_BLUR, SYNTHETIC_IN_CHAT_MENU), found(menuBlurFixture()).map { it.hookId() })
-        validateControls(mirroredControls(menuBlurFixture()), setOf(MENU_BLUR))
+        validateControls(findControls(menuBlurFixture()), setOf(MENU_BLUR))
         assertEquals(setOf(SYNTHETIC_MENU_BLUR, SYNTHETIC_IN_CHAT_MENU), SYNTHETIC_PROFILE.hooks.getValue(MENU_BLUR))
         for ((code, profile) in controlProfiles) {
             assertTrue("$REACTIONS_BAR->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V" in profile.hooks.getValue(MENU_BLUR), "$code")
@@ -103,7 +103,7 @@ class MenuBlurTest {
         )
         for ((case, classes) in cases) {
             assertEquals(listOf(SYNTHETIC_MENU_BLUR), found(classes).map { it.hookId() }, case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(MENU_BLUR)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(MENU_BLUR)) }
         }
     }
 
@@ -140,7 +140,7 @@ class MenuBlurTest {
         )
         for ((case, classes) in cases) {
             assertTrue(found(classes).isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(MENU_BLUR)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(MENU_BLUR)) }
         }
     }
 

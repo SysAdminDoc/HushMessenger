@@ -68,7 +68,7 @@ class StoryRowMountTest {
     @Test fun theFinderAndItsMirrorTakeOnlyLithosMountingViews() {
         val expected = setOf(SYNTHETIC_STORY_ROW_MOUNT, SYNTHETIC_LITHO_VIEW_MOUNT)
         assertEquals(expected, findStoryRowMount(storyRowMountFixture()).map { it.hookId() }.toSet())
-        assertEquals(expected, mirroredControls(storyRowMountFixture()).getValue(STORY_ROW_MOUNT).map { it.hookId() }.toSet())
+        assertEquals(expected, findControls(storyRowMountFixture()).getValue(STORY_ROW_MOUNT).map { it.hookId() }.toSet())
         val throughLitho = storyRowMountFixture(base = baseBody(owner = SRM_BASE))
         assertEquals(expected, findStoryRowMount(throughLitho).map { it.hookId() }.toSet(), "a read named through Litho's own view")
     }

@@ -1,6 +1,5 @@
 package app.hushmessenger.patches.controls
 
-import app.hushmessenger.patches.CompatMirror
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -90,8 +89,8 @@ class ControlsTest {
         assertEquals(6, changed.implementation!!.instructions.size)
     }
 
-    @Test fun compatReportRefusesEveryInboxTabsBodyThePatchRefuses() {
-        // CompatReport checks the body where it reads the supplier field, so a refused body fails the profile there.
+    @Test fun theInboxTabsHookRefusesEveryChangedBody() {
+        // The hook's check reads the supplier field, and CompatTool records the supplier only through that check.
         val supplier = "Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemsupplier/InboxSubtabsItemSupplierImplementation;"
         val body = """
             iget-object v0, p0, LX/2UL;->A00:$supplier
@@ -101,11 +100,11 @@ class ControlsTest {
             invoke-virtual {v1, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
             return-void
         """.trimIndent()
-        fun takenBy(text: String, registers: Int = 3): Pair<Boolean, Boolean> {
+        fun takenBy(text: String, registers: Int = 3): Boolean {
             val run = method(registers = registers, returnType = "V", body = text)
-            return runCatching { run.validateSubtabs() }.isSuccess to (CompatMirror.subtabsSupplier(run) != null)
+            return runCatching { run.validateSubtabs() }.isSuccess
         }
-        assertEquals(true to true, takenBy(body))
+        assertTrue(takenBy(body))
         for ((name, taken) in listOf(
             "the setter's value" to takenBy(body.replace("{v1, v0}", "{v1, v2}")),
             "the value" to takenBy(body.replace("v0, 0x1", "v0, 0x0")),
@@ -114,7 +113,7 @@ class ControlsTest {
             "the flag's owner" to takenBy(body.replace("LX/21D;->A00:", "LX/21E;->A00:")),
             "the setter" to takenBy(body.replace("->set(Z)V", "->lazySet(Z)V")),
             "the register count" to takenBy(body, registers = 4),
-        )) assertEquals(false to false, taken, name)
+        )) assertFalse(taken, name)
     }
 
     @Test fun unsentLabelHookReadsTheRowFromTheWrapperListOrItsOwnHelper() = withCqlRowNames {
@@ -367,7 +366,7 @@ class ControlsTest {
     @Test fun discoveryFindsOnlyTheInstanceRevokeHandler() {
         val static = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value
         val revoke = "const-string v0, \"com.facebook.stella.ipc.messenger.ACTION_REVOKE_MESSAGE\"\nreturn-void"
-        fun found(types: String, flags: Int) = mirroredControls(listOf(fixtureClass("Lfixture/Revoke;", listOf(
+        fun found(types: String, flags: Int) = findControls(listOf(fixtureClass("Lfixture/Revoke;", listOf(
             fixtureMethod("Lfixture/Revoke;->A00(Landroid/content/Intent;$types)V", revoke, 11, flags))))).getValue("keep_unsent").size
         assertEquals(1, found("${SESSION}Ljava/lang/String;Ljava/util/Map;", AccessFlags.PUBLIC.value))
         assertEquals(0, found("${SESSION}Ljava/lang/String;", AccessFlags.PUBLIC.value))
@@ -466,8 +465,6 @@ class ControlsTest {
             assertEquals("$SETTINGS->keepPeopleSection(Z)Z", (code[22] as ReferenceInstruction).reference.toString())
             assertEquals(code.lastIndex, code.branchTarget(14))
         }
-        assertEquals(2, listOf(peopleJewelMethod(), peopleJewelMethod(default = "v3", registers = 8, logger = "v4"))
-            .count { CompatMirror.peopleSection(it, PREFERENCE_GETTER) != null })
         val flag583 = "72344188615735036L"
         for (changed in listOf(
             // v1 holds the preferences, v8 is a parameter, and v2 takes the logger's result before the server branch.
@@ -479,7 +476,6 @@ class ControlsTest {
             peopleJewelMethod(serverFlag = flag583),
         )) {
             val before = changed.implementation!!.instructions.toList()
-            assertNull(CompatMirror.peopleSection(changed, PREFERENCE_GETTER))
             assertFailsWith<PatchException> { changed.injectPeopleSection() }
             assertEquals(before, changed.implementation!!.instructions.toList())
         }
@@ -715,9 +711,9 @@ class ControlsTest {
             const/4 v0, 0x0
             return v0
         """.trimIndent())))
-        assertEquals(listOf(check), mirroredControls(listOf(launcher)).getValue("browser").map { it.hookId() })
-        assertEquals(listOf(check), mirroredControls(listOf(launcher, logger)).getValue("browser").map { it.hookId() })
-        assertTrue(mirroredControls(listOf(logger)).getValue("browser").isEmpty())
+        assertEquals(listOf(check), findControls(listOf(launcher)).getValue("browser").map { it.hookId() })
+        assertEquals(listOf(check), findControls(listOf(launcher, logger)).getValue("browser").map { it.hookId() })
+        assertTrue(findControls(listOf(logger)).getValue("browser").isEmpty())
     }
 
     /** 591's A08 cut down: the capability check, the exempt list, Messenger's own preference and the two reasons. */
@@ -755,7 +751,7 @@ class ControlsTest {
     @Test fun aCardsLinkAsksTheSameExternalBrowserAnswer() {
         val reason = browserReason()
         val stock = reason.implementation!!.instructions.toList()
-        assertEquals(listOf(reason.hookId()), mirroredControls(listOf(fixtureClass(MESSENGER_BROWSER_LAUNCHER, listOf(reason))))
+        assertEquals(listOf(reason.hookId()), findControls(listOf(fixtureClass(MESSENGER_BROWSER_LAUNCHER, listOf(reason))))
             .getValue(BROWSER_REASON).map { it.hookId() })
         assertEquals(18, reason.browserReasonAnswer())
         reason.injectBrowserReason()
@@ -803,7 +799,7 @@ class ControlsTest {
     @Test fun eachFacebookAppRouteAsksTheExtensionFirst() {
         val routes = facebookRoutes()
         val stock = routes.implementation!!.instructions.toList()
-        assertEquals(listOf(routes.hookId()), mirroredControls(listOf(fixtureClass("LX/8ad;", listOf(routes))))
+        assertEquals(listOf(routes.hookId()), findControls(listOf(fixtureClass("LX/8ad;", listOf(routes))))
             .getValue(FACEBOOK_APP).map { it.hookId() })
         assertEquals(listOf(8, 1), routes.facebookAppAnswers())
         routes.injectFacebookApp()
@@ -823,7 +819,7 @@ class ControlsTest {
         for (changed in listOf(facebookRoutes(second = "A04"), facebookRoutes(answer = 2), facebookRoutes(branch = "if-nez"),
             facebookRoutes(padding = 40))) {
             val before = changed.implementation!!.instructions.toList()
-            assertTrue(mirroredControls(listOf(fixtureClass("LX/8ad;", listOf(changed)))).getValue(FACEBOOK_APP).isEmpty())
+            assertTrue(findControls(listOf(fixtureClass("LX/8ad;", listOf(changed)))).getValue(FACEBOOK_APP).isEmpty())
             assertFailsWith<PatchException> { changed.injectFacebookApp() }
             assertEquals(before, changed.implementation!!.instructions.toList())
         }

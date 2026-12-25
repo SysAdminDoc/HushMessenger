@@ -100,7 +100,7 @@ class ExactTimeTest {
     @Test fun theFormattersTextAndItsTimeGoThroughTheExtensionAndTheSkippingBranchesStayOnTheReturn() {
         val method = writer()
         assertEquals(listOf(SYNTHETIC_EXACT_TIME), findExactTime(exactTimeFixture(method)).map { it.hookId() })
-        assertEquals(listOf(SYNTHETIC_EXACT_TIME), mirroredControls(exactTimeFixture()).getValue(EXACT_TIME).map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_EXACT_TIME), findControls(exactTimeFixture()).getValue(EXACT_TIME).map { it.hookId() })
         val before = method.code()
         val landings = method.landings()
         val end = before.indexOfFirst { it.opcode == Opcode.RETURN_OBJECT }

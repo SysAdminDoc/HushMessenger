@@ -200,7 +200,7 @@ private fun Method.unreadLineSite(): UnreadLineSite? {
 internal fun Method.isUnreadCountLine(): Boolean = definingClass == UNREAD_SNIPPET && !AccessFlags.STATIC.isSet(accessFlags) &&
     parameterTypes.map { it.toString() } == listOf(THREAD_SUMMARY) && unreadLineSite() != null
 
-/** The one such method, or nothing when a build has none or more than one. scripts/compat/Extras.java's unreadCountLine mirrors it. */
+/** The one such method, or nothing when a build has none or more than one. */
 internal fun findUnreadCountLine(classes: Iterable<ClassDef>): List<Method> {
     val snippet = classes.singleOrNull { it.type == UNREAD_SNIPPET } ?: return emptyList()
     return snippet.methods.filter { it.isUnreadCountLine() }.singleOrNull()?.let { listOf(it) } ?: emptyList()

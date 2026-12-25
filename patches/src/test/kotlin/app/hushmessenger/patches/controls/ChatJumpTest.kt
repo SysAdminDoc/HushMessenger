@@ -41,11 +41,11 @@ class ChatJumpTest {
         activeProfile = SYNTHETIC_PROFILE
     }
 
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(CHAT_JUMP).map { it.hookId() }
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(CHAT_JUMP).map { it.hookId() }
 
     @Test fun theHookIsTheChatFragmentsOwnViewCreated() {
         assertEquals(listOf(SYNTHETIC_CHAT_JUMP), found(listOf(chatClass())))
-        validateControls(mirroredControls(listOf(chatClass())), setOf(CHAT_JUMP))
+        validateControls(findControls(listOf(chatClass())), setOf(CHAT_JUMP))
         assertEquals(setOf(SYNTHETIC_CHAT_JUMP), SYNTHETIC_PROFILE.hooks.getValue(CHAT_JUMP))
         assertEquals(setOf("LX/1uQ;->onViewCreated$VIEW_ARGS"), BASE_PROFILE.hooks.getValue(CHAT_JUMP))
         // The chat fragment's class is the one the slide-in switch already names.
@@ -66,7 +66,7 @@ class ChatJumpTest {
         )
         for ((case, classes) in cases) {
             assertTrue(found(classes).isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(CHAT_JUMP)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(CHAT_JUMP)) }
         }
     }
 

@@ -80,7 +80,7 @@ class CallAgainButtonsTest {
     @BeforeTest @AfterTest fun synthetic() { activeProfile = SYNTHETIC_PROFILE }
 
     @Test fun theFinderAndItsMirrorTakeBothCallBubblesTaps() {
-        val found = mirroredControls(callAgainButtonsFixture())
+        val found = findControls(callAgainButtonsFixture())
         assertEquals(listOf(SYNTHETIC_CALL_AGAIN_ONE, SYNTHETIC_CALL_AGAIN_GROUP), found.getValue(CALL_AGAIN_BUTTON).map { it.hookId() })
         validateControls(found, keys)
         assertEquals("A05.A07", caOne().callAgainVideo())
@@ -100,7 +100,7 @@ class CallAgainButtonsTest {
         )
         for ((case, classes) in cases) {
             assertTrue(findCallAgainButtons(classes).isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), keys) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), keys) }
         }
     }
 

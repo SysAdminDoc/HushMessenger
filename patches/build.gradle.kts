@@ -74,9 +74,7 @@ tasks.test {
     maxHeapSize = "1536m"
     maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
     inputs.dir(rootProject.file("scripts/profiles")).withPropertyName("stockProfiles")
-    inputs.files(rootProject.files("README.md", "patches-bundle.json", "scripts/CompatReport.java"))
-        .withPropertyName("compatibilitySources")
-    inputs.dir(rootProject.file("scripts/compat")).withPropertyName("compatReportSources")
+    inputs.files(rootProject.files("README.md", "patches-bundle.json")).withPropertyName("compatibilitySources")
 }
 
 val nativeTest = tasks.register<Test>("nativeTest") {

@@ -591,9 +591,9 @@ internal fun recordProfiles(apks: Map<String, File>, outDir: Path, root: Path, o
 }
 
 /**
- * The tool CompatReport.java's Java mirror of every finder used to be: it writes scripts/profiles and the profiles in
- * ControlProfiles.kt from the stock APKs through the patches' own finders and validateHook. Run it through Gradle
- * (`:patches:recordControl`, `:patches:recordProfiles`, `:patches:profileKotlin`), which passes the repository root.
+ * Writes scripts/profiles and the profiles in ControlProfiles.kt from the stock APKs through the patches' own finders
+ * and validateHook, and checks one APK against every patch (report). Run it through Gradle (`:patches:recordControl`,
+ * `:patches:recordProfiles`, `:patches:profileKotlin`, `:patches:compatReport`), which passes the repository root.
  *
  *   record-control <control>[,<control>...] <stock APK dir> <repository root>
  *   record <stock APK dir> <output dir> <repository root> [<version code>...]

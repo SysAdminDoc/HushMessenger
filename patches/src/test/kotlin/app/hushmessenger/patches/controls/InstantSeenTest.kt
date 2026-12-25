@@ -56,7 +56,7 @@ class InstantSeenTest {
     @Test fun theListGoesThroughTheExtensionWhereBothFillsMeet() {
         val classes = instantSeenFixture()
         assertEquals(listOf(SYNTHETIC_INSTANT_SEEN), findInstantSeen(classes).map { it.hookId() })
-        assertEquals(listOf(SYNTHETIC_INSTANT_SEEN), mirroredControls(classes)[INSTANT_SEEN].orEmpty().map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_INSTANT_SEEN), findControls(classes)[INSTANT_SEEN].orEmpty().map { it.hookId() })
         val method = classes.single().methods.single() as MutableMethod
         val before = method.code()
         val join = before.indexOfFirst { (it as? ReferenceInstruction)?.reference?.toString() == "Ljava/util/List;->size()I" }
@@ -96,7 +96,7 @@ class InstantSeenTest {
         for ((case, method) in cases) {
             val classes = instantSeenFixture(method)
             assertEquals(emptyList(), findInstantSeen(classes).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(classes)[INSTANT_SEEN].orEmpty().map { it.hookId() }, case)
+            assertEquals(emptyList(), findControls(classes)[INSTANT_SEEN].orEmpty().map { it.hookId() }, case)
             val before = method.code()
             assertFailsWith<PatchException>(case) { injectControl("anonymous_stories", mapOf(INSTANT_SEEN to listOf(method))) }
             assertEquals(before, method.code(), case)

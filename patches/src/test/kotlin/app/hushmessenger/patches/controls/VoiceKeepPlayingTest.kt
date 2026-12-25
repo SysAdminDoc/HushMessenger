@@ -104,7 +104,7 @@ class VoiceKeepPlayingTest {
 
     @Test fun bothPausesAskTheSwitchFirst() {
         assertEquals(listOf(SYNTHETIC_VOICE_KEEP_PLAYING, SYNTHETIC_VOICE_KEEP_BUBBLE),
-            mirroredControls(voiceKeepPlayingFixture()).getValue(VOICE_KEEP_PLAYING).map { it.hookId() })
+            findControls(voiceKeepPlayingFixture()).getValue(VOICE_KEEP_PLAYING).map { it.hookId() })
         val manager = managerPause()
         val controller = controllerPause()
         val before = listOf(manager.keepCode(), controller.keepCode())
@@ -122,14 +122,14 @@ class VoiceKeepPlayingTest {
         )
         for ((case, fixture) in cases) {
             assertEquals(emptyList(), findVoiceKeepPlaying(fixture).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(fixture).getValue(VOICE_KEEP_PLAYING), case)
+            assertEquals(emptyList(), findControls(fixture).getValue(VOICE_KEEP_PLAYING), case)
         }
-        // A loop back to the start would ask again on every pass, so the patch stops first, and CompatReport agrees.
+        // A loop back to the start would ask again on every pass, so the patch stops first.
         val looping = managerPause(MANAGER_PAUSE_BODY.replace("iget-object v1, p0, LX/79v;->A02:LX/e7N;\n",
             ":top\niget-object v1, p0, LX/79v;->A02:LX/e7N;\nif-nez v0, :top\n"))
         val before = looping.keepCode()
         assertEquals(listOf(SYNTHETIC_VOICE_KEEP_PLAYING, SYNTHETIC_VOICE_KEEP_BUBBLE),
-            mirroredControls(voiceKeepPlayingFixture(manager = looping)).getValue(VOICE_KEEP_PLAYING).map { it.hookId() })
+            findControls(voiceKeepPlayingFixture(manager = looping)).getValue(VOICE_KEEP_PLAYING).map { it.hookId() })
         assertFailsWith<PatchException> { injectControl(VOICE_KEEP_PLAYING, mapOf(VOICE_KEEP_PLAYING to listOf(looping))) }
         assertEquals(before, looping.keepCode())
     }

@@ -207,7 +207,7 @@ class ControlDiscoveryTest {
 
     @Test fun metaAiSearchGatesAreFoundOnlyAsPrivateInstanceGates() {
         val body = "const-string v0, \"com.facebook.messaging.search.aiagent.plugins.implementations.SearchAiagentImplementationsKillSwitch\"\nconst/4 v0, 0x1\nreturn v0"
-        fun gates(id: String, flags: Int) = mirroredControls(listOf(fixtureClass("LX/5X8;", listOf(fixtureMethod(id, body, 8, flags)))))
+        fun gates(id: String, flags: Int) = findControls(listOf(fixtureClass("LX/5X8;", listOf(fixtureMethod(id, body, 8, flags)))))
             .getValue("ai_search").map { it.hookId() }
         // 586's gates are private instance gates with no parameter. The static holder gates 585 had no longer count.
         assertEquals(listOf("LX/5X8;->A0A()Z"), gates("LX/5X8;->A0A()Z", AccessFlags.PRIVATE.value))
@@ -218,8 +218,8 @@ class ControlDiscoveryTest {
 
     @Test fun searchChipIsTheFirstRenderableComponentOfTheSearchField() {
         val fixture = completeFixture()
-        validateControls(mirroredControls(fixture), setOf("ai_search_chip"))
-        val withoutField = mirroredControls(fixture.filter { it.type != "LX/OIp;" })
+        validateControls(findControls(fixture), setOf("ai_search_chip"))
+        val withoutField = findControls(fixture.filter { it.type != "LX/OIp;" })
         assertTrue(withoutField.getValue("ai_search_chip").isEmpty())
     }
 
@@ -240,7 +240,7 @@ class ControlDiscoveryTest {
     }
 
     @Test fun discoversTheCompleteHookUnionThroughRealClassDefinitions() {
-        val found = mirroredControls(completeFixture())
+        val found = findControls(completeFixture())
         validateControls(found)
         assertEquals(ExpectedTotals.DISCOVERY_FIXTURE_HOOKS, found.values.sumOf { it.size })
         for (key in syntheticHooks.keys) validateControls(found, setOf(key))
@@ -255,7 +255,7 @@ class ControlDiscoveryTest {
     /** #172: encrypted chats' CQL row classes take both unsent hooks next to the list wrapper's. */
     @Test fun encryptedChatRowsGetTheUnsentHooksNextToTheListWrapper() {
         val wrapper = messageWrapperFixture(type = "LX/K1Y;", otidGetter = "CA3", stampGetters = true)
-        fun unsent(vararg rows: MutableClass) = mirroredControls(listOf(wrapper) + rows)
+        fun unsent(vararg rows: MutableClass) = findControls(listOf(wrapper) + rows)
             .filterKeys { it == "unsent_indicator" || it == "delta_unsent" }.mapValues { (_, found) -> found.map { it.hookId() }.sorted() }
         val both = mapOf(
             "delta_unsent" to listOf("LX/K1Y;->Btd(I)Z", "Lfixture/CqlRow;->Btd(I)Z"),
@@ -287,8 +287,8 @@ class ControlDiscoveryTest {
 
     @Test fun theStoryRingHookIsOnlyThePreviewConstructorThatTakesTheCard() {
         val fixture = completeFixture()
-        validateControls(mirroredControls(fixture), setOf("anonymous_stories"))
-        val withoutPreview = mirroredControls(fixture.filter { it.type != MONTAGE_BUCKET_PREVIEW })
+        validateControls(findControls(fixture), setOf("anonymous_stories"))
+        val withoutPreview = findControls(fixture.filter { it.type != MONTAGE_BUCKET_PREVIEW })
         assertEquals(listOf(STORY_MARK_READ_HOOK), withoutPreview.getValue("anonymous_stories").map { it.hookId() })
         assertFailsWith<PatchException> { validateControls(withoutPreview, setOf("anonymous_stories")) }
         // A preview constructor without the card, or the same constructor shape on another class, doesn't count.
@@ -296,11 +296,11 @@ class ControlDiscoveryTest {
         val elsewhere = fixtureMethod(STORY_PREVIEW_INIT.replace("$MONTAGE_BUCKET_PREVIEW->", "LX/Zz9;->"), "return-void", 23)
         val moved = fixture.filter { it.type != MONTAGE_BUCKET_PREVIEW } +
             fixtureClass(MONTAGE_BUCKET_PREVIEW, listOf(noCard)) + fixtureClass("LX/Zz9;", listOf(elsewhere))
-        assertFailsWith<PatchException> { validateControls(mirroredControls(moved), setOf("anonymous_stories")) }
+        assertFailsWith<PatchException> { validateControls(findControls(moved), setOf("anonymous_stories")) }
         // A second constructor that takes a card makes the set differ from the build's, so the control stops.
         val extra = fixtureMethod("$MONTAGE_BUCKET_PREVIEW-><init>($MONTAGE_CARD)V", "return-void", 2)
         val doubled = fixture.map { if (it.type == MONTAGE_BUCKET_PREVIEW) fixtureClass(it.type, it.methods.toList() + extra) else it }
-        assertFailsWith<PatchException> { validateControls(mirroredControls(doubled), setOf("anonymous_stories")) }
+        assertFailsWith<PatchException> { validateControls(findControls(doubled), setOf("anonymous_stories")) }
     }
 
     @Test fun aChangedViewerLeavesOnlyScreenshotDiscoveryUnavailable() {
@@ -308,14 +308,14 @@ class ControlDiscoveryTest {
         val method = classes.single { it.type == EPHEMERAL_VIEWER }.methods.single { it.name == "onResume" }
         method.replaceInstruction(method.screenshotViewerSites().first(), "nop")
         val before = lifecycleDex(classes)
-        val found = mirroredControls(classes)
+        val found = findControls(classes)
         validateControls(found, syntheticHooks.keys - "screenshot_viewers")
         assertFailsWith<PatchException> { validateControls(found, setOf("screenshot_viewers")) }
         kotlin.test.assertContentEquals(before, lifecycleDex(classes))
     }
 
     @Test fun aSuppliedUnavailableCommunityContractDoesNotRunDiscoveryAgain() {
-        val found = mirroredControls(completeFixture(), null)
+        val found = findControls(completeFixture(), null)
         assertTrue(found.getValue(COMMUNITY_INBOX).isEmpty())
         validateControls(found, syntheticHooks.keys - COMMUNITY_INBOX)
     }
@@ -327,7 +327,7 @@ class ControlDiscoveryTest {
             val extra = fixtureMethod("$EPHEMERAL_VIEWER->onResume(I)V", "return-void", 2)
             val methods = viewer.methods.toList()
             val changed = fixtureClass(viewer.type, if (first) listOf(extra) + methods else methods + extra)
-            val found = mirroredControls(classes.filter { it !== viewer } + changed)
+            val found = findControls(classes.filter { it !== viewer } + changed)
             validateControls(found, syntheticHooks.keys - "screenshot_viewers")
             assertTrue(found.getValue("screenshot_viewers").isEmpty())
             assertFailsWith<PatchException> { validateControls(found, setOf("screenshot_viewers")) }
@@ -336,38 +336,38 @@ class ControlDiscoveryTest {
 
     @Test fun peopleTabHandlerIsFoundOnlyThroughItsLoadMoreErrorHandler() {
         val fixture = completeFixture()
-        validateControls(mirroredControls(fixture), setOf("people_tab"))
+        validateControls(findControls(fixture), setOf("people_tab"))
         val withoutErrorHandler = fixture.filter { it.type != PEOPLE_TAB_LOAD_MORE }
-        assertTrue(mirroredControls(withoutErrorHandler).getValue("people_tab").isEmpty())
+        assertTrue(findControls(withoutErrorHandler).getValue("people_tab").isEmpty())
     }
 
     @Test fun screenshotHooksNeedTheCaptureInterfaceAndTheSecureFlag() {
         val fixture = completeFixture()
-        validateControls(mirroredControls(fixture), setOf("allow_screenshot"))
+        validateControls(findControls(fixture), setOf("allow_screenshot"))
         // The same callback name in a class that isn't Android's capture callback doesn't count.
         val callback = fixture.single { it.type == "LX/8xp;" }
         val notCallback = fixture.filter { it !== callback } + fixtureClass(callback.type, callback.methods.toList())
-        assertFailsWith<PatchException> { validateControls(mirroredControls(notCallback), setOf("allow_screenshot")) }
+        assertFailsWith<PatchException> { validateControls(findControls(notCallback), setOf("allow_screenshot")) }
         // A window helper that adds some other flag isn't the screenshot lock.
         val helper = fixture.single { it.type == "LX/4nW;" }
         val otherFlag = fixtureMethod("LX/4nW;->A00(Landroid/view/Window;)V", SECURE_WINDOW_BODY.replace("0x2000", "0x80"))
         val notSecure = fixture.filter { it !== helper } + fixtureClass(helper.type, listOf(otherFlag))
-        assertFailsWith<PatchException> { validateControls(mirroredControls(notSecure), setOf("allow_screenshot")) }
+        assertFailsWith<PatchException> { validateControls(findControls(notSecure), setOf("allow_screenshot")) }
     }
 
     @Test fun photoHooksAreOnlyTheTranscodersOwnEntryPoints() {
         val fixture = completeFixture()
-        assertEquals(ORIGINAL_PHOTO_HOOKS, mirroredControls(fixture).getValue("original_photo").map { it.hookId() }.toSet())
+        assertEquals(ORIGINAL_PHOTO_HOOKS, findControls(fixture).getValue("original_photo").map { it.hookId() }.toSet())
         // The same methods on some other class aren't the encrypted-chat photo path.
         val lookalike = fixtureClass("LX/Fixture;", ORIGINAL_PHOTO_HOOKS.map {
             fixtureMethod(it.replace(MEDIA_TRANSCODER, "LX/Fixture;"), "return-void", registers = 22)
         })
-        validateControls(mirroredControls(fixture + lookalike), setOf("original_photo"))
-        assertTrue(mirroredControls(fixture.filter { it.type != MEDIA_TRANSCODER } + lookalike).getValue("original_photo").isEmpty())
+        validateControls(findControls(fixture + lookalike), setOf("original_photo"))
+        assertTrue(findControls(fixture.filter { it.type != MEDIA_TRANSCODER } + lookalike).getValue("original_photo").isEmpty())
     }
 
     @Test fun notificationsSuggestionsReaderNeedsTheStockKeyAndGetter() {
-        val withoutKey = mirroredControls(completeFixture().filter { it.type != "LX/JTx;" })
+        val withoutKey = findControls(completeFixture().filter { it.type != "LX/JTx;" })
         assertTrue(withoutKey.getValue("people_jewel").isEmpty())
         validateControls(withoutKey, setOf("people", "people_list_end"))
         for (changed in listOf(
@@ -375,7 +375,7 @@ class ControlDiscoveryTest {
             peopleJewelMethod(key = "LX/JTx;->A00:LX/1BL;"),
         )) {
             val fixture = completeFixture().filter { it.type != "LX/HAR;" } + fixtureClass("LX/HAR;", listOf(changed))
-            assertTrue(mirroredControls(fixture).getValue("people_jewel").isEmpty())
+            assertTrue(findControls(fixture).getValue("people_jewel").isEmpty())
         }
     }
 
@@ -384,9 +384,9 @@ class ControlDiscoveryTest {
         val peopleClass = fixture.single { it.type == "LX/1pm;" }
         val duplicate = fixtureMethod("Lfixture/Duplicate;->gate()Z",
             pluginBody(pluginGates.getValue("people").anchors.single()))
-        val ambiguous = mirroredControls(fixture + fixtureClass(duplicate.definingClass, listOf(duplicate)))
+        val ambiguous = findControls(fixture + fixtureClass(duplicate.definingClass, listOf(duplicate)))
         assertFailsWith<PatchException> { validateControls(ambiguous, setOf("people")) }
-        val missing = mirroredControls(fixture.filter { it !== peopleClass })
+        val missing = findControls(fixture.filter { it !== peopleClass })
         assertFailsWith<PatchException> { validateControls(missing, setOf("people")) }
         validateControls(missing, setOf("moments"))
     }
@@ -397,7 +397,7 @@ class ControlDiscoveryTest {
         people.setReturnType("Ljava/lang/Object;")
         val subtabs = fixture.single { it.type == "LX/2UL;" }
         val changed = fixture.filter { it !== subtabs } + fixtureClass(subtabs.type, subtabs.methods.toList(), "ChangedRunnable")
-        val found = mirroredControls(changed)
+        val found = findControls(changed)
         assertFailsWith<PatchException> { validateControls(found, setOf("people")) }
         assertFailsWith<PatchException> { validateControls(found, setOf("subtabs")) }
         validateControls(found, setOf("typing"))
@@ -407,9 +407,9 @@ class ControlDiscoveryTest {
         val id = "LX/PKW;->A01(LX/PKW;)Z"
         val method = fixtureMethod(id, pluginBody(pluginGates.getValue("avatar_stickers").anchors.single()))
         val classes: List<ClassDef> = listOf(fixtureClass(method.definingClass, listOf(method)))
-        assertTrue(mirroredControls(classes).getValue("avatar_stickers").isEmpty())
+        assertTrue(findControls(classes).getValue("avatar_stickers").isEmpty())
         (classes.single() as MutableClass).methods.single().setAccessFlags(AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)
-        validateControls(mirroredControls(classes), setOf("avatar_stickers"))
+        validateControls(findControls(classes), setOf("avatar_stickers"))
     }
 
     // The tab's kill switch also gates its own toolbar buttons; only the gate that builds the tab content is the tab.
@@ -420,15 +420,15 @@ class ControlDiscoveryTest {
             "const-string", "const-string v1, \"com.facebook.messaging.aibot.plugins.tab.tabcontent.history.MetaAiHistoryTabToolbarButtonImplementation\"\n    const-string"),
             flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)
         val withToolbar = completeFixture() + fixtureClass(toolbar.definingClass, listOf(toolbar))
-        val found = mirroredControls(withToolbar)
+        val found = findControls(withToolbar)
         assertEquals(listOf("LX/1iN;->A02(LX/1iN;)Z"), found.getValue("ai_tab").map { it.hookId() })
         validateControls(found, setOf("ai_tab"))
-        assertTrue(mirroredControls(withToolbar.filter { it.type != "LX/1iN;" }).getValue("ai_tab").isEmpty())
+        assertTrue(findControls(withToolbar.filter { it.type != "LX/1iN;" }).getValue("ai_tab").isEmpty())
     }
 
     // The bottom bar builds every tab in one class; each tab switch takes only the gate that builds its own tab content.
     @Test fun thePeopleAndNotificationsTabsAreEachTheirOwnBottomBarGate() {
-        val found = mirroredControls(completeFixture())
+        val found = findControls(completeFixture())
         assertEquals(listOf("LX/1iN;->A0D(LX/1iN;)Z"), found.getValue(TAB_PEOPLE).map { it.hookId() })
         assertEquals(listOf("LX/1iN;->A08(LX/1iN;)Z"), found.getValue(TAB_NOTIFICATIONS).map { it.hookId() })
         validateControls(found, setOf(TAB_PEOPLE, TAB_NOTIFICATIONS, "ai_tab"))
@@ -437,7 +437,7 @@ class ControlDiscoveryTest {
     // Some accounts get MUSE, an AI agent tab, where the Meta AI tab goes. The bar builds it behind a gate of its own,
     // so Hide Meta AI takes that gate too, with the same held answer as the Meta AI tab.
     @Test fun hideMetaAiTakesTheMuseTabsGateAsWellAsTheMetaAiTabs() {
-        val found = mirroredControls(completeFixture())
+        val found = findControls(completeFixture())
         assertEquals(listOf("LX/1iN;->A01(LX/1iN;)Z"), found.getValue(AI_MUSE_TAB).map { it.hookId() })
         assertEquals(listOf("LX/1iN;->A02(LX/1iN;)Z"), found.getValue("ai_tab").map { it.hookId() })
         validateControls(found, setOf("ai_tab", AI_MUSE_TAB))
@@ -453,7 +453,7 @@ class ControlDiscoveryTest {
     // returns null from its render, the way it does for the older Meta AI FAB.
     @Test fun hideMetaAiTakesTheMuseInboxFabToo() {
         val fixture = completeFixture()
-        val found = mirroredControls(fixture)
+        val found = findControls(fixture)
         assertEquals(listOf("LX/NnR;->render(LX/2SX;)LX/1HR;"), found.getValue("muse_fab").map { it.hookId() })
         validateControls(found, setOf("muse_fab"))
         assertTrue("muse_fab" in controlHooks.getValue("meta_ai"))
@@ -464,13 +464,13 @@ class ControlDiscoveryTest {
         assertTrue(instructions.any { it.opcode == Opcode.RETURN_OBJECT })
         // The preload field is what sets the Muse component apart from any other render method of the same shape.
         val withoutField = fixture.map { if (it.type == "LX/NnR;") fixtureClass("LX/NnR;", it.methods.toList()) else it }
-        assertTrue(mirroredControls(withoutField).getValue("muse_fab").isEmpty())
+        assertTrue(findControls(withoutField).getValue("muse_fab").isEmpty())
         // The kept field is the only anchor, so a build that renames the component and its types still finds it.
         val renamed = fixture.filter { it.type != "LX/NnR;" } + fixtureClass("LX/Qq7;",
             listOf(fixtureMethod("LX/Qq7;->render(LX/3Tb;)LX/1Kc;", "const/4 v0, 0x0\nreturn-object v0")),
             extraFields = listOf(ImmutableField("LX/Qq7;", "A01", "Lcom/facebook/messaging/hatchkit/MuseInboxFabPreload;",
                 AccessFlags.PUBLIC.value, null, null, null)))
-        assertEquals(listOf("LX/Qq7;->render(LX/3Tb;)LX/1Kc;"), mirroredControls(renamed).getValue("muse_fab").map { it.hookId() })
+        assertEquals(listOf("LX/Qq7;->render(LX/3Tb;)LX/1Kc;"), findControls(renamed).getValue("muse_fab").map { it.hookId() })
     }
 
     // Messenger's Menu tab gives Meta's subscriptions (Facebook Plus, Meta Verified, Meta One) a section of their own next to
@@ -488,7 +488,7 @@ class ControlDiscoveryTest {
             section("A05", "subscriptionsfoldersection/SubscriptionsFolderSection"),
             section("A04", "settingsfoldersection/SettingsDrawerFolderSectionImplementation"),
         ))
-        val found = mirroredControls(listOf(drawer))
+        val found = findControls(listOf(drawer))
         assertEquals(setOf("LX/WRg;->A02()Z", "LX/WRg;->A05()Z"), found.getValue("facebook").map { it.hookId() }.toSet())
     }
 
@@ -503,7 +503,7 @@ class ControlDiscoveryTest {
             gate("A03", "new-instance v0, $FACEBOOK_PROFILE_BUTTON\nnew-instance v0, $share"),
             gate("A04", "new-instance v0, Lcom/facebook/messaging/profile/plugins/core/threadsettingsactionbutton/mute/ThreadSettingsMuteActionButton;"),
         ))
-        val found = mirroredControls(listOf(details))
+        val found = findControls(listOf(details))
         assertEquals(setOf("LX/Pf1;->A01()Z", "LX/Pf1;->A02()Z"), found.getValue(FACEBOOK_PROFILE).map { it.hookId() }.toSet())
         assertEquals(listOf("LX/Pf1;->A03()Z"), found.getValue("facebook").map { it.hookId() })
     }
@@ -516,21 +516,21 @@ class ControlDiscoveryTest {
             if (cls.type != unread.definingClass) cls
             else fixtureClass(cls.type, cls.methods.toList() + unread)
         }
-        val found = mirroredControls(classes)
+        val found = findControls(classes)
         assertEquals(setOf("LX/KHu;->A0W()Z", "LX/MKS;->A0F()Z"), found.getValue("mark_read_action").map { it.hookId() }.toSet())
         validateControls(found, setOf("mark_read_action"))
         assertFailsWith<PatchException> {
-            validateControls(mirroredControls(classes.filter { it.type != "LX/KHu;" }), setOf("mark_read_action"))
+            validateControls(findControls(classes.filter { it.type != "LX/KHu;" }), setOf("mark_read_action"))
         }
     }
 
     // #207: every kind of chat details page has its own composite, and each gates Customize in a 22-register method.
     @Test fun customizeIsTheWideGateOfEveryDetailsPage() {
-        val found = mirroredControls(completeFixture())
+        val found = findControls(completeFixture())
         assertEquals(setOf("LX/KE0;->A02()Z", "LX/KE1;->A01()Z"), found.getValue("hide_customize").map { it.hookId() }.toSet())
         validateControls(found, setOf("hide_customize"))
         assertFailsWith<PatchException> {
-            validateControls(mirroredControls(completeFixture().filter { it.type != "LX/KE1;" }), setOf("hide_customize"))
+            validateControls(findControls(completeFixture().filter { it.type != "LX/KE1;" }), setOf("hide_customize"))
         }
     }
 }

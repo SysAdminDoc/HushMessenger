@@ -170,11 +170,11 @@ class InstantGalleryTest {
         activeProfile = SYNTHETIC_PROFILE
     }
 
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(INSTANT_GALLERY).map { it.hookId() }
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(INSTANT_GALLERY).map { it.hookId() }
 
     @Test fun findsTheShutterTheSenderAndTheFrameBuilder() {
         assertEquals(ALL, found(fixture()))
-        validateControls(mirroredControls(fixture()), setOf(INSTANT_GALLERY))
+        validateControls(findControls(fixture()), setOf(INSTANT_GALLERY))
         assertEquals(ALL.toSet(), SYNTHETIC_PROFILE.hooks.getValue(INSTANT_GALLERY))
         assertEquals(setOf("LX/Xuk;->A09(LX/ULO;LX/XZP;Z)V", "LX/Xuk;->A0A(Landroid/graphics/Bitmap;LX/XZP;)Z",
             "LX/Ur8;->A00(LX/34A;LX/OdB;LX/ULO;LX/Wwa;JZZZ)LX/Wpw;"), BASE_PROFILE.hooks.getValue(INSTANT_GALLERY))
@@ -225,12 +225,11 @@ class InstantGalleryTest {
         )
         for ((case, classes) in cases) {
             assertTrue(found(classes).isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(INSTANT_GALLERY)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(INSTANT_GALLERY)) }
         }
     }
 
-    // A hook the patch can't take as it is gets refused, and CompatReport refuses the build the same way (found() checks
-    // the two agree).
+    // A hook the patch can't take as it is gets refused.
     @Test fun anotherShapeIsRefused() {
         val fiveReads = builder(builderBody { register ->
             if (register == "v2") listOf("v1", "v1", "v1", "v2").joinToString("\n") { resultRead(it) } else resultRead(register)

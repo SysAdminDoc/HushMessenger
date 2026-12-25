@@ -63,7 +63,7 @@ class StoryReactionPickTest {
         val method = fill()
         assertEquals(listOf(SYNTHETIC_STORY_REACTION_FILL), findStoryReactionPick(storyReactionPickFixture(method)).map { it.hookId() })
         assertEquals(listOf(SYNTHETIC_STORY_REACTION_FILL),
-            mirroredControls(storyReactionPickFixture()).getValue(STORY_REACTION_PICK).map { it.hookId() })
+            findControls(storyReactionPickFixture()).getValue(STORY_REACTION_PICK).map { it.hookId() })
         val before = method.code()
         injectControl("story_reaction_pick", mapOf(STORY_REACTION_PICK to listOf(method)))
         assertFillHook(method, before, "first")

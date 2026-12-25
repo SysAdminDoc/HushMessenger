@@ -268,7 +268,7 @@ class GalleryToChatTest {
         galleryChatRoute = null
     }
 
-    private fun found(classes: List<ClassDef>) = mirroredControls(classes).getValue(GALLERY_TO_CHAT)
+    private fun found(classes: List<ClassDef>) = findControls(classes).getValue(GALLERY_TO_CHAT)
 
     @Test fun thePhotoHandlerAndItsCoroutineAreFoundWithTheChatsDispatcherAndTrayGate() {
         val found = found(chatClasses())
@@ -588,7 +588,7 @@ class GalleryToChatTest {
             assertEquals(null, galleryChatRoute, case)
         }
         // The same handler is still Open your gallery app's.
-        assertTrue(mirroredControls(chatClasses(resultEventClass())).getValue(EXTERNAL_GALLERY).isNotEmpty())
+        assertTrue(findControls(chatClasses(resultEventClass())).getValue(EXTERNAL_GALLERY).isNotEmpty())
     }
 
     @Test fun aMovedEditorRefusesBeforeAnyEdit() {

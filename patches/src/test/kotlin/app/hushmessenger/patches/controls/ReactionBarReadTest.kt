@@ -54,9 +54,9 @@ class ReactionBarReadTest {
     @Test fun theTwoSendersThatSendAReactionThemselvesAreFound() {
         val classes = reactionBarFixture()
         assertEquals(listOf(SYNTHETIC_REACTION_BAR, SYNTHETIC_REACTION_BAR_E2EE), findReactionBarRead(classes).map { it.hookId() })
-        // The Java mirror finds the same two: mirroredControls holds the two finders to the same answer.
-        assertEquals(listOf(SYNTHETIC_REACTION_BAR, SYNTHETIC_REACTION_BAR_E2EE), mirroredControls(classes)[REACTION_BAR_READ].orEmpty().map { it.hookId() })
-        validateControls(mirroredControls(classes), setOf(REACTION_BAR_READ))
+        // Discovery finds the same two.
+        assertEquals(listOf(SYNTHETIC_REACTION_BAR, SYNTHETIC_REACTION_BAR_E2EE), findControls(classes)[REACTION_BAR_READ].orEmpty().map { it.hookId() })
+        validateControls(findControls(classes), setOf(REACTION_BAR_READ))
     }
 
     @Test fun theSenderGoesToTheExtensionBeforeTheReactionLeaves() {
@@ -88,7 +88,7 @@ class ReactionBarReadTest {
         for ((case, method) in cases) {
             val classes = listOf(fixtureClass(method.definingClass, listOf(method)))
             assertEquals(emptyList(), findReactionBarRead(classes).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(classes)[REACTION_BAR_READ].orEmpty().map { it.hookId() }, case)
+            assertEquals(emptyList(), findControls(classes)[REACTION_BAR_READ].orEmpty().map { it.hookId() }, case)
             val before = method.code()
             assertFailsWith<PatchException>(case) { injectControl("hide_read_receipts", mapOf(REACTION_BAR_READ to listOf(method))) }
             assertEquals(before, method.code(), case)

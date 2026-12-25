@@ -30,7 +30,7 @@ class UnreadCountLineTest {
      */
     @Test fun theCountGoesThroughTheExtensionRightAfterTheSnippetReadsIt() {
         val classes = localReadFixture()
-        val found = mirroredControls(classes)
+        val found = findControls(classes)
         assertEquals(listOf(SYNTHETIC_UNREAD_COUNT_LINE), found.getValue(UNREAD_COUNT_LINE).map { it.hookId() })
         validateControls(found, setOf(UNREAD_COUNT_LINE))
         assertEquals(setOf(SYNTHETIC_UNREAD_COUNT_LINE), SYNTHETIC_PROFILE.hooks.getValue(UNREAD_COUNT_LINE))
@@ -80,8 +80,8 @@ class UnreadCountLineTest {
         )
         for ((case, body) in shapes) {
             val classes = localReadFixture(snippets = listOf(unreadSnippet(body)))
-            assertTrue(mirroredControls(classes).getValue(UNREAD_COUNT_LINE).isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(UNREAD_COUNT_LINE)) }
+            assertTrue(findControls(classes).getValue(UNREAD_COUNT_LINE).isEmpty(), case)
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(UNREAD_COUNT_LINE)) }
         }
         // The shape holds, but something jumps onto the count's hook point: the patch stops before its first edit.
         val jumped = UNREAD_SNIPPET_BODY.lineBodyWith("const-wide/16 v1, 0x1", ":count\nconst-wide/16 v1, 0x1")

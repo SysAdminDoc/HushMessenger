@@ -97,11 +97,11 @@ class OldIconsTest {
         activeProfile = SYNTHETIC_PROFILE
     }
 
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(OLD_ICONS).map { it.hookId() }.toSet()
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(OLD_ICONS).map { it.hookId() }.toSet()
 
     @Test fun theIconLookupIsFoundWhereItAsksForTheIconSetsFlag() {
         assertEquals(setOf(SYNTHETIC_OLD_ICONS), found(oldIconsFixture()))
-        validateControls(mirroredControls(oldIconsFixture()), setOf(OLD_ICONS))
+        validateControls(findControls(oldIconsFixture()), setOf(OLD_ICONS))
         assertEquals(1, lookup().oldIconsSites().size)
     }
 
@@ -111,7 +111,7 @@ class OldIconsTest {
         val classes = oldIconsFixture() + others()
         assertEquals(setOf(SYNTHETIC_OLD_ICONS, ROW, GETTER), found(classes))
         activeProfile = syntheticProfileWith(OLD_ICONS to setOf(SYNTHETIC_OLD_ICONS, ROW, GETTER))
-        validateControls(mirroredControls(classes), setOf(OLD_ICONS))
+        validateControls(findControls(classes), setOf(OLD_ICONS))
         assertEquals(1, row().oldIconsSites().size)
         assertEquals(1, getter().oldIconsSites().size)
         // A method that reads it more than once, like the tab bar's builder, gets every read answered.
@@ -149,7 +149,7 @@ class OldIconsTest {
         )
         for ((case, classes) in cases) {
             assertTrue(found(classes).isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(OLD_ICONS)) }
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(OLD_ICONS)) }
         }
     }
 

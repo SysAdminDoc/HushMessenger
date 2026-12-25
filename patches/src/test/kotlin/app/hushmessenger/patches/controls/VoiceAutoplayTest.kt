@@ -104,7 +104,7 @@ class VoiceAutoplayTest {
     }
 
     @Test fun theBubblesListenerHandsItselfOverAsItHearsAClipFinish() {
-        assertEquals(setOf(SYNTHETIC_VOICE_AUTOPLAY), mirroredControls(voiceAutoplayFixture()).getValue(VOICE_AUTOPLAY).map { it.hookId() }.toSet())
+        assertEquals(setOf(SYNTHETIC_VOICE_AUTOPLAY), findControls(voiceAutoplayFixture()).getValue(VOICE_AUTOPLAY).map { it.hookId() }.toSet())
         val finished = voiceFinished()
         val before = finished.voiceCode()
         injectControl(VOICE_AUTOPLAY, mapOf(VOICE_AUTOPLAY to listOf(finished)))
@@ -124,13 +124,12 @@ class VoiceAutoplayTest {
         )
         for ((case, fixture) in cases) {
             assertEquals(emptyList(), findVoiceAutoplay(fixture).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(fixture).getValue(VOICE_AUTOPLAY), case)
+            assertEquals(emptyList(), findControls(fixture).getValue(VOICE_AUTOPLAY), case)
         }
-        // A loop back to the first instruction would run the hook again, so the patch stops first, and CompatReport
-        // agrees there's nothing it can hook.
+        // A loop back to the first instruction would run the hook again, so the patch stops first.
         val looping = voiceFinished(changed(VOICE_FINISHED_BODY, "iget v0, p0, LX/cNZ;->\$t:I\n", ":top\niget v0, p0, LX/cNZ;->\$t:I\nif-ltz v0, :top\n"))
         val before = looping.voiceCode()
-        assertEquals(listOf(SYNTHETIC_VOICE_AUTOPLAY), mirroredControls(voiceAutoplayFixture(looping)).getValue(VOICE_AUTOPLAY).map { it.hookId() })
+        assertEquals(listOf(SYNTHETIC_VOICE_AUTOPLAY), findControls(voiceAutoplayFixture(looping)).getValue(VOICE_AUTOPLAY).map { it.hookId() })
         assertFailsWith<PatchException> { injectControl(VOICE_AUTOPLAY, mapOf(VOICE_AUTOPLAY to listOf(looping))) }
         assertEquals(before, looping.voiceCode())
     }

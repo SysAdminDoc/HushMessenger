@@ -1,9 +1,9 @@
 package app.hushmessenger.patches.controls
 
-import app.hushmessenger.patches.CompatMirror
 import app.hushmessenger.patches.StockFixtureCache
 import app.hushmessenger.patches.recordedHooks
 import app.hushmessenger.patches.stockApksByProfile
+import app.hushmessenger.tools.recordableHooks
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -104,15 +104,15 @@ class MediaCaptionGalleryTest {
         activeProfile = SYNTHETIC_PROFILE
     }
 
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(MEDIA_CAPTION_GALLERY).map { it.hookId() }.toSet()
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(MEDIA_CAPTION_GALLERY).map { it.hookId() }.toSet()
 
     private fun sendOf(classes: List<MutableClass>) = classes.single { it.type == GALLERY_HOST }.methods.single() as MutableMethod
 
-    @Test fun theGallerySendIsFoundByBothFinders() {
+    @Test fun theGallerySendIsFoundAndRecorded() {
         val classes = mediaCaptionGalleryFixture()
         assertEquals(setOf(SYNTHETIC_MEDIA_CAPTION_GALLERY), found(classes))
-        assertEquals(listOf(SYNTHETIC_MEDIA_CAPTION_GALLERY), CompatMirror.controls(classes).getValue(MEDIA_CAPTION_GALLERY))
-        validateControls(mirroredControls(classes), setOf(MEDIA_CAPTION_GALLERY))
+        assertEquals(setOf(SYNTHETIC_MEDIA_CAPTION_GALLERY), recordableHooks(classes, MEDIA_CAPTION_GALLERY))
+        validateControls(findControls(classes), setOf(MEDIA_CAPTION_GALLERY))
         // Right after the trim (index 6), the words in v6, the bus p0 (v8), the picks' list in v7, v0 and v4 written
         // before they're read, and the send's own post.
         val site = assertNotNull(sendOf(classes).mediaCaptionGallerySite())
@@ -139,8 +139,8 @@ class MediaCaptionGalleryTest {
         )
         for ((case, classes) in cases) {
             assertTrue(found(classes).isEmpty(), case)
-            assertTrue(CompatMirror.controls(classes)[MEDIA_CAPTION_GALLERY].orEmpty().isEmpty(), case)
-            assertFailsWith<PatchException>(case) { validateControls(mirroredControls(classes), setOf(MEDIA_CAPTION_GALLERY)) }
+            assertTrue(recordableHooks(classes, MEDIA_CAPTION_GALLERY).isEmpty(), case)
+            assertFailsWith<PatchException>(case) { validateControls(findControls(classes), setOf(MEDIA_CAPTION_GALLERY)) }
         }
     }
 

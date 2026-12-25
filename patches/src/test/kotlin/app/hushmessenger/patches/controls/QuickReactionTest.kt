@@ -97,7 +97,7 @@ class QuickReactionTest {
 
     @Test fun theLikeAndEveryPieceItsBuildersMakeAskTheSwitchFirst() {
         assertEquals(listOf(SYNTHETIC_QUICK_REACTION, SYNTHETIC_QUICK_REACTION_STICKER, SYNTHETIC_QUICK_REACTION_TIMED),
-            mirroredControls(quickReactionFixture()).getValue(QUICK_REACTION).map { it.hookId() })
+            findControls(quickReactionFixture()).getValue(QUICK_REACTION).map { it.hookId() })
         val methods = listOf(SYNTHETIC_QUICK_REACTION, SYNTHETIC_QUICK_REACTION_STICKER, SYNTHETIC_QUICK_REACTION_TIMED).map { render(it) }
         val before = methods.map { it.code() }
         injectControl(QUICK_REACTION, mapOf(QUICK_REACTION to methods))
@@ -110,13 +110,13 @@ class QuickReactionTest {
             "two classes start the like's animation" to quickReactionFixture(secondMark = true),
         )) {
             assertEquals(emptyList(), findQuickReaction(fixture).map { it.hookId() }, case)
-            assertEquals(emptyList(), mirroredControls(fixture).getValue(QUICK_REACTION), case)
+            assertEquals(emptyList(), findControls(fixture).getValue(QUICK_REACTION), case)
         }
-        // A loop back to the start would ask again on every pass, so the patch stops first, and CompatReport agrees.
+        // A loop back to the start would ask again on every pass, so the patch stops first.
         val looping = render(SYNTHETIC_QUICK_REACTION, RENDER_BODY.replace("const/4 v1, 0x0\n", ":top\nconst/4 v1, 0x0\nif-nez v0, :top\n"))
         val before = looping.code()
         assertEquals(listOf(SYNTHETIC_QUICK_REACTION, SYNTHETIC_QUICK_REACTION_STICKER, SYNTHETIC_QUICK_REACTION_TIMED),
-            mirroredControls(quickReactionFixture(like = looping)).getValue(QUICK_REACTION).map { it.hookId() })
+            findControls(quickReactionFixture(like = looping)).getValue(QUICK_REACTION).map { it.hookId() })
         assertFailsWith<PatchException> { injectControl(QUICK_REACTION, mapOf(QUICK_REACTION to listOf(looping))) }
         assertEquals(before, looping.code())
     }

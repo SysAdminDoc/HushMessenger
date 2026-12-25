@@ -5,7 +5,7 @@ package app.hushmessenger.patches.controls
  * under different obfuscated names and a few shifted instruction positions, so each build keeps its
  * own exact hook list and the references the validators pin. Nothing is matched by count alone.
  *
- * scripts/profiles records each build, and `CompatReport.java --kotlin` turns a record into a new
+ * scripts/profiles records each build, and `gradlew :patches:profileKotlin` turns a record into a new
  * profile. CompatProfileTest fails when a record and its profile here disagree.
  */
 internal class ControlProfile(

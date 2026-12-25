@@ -1,7 +1,7 @@
 package app.hushmessenger.patches.controls
 
-import app.hushmessenger.patches.CompatMirror
 import app.hushmessenger.patches.MessengerTarget
+import app.hushmessenger.tools.recordableHooks
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -180,13 +180,13 @@ class ControlProfileTest {
         assertEquals(addAll, (method.getInstruction(addAt + 1) as ReferenceInstruction).reference.toString())
     }
 
-    @Test fun compatReportTakesTheTabListOnlyWhereThePatchCanFilterIt() {
-        // The patch finds the method, then validates it just before its edit; CompatReport does both at discovery.
+    @Test fun compatToolRecordsTheTabListOnlyWhereThePatchCanFilterIt() {
+        // The patch finds the method, then validates it just before its edit; CompatTool records it only through that check.
         fun takenBy(method: com.android.tools.smali.dexlib2.iface.Method): Pair<Boolean, Boolean> {
             val classes = listOf(fixtureClass(COMPOSER_FACTORY, listOf(method)))
-            val found = mirroredControls(classes)["avatar_tabs"].orEmpty()
+            val found = findControls(classes)["avatar_tabs"].orEmpty()
             val patch = found.size == 1 && runCatching { (found.single() as MutableMethod).validateKeyboardTabsInline() }.isSuccess
-            return patch to CompatMirror.controls(classes).containsKey("avatar_tabs")
+            return patch to recordableHooks(classes, "avatar_tabs").isNotEmpty()
         }
         assertEquals(true to true, takenBy(inlineTabs()))
         assertEquals(true to true, takenBy(inlineTabs(addAllCopy = true)))

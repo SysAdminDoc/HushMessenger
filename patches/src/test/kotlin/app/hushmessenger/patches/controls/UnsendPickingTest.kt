@@ -112,7 +112,7 @@ class UnsendPickingTest {
      */
     @Test fun theCircleTapAndTheDeleteBarHandTheExtensionTheirArgumentsFirst() {
         val classes = unsendPickingFixture()
-        val found = mirroredControls(classes)
+        val found = findControls(classes)
         assertEquals(activeProfile.hooks.getValue(UNSEND_MORE_PICKING), found.getValue(UNSEND_MORE_PICKING).map { it.hookId() }.toSet())
         validateControls(found, setOf(UNSEND_MORE_PICKING))
         val pick = methodOf(classes, SYNTHETIC_UNSEND_PICK)
@@ -171,9 +171,8 @@ class UnsendPickingTest {
         )
         for ((case, fixture) in cases) {
             val (classes, broken) = fixture
-            // The Java mirror refuses it too: mirroredControls holds the two finders to the same answer. With either
-            // method missing the other isn't hooked either.
-            assertEquals(emptyList(), mirroredControls(classes)[UNSEND_MORE_PICKING].orEmpty(), case)
+            // With either method missing the other isn't hooked either.
+            assertEquals(emptyList(), findControls(classes)[UNSEND_MORE_PICKING].orEmpty(), case)
             assertNull(resolveUnsendPicking(classes), case)
             val method = methodOf(classes, broken)
             val before = method.code()
@@ -182,7 +181,7 @@ class UnsendPickingTest {
         }
         // Two circle taps shaped alike leave nothing to choose between.
         val twice = unsendPickingFixture(sibling = UNSEND_PICK_BODY)
-        assertEquals(emptyList(), mirroredControls(twice)[UNSEND_MORE_PICKING].orEmpty(), "two circle taps")
+        assertEquals(emptyList(), findControls(twice)[UNSEND_MORE_PICKING].orEmpty(), "two circle taps")
         assertNull(resolveUnsendPicking(twice), "two circle taps")
     }
 

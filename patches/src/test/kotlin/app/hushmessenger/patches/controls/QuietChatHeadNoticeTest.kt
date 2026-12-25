@@ -50,7 +50,7 @@ class QuietChatHeadNoticeTest {
     @AfterTest fun resetProfile() { activeProfile = SYNTHETIC_PROFILE }
 
     @Test fun theFinderAndItsMirrorTakeTheStockHook() {
-        assertEquals(setOf(SYNTHETIC_QUIET_CHAT_HEAD_NOTICE), mirroredControls(quietChatHeadNoticeFixture()).getValue(QUIET_CHAT_HEAD_NOTICE).map { it.hookId() }.toSet())
+        assertEquals(setOf(SYNTHETIC_QUIET_CHAT_HEAD_NOTICE), findControls(quietChatHeadNoticeFixture()).getValue(QUIET_CHAT_HEAD_NOTICE).map { it.hookId() }.toSet())
     }
 
     @Test fun theBuiltNoticeGoesThroughTheExtensionBeforeAnythingUsesIt() {
@@ -69,7 +69,7 @@ class QuietChatHeadNoticeTest {
     @Test fun aSecondNoticeBuildIsRefused() {
         val changed = quietChatHeadNoticeFixture(extraBuild = true)
         assertTrue(findQuietChatHeadNotice(changed).isEmpty())
-        assertTrue(mirroredControls(changed).getValue(QUIET_CHAT_HEAD_NOTICE).isEmpty())
+        assertTrue(findControls(changed).getValue(QUIET_CHAT_HEAD_NOTICE).isEmpty())
         assertFailsWith<PatchException> { changed.single().methods.single().validateQuietChatHeadNotice() }
     }
 

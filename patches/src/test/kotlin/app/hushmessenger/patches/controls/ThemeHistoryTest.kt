@@ -73,7 +73,7 @@ class ThemeHistoryTest {
         val fixture = themeHistoryFixture(handler, picker)
         assertEquals(listOf(SYNTHETIC_THEME_HANDLER), findThemeHistory(fixture).map { it.hookId() })
         assertEquals(listOf(SYNTHETIC_THEME_PICKER), findThemeHistoryPicker(fixture).map { it.hookId() })
-        val mirrored = mirroredControls(themeHistoryFixture())
+        val mirrored = findControls(themeHistoryFixture())
         assertEquals(listOf(SYNTHETIC_THEME_HANDLER), mirrored.getValue(THEME_HISTORY).map { it.hookId() })
         assertEquals(listOf(SYNTHETIC_THEME_PICKER), mirrored.getValue(THEME_HISTORY_PICKER).map { it.hookId() })
         // The first theme is the chat's own; the second is an alternative the delta carries.

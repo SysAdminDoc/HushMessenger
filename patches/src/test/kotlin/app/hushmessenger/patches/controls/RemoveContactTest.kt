@@ -319,11 +319,11 @@ class RemoveContactTest {
         removeContactRecipe = null
     }
 
-    private fun found(classes: List<MutableClass>) = mirroredControls(classes).getValue(REMOVE_CONTACT).map { it.hookId() }.toSet()
+    private fun found(classes: List<MutableClass>) = findControls(classes).getValue(REMOVE_CONTACT).map { it.hookId() }.toSet()
 
     @Test fun theFinderAndItsMirrorTakeEachMenusRowsAndTap() {
         assertEquals(setOf(SYNTHETIC_REMOVE_CONTACT_ROWS, SYNTHETIC_REMOVE_CONTACT_TAP), found(removeContactFixture()))
-        validateControls(mirroredControls(removeContactFixture()), setOf(REMOVE_CONTACT))
+        validateControls(findControls(removeContactFixture()), setOf(REMOVE_CONTACT))
         // Search's menu for people who aren't contacts is a socket too. The extension tells it apart at run time.
         val both = removeContactFixture(socketClass(SEARCH_SOCKET))
         assertEquals(setOf(SYNTHETIC_REMOVE_CONTACT_ROWS, SYNTHETIC_REMOVE_CONTACT_TAP, "$SEARCH_SOCKET->BLt()Ljava/util/ArrayList;", "$SEARCH_SOCKET->EW9(I)V"),
