@@ -81,6 +81,7 @@ final class ChoiceCodec {
         text(StoryRowSize.LEVEL, StoryRowSize.KEY),
         text(Settings.THIN_RING_LEVEL, Settings.THIN_STORY_RINGS),
         text(TabIcons.SIZE, TabIcons.KEY),
+        text(BubbleCorners.SIZE, BubbleCorners.SQUARE),
         text(HiddenWords.WORDS, HiddenWords.KEY),
         text(HomeHeader.TEXT, HomeHeader.KEY),
         number(HomeHeader.COLOR, HomeHeader.KEY),
@@ -259,6 +260,8 @@ final class ChoiceCodec {
                     return Arrays.asList(Settings.THIN_RING_LEVELS).contains(text) ? text : null;
                 if (TabIcons.SIZE.equals(spec.key))
                     return Arrays.asList(TabIcons.SIZES).contains(text) ? text : null;
+                if (BubbleCorners.SIZE.equals(spec.key))
+                    return Arrays.asList(BubbleCorners.SIZES).contains(text) ? text : null;
                 if (CallRecordings.KEEP.equals(spec.key))
                     return CallRecordings.KEEP_CHOICES.contains(text) ? text : null;
                 if (CallRecordings.SCOPE.equals(spec.key))

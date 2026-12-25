@@ -614,6 +614,10 @@ final class SettingsText {
         ENGLISH.put("chats_background_dim", "Dim the picture");
         ENGLISH.put("chats_background_dim_help", "Darker in dark mode and lighter in light mode, so names and messages stay easy to read. Restart Messenger to see the change.");
         ENGLISH.put("chats_background_dim_picked", "Picture dimmed %1$s once Messenger restarts");
+        ENGLISH.put("square_bubbles_size", "Corner size");
+        ENGLISH.put("square_bubbles_size_dp", "%1$d dp");
+        ENGLISH.put("square_bubbles_size_help", "Every corner of your bubbles draws at this size. %1$s is the squarest, and %2$s is as round as the small corners Messenger draws where messages sent one after another meet. Restart Messenger to see the change.");
+        ENGLISH.put("square_bubbles_size_picked", "Bubble corners at %1$s once Messenger restarts");
         ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Delivered plays when your message is delivered in the chat you have open. Messenger has no sound for that, so it stays quiet until you pick one. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. New message notification rings when a message notification comes in, at your notification volume, from a channel of its own in Android's notification settings. The others play at the volume picked above, your phone's system volume unless you change it, and that counts for Messenger's own sounds too.");
         ENGLISH.put("own_chat_sounds_sound_send", "Sending");
         ENGLISH.put("own_chat_sounds_sound_sent", "Sent");

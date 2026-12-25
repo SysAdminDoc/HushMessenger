@@ -1296,7 +1296,12 @@ avatar_shape.description	Показывает фото профиля людей
 round_bubbles.title	Круглые облачка сообщений
 round_bubbles.description	Делает все углы облачков сообщений полностью круглыми, чтобы у сообщений, отправленных подряд, не было более острых углов там, где они соприкасаются. Перезапустите Messenger, чтобы увидеть изменение.
 square_bubbles.title	Квадратные облачка сообщений
-square_bubbles.description	Рисует облачка сообщений с почти квадратными углами, как в LINE или KakaoTalk. Важнее, чем «Круглые облачка сообщений», если включены оба. Перезапустите Messenger, чтобы увидеть изменение.
+square_bubbles.description	Рисует облачка сообщений с более квадратными углами, все в размере, который вы выберете ниже, как в LINE или KakaoTalk. Важнее, чем «Круглые облачка сообщений», если включены оба. Перезапустите Messenger, чтобы увидеть изменение.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Размер углов
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Все углы облачков рисуются в этом размере. %1$s — самые квадратные, а %2$s скруглены как маленькие углы, которые Messenger рисует там, где соприкасаются сообщения, отправленные подряд. Перезапустите Messenger, чтобы увидеть изменение.
+square_bubbles_size_picked	Углы облачков будут %1$s после перезапуска Messenger
 thin_story_rings.title	Тонкие кольца историй
 thin_story_rings.description	Рисует цветное кольцо вокруг фото профиля с историей тоньше, с шириной, которую вы выберете ниже, чтобы оно занимало меньше места.
 story_row_size.title	Уменьшенный ряд историй

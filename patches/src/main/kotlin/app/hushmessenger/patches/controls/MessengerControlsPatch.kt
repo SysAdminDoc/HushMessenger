@@ -1311,7 +1311,7 @@ val roundBubblesPatch = controlPatch("round_bubbles", "Round chat bubbles",
     "Gives every message bubble full round corners, so messages sent one after another don't get tighter corners where they meet. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
 @Suppress("unused")
 val squareBubblesPatch = controlPatch("square_bubbles", "Square chat bubbles",
-    "Draws message bubbles with nearly square corners, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
+    "Draws message bubbles with squarer corners, all at a size you pick in HushMessenger settings, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
 @Suppress("unused")
 val themeHistoryPatch = controlPatch("theme_history", "Recent themes first",
     "Remembers the themes each chat has had on this phone and puts that chat's recent ones first in Messenger's theme picker, so a theme you changed by accident is one tap away. A theme Messenger no longer offers stays gone.", "Theme", THEME_HISTORY, THEME_HISTORY_PICKER)

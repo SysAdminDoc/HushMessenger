@@ -1296,7 +1296,12 @@ avatar_shape.description	Mostra le immagini del profilo delle persone come quadr
 round_bubbles.title	Fumetti dei messaggi arrotondati
 round_bubbles.description	Dà a ogni fumetto dei messaggi angoli completamente arrotondati, così i messaggi inviati uno dopo l'altro non hanno angoli più stretti dove si toccano. Riavvia Messenger per vedere la modifica.
 square_bubbles.title	Fumetti dei messaggi quadrati
-square_bubbles.description	Disegna i fumetti dei messaggi con angoli quasi squadrati, come LINE o KakaoTalk. Ha la precedenza su Fumetti dei messaggi arrotondati quando sono attivi entrambi. Riavvia Messenger per vedere la modifica.
+square_bubbles.description	Disegna i fumetti dei messaggi con angoli più squadrati, tutti della dimensione che scegli qui sotto, come LINE o KakaoTalk. Ha la precedenza su Fumetti dei messaggi arrotondati quando sono attivi entrambi. Riavvia Messenger per vedere la modifica.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Dimensione degli angoli
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Tutti gli angoli dei tuoi fumetti vengono disegnati a questa dimensione. %1$s è il più squadrato, e %2$s è arrotondato come gli angoli piccoli che Messenger disegna dove si toccano i messaggi inviati uno dopo l'altro. Riavvia Messenger per vedere la modifica.
+square_bubbles_size_picked	Angoli dei fumetti a %1$s dopo il riavvio di Messenger
 thin_story_rings.title	Anelli delle storie sottili
 thin_story_rings.description	Disegna più sottile l'anello colorato intorno a un'immagine del profilo con una storia, con la larghezza che scegli qui sotto, così occupa meno spazio.
 story_row_size.title	Fila delle storie più piccola

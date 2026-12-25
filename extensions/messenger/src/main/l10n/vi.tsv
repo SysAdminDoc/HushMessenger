@@ -1296,7 +1296,12 @@ avatar_shape.description	Hiển thị ảnh đại diện của người dùng b
 round_bubbles.title	Bong bóng tin nhắn bo tròn
 round_bubbles.description	Bo tròn hoàn toàn mọi góc của bong bóng tin nhắn, để các tin nhắn gửi liên tiếp không bị góc hẹp hơn ở chỗ chúng chạm nhau. Có hiệu lực sau khi khởi động lại Messenger.
 square_bubbles.title	Bong bóng tin nhắn vuông
-square_bubbles.description	Vẽ bong bóng tin nhắn với góc gần như vuông, giống LINE hoặc KakaoTalk. Được ưu tiên hơn Bong bóng tin nhắn bo tròn khi cả hai đều bật. Có hiệu lực sau khi khởi động lại Messenger.
+square_bubbles.description	Vẽ bong bóng tin nhắn với góc vuông hơn, tất cả theo cỡ bạn chọn bên dưới, giống LINE hoặc KakaoTalk. Được ưu tiên hơn Bong bóng tin nhắn bo tròn khi cả hai đều bật. Có hiệu lực sau khi khởi động lại Messenger.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Cỡ góc
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Mọi góc của bong bóng đều được vẽ theo cỡ này. %1$s là vuông nhất, còn %2$s bo tròn bằng các góc nhỏ mà Messenger vẽ ở chỗ các tin nhắn gửi liên tiếp chạm nhau. Có hiệu lực sau khi khởi động lại Messenger.
+square_bubbles_size_picked	Góc bong bóng ở %1$s sau khi Messenger khởi động lại
 thin_story_rings.title	Vòng tin mỏng
 thin_story_rings.description	Vẽ vòng màu quanh ảnh đại diện có tin mỏng hơn, theo độ dày bạn chọn bên dưới, để chiếm ít chỗ hơn.
 story_row_size.title	Thanh tin nhỏ hơn

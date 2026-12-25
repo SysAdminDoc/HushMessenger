@@ -1296,7 +1296,12 @@ avatar_shape.description	Kişilerin profil resimlerini daire yerine kare olarak 
 round_bubbles.title	Yuvarlak mesaj balonları
 round_bubbles.description	Her mesaj balonuna tamamen yuvarlak köşeler verir, böylece art arda gönderilen mesajlar birleştikleri yerde daha dar köşeler almaz. Değişikliği görmek için Messenger'ı yeniden başlat.
 square_bubbles.title	Köşeli mesaj balonları
-square_bubbles.description	Mesaj balonlarını LINE veya KakaoTalk'taki gibi neredeyse köşeli çizer. İkisi de açıksa Yuvarlak mesaj balonları yerine bu geçerli olur. Değişikliği görmek için Messenger'ı yeniden başlat.
+square_bubbles.description	Mesaj balonlarını LINE veya KakaoTalk'taki gibi daha köşeli çizer; tüm köşeler aşağıda seçtiğin boyutta olur. İkisi de açıksa Yuvarlak mesaj balonları yerine bu geçerli olur. Değişikliği görmek için Messenger'ı yeniden başlat.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Köşe boyutu
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Balonlarının tüm köşeleri bu boyutta çizilir. %1$s en köşeli olanıdır, %2$s ise Messenger'ın art arda gönderilen mesajların birleştiği yerde çizdiği küçük köşeler kadar yuvarlaktır. Değişikliği görmek için Messenger'ı yeniden başlat.
+square_bubbles_size_picked	Köşeler, Messenger yeniden başlayınca %1$s olur
 thin_story_rings.title	İnce hikaye halkaları
 thin_story_rings.description	Hikayesi olan bir profil resminin etrafındaki renkli halkayı aşağıda seçtiğin kalınlıkta daha ince çizer, böylece daha az yer kaplar.
 story_row_size.title	Daha küçük hikaye satırı

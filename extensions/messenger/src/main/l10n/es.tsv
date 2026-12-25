@@ -1296,7 +1296,12 @@ avatar_shape.description	Muestra las fotos de perfil de la gente como cuadrados 
 round_bubbles.title	Burbujas de mensajes redondas
 round_bubbles.description	Da esquinas totalmente redondas a cada burbuja de mensaje, así los mensajes enviados uno tras otro no tienen esquinas más cerradas donde se juntan. Reinicia Messenger para ver el cambio.
 square_bubbles.title	Burbujas de mensajes cuadradas
-square_bubbles.description	Dibuja las burbujas de mensajes con esquinas casi cuadradas, como en LINE o KakaoTalk. Tiene prioridad sobre Burbujas de mensajes redondas si las dos están activadas. Reinicia Messenger para ver el cambio.
+square_bubbles.description	Dibuja las burbujas de mensajes con esquinas más cuadradas, todas del tamaño que elijas abajo, como en LINE o KakaoTalk. Tiene prioridad sobre Burbujas de mensajes redondas si las dos están activadas. Reinicia Messenger para ver el cambio.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Tamaño de las esquinas
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Todas las esquinas de tus burbujas se dibujan a este tamaño. %1$s es la más cuadrada, y %2$s es tan redonda como las esquinas pequeñas que Messenger dibuja donde se juntan los mensajes enviados uno tras otro. Reinicia Messenger para ver el cambio.
+square_bubbles_size_picked	Esquinas a %1$s cuando Messenger se reinicie
 thin_story_rings.title	Anillos de historias finos
 thin_story_rings.description	Dibuja más fino el anillo de color alrededor de una foto de perfil con historia, con el ancho que elijas abajo, para que ocupe menos espacio.
 story_row_size.title	Fila de historias más pequeña

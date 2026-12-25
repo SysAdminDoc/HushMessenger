@@ -1422,7 +1422,12 @@ request_notify.description	Wiadomości od osób, których nie masz w znajomych, 
 round_bubbles.title	Okrągłe dymki czatu
 round_bubbles.description	Nadaje każdemu dymkowi wiadomości w pełni zaokrąglone rogi, więc wiadomości wysłane jedna po drugiej nie mają ciaśniejszych rogów tam, gdzie się stykają. Uruchom ponownie Messengera, żeby to zobaczyć.
 square_bubbles.title	Kwadratowe dymki czatu
-square_bubbles.description	Rysuje dymki wiadomości z prawie kwadratowymi rogami, jak w LINE czy KakaoTalk. Wygrywa z Okrągłymi dymkami czatu, gdy oba są włączone. Uruchom ponownie Messengera, żeby to zobaczyć.
+square_bubbles.description	Rysuje dymki wiadomości z bardziej kwadratowymi rogami, wszystkimi w rozmiarze wybranym poniżej, jak w LINE czy KakaoTalk. Wygrywa z Okrągłymi dymkami czatu, gdy oba są włączone. Uruchom ponownie Messengera, żeby to zobaczyć.
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	Rozmiar rogów
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	Wszystkie rogi dymków mają ten rozmiar. %1$s daje najbardziej kwadratowe rogi, a %2$s zaokrągla je tak jak małe rogi, które Messenger rysuje tam, gdzie stykają się wiadomości wysłane jedna po drugiej. Uruchom Messengera ponownie, żeby zobaczyć zmianę.
+square_bubbles_size_picked	Rogi dymków %1$s po restarcie Messengera
 # context: chats_background_*, the picture behind the Chats list; %1$d is a size in MB, %1$s in _dim_picked is a share such as 40%
 chats_background_help	Twój obrazek wypełnia ekran za czatami, przycięty do rozmiaru. Najlepiej sprawdza się wysokie zdjęcie. Obrazek może mieć do %1$d MB.
 chats_background_none	Nie ma jeszcze obrazka, więc Czaty mają tło Messengera.

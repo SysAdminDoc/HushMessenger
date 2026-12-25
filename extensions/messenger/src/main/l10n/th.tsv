@@ -1296,7 +1296,12 @@ avatar_shape.description	แสดงรูปโปรไฟล์เป็น�
 round_bubbles.title	บับเบิลข้อความทรงมน
 round_bubbles.description	ทำให้บับเบิลข้อความทุกอันมีมุมมนเต็มที่ ข้อความที่ส่งต่อกันจึงไม่มีมุมที่แคบลงตรงจุดที่ชนกัน มีผลหลังจากเริ่มต้น Messenger ใหม่
 square_bubbles.title	บับเบิลข้อความทรงเหลี่ยม
-square_bubbles.description	วาดบับเบิลข้อความให้มีมุมเกือบเป็นเหลี่ยม เหมือน LINE หรือ KakaoTalk ถ้าเปิดทั้งสองอย่าง อันนี้จะใช้แทนบับเบิลข้อความทรงมน มีผลหลังจากเริ่มต้น Messenger ใหม่
+square_bubbles.description	วาดบับเบิลข้อความให้มีมุมเหลี่ยมขึ้น ทุกมุมมีขนาดตามที่คุณเลือกด้านล่าง เหมือน LINE หรือ KakaoTalk ถ้าเปิดทั้งสองอย่าง อันนี้จะใช้แทนบับเบิลข้อความทรงมน มีผลหลังจากเริ่มต้น Messenger ใหม่
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	ขนาดมุม
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	ทุกมุมของบับเบิลจะวาดตามขนาดนี้ %1$s เป็นเหลี่ยมที่สุด และ %2$s มนเท่ากับมุมเล็กที่ Messenger วาดตรงจุดที่ข้อความที่ส่งต่อกันมาชนกัน มีผลหลังจากเริ่มต้น Messenger ใหม่
+square_bubbles_size_picked	มุมบับเบิลจะเป็น %1$s หลังจาก Messenger รีสตาร์ท
 thin_story_rings.title	วงแหวนสตอรี่แบบบาง
 thin_story_rings.description	วาดวงแหวนสีรอบรูปโปรไฟล์ที่มีสตอรี่ให้บางลงตามความกว้างที่คุณเลือกด้านล่าง เพื่อให้ใช้พื้นที่น้อยลง
 story_row_size.title	แถวสตอรี่ขนาดเล็กลง

@@ -105,6 +105,7 @@ public final class SettingsActivity extends Activity {
     private final SeeThroughTabBarRow seeThroughLevels = new SeeThroughTabBarRow(this);
     private final StoryRowSizeRow storyRowSizes = new StoryRowSizeRow(this);
     private final ThinStoryRingsRow thinRingWidths = new ThinStoryRingsRow(this);
+    private final BubbleCornersRow bubbleCorners = new BubbleCornersRow(this);
     private final AutoReplyWaitRow autoReplyWaits = new AutoReplyWaitRow(this);
     private final AutoReplyPickRow autoReplyPicks = new AutoReplyPickRow(this);
     private final EmojiFontRow emojiFont = new EmojiFontRow(this);
@@ -353,7 +354,7 @@ public final class SettingsActivity extends Activity {
         {"material_you", "Material You theme", "Colors Messenger's dark mode with your wallpaper colors on Android 12 and newer, and a fixed blue on Android 11. Turn on dark mode in Messenger first. Light mode keeps its colors unless you turn on Light mode accent.", "theme"},
         {"avatar_shape", "Square profile pictures", "Shows people's profile pictures as squares instead of circles. Turn on Round the corners below for rounded squares. Restart Messenger to see the change.", "theme"},
         {"round_bubbles", "Round chat bubbles", "Gives every message bubble full round corners, so messages sent one after another don't get tighter corners where they meet. Restart Messenger to see it.", "theme"},
-        {"square_bubbles", "Square chat bubbles", "Draws message bubbles with nearly square corners, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "theme"},
+        {"square_bubbles", "Square chat bubbles", "Draws message bubbles with squarer corners, all at the size you pick below, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "theme"},
         {"theme_history", "Recent themes first", "Remembers the themes each chat has had on this phone and puts that chat's recent ones first in Messenger's theme picker, so a theme you changed by accident is one tap away. A theme Messenger no longer offers stays gone.", "theme"},
         {"chats_background", "Your own Chats background", "Puts a picture you pick here behind your chat list, dimmed as much as you choose so names and messages stay easy to read. Other tabs keep Messenger's background. Restart Messenger to see the change.", "theme"},
         {"thin_story_rings", "Thin story rings", "Draws the colored ring around a profile picture with a story thinner, at the width you pick below, so it takes less room.", "theme"},
@@ -1220,6 +1221,9 @@ public final class SettingsActivity extends Activity {
         if (Settings.installed.contains(TabIcons.KEY)) values.put(TabIcons.KEY, TabIcons.inUse(this));
         // So is the home screen, which reads the Chats background and its dim as it's built.
         if (Settings.installed.contains(ChatsBackground.KEY)) values.put(ChatsBackground.KEY, ChatsBackground.inUse(this));
+        // Messenger reads its bubble corners once a run, so a new corner size waits for a restart while Square is in use.
+        if (Settings.installed.contains(BubbleCorners.SQUARE) && Settings.wouldUse(BubbleCorners.SQUARE))
+            values.put(BubbleCorners.SIZE, BubbleCorners.picked());
         // Messenger reads the encrypted chats' mute check as it starts, so Log chats that don't notify waits for one there.
         if (Settings.installed.contains(MessageLog.KEY)) values.put(MuteQuery.RESTART_KEY, QuietChats.wanted());
         return values;
@@ -1406,7 +1410,7 @@ public final class SettingsActivity extends Activity {
                     || MenuBlur.KEY.equals(spec[0]) || "hide_read_receipts".equals(spec[0]) || CallRecording.KEY.equals(spec[0])
                     || RefreshRate.KEY.equals(spec[0]) || ChatJump.KEY.equals(spec[0]) || SeeThroughTabBar.KEY.equals(spec[0])
                     || StoryRowSize.KEY.equals(spec[0]) || TabSwipe.KEY.equals(spec[0]) || "use_system_emoji".equals(spec[0])
-                    || Settings.THIN_STORY_RINGS.equals(spec[0]) || ScheduledMessages.KEY.equals(spec[0]) || LocalPins.KEY.equals(spec[0])
+                    || Settings.THIN_STORY_RINGS.equals(spec[0]) || ScheduledMessages.KEY.equals(spec[0]) || LocalPins.KEY.equals(spec[0]) || BubbleCorners.SQUARE.equals(spec[0])
                     || ("allow_screenshot".equals(spec[0]) && Build.VERSION.SDK_INT >= 29)) {
                 // Below the row, where TalkBack reaches them: the row's label column hides its descendants.
                 LinearLayout wrapper = ui.column();
@@ -1468,6 +1472,7 @@ public final class SettingsActivity extends Activity {
                 else if (SeeThroughTabBar.KEY.equals(spec[0])) seeThroughLevels.addTo(wrapper);
                 else if (StoryRowSize.KEY.equals(spec[0])) storyRowSizes.addTo(wrapper);
                 else if (Settings.THIN_STORY_RINGS.equals(spec[0])) thinRingWidths.addTo(wrapper);
+                else if (BubbleCorners.SQUARE.equals(spec[0])) bubbleCorners.addTo(wrapper);
                 else if ("use_system_emoji".equals(spec[0])) emojiFont.addTo(wrapper);
                 else if (TabSwipe.KEY.equals(spec[0])) {
                     ui.add(wrapper, controlRow(TabFollow.KEY, text.format(TabFollow.KEY), text.format("tab_swipe_follow_help"), false), 8);
@@ -2958,6 +2963,7 @@ public final class SettingsActivity extends Activity {
                 inside += " " + text.get(TabIcons.SIZE) + " " + text.get("tab_icons_size_help",
                     text.percent(Integer.parseInt(TabIcons.SIZES[0])), text.percent(Integer.parseInt(TabIcons.STANDARD)));
             }
+            if (BubbleCorners.SQUARE.equals(spec[0])) inside = text.get(BubbleCorners.SIZE) + " " + BubbleCornersRow.help(text);
             if (OwnChatSounds.KEY.equals(spec[0])) {
                 inside = text.get("own_chat_sounds_choose") + " " + text.get("own_chat_sounds_silent") + " "
                     + text.get("own_chat_sounds_help", OwnChatSounds.MAX_MEGABYTES);

@@ -1296,7 +1296,12 @@ avatar_shape.description	以方形取代圓形顯示用戶的大頭貼照。開�
 round_bubbles.title	圓角訊息泡泡
 round_bubbles.description	讓每個訊息泡泡都使用完整的圓角，連續傳送的訊息在相接處也不會變成較窄的角。重新啟動 Messenger 後生效。
 square_bubbles.title	方角訊息泡泡
-square_bubbles.description	把訊息泡泡畫成接近方形的角，就像 LINE 或 KakaoTalk。兩者都開啟時，以「方角訊息泡泡」為準。重新啟動 Messenger 後生效。
+square_bubbles.description	把訊息泡泡的角畫得更方，每個角都是你在下方選的大小，就像 LINE 或 KakaoTalk。兩者都開啟時，以「方角訊息泡泡」為準。重新啟動 Messenger 後生效。
+# context: square_bubbles_size to square_bubbles_size_picked, the rows under Square chat bubbles: the Corner size heading, each size (%1$d is a number of dp, Android's unit for sizes on screen: keep dp), the help under the sizes (%1$s and %2$s are two of those sizes, like 2 dp) and the toast after one is picked.
+square_bubbles_size	圓角大小
+square_bubbles_size_dp	%1$d dp
+square_bubbles_size_help	泡泡的每個角都會以這個大小繪製。%1$s 最接近直角，%2$s 和 Messenger 在連續訊息相接處畫的小圓角一樣圓。重新啟動 Messenger 後生效。
+square_bubbles_size_picked	Messenger 重新啟動後泡泡圓角為 %1$s
 thin_story_rings.title	細限時動態外框
 thin_story_rings.description	將有限時動態的大頭貼周圍的彩色外框畫得更細，粗細依你在下方選的，讓它占用更少空間。
 story_row_size.title	縮小限時動態列
