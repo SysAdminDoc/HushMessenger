@@ -102,6 +102,8 @@
 - `Ask before a call` asks on Call again too, the button under a finished call in a chat, which used to ring straight away. Join on a group call that's still going doesn't ask. Refs #310.
 - Build records, ControlProfiles.kt's profiles and the stock compatibility report now come from CompatTool, which runs the patches' own finders and checks (`gradlew :patches:recordControl`, `:patches:recordProfiles`, `:patches:profileKotlin`, `:patches:compatReport`). The Java copy of the finders in scripts/compat (19,894 lines) is gone, so a new control no longer needs a second, hand-written finder.
 - The compatibility report's Desktop check now enables every default patch of the bundle it's given, so "Lock chosen chats" is applied there too.
+- CompatTool and its report have a source set of their own (patches/src/tools), so `gradlew :patches:compatReport`, `:patches:recordProfiles` and the other record tasks no longer compile the tests, and `gradlew -q :patches:compatToolClasspath` prints a classpath with only the tool, the patch classes and their dependencies. Set HUSHMESSENGER_COMPAT_CLASSPATH (release.ps1 -CompatClasspath, verify_patch_heap.py --compat-classpath) again from it: an old value names the test classes, where CompatTool no longer is.
+- The build records in scripts/profiles now say they're written by CompatTool.
 
 ## 0.34.0 (2026-12-23)
 
