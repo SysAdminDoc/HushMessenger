@@ -88,8 +88,9 @@ public class CompatReport {
     // Only the method that builds the top bar's search icon names this class, which ties the flag to the search bar
     static final String SEARCH_ICON_ANCHOR = "com.facebook.messaging.search.plugins.toolbarbutton.searchbutton.InboxSearchToolbarButtonImplementation";
     // Controls whose hook count follows how Redex inlined one flag read, so it differs between releases and between
-    // builds of one release: 586's family B (347215273, 275 and 277) reads the emoji drawer once and the font three times, and 587 reads the chat preview flag in three methods
-    static final Set<String> RELEASE_HOOK_COUNTS = Set.of("chat_preview", "emoji_drawer", "font_roboto", "inbox_search_bar", "pinned_chats");
+    // builds of one release: 586's family B (347215273, 275 and 277) reads the emoji drawer once and the font three times, and 587 reads the chat preview flag in three methods; 591
+    // reads the redrawn icon set's flag in 14 methods on four of its mappings and 15 on the other two (#386)
+    static final Set<String> RELEASE_HOOK_COUNTS = Set.of("chat_preview", "emoji_drawer", "font_roboto", "inbox_search_bar", "keep_old_icons", "pinned_chats");
 
     // Material You theme finds its targets by shape when it patches (MaterialYouPatch.kt), so no profile records them
     static final String DARK_SCHEME = "Lcom/facebook/mig/scheme/schemes/DarkColorScheme;";
@@ -175,6 +176,7 @@ public class CompatReport {
         PATCHES.put("Typing in your chat list", List.of("inbox_typing"));
         PATCHES.put("Exact times in your chat list", List.of("exact_time"));
         PATCHES.put("Recent themes first", List.of("theme_history", "theme_history_picker"));
+        PATCHES.put("Keep the old icons", List.of("keep_old_icons"));
         PATCHES.put("Put your words above the photo", List.of("media_caption", "media_caption_editor", "media_caption_chat", "media_caption_direct", "media_caption_result", "media_caption_chip", "media_caption_chip_send", "media_caption_gallery"));
         PATCHES.put("Keep the search bar", List.of("inbox_search_bar"));
         PATCHES.put("Write longer notes", List.of("longer_notes", "longer_status"));

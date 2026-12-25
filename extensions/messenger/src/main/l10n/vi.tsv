@@ -1324,6 +1324,8 @@ hide_status_bar.title	Ẩn thanh trạng thái
 hide_status_bar.description	Ẩn thanh trạng thái của Android, có đồng hồ và pin, trên các màn hình của Messenger, kể cả cuộc trò chuyện, cuộc gọi và phần cài đặt này. Vuốt xuống từ cạnh trên màn hình để xem nó trong giây lát. Thanh điều hướng của Android ở dưới cùng vẫn giữ nguyên.
 enter_sends.title	Gửi bằng phím Enter trên bàn phím
 enter_sends.description	Trong cuộc trò chuyện, phím Enter của bàn phím đã cắm hoặc ghép nối sẽ gửi tin nhắn, còn Shift+Enter sẽ xuống dòng. Phím Enter của bàn phím ảo vẫn giữ nguyên.
+keep_old_icons.title	Giữ biểu tượng cũ
+keep_old_icons.description	Giữ các biểu tượng quen thuộc trên thanh thẻ, trong cuộc trò chuyện và menu khi Meta thử bộ biểu tượng vẽ lại trên tài khoản của bạn. Nếu Messenger chưa từng hiện biểu tượng mới cho bạn thì không có gì thay đổi. Hãy khởi động lại Messenger sau khi thay đổi.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Nội dung
 # context: group_media, a small-caps label over the Photos and videos page on the main page

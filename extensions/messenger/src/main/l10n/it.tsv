@@ -1324,6 +1324,8 @@ hide_status_bar.title	Nascondi la barra di stato
 hide_status_bar.description	Nasconde la barra di stato di Android, con l'ora e la batteria, nelle schermate di Messenger, comprese chat, chiamate e queste impostazioni. Scorri verso il basso dal bordo superiore dello schermo per vederla per un momento. La barra di navigazione di Android in basso resta com'è.
 enter_sends.title	Invia con Invio da tastiera
 enter_sends.description	In una chat, il tasto Invio di una tastiera collegata o abbinata invia il messaggio, e Maiusc+Invio va a capo. L'Invio della tastiera sullo schermo resta com'è.
+keep_old_icons.title	Mantieni le vecchie icone
+keep_old_icons.description	Mantiene le icone che conosci nella barra delle schede, nelle chat e nei menu quando Meta prova le sue icone ridisegnate sul tuo account. Se Messenger non ti ha mai mostrato le nuove icone, non cambia nulla. Riavvia Messenger dopo averlo cambiato.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Contenuti
 # context: group_media, a small-caps label over the Photos and videos page on the main page

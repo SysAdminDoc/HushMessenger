@@ -1324,6 +1324,8 @@ hide_status_bar.title	Ocultar la barra de estado
 hide_status_bar.description	Oculta la barra de estado de Android, con la hora y la batería, en las pantallas de Messenger, incluidos los chats, las llamadas y estos ajustes. Desliza hacia abajo desde la parte superior de la pantalla para verla un momento. La barra de navegación de Android, abajo, se queda como está.
 enter_sends.title	Enviar con Enter en un teclado
 enter_sends.description	En un chat, la tecla Enter de un teclado que conectaste o vinculaste envía tu mensaje, y Mayús+Enter empieza una línea nueva. El Enter del teclado en pantalla se queda como está.
+keep_old_icons.title	Mantener los iconos antiguos
+keep_old_icons.description	Mantiene los iconos que conoces en la barra de pestañas, los chats y los menús cuando Meta prueba sus iconos rediseñados en tu cuenta. Si Messenger nunca te mostró los iconos nuevos, no cambia nada. Reinicia Messenger después de cambiarlo.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Contenido
 # context: group_media, a small-caps label over the Photos and videos page on the main page

@@ -389,6 +389,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         THEME_HISTORY -> validateThemeHistory()
         THEME_HISTORY_PICKER -> validateThemeHistoryPicker()
         FORWARD_SEVERAL -> validateForwardSeveral()
+        OLD_ICONS -> validateOldIcons()
         else -> validateSwitch()
     }
 }
@@ -558,6 +559,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             THEME_HISTORY -> method.injectThemeHistory()
             THEME_HISTORY_PICKER -> method.injectThemeHistoryPicker()
             FORWARD_SEVERAL -> method.injectForwardSeveral()
+            OLD_ICONS -> method.injectOldIcons()
             CALL_RECORDING -> method.injectCallRecording()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
@@ -1312,6 +1314,10 @@ val roundBubblesPatch = controlPatch("round_bubbles", "Round chat bubbles",
 @Suppress("unused")
 val squareBubblesPatch = controlPatch("square_bubbles", "Square chat bubbles",
     "Draws message bubbles with squarer corners, all at a size you pick in HushMessenger settings, like LINE or KakaoTalk. It wins over Round chat bubbles when both are on. Restart Messenger to see it.", "Theme", BUBBLE_CORNERS)
+@Suppress("unused")
+val keepOldIconsPatch = controlPatch("keep_old_icons", "Keep the old icons",
+    "Keeps Messenger's old icons in the tab bar, chats and menus when Meta tries its redrawn icon set on your account. If you never got the new icons, nothing changes. Restart Messenger after you change it.",
+    "Theme", OLD_ICONS)
 @Suppress("unused")
 val themeHistoryPatch = controlPatch("theme_history", "Recent themes first",
     "Remembers the themes each chat has had on this phone and puts that chat's recent ones first in Messenger's theme picker, so a theme you changed by accident is one tap away. A theme Messenger no longer offers stays gone.", "Theme", THEME_HISTORY, THEME_HISTORY_PICKER)

@@ -163,6 +163,7 @@ final class Controls {
         found.get("theme_history").addAll(themeHistory(classes));
         found.get("theme_history_picker").addAll(themeHistoryPicker(classes));
         found.get("inbox_typing").addAll(inboxTyping(classes));
+        found.get("keep_old_icons").addAll(oldIcons(classes));
         found.get("media_caption").addAll(mediaCaption(classes));
         found.get("media_caption_editor").addAll(mediaCaptionEditor(classes, found.get("media_caption")));
         found.get("media_caption_chat").addAll(mediaCaptionChat(classes, found.get("media_caption_editor")));

@@ -6,13 +6,14 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 159
+    const val CONTROLS = 160
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 158
+    const val DIRECTED_CONTROLS = 159
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 154
+    const val REPLAYED_CONTROLS = 155
     /**
-     * Hook methods per 591 build, as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth
+     * Hook methods per 591 build, not counting Keep the old icons, whose 14 or 15 follow where Redex copied one flag read
+     * (#386), as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth
      * banners from one gate (590: two) and has no Turn off row left on the storage page (590: one). 590 reads the emoji drawer flag in one instance getter the renderer calls
      * straight (589: three readers). 589 read the inbox search icon flag in one shared getter (588: five readers), added
      * a static builder to the instant capture (588: one hook) and hooked six message row classes for each of the two
@@ -57,5 +58,5 @@ internal object ExpectedTotals {
      */
     const val HOOKS_591 = 429
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 389
+    const val DISCOVERY_FIXTURE_HOOKS = 390
 }

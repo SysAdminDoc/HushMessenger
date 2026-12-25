@@ -987,6 +987,13 @@ public final class Settings {
     public static boolean inboxTyping(boolean stock) { return enabled("inbox_typing") || stock; }
 
     /**
+     * Asked with Meta's answer wherever Messenger reads the flag that picks its redrawn icon set (#386): both icon
+     * lookups, the tab bar, the colors that go with the new icons, and the getter Redex kept for the other callers.
+     * False keeps the icons people know. Off, Pause and safe mode keep Meta's answer.
+     */
+    public static boolean redrawnIcons(boolean stock) { return stock && !enabled("keep_old_icons"); }
+
+    /**
      * Asked by the composer's send when something is attached, with the words that were typed. True sends those words
      * first, as their own message, and the attachment goes out under them with no caption. Nothing typed means false,
      * so a plain photo send is untouched, and so are Off, Pause and safe mode.

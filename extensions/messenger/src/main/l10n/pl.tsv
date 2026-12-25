@@ -1278,6 +1278,8 @@ hide_status_bar.title	Ukryj pasek stanu
 hide_status_bar.description	Ukrywa pasek stanu Androida, z zegarem i baterią, na ekranach Messengera, także w czatach, połączeniach i tych ustawieniach. Przesuń palcem w dół od górnej krawędzi ekranu, aby zobaczyć go na chwilę. Pasek nawigacji Androida na dole zostaje bez zmian.
 enter_sends.title	Wysyłaj Enterem z klawiatury
 enter_sends.description	W czacie klawisz Enter podłączonej lub sparowanej klawiatury wysyła wiadomość, a Shift+Enter zaczyna nowy wiersz. Enter klawiatury ekranowej zostaje bez zmian.
+keep_old_icons.title	Zachowaj stare ikony
+keep_old_icons.description	Zachowuje znane ci ikony na pasku kart, w czatach i menu, gdy Meta testuje na twoim koncie swoje przerysowane ikony. Jeśli Messenger nigdy nie pokazał ci nowych ikon, nic się nie zmienia. Po zmianie uruchom Messengera ponownie.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.
 group_content	Treść
 # context: group_media, a small-caps label over the Photos and videos page on the main page

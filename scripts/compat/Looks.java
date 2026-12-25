@@ -955,4 +955,71 @@ final class Looks {
         }
         return found;
     }
+
+    /** keep_old_icons: the flag that picks Messenger's redrawn icon set, as 591 numbers it (#386). */
+    static final long OLD_ICONS_FLAG = 0x010100e6000e132dL;
+    static final String OLD_ICONS_CONFIG = "Lcom/facebook/mobileconfig/factory/MobileConfigUnsafeContext;";
+
+    /** Where one method loads the icon set's flag. */
+    static List<Integer> oldIconsLoads(List<Instruction> code) {
+        var loads = new ArrayList<Integer>();
+        for (int at = 0; at < code.size(); at++)
+            if (code.get(at).getOpcode() == Opcode.CONST_WIDE && ((WideLiteralInstruction) code.get(at)).getWideLiteral() == OLD_ICONS_FLAG) loads.add(at);
+        return loads;
+    }
+
+    /** Whether [call] asks the config for the flag in [pair], through the interface's (long) check or the static (Object, long) one. */
+    static boolean asksOldIcons(Instruction call, int pair) {
+        if (!(call instanceof FiveRegisterInstruction five) || !(((ReferenceInstruction) call).getReference() instanceof MethodReference check)) return false;
+        if (!OLD_ICONS_CONFIG.equals(check.getDefiningClass()) || !"Z".equals(check.getReturnType()) || five.getRegisterCount() != 3) return false;
+        if (five.getRegisterD() != pair || five.getRegisterE() != pair + 1) return false;
+        var params = check.getParameterTypes().stream().map(Object::toString).toList();
+        return call.getOpcode() == Opcode.INVOKE_INTERFACE && params.equals(List.of("J")) ||
+            call.getOpcode() == Opcode.INVOKE_STATIC && params.equals(List.of("Ljava/lang/Object;", "J"));
+    }
+
+    /**
+     * How many of one method's flag loads the switch can answer: the pair loaded, then only moves or casts of other
+     * registers, or the pair moved whole into another, before the config's check of it, the answer straight into a
+     * register, and nothing landing right after that move-result. Mirrors OldIcons.kt.
+     */
+    static int oldIconsSites(Method method) {
+        var code = instructions(method);
+        var targets = mediaTargets(method);
+        int sites = 0;
+        for (int at : oldIconsLoads(code)) {
+            int pair = register(code.get(at));
+            int read = -1;
+            boolean steps = true;
+            for (int step = at + 1; step <= Math.min(at + 4, code.size() - 1); step++) {
+                var instruction = code.get(step);
+                if (asksOldIcons(instruction, pair)) { read = step; break; }
+                var op = instruction.getOpcode();
+                if (op == Opcode.MOVE_OBJECT || op == Opcode.MOVE_OBJECT_FROM16 || op == Opcode.CHECK_CAST) {
+                    if (register(instruction) == pair || register(instruction) == pair + 1) { steps = false; break; }
+                } else if (op == Opcode.MOVE_WIDE || op == Opcode.MOVE_WIDE_FROM16) {
+                    var moved = (TwoRegisterInstruction) instruction;
+                    if (moved.getRegisterB() != pair) { steps = false; break; }
+                    pair = moved.getRegisterA();
+                } else { steps = false; break; }
+            }
+            if (!steps || read < 0 || read + 2 >= code.size()) continue;
+            if (code.get(read + 1).getOpcode() != Opcode.MOVE_RESULT || targets.contains(read + 2)) continue;
+            sites++;
+        }
+        return sites;
+    }
+
+    /**
+     * keep_old_icons: every method that loads the flag, taken only while the switch can answer every load each of them
+     * makes. One read left alone would put redrawn icons next to old ones. Mirrors OldIcons.kt.
+     */
+    static List<Method> oldIcons(List<ClassDef> classes) {
+        var readers = new ArrayList<Method>();
+        for (var cls : classes) for (var method : cls.getMethods())
+            if (!oldIconsLoads(instructions(method)).isEmpty()) readers.add(method);
+        if (readers.isEmpty()) return List.of();
+        for (var reader : readers) if (oldIconsSites(reader) != oldIconsLoads(instructions(reader)).size()) return List.of();
+        return readers;
+    }
 }
