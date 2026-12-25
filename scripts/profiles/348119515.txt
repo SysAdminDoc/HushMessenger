@@ -1,4 +1,4 @@
-# Messenger 591.1.0.72.94 (348119515), written by CompatReport.java --save. Record the APK again instead of editing this.
+# Messenger 591.1.0.72.94 (348119515), written by CompatTool. Record the APK again instead of editing this.
 version 591.1.0.72.94
 code 348119515
 sha256 d0ebd1317f98d53b084679ab4be72675911eb1c7d9361a3270731fb75557b2b3

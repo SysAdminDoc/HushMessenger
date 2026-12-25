@@ -58,7 +58,7 @@ internal class BuildRecord {
     fun sameControls(other: BuildRecord) = hooks == other.hooks && fields == other.fields
 
     fun lines(): List<String> = buildList {
-        add("# Messenger $version ($code), written by CompatReport.java --save. Record the APK again instead of editing this.")
+        add("# Messenger $version ($code), written by CompatTool. Record the APK again instead of editing this.")
         add("version $version")
         add("code $code")
         add("sha256 $sha256")
