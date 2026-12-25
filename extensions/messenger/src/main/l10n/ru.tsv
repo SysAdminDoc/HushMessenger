@@ -1446,7 +1446,7 @@ forward_several_go	Переслать
 forward_several_step	Сообщение %1$d из %2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Остановлено на %1$d из %2$d
-sort_pinned_inbox.title	Сортировать закреплённые чаты в основном списке
+sort_pinned_inbox.title	Сортировка закреплённых чатов
 sort_pinned_inbox.description	Сортирует закреплённые чаты в основном списке по последней активности. У списка отправки отдельная настройка.
 pinned_recent_share.title	Закреплённые и недавние чаты при отправке
 pinned_recent_share.description	Сначала показывает доступные закреплённые чаты, затем недавние разговоры по последней активности. Сохраняет проверки получателей Messenger.

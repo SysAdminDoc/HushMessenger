@@ -1446,9 +1446,9 @@ forward_several_go	Inoltra
 forward_several_step	Messaggio %1$d di %2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Interrotto a %1$d di %2$d
-sort_pinned_inbox.title	Ordina le chat fissate nella posta in arrivo
+sort_pinned_inbox.title	Ordina chat fissate in elenco
 sort_pinned_inbox.description	Ordina le chat fissate nella lista principale per attività recente. L’elenco Invia a ha una propria impostazione.
-pinned_recent_share.title	Chat fissate e recenti durante la condivisione
+pinned_recent_share.title	Chat fissate e recenti in invio
 pinned_recent_share.description	Mostra prima le chat fissate disponibili, poi le conversazioni recenti per attività. Mantiene i controlli sui destinatari di Messenger.
 sort_pinned_share	Ordina le chat fissate durante la condivisione
 sort_pinned_share_help	Ordina il gruppo delle chat fissate per attività recente. Attiva prima Chat fissate e recenti durante la condivisione.

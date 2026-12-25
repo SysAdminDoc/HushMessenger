@@ -1446,7 +1446,7 @@ forward_several_go	Reenviar
 forward_several_step	Mensaje %1$d de %2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Detenido en %1$d de %2$d
-sort_pinned_inbox.title	Ordenar chats fijados en la bandeja principal
+sort_pinned_inbox.title	Ordenar chats fijados en inicio
 sort_pinned_inbox.description	Ordena los chats fijados de la lista principal por actividad reciente. La lista Enviar a tiene su propio ajuste.
 pinned_recent_share.title	Chats fijados y recientes al compartir
 pinned_recent_share.description	Muestra primero los chats fijados disponibles y después las conversaciones recientes por actividad. Mantiene las comprobaciones de destinatarios de Messenger.
