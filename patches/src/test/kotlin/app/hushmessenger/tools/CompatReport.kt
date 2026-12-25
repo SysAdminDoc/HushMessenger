@@ -1,5 +1,6 @@
 package app.hushmessenger.tools
 
+import app.hushmessenger.patches.coexist.CLONE_PATCH_NAME
 import app.hushmessenger.patches.coexist.expectedCloneSitesFor
 import app.hushmessenger.patches.coexist.fbnsSignersRead
 import app.hushmessenger.patches.coexist.findCloneSites
@@ -65,7 +66,7 @@ import kotlin.io.path.writeText
 internal const val PACKAGE = "com.facebook.orca"
 private const val FACEBOOK_SIGNER = "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
 private const val META_SIGNER = "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
-private const val CLONE = "Keep a renamed copy working"
+private const val CLONE = CLONE_PATCH_NAME
 private const val RESTORE_TRUST = "Restore screens on re-signed builds"
 
 /**

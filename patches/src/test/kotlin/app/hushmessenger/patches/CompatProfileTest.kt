@@ -146,6 +146,8 @@ class CompatProfileTest {
         assertContains(output, "PROFILE: not written. These controls did not resolve:")
         for (key in listOf("ai_fab", "stories", "menu_settings")) assertContains(output, "       $key: expected")
         assertContains(output, "Install beside Meta apps: expected 3 permission loads, found 0")
+        // Each check is named after the patch it stands for.
+        assertContains(output, "[FAIL] Clone install under another package name\n       no clone sites\n")
         assertEquals(emptyList(), saved.listDirectoryEntries())
     }
 
