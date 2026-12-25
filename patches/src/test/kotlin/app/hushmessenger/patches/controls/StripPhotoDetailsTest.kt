@@ -176,12 +176,14 @@ class StripPhotoDetailsTest {
                 for (from in landings) assertEquals(at, saved.branchTarget(from), code)
                 val configured = config.implementation!!.instructions.toList()
                 assertEquals(stockConfig.size + 1, configured.size, code)
-                val call = configured[configured.size - 2]
+                // The one return needn't be the last instruction: a branch can jump back to it from code placed after it.
+                val ret = stockConfig.indices.single { stockConfig[it].opcode == Opcode.RETURN_OBJECT }
+                val call = configured[ret]
                 assertEquals("Lapp/hushmessenger/extension/PhotoDetails;->transcodeConfig(Ljava/util/Map;)V",
                     (call as ReferenceInstruction).reference.toString(), code)
-                assertEquals((stockConfig.single { it.opcode == Opcode.RETURN_OBJECT } as OneRegisterInstruction).registerA,
+                assertEquals((stockConfig[ret] as OneRegisterInstruction).registerA,
                     (call as RegisterRangeInstruction).startRegister, code)
-                assertEquals(Opcode.RETURN_OBJECT, configured.last().opcode, code)
+                assertEquals(Opcode.RETURN_OBJECT, configured[ret + 1].opcode, code)
                 assertEquals(setOf(saveId), activeProfile.hooks["strip_photo_details"], code)
                 assertEquals(setOf(configId), activeProfile.hooks["photo_details_config"], code)
                 assertEquals(listOf(saveId), findStripPhotoDetails(classes).map { it.hookId() }, code)
