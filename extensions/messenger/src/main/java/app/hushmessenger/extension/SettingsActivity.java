@@ -2383,6 +2383,9 @@ public final class SettingsActivity extends Activity {
             child.setVisibility(shown ? View.VISIBLE : View.GONE);
             any |= shown;
         }
+        // The long list puts the view switches back under Search when a search ends, outside this block, so they come
+        // back here and not only while they sit in it.
+        viewCard.setVisibility(searching ? View.GONE : View.VISIBLE);
         return any;
     }
 
