@@ -92,6 +92,7 @@
 - `Put your words above the photo` covers the gallery tray under the message box too, whether you send from the tray or tap a photo into the box first. In end-to-end encrypted chats Messenger hung your words under the photo as its caption, and in other chats it sent them after the photo. Now the words go out first as their own message. Refs #195.
 - `Log chats that don't notify` now says so on its row and in Copy setup when this Messenger version won't let it change the encrypted chats' mute check, instead of quietly logging nothing from muted encrypted chats. Refs #322.
 - With all settings shown as a list, `Show settings by category` and the other view switches come back when a search is cleared. They used to stay hidden until settings was reopened. Refs #373.
+- Patching reads Messenger's code fewer times. Finding the runtime controls, following Messenger's launcher shortcut writes, `Keep a renamed copy working` and `GmsCore support` no longer each read the whole app again. The patched app's code is the same. One side effect: methods that no patch changed, in classes that another patch did change, now keep Messenger's own line-number tables.
 
 ### Checks
 
@@ -99,6 +100,8 @@
 - With `Mark chats read on this phone` or `Mark as read stays on this phone` on, a chat's "new messages" line in the chat list counts only what came in after you read it on this phone. One new message shows as that message again. Before, the line counted every message Messenger still had as unread, including the ones you'd already read here. Refs #395.
 - On accounts where Messenger holds back getting the preview ready while you press a chat, `Preview chats on long press` lets it through now. The first long press on a chat you haven't opened yet opens its preview instead of the plain menu. Refs #294, #335, #288.
 - `Ask before a call` asks on Call again too, the button under a finished call in a chat, which used to ring straight away. Join on a group call that's still going doesn't ask. Refs #310.
+- Build records, ControlProfiles.kt's profiles and the stock compatibility report now come from CompatTool, which runs the patches' own finders and checks (`gradlew :patches:recordControl`, `:patches:recordProfiles`, `:patches:profileKotlin`, `:patches:compatReport`). The Java copy of the finders in scripts/compat (19,894 lines) is gone, so a new control no longer needs a second, hand-written finder.
+- The compatibility report's Desktop check now enables every default patch of the bundle it's given, so "Lock chosen chats" is applied there too.
 
 ## 0.34.0 (2026-12-23)
 
