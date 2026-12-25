@@ -3,6 +3,7 @@ package app.hushmessenger.tools
 import app.hushmessenger.patches.coexist.permissionLoads
 import app.hushmessenger.patches.controls.BASE_PROFILE
 import app.hushmessenger.patches.controls.COMMUNITY_INBOX
+import app.hushmessenger.patches.controls.CommunityInboxContract
 import app.hushmessenger.patches.controls.ControlProfile
 import app.hushmessenger.patches.controls.HIDDEN_CHAT_LIST
 import app.hushmessenger.patches.controls.HIDDEN_CHAT_ROW
@@ -169,14 +170,16 @@ internal fun proves(hook: String, method: Method, classOf: (String) -> ClassDef?
 /**
  * The hooks (and with [withFields] the pinned values and permission loads) the patches' own finders and validateHook
  * resolve in [classes] for the build [code], the way the patch resolves them: the build's profile is active while the
- * finders run. Discovery's run state is cleared before and after, so builds can follow each other in one JVM.
+ * finders run. Discovery's run state is cleared before and after, so builds can follow each other in one JVM. The
+ * native tests hand in [controls] to reuse a build's walk of findControls.
  */
-internal fun discover(classes: List<ClassDef>, code: String?, withFields: Boolean = true): Discovery {
+internal fun discover(classes: List<ClassDef>, code: String?, withFields: Boolean = true,
+    controls: (List<ClassDef>, CommunityInboxContract?) -> Map<String, List<Method>> = ::findControls): Discovery {
     resetDiscovery()
     try {
         activeProfile = controlProfileFor(code)
         val community = findCommunityInbox(classes)
-        val found = findControls(classes, community)
+        val found = controls(classes, community)
         val byType = HashMap<String, ClassDef>(classes.size * 2).apply { classes.forEach { put(it.type, it) } }
         val classOf = { type: String -> byType[type] }
         val hooks = TreeMap<String, Set<String>>()
