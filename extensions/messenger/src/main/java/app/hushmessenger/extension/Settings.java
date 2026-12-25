@@ -596,6 +596,7 @@ public final class Settings {
         owners.put(InvisibleButtonsPick.KEY, InvisibleButtons.KEY);
         owners.put(TabSlide.KEY, TabSwipe.KEY);
         owners.put(TabFollow.KEY, TabSwipe.KEY);
+        owners.put(LocalPins.SORT, LocalPins.KEY);
         SUB_SWITCHES = Collections.unmodifiableMap(owners);
     }
 

@@ -362,6 +362,8 @@ final class SettingsText {
         ENGLISH.put("copy_transcript_failed", "Couldn't copy the transcript");
         ENGLISH.put("local_pin_kept", "Pinned on this phone");
         ENGLISH.put("local_pin_removed", "Unpinned");
+        ENGLISH.put("pinned_chats_by_activity", "Sort pinned chats by latest message");
+        ENGLISH.put("pinned_chats_by_activity_help", "Puts your pinned chats in order of their latest message, newest first, the ones Messenger keeps and the ones kept on this phone alike. Your other chats stay where they are.");
         ENGLISH.put("hidden_chats_hide", "Hide from chat list");
         ENGLISH.put("hidden_chats_show", "Show in chat list");
         ENGLISH.put("hidden_chats_hidden", "Hidden from your chat list");

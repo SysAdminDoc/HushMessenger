@@ -203,6 +203,8 @@ copy_transcript_copied	Skopiowano transkrypcję
 copy_transcript_failed	Nie udało się skopiować transkrypcji
 local_pin_kept	Przypięty na tym telefonie
 local_pin_removed	Odpięty
+pinned_chats_by_activity	Sortuj przypięte czaty według ostatniej wiadomości
+pinned_chats_by_activity_help	Układa przypięte czaty według ich ostatniej wiadomości, od najnowszej, zarówno te, które trzyma Messenger, jak i te przypięte na tym telefonie. Pozostałe czaty zostają na swoim miejscu.
 hidden_chats_hide	Ukryj na liście czatów
 hidden_chats_show	Pokaż na liście czatów
 hidden_chats_hidden	Ukryty na Twojej liście czatów

@@ -209,6 +209,8 @@ copy_transcript_copied	คัดลอกข้อความถอดเสี
 copy_transcript_failed	ไม่สามารถคัดลอกข้อความถอดเสียงได้
 local_pin_kept	ปักหมุดไว้ในโทรศัพท์เครื่องนี้แล้ว
 local_pin_removed	เลิกปักหมุดแล้ว
+pinned_chats_by_activity	เรียงแชทที่ปักหมุดตามข้อความล่าสุด
+pinned_chats_by_activity_help	เรียงแชทที่ปักหมุดไว้ตามข้อความล่าสุด โดยแชทล่าสุดอยู่บนสุด ทั้งแชทที่ Messenger ปักหมุดไว้และแชทที่ปักหมุดไว้ในโทรศัพท์เครื่องนี้ แชทอื่นๆ อยู่ที่เดิม
 hidden_chats_hide	ซ่อนจากรายการแชท
 hidden_chats_show	แสดงในรายการแชท
 hidden_chats_hidden	ซ่อนจากรายการแชทของคุณแล้ว

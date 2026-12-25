@@ -209,6 +209,8 @@ copy_transcript_copied	已複製轉錄文字
 copy_transcript_failed	無法複製轉錄文字
 local_pin_kept	已在這支手機上置頂
 local_pin_removed	已取消置頂
+pinned_chats_by_activity	依最新訊息排序置頂聊天室
+pinned_chats_by_activity_help	依最新訊息排列你的置頂聊天室，最新的在最前面，包括 Messenger 保存的置頂和只在這支手機上的置頂。其他聊天室維持原位。
 hidden_chats_hide	從聊天清單隱藏
 hidden_chats_show	在聊天清單顯示
 hidden_chats_hidden	已從聊天清單隱藏

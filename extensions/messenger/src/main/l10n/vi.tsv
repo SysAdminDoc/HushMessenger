@@ -209,6 +209,8 @@ copy_transcript_copied	Đã sao chép bản chép lời
 copy_transcript_failed	Không sao chép được bản chép lời
 local_pin_kept	Đã ghim trên điện thoại này
 local_pin_removed	Đã bỏ ghim
+pinned_chats_by_activity	Sắp xếp cuộc trò chuyện đã ghim theo tin nhắn mới nhất
+pinned_chats_by_activity_help	Xếp các cuộc trò chuyện đã ghim theo tin nhắn mới nhất, mới nhất lên đầu, cả những cuộc Messenger giữ lẫn những cuộc ghim trên điện thoại này. Các cuộc trò chuyện khác vẫn ở nguyên chỗ.
 hidden_chats_hide	Ẩn khỏi danh sách trò chuyện
 hidden_chats_show	Hiện trong danh sách trò chuyện
 hidden_chats_hidden	Đã ẩn khỏi danh sách trò chuyện

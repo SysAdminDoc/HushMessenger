@@ -209,6 +209,8 @@ copy_transcript_copied	Расшифровка скопирована
 copy_transcript_failed	Не удалось скопировать расшифровку
 local_pin_kept	Закреплено на этом телефоне
 local_pin_removed	Откреплено
+pinned_chats_by_activity	Сортировать закреплённые чаты по последнему сообщению
+pinned_chats_by_activity_help	Располагает закреплённые чаты по последнему сообщению, сначала самые новые: и те, что хранит Messenger, и те, что закреплены на этом телефоне. Остальные чаты остаются на своих местах.
 hidden_chats_hide	Скрыть из списка чатов
 hidden_chats_show	Показать в списке чатов
 hidden_chats_hidden	Скрыто из списка чатов
