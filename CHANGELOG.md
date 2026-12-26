@@ -4,6 +4,7 @@
 
 ### Changed and fixed
 
+- `Record the screen too` asks Android for the whole screen. From Android 14 the question could offer one app, and a recording of one app is black whenever that app isn't in front, so with the call screen in front a call could be saved as a black video with only its sound. Now the whole screen is the only choice. Refs #426.
 - **Tooling:** The release walk turns Messenger's Appear on top off while it walks a chat and puts the old setting back afterwards, even when the walk stops partway. With Appear on top allowed, Messenger opened the walk's chat link as a chat head over the home screen, so the chat step failed with the launcher in front, as the 0.35.0 walk did until the setting was turned off by hand. A walk that finds it off already leaves it alone.
 
 ## 0.35.0 (2026-12-26)
