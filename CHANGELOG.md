@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New
+
+- `Exact times in your chat list` has a choice under it, `Always show the date and time`. With it on, every chat shows the date with its year and the time its last message came, like 12/25/2026, 12:34 PM, in the order your phone writes dates, instead of the time alone for today and the weekday for this week. Refs #372.
+
 ### Changed and fixed
 
 - `Record the screen too` asks Android for the whole screen. From Android 14 the question could offer one app, and a recording of one app is black whenever that app isn't in front, so with the call screen in front a call could be saved as a black video with only its sound. Now the whole screen is the only choice. Refs #426.

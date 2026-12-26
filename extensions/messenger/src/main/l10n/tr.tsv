@@ -214,6 +214,8 @@ local_pin_kept	Bu telefonda sabitlendi
 local_pin_removed	Sabitleme kaldırıldı
 pinned_chats_by_activity	Sabitlenen sohbetleri son mesaja göre sırala
 pinned_chats_by_activity_help	Sabitlenen sohbetlerini son mesajlarına göre, en yenisi başta olacak şekilde sıralar; hem Messenger'ın tuttuklarını hem bu telefonda sabitlenenleri. Diğer sohbetlerin yerinde kalır. Bu, Daha fazla sohbet sabitle kapalıyken de çalışır ve o zaman Messenger'ın tuttuklarını sıralar.
+exact_time_full	Tarihi ve saati her zaman göster
+exact_time_full_help	Listendeki her sohbet, son mesajının geldiği tarihi yılıyla birlikte ve saatini telefonunun tarih sırasıyla gösterir; bugün için yalnızca saat, bu hafta için gün adı yerine. Daha çok yer kaplar, bu yüzden son mesajın daha azı görünür.
 hidden_chats_hide	Sohbet listesinden gizle
 hidden_chats_show	Sohbet listesinde göster
 hidden_chats_hidden	Sohbet listenden gizlendi

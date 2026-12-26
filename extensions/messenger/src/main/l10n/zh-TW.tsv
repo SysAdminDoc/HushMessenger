@@ -214,6 +214,8 @@ local_pin_kept	已在這支手機上置頂
 local_pin_removed	已取消置頂
 pinned_chats_by_activity	依最新訊息排序置頂聊天室
 pinned_chats_by_activity_help	依最新訊息排列你的置頂聊天室，最新的在最前面，包括 Messenger 保存的置頂和只在這支手機上的置頂。其他聊天室維持原位。關閉置頂更多聊天室時也能用，這時只排列 Messenger 保存的置頂。
+exact_time_full	一律顯示日期和時間
+exact_time_full_help	清單中每個聊天都會顯示最後一則訊息的日期（含年份）和時間，依手機的日期順序呈現，而不是今天只顯示時間、本週只顯示星期幾。這樣會佔用較多空間，最後一則訊息能顯示的內容會變少。
 hidden_chats_hide	從聊天清單隱藏
 hidden_chats_show	在聊天清單顯示
 hidden_chats_hidden	已從聊天清單隱藏

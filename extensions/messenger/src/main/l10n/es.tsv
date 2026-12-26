@@ -214,6 +214,8 @@ local_pin_kept	Fijado en este teléfono
 local_pin_removed	Ya no está fijado
 pinned_chats_by_activity	Ordenar los chats fijados por el último mensaje
 pinned_chats_by_activity_help	Ordena tus chats fijados por su último mensaje, primero los más recientes, tanto los que guarda Messenger como los fijados en este teléfono. Tus otros chats se quedan donde están. Esto funciona también con Fijar más chats apagado, y entonces ordena los que guarda Messenger.
+exact_time_full	Mostrar siempre la fecha y la hora
+exact_time_full_help	Cada chat de tu lista muestra la fecha, con el año, y la hora de su último mensaje, en el orden de fecha de tu teléfono, en vez de solo la hora para hoy y el día de la semana para esta semana. Ocupa más espacio, así que se ve menos del último mensaje.
 hidden_chats_hide	Ocultar de la lista de chats
 hidden_chats_show	Mostrar en la lista de chats
 hidden_chats_hidden	Se ocultó de tu lista de chats

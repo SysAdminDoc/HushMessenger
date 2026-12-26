@@ -367,6 +367,8 @@ final class SettingsText {
         ENGLISH.put("local_pin_removed", "Unpinned");
         ENGLISH.put("pinned_chats_by_activity", "Sort pinned chats by latest message");
         ENGLISH.put("pinned_chats_by_activity_help", "Puts your pinned chats in order of their latest message, newest first, the ones Messenger keeps and the ones kept on this phone alike. Your other chats stay where they are. This works with Pin more chats off too, and then sorts the pins Messenger keeps.");
+        ENGLISH.put("exact_time_full", "Always show the date and time");
+        ENGLISH.put("exact_time_full_help", "Every chat in your list shows the date, with its year, and the time its last message came, in your phone's own date order, instead of the time alone for today and the weekday for this week. It takes more room, so less of the last message fits.");
         ENGLISH.put("hidden_chats_hide", "Hide from chat list");
         ENGLISH.put("hidden_chats_show", "Show in chat list");
         ENGLISH.put("hidden_chats_hidden", "Hidden from your chat list");

@@ -208,6 +208,8 @@ local_pin_kept	Przypięty na tym telefonie
 local_pin_removed	Odpięty
 pinned_chats_by_activity	Sortuj przypięte czaty według ostatniej wiadomości
 pinned_chats_by_activity_help	Układa przypięte czaty według ich ostatniej wiadomości, od najnowszej, zarówno te, które trzyma Messenger, jak i te przypięte na tym telefonie. Pozostałe czaty zostają na swoim miejscu. Działa też przy wyłączonej opcji Przypinaj więcej czatów i wtedy układa te, które trzyma Messenger.
+exact_time_full	Zawsze pokazuj datę i godzinę
+exact_time_full_help	Każdy czat na liście pokazuje datę z rokiem i godzinę ostatniej wiadomości, w kolejności daty używanej przez telefon, zamiast samej godziny dla dzisiejszych i dnia tygodnia dla tego tygodnia. Zajmuje więcej miejsca, więc widać mniej ostatniej wiadomości.
 hidden_chats_hide	Ukryj na liście czatów
 hidden_chats_show	Pokaż na liście czatów
 hidden_chats_hidden	Ukryty na Twojej liście czatów
