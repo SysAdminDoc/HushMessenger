@@ -8,6 +8,7 @@ package app.hushmessenger.patches.misc
 import app.hushmessenger.patches.MessengerTarget
 import app.hushmessenger.patches.coexist.validateVersionCode
 import app.hushmessenger.patches.controls.hookId
+import app.hushmessenger.patches.controls.invokeArgs
 import app.hushmessenger.patches.controls.settingsExtension
 import app.hushmessenger.patches.isExtension
 import app.hushmessenger.patches.messengerClasses
@@ -31,8 +32,12 @@ import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction31c
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
@@ -97,6 +102,18 @@ internal const val GMS_CORE_AVAILABILITY = "Lapp/hushmessenger/extension/GmsCore
 
 /** The extension's answer for the framework provider: true while microG-RE is installed, so the provider steps aside. */
 internal const val GMS_CORE_SIGNS_IN_THROUGH_MICROG = "Lapp/hushmessenger/extension/GmsCore;->signsInThroughMicroG()Z"
+
+/** The extension's stand-in for Firebase's put of the app version it saves with a push token. */
+internal const val GMS_CORE_PUT_TOKEN_VERSION =
+    "Lapp/hushmessenger/extension/GmsCore;->putTokenVersion(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;"
+
+/** The extension's stand-in for Firebase's appVersion.equals(saved) on a cached push token. */
+internal const val GMS_CORE_TOKEN_VERSION_CURRENT =
+    "Lapp/hushmessenger/extension/GmsCore;->pushTokenVersionCurrent(Ljava/lang/String;Ljava/lang/String;)Z"
+
+private const val STRING = "Ljava/lang/String;"
+private const val JSON_OBJECT = "Lorg/json/JSONObject;"
+private const val TOKEN_VERSION_KEY = "appVersion"
 
 /** The extension's mark that GmsCore support is in. The patch makes it answer true, which holds where the manifest stayed stock (Root Mount). */
 internal const val GMS_CORE_BUNDLED = "Lapp/hushmessenger/extension/GmsCore;->bundled()Z"
@@ -401,12 +418,19 @@ internal data class GmsCoreText(val method: Method, val index: Int, val text: St
 /** One static String field whose value gets rewritten: its class, its name, and the text it gets. */
 internal data class GmsCoreField(val type: String, val name: String, val text: String)
 
+/** One invoke-virtual of Firebase's push token cache, and the registers the extension's stand-in takes in its place. */
+internal data class GmsCoreTokenCall(val method: Method, val index: Int, val registers: List<Int>)
+
 /** Everything the patch edits, found before any edit. */
 internal data class GmsCorePlan(
     val availability: Method,
     val frameworkProvider: Method,
     val texts: List<GmsCoreText>,
     val fields: List<GmsCoreField>,
+    /** Firebase's put of the app version saved with a push token: the JSONObject, key and version registers. */
+    val tokenSave: GmsCoreTokenCall,
+    /** Firebase's checks of a cached token's app version: Messenger's version, then the saved one. */
+    val tokenChecks: List<GmsCoreTokenCall>,
     /** The MicroG vendor every text was rewritten for. */
     val vendor: String = GMS_CORE_VENDOR,
 )
@@ -426,12 +450,23 @@ internal data class GmsCorePlan(
  *   missing there too, and answering unavailable left androidx with no credential provider at all.
  * - Every const-string outside HushMessenger's own classes that [gmsCoreText] rewrites for [vendor], and every static
  *   String field value it rewrites.
+ * - Firebase Instance ID's push token cache, which keeps a token until Messenger's version changes or it's a week old.
+ *   A token works only with the MicroG install that gave it out, and patching again for the other MicroG keeps the
+ *   version, so the version saved with a token and the one it's compared with carry MicroG's install time (#423,
+ *   upstream morphe-patches #7036). The load (the one method naming "Failed to parse token: " and "appVersion")
+ *   returns the token class, whose (String, String, long) constructor keeps the version in the field its second String
+ *   goes to; every String.equals fed by a read of that field is a check, and the save is the JSONObject.put right after
+ *   const-string "appVersion" in the method naming "Failed to encode token: ".
  */
 internal fun planGmsCore(classes: Iterable<ClassDef>, vendor: String = GMS_CORE_VENDOR): GmsCorePlan {
     val availability = mutableListOf<Method>()
     val providers = mutableListOf<Method>()
     val texts = mutableListOf<GmsCoreText>()
     val fields = mutableListOf<GmsCoreField>()
+    val tokenLoads = mutableListOf<Method>()
+    val tokenSaves = mutableListOf<GmsCoreTokenCall>()
+    val versionFields = mutableMapOf<String, String>()
+    val fieldEquals = mutableListOf<Pair<String, GmsCoreTokenCall>>()
     for (owner in classes) {
         if (owner.isExtension()) continue
         for (field in owner.staticFields) {
@@ -443,6 +478,7 @@ internal fun planGmsCore(classes: Iterable<ClassDef>, vendor: String = GMS_CORE_
             val body = method.implementation?.instructions?.toList() ?: continue
             val strings = mutableSetOf<String>()
             body.forEachIndexed { index, instruction ->
+                if (instruction.opcode == Opcode.INVOKE_VIRTUAL) fieldEquals(method, body, index)?.let { fieldEquals += it }
                 val text = ((instruction as? ReferenceInstruction)?.reference as? StringReference)?.string ?: return@forEachIndexed
                 strings += text
                 if (instruction.opcode != Opcode.CONST_STRING && instruction.opcode != Opcode.CONST_STRING_JUMBO) return@forEachIndexed
@@ -454,6 +490,16 @@ internal fun planGmsCore(classes: Iterable<ClassDef>, vendor: String = GMS_CORE_
             if (holdsCredentialManager && method.name == "isAvailableOnDevice" && method.returnType == "Z" &&
                 method.parameterTypes.isEmpty() && !AccessFlags.STATIC.isSet(method.accessFlags)
             ) providers += method
+            if (TOKEN_VERSION_KEY in strings) {
+                if ("Failed to parse token: " in strings) tokenLoads += method
+                if ("Failed to encode token: " in strings) tokenSaves += tokenVersionPuts(method, body)
+            }
+            if (method.name == "<init>" && method.parameterTypes.map(CharSequence::toString) == listOf(STRING, STRING, "J")) {
+                // this, two Strings and a long fill the last five registers, so the second String is three from the end.
+                val second = method.implementation!!.registerCount - 3
+                body.singleOrNull { it.opcode == Opcode.IPUT_OBJECT && (it as TwoRegisterInstruction).registerA == second }
+                    ?.let { versionFields[owner.type] = ((it as ReferenceInstruction).reference as FieldReference).name }
+            }
         }
     }
     shape(availability.size == 1, "Play services' availability check has ${availability.size} matches")
@@ -462,7 +508,44 @@ internal fun planGmsCore(classes: Iterable<ClassDef>, vendor: String = GMS_CORE_
     shape(providers.single().implementation!!.registerCount > 1, "Credential Manager's framework provider has no local register")
     val rewritten = texts.map { text -> text.method.texts()[text.index] }.toSet()
     GMS_CORE_REQUIRED_TEXTS.firstOrNull { it !in rewritten }?.let { shape(false, "Messenger no longer names $it") }
-    return GmsCorePlan(availability.single(), providers.single(), texts, fields, vendor)
+    shape(tokenLoads.size == 1, "Firebase's push token load has ${tokenLoads.size} matches")
+    val token = tokenLoads.single().returnType
+    val version = versionFields[token] ?: throw PatchException("$GMS_CORE_PATCH: Firebase's push token $token keeps no app version. Nothing was changed.")
+    val tokenChecks = fieldEquals.filter { it.first == "$token->$version" }.map { it.second }
+    shape(tokenChecks.isNotEmpty(), "Firebase's push token check has no match")
+    shape(tokenSaves.size == 1, "Firebase's push token save has ${tokenSaves.size} matches")
+    return GmsCorePlan(availability.single(), providers.single(), texts, fields, tokenSaves.single(), tokenChecks, vendor)
+}
+
+/**
+ * The String.equals at [index] when the instruction before it reads a String field into one of its two registers: the
+ * field ("class->name") and the call with Messenger's register first and the field's second, whichever way round the
+ * original compares them.
+ */
+private fun fieldEquals(method: Method, body: List<Instruction>, index: Int): Pair<String, GmsCoreTokenCall>? {
+    val call = (body[index] as ReferenceInstruction).reference as? MethodReference ?: return null
+    if (call.name != "equals" || call.definingClass != STRING) return null
+    val read = body.getOrNull(index - 1)?.takeIf { it.opcode == Opcode.IGET_OBJECT } ?: return null
+    val field = (read as ReferenceInstruction).reference as FieldReference
+    if (field.type != STRING) return null
+    val saved = (read as TwoRegisterInstruction).registerA
+    val args = body[index].invokeArgs()
+    val app = args.singleOrNull { it != saved }?.takeIf { saved in args } ?: return null
+    return "${field.definingClass}->${field.name}" to GmsCoreTokenCall(method, index, listOf(app, saved))
+}
+
+/** Every JSONObject.put(String, Object) right after const-string "appVersion" in [body], with that string as its key. */
+private fun tokenVersionPuts(method: Method, body: List<Instruction>): List<GmsCoreTokenCall> = body.indices.drop(1).mapNotNull { index ->
+    val key = body[index - 1]
+    val put = body[index]
+    if (key.opcode != Opcode.CONST_STRING && key.opcode != Opcode.CONST_STRING_JUMBO) return@mapNotNull null
+    if (((key as ReferenceInstruction).reference as StringReference).string != TOKEN_VERSION_KEY) return@mapNotNull null
+    val call = (put as? ReferenceInstruction)?.reference as? MethodReference
+    if (put.opcode != Opcode.INVOKE_VIRTUAL || call?.definingClass != JSON_OBJECT || call.name != "put" ||
+        call.parameterTypes.map(CharSequence::toString) != listOf(STRING, "Ljava/lang/Object;")) return@mapNotNull null
+    val args = put.invokeArgs()
+    if (args.getOrNull(1) != (key as OneRegisterInstruction).registerA) return@mapNotNull null
+    GmsCoreTokenCall(method, index, args)
 }
 
 private fun planGmsCore(vendor: String) = planGmsCore(messengerClasses(), vendor)
@@ -486,6 +569,9 @@ internal fun applyGmsCore(plan: GmsCorePlan) {
         val owner = mutableClassDefBy(type)
         for (field in held) (owner.staticFields.single { it.name == field.name }.initialValue as MutableStringEncodedValue).value = field.text
     }
+    // Same size and registers as the invoke-virtual each replaces, so no index or register moves.
+    plan.tokenSave.callExtension(GMS_CORE_PUT_TOKEN_VERSION)
+    for (check in plan.tokenChecks) check.callExtension(GMS_CORE_TOKEN_VERSION_CURRENT)
     mutableClassDefBy(plan.availability.definingClass).methods.single { it.same(plan.availability) }.answerFromMicroG()
     mutableClassDefBy(plan.frameworkProvider.definingClass).methods.single { it.same(plan.frameworkProvider) }.stepAsideForMicroG()
     val gmsCore = mutableClassDefBy(GMS_CORE_BUNDLED.substringBefore("->"))
@@ -495,6 +581,15 @@ internal fun applyGmsCore(plan: GmsCorePlan) {
         (gmsCore.methods.singleOrNull { it.hookId() == GMS_CORE_VENDOR_MARK }
             ?: throw PatchException("GmsCore support: the extension has no MicroG mark")).markGmsCoreVendor(plan.vendor)
     }
+}
+
+private fun GmsCoreTokenCall.callExtension(target: String) {
+    val owner = mutableClassDefBy(method.definingClass)
+    val edited = owner.methods.single { it.same(method) }
+    if (edited.implementation!!.instructions[index].opcode != Opcode.INVOKE_VIRTUAL) {
+        throw PatchException("$GMS_CORE_PATCH: Firebase's push token call moved before it was edited")
+    }
+    edited.replaceInstruction(index, "invoke-static {${registers.joinToString { "v$it" }}}, $target")
 }
 
 /** The extension's `return "app.revanced"` mark answers [vendor], so its checks and Copy setup look for that MicroG. */
