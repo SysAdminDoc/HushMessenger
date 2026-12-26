@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "rendered_on": "b3524411d700a1e7ca1328b82179e4fa2f493c00",
+  "rendered_on": "c9dfd7d5ae1e9467db09dc596030ee541d643b06",
   "producer": "SettingsScreenshotTest.captureProductionPagesAndDialogsInBothThemes",
-  "controls": 160,
-  "catalog_sha256": "ec55b269b3d04ac9c84352a931dcb990ae9639c12b8cb9e25a5e827cff4a2a68",
+  "controls": 161,
+  "catalog_sha256": "dfdc7efa79194967b188ba66779ebff3e3e9ebe958bb48e99c94b8bbe2ab8806",
   "images": {
     "assets/settings-dark.png": "7bcecba8d1b240ca0e66e107f0fe31e1bb2e0699f3ac4199c154b61faee6d20a",
     "assets/settings-light.png": "ad140800b32da888c684caad9055ca413e5477395d22d3f8b9cf91cf43d3c169",
