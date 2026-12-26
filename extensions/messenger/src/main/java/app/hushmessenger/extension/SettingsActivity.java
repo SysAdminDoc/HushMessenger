@@ -2872,7 +2872,8 @@ public final class SettingsActivity extends Activity {
         return false;
     }
 
-    @Override @SuppressWarnings("deprecation") public void onBackPressed() {
+    // Below Android 13 only: syncBackCallback's OnBackInvokedCallback takes Back from 13 on.
+    @Override @SuppressWarnings("deprecation") @android.annotation.SuppressLint("GestureBackNavigation") public void onBackPressed() {
         if (!backInside()) super.onBackPressed();
     }
 
