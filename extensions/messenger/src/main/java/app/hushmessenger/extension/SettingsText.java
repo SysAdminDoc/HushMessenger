@@ -341,6 +341,7 @@ final class SettingsText {
         ENGLISH.put("call_captions_shown_hint", "Captions get translated on the phone into this language. The list is what your phone reports it can do, and the last row opens every other language it knows.");
         ENGLISH.put("call_captions_phone_language", "Phone's language (%1$s)");
         ENGLISH.put("call_captions_detect", "Detect the language");
+        ENGLISH.put("call_captions_detect_needs_two", "To have captions work out which language they speak, your phone needs two of these. Pick one marked to download, then open this list again for Detect the language.");
         ENGLISH.put("call_captions_untranslated_choice", "As spoken, no translation");
         ENGLISH.put("call_captions_loading", "Looking at what your phone has");
         ENGLISH.put("call_captions_download", "%1$s (downloads first)");

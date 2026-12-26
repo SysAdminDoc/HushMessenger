@@ -185,6 +185,7 @@ call_captions_shown_title	字幕顯示語言
 call_captions_shown_hint	字幕會在手機上翻譯成這個語言。清單是手機回報的語言，最後一列會打開它知道的其他語言。
 call_captions_phone_language	手機語言（%1$s）
 call_captions_detect	自動偵測語言
+call_captions_detect_needs_two	若要讓字幕自動判斷對方說的語言，手機需要有其中兩種語言。請選一個標示需先下載的語言，再重新開啟這份清單，就會看到「自動偵測語言」。
 call_captions_untranslated_choice	維持原文，不翻譯
 call_captions_loading	正在查看你的手機支援哪些語言
 call_captions_download	%1$s（需先下載）

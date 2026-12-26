@@ -179,6 +179,7 @@ call_captions_shown_title	Pokazuj napisy w języku
 call_captions_shown_hint	Napisy są tłumaczone na telefonie na ten język. Lista pokazuje to, co według telefonu potrafi zrobić, a ostatni wiersz otwiera wszystkie inne znane mu języki.
 call_captions_phone_language	Język telefonu (%1$s)
 call_captions_detect	Wykryj język
+call_captions_detect_needs_two	Aby napisy rozpoznawały język rozmówcy, telefon potrzebuje dwóch z tych języków. Wybierz jeden oznaczony do pobrania, a potem otwórz tę listę ponownie, by znaleźć Wykryj język.
 call_captions_untranslated_choice	Tak, jak mówią, bez tłumaczenia
 call_captions_loading	Sprawdzam, co ma Twój telefon
 call_captions_download	%1$s (najpierw pobieranie)

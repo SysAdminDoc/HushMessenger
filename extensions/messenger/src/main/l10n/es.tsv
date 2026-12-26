@@ -185,6 +185,7 @@ call_captions_shown_title	Mostrar subtítulos en
 call_captions_shown_hint	Los subtítulos se traducen en el teléfono a este idioma. La lista es lo que informa tu teléfono, y la última fila abre los demás idiomas que conoce.
 call_captions_phone_language	Idioma del teléfono (%1$s)
 call_captions_detect	Detectar el idioma
+call_captions_detect_needs_two	Para que los subtítulos detecten el idioma que hablan, tu teléfono necesita dos de estos. Elige uno marcado para descargar y vuelve a abrir esta lista para encontrar Detectar el idioma.
 call_captions_untranslated_choice	Tal como se habla, sin traducción
 call_captions_loading	Revisando lo que tiene tu teléfono
 call_captions_download	%1$s (se descarga primero)
