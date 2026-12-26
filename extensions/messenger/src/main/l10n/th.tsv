@@ -1470,3 +1470,7 @@ forward_several_go	ส่งต่อ
 forward_several_step	ข้อความ %1$d จาก %2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	หยุดที่ %1$d จาก %2$d
+pinned_recent_share.title	แชทที่ปักหมุดและแชทล่าสุดเมื่อแชร์
+pinned_recent_share.description	แสดงแชทที่ปักหมุดที่มีอยู่ก่อน ตามด้วยแชทล่าสุดตามกิจกรรม โดยยังคงการตรวจสอบผู้รับของ Messenger
+sort_pinned_share	เรียงแชทที่ปักหมุดเมื่อแชร์
+sort_pinned_share_help	เรียงกลุ่มแชทที่ปักหมุดตามกิจกรรมล่าสุด เปิดแชทที่ปักหมุดและแชทล่าสุดเมื่อแชร์ก่อน

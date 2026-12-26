@@ -126,7 +126,14 @@ public final class LocalPins {
         if (ordered == null && !sorting) return false;
         if (ordered == null) ordered = new ArrayList<>(rows);
         if (sorting) newestFirst(target, ordered);
-        if (!sameRows(ordered, rows)) target.list.set(supplier, target.copyOf(ordered));
+        if (!sameRows(ordered, rows)) {
+            Object replacement = target.copyOf(ordered);
+            target.list.set(supplier, replacement);
+            // The share list has its own sorting switch; it must not inherit the inbox's
+            // latest-message sort. Remember only the original order of these same rows.
+            if (Settings.installed.contains(PinnedShareCompletion.SHARE) && replacement instanceof List)
+                ShareInboxOrder.remember(rows, (List<?>) replacement);
+        }
         return true;
     }
 
@@ -359,6 +366,29 @@ public final class LocalPins {
         savedUnder = user;
         pins = read;
         return read;
+    }
+
+    /** Null means an installed route/account could not be verified; share ordering then leaves Messenger alone. */
+    static Set<String> savedForShare(String user) {
+        return savedForShare(user, HostScreens.pinnedChatRoute());
+    }
+
+    /** Read only the account's pins, accepting the legacy route and the new route with the proved inbox time. */
+    static synchronized Set<String> savedForShare(String user, String routeText) {
+        if (routeText == null) return null;
+        if (routeText.isEmpty()) return Collections.emptySet();
+        if (user == null || Settings.appContext == null) return null;
+        if (!user.equals(LocalSearchStore.currentUser(Settings.appContext.getDatabasePath(KEY).getParentFile()))) return null;
+        String[] parts = routeText.split("\\|", -1);
+        String summary = "Lcom/facebook/messaging/model/threads/ThreadSummary;->";
+        if ((parts.length != 6 && parts.length != 7)
+                || !parts[0].equals(summary + "A0f:Lcom/facebook/messaging/model/threadkey/ThreadKey;")
+                || !((parts[1].equals(summary + "A2T:Z") && parts[2].equals(summary + "A2S:Z"))
+                    || (parts[1].equals(summary + "A2S:Z") && parts[2].equals(summary + "A2T:Z")))
+                || (parts.length == 7 && !parts[6].equals(summary + "A0M:J"))) return null;
+        Set<String> rows = saved();
+        if (!user.equals(savedUnder) || rows.size() > 100) return null;
+        return Collections.unmodifiableSet(new LinkedHashSet<>(rows));
     }
 
     private static void save() {

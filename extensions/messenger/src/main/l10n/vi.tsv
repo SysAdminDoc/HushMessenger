@@ -1470,3 +1470,7 @@ forward_several_go	Chuyển tiếp
 forward_several_step	Tin nhắn %1$d/%2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Đã dừng ở %1$d/%2$d
+pinned_recent_share.title	Đoạn chat đã ghim và gần đây khi chia sẻ
+pinned_recent_share.description	Hiển thị các đoạn chat đã ghim có sẵn trước, sau đó là các cuộc trò chuyện gần đây theo hoạt động. Giữ nguyên việc kiểm tra người nhận của Messenger.
+sort_pinned_share	Sắp xếp đoạn chat đã ghim khi chia sẻ
+sort_pinned_share_help	Sắp xếp nhóm đoạn chat đã ghim theo hoạt động gần nhất. Trước tiên hãy bật Đoạn chat đã ghim và gần đây khi chia sẻ.

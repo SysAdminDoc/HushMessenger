@@ -1477,3 +1477,8 @@ forward_several_go	Przekaż dalej
 forward_several_step	Wiadomość %1$d z %2$d
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	Przerwano na %1$d z %2$d
+
+pinned_recent_share.title	Przypięte i ostatnie przy wysyłaniu
+pinned_recent_share.description	Pokazuje najpierw dostępne przypięte czaty, a następnie ostatnie rozmowy według aktywności. Zachowuje sprawdzanie odbiorców przez Messengera.
+sort_pinned_share	Sortuj przypięte czaty przy udostępnianiu
+sort_pinned_share_help	Sortuje przypięte czaty według ostatniej aktywności. Najpierw włącz przypięte i ostatnie czaty przy udostępnianiu.
