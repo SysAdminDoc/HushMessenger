@@ -3,6 +3,7 @@ package app.hushmessenger.extension;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -38,6 +39,22 @@ public class GmsCoreTest {
         PackageInfo info = new PackageInfo();
         info.packageName = packageName;
         shadowOf(context.getPackageManager()).installPackage(info);
+    }
+
+    /** #423: a push token Firebase saved while another MicroG install was there reads as stale; one from this install doesn't. */
+    @Test public void aPushTokenFromAnotherMicroGInstallReadsAsStale() throws Exception {
+        PackageInfo info = new PackageInfo();
+        info.packageName = GmsCore.PACKAGE;
+        info.firstInstallTime = 1_700_000_000_000L;
+        shadowOf(context.getPackageManager()).installPackage(info);
+        JSONObject saved = GmsCore.putTokenVersion(new JSONObject(), "appVersion", "348119500");
+        assertEquals("348119500|1700000000000", saved.getString("appVersion"));
+        assertTrue(GmsCore.pushTokenVersionCurrent("348119500", "348119500|1700000000000"));
+        assertFalse("saved before this build, or by another MicroG", GmsCore.pushTokenVersionCurrent("348119500", "348119500"));
+        assertFalse(GmsCore.pushTokenVersionCurrent("348119500", "348119500|1600000000000"));
+        assertFalse("another Messenger version still asks", GmsCore.pushTokenVersionCurrent("348119580", "348119500|1700000000000"));
+        Settings.appContext = null;
+        assertTrue("before the settings provider stores a Context", GmsCore.pushTokenVersionCurrent("348119500", "348119500|1600000000000"));
     }
 
     @Test public void withMicroGTheCheckPassesSoMessengerUsesIt() {

@@ -102,6 +102,7 @@ public final class SettingsActivity extends Activity {
     private final CallCaptionsRow callCaptions = new CallCaptionsRow(this);
     private final RefreshRateRow refreshRates = new RefreshRateRow(this);
     private final SettingsLanguageRow settingsLanguage = new SettingsLanguageRow(this);
+    final NewRowMarkRow newRowMark = new NewRowMarkRow(this);
     private final SeeThroughTabBarRow seeThroughLevels = new SeeThroughTabBarRow(this);
     private final StoryRowSizeRow storyRowSizes = new StoryRowSizeRow(this);
     private final ThinStoryRingsRow thinRingWidths = new ThinStoryRingsRow(this);
@@ -113,6 +114,7 @@ public final class SettingsActivity extends Activity {
     private final ReadReceiptChatsRow readReceiptChats = new ReadReceiptChatsRow(this);
     private final SpecialContactsRow specialContacts = new SpecialContactsRow(this);
     final ScheduledMessagesRow scheduledMessages = new ScheduledMessagesRow(this);
+    final ChatFoldersRow chatFolders = new ChatFoldersRow(this);
     private final QuietModeRow quietMode = new QuietModeRow(this);
     private final SharedPreferences.OnSharedPreferenceChangeListener preferenceListener = (preferences, key) -> {
         if (key == null || "paused".equals(key) || Settings.SUB_SWITCHES.containsKey(key) || Settings.installed.contains(key))
@@ -209,7 +211,7 @@ public final class SettingsActivity extends Activity {
     /** The switches that take a way into these settings away, each with a reason when it can't turn on. */
     static final Set<String> WAYS_IN = Set.of("hide_menu_row", Settings.HIDE_ICON_SHORTCUTS, Settings.HIDE_LOGO_PRESS);
     /** Switches whose effect hasn't been confirmed on a phone. Each shows the Experimental badge. */
-    static final Set<String> EXPERIMENTAL = Set.of("pinned_chats", "hidden_chats", ScheduledMessages.KEY, "nearby_scans", "phone_id_sync", "mark_read_button", "story_hold", "chat_preview", "chat_preview_size", PreviewTaps.KEY, "chat_menu_items", "quiet_calls", QuietMode.KEY, "save_voice", "gallery_to_chat", PastePhoto.KEY, InstantGallery.KEY, "call_recording", "inbox_search_bar", "inbox_typing", "media_caption", "landscape", "restricted_notify", "tab_bar_scroll_away", TabSwipe.KEY, StoryEye.KEY, SpecialContacts.KEY, CallCaptions.KEY, TabIcons.KEY, LinkPlayer.KEY, "profile_menu_items", "chat_bar_plus", "recovery_code_row", "longer_notes", "refresh_rate", "thin_story_rings", SearchSections.SUGGESTED, SearchSections.REELS, SearchSections.STRANGERS, SearchSections.AI_CHATS, StoryTray.KEY, StoryRowSize.KEY, PinnedBar.KEY, OpenChatSound.KEY, OwnChatSounds.KEY, Settings.SHOW_INSTANTS_TAB, "mark_read_locally", StrangerSend.KEY, "remove_contact", Settings.SHOW_MENU_TAB, FriendButton.KEY, SelectAllChats.KEY, UnsendMore.KEY, "hide_call_games", "quiet_chat_head_notice", ChatTranslate.KEY, ChatLock.KEY, NotificationChatList.KEY, "hide_call_invite", "voice_autoplay", "voice_keep_playing", ChatGroups.KEY, RequestNotify.KEY, "quick_reaction", PluginGate.QR_CODE, PluginGate.GET_STARTED_TIP, StoryReactions.KEY, BubbleCorners.ROUND, BubbleCorners.SQUARE, ChatsBackground.KEY, ExactTime.KEY, "strip_photo_details", ThemeHistory.KEY, ForwardSeveral.KEY, StatusBar.KEY, EnterSends.KEY, "keep_old_icons", CallRecordings.VIDEO);
+    static final Set<String> EXPERIMENTAL = Set.of("pinned_chats", "hidden_chats", ScheduledMessages.KEY, "nearby_scans", "phone_id_sync", "mark_read_button", "story_hold", "chat_preview", "chat_preview_size", PreviewTaps.KEY, "chat_menu_items", "quiet_calls", QuietMode.KEY, "save_voice", "gallery_to_chat", PastePhoto.KEY, InstantGallery.KEY, "call_recording", "inbox_search_bar", "inbox_typing", "media_caption", "landscape", "restricted_notify", "tab_bar_scroll_away", TabSwipe.KEY, StoryEye.KEY, SpecialContacts.KEY, CallCaptions.KEY, TabIcons.KEY, LinkPlayer.KEY, "profile_menu_items", "chat_bar_plus", "recovery_code_row", "longer_notes", "refresh_rate", "thin_story_rings", SearchSections.SUGGESTED, SearchSections.REELS, SearchSections.STRANGERS, SearchSections.AI_CHATS, StoryTray.KEY, StoryRowSize.KEY, PinnedBar.KEY, OpenChatSound.KEY, OwnChatSounds.KEY, Settings.SHOW_INSTANTS_TAB, "mark_read_locally", StrangerSend.KEY, "remove_contact", Settings.SHOW_MENU_TAB, FriendButton.KEY, SelectAllChats.KEY, UnsendMore.KEY, "hide_call_games", "quiet_chat_head_notice", ChatTranslate.KEY, ChatLock.KEY, ChatFolders.KEY, NotificationChatList.KEY, "hide_call_invite", "voice_autoplay", "voice_keep_playing", ChatGroups.KEY, RequestNotify.KEY, "quick_reaction", PluginGate.QR_CODE, PluginGate.GET_STARTED_TIP, StoryReactions.KEY, BubbleCorners.ROUND, BubbleCorners.SQUARE, ChatsBackground.KEY, ExactTime.KEY, "strip_photo_details", ThemeHistory.KEY, ForwardSeveral.KEY, StatusBar.KEY, EnterSends.KEY, "keep_old_icons", CallRecordings.VIDEO);
     static final String[][] CONTROLS = {
         {"people", "Hide People You May Know", "Hides suggested people in chats, search and stories, and on the People and Notifications tabs. Good if you only want people you know.", "inbox"},
         {"friend_requests", "Hide friend request cards", "Hides friend request cards in your chat list. It doesn't accept or decline anyone.", "inbox"},
@@ -233,6 +235,7 @@ public final class SettingsActivity extends Activity {
         {"pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "chat_menu"},
         {"pinned_recent_share", "Pinned and recent chats when sharing", "Shows available pinned chats first, then recent conversations by latest activity. Leaves Messenger's recipient checks in place.", "chat_menu"},
         {"hidden_chats", "Hide chosen chats", "Adds Hide from chat list to the menu you get when you press and hold a chat. A hidden chat stays off your chat list when new messages come in, and search still finds it. Hiding stays on this phone, and you can unhide chats in HushMessenger settings. It doesn't stop notifications, so mute the chat in Messenger for that.", "chat_menu"},
+        {"chat_folders", "Chat folders", "Adds Add to folder to the menu you get when you press and hold a chat, so you can sort chats into folders of your own, like Family or Work. Press and hold the Messenger logo at the top of the chat list to show one folder, and its name takes the logo's place until you pick All chats. Folders stay on this phone, and search and notifications still reach every chat. Make, rename and delete folders below.", "chat_menu"},
         {"special_contacts", "Special contacts", "Adds Track this person to the menu you get when you press and hold a chat with one person. HushMessenger then keeps a history of when they come online, go offline, type to you and change their name, from what Messenger already shows you. The history stays on this phone, and you can read it in HushMessenger settings.", "chat_menu"},
         {"scheduled_messages", "Scheduled messages", "Adds Schedule a message to the menu you get when you press and hold a chat. Write the message and pick a day and time, and HushMessenger sends it from this phone then, through Messenger's own notification reply, so encrypted chats work too. The phone has to be on, and you can see or cancel what's waiting in HushMessenger settings.", "chat_menu"},
         {"chat_export", "Export chat", "Adds Export chat to the menu you get when you press and hold a chat. It saves the messages with words that Messenger already keeps on this phone for that chat into a text file in Download/Messenger. Nothing is downloaded or scrolled for it, so older messages your phone never kept aren't in the file. Android 10 or newer.", "chat_menu"},
@@ -427,8 +430,8 @@ public final class SettingsActivity extends Activity {
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         // #356: with Lock these settings on, every way in (the Menu tab row, the logo's long press, the shortcuts and the
         // drawer entry, a reopen after a restart) lands here, so this asks first and builds nothing behind it. The message
-        // log and a chat's Schedule a message only show their sheet, which isn't settings.
-        if (SettingsLock.asks(this) && !onlyForTheLog() && !onlyForTheSchedule()) {
+        // log, a chat's Schedule a message and the folder sheets only show their sheet, which isn't settings.
+        if (SettingsLock.asks(this) && !onlyForTheLog() && !onlyForTheSchedule() && !onlyForFolders()) {
             lockedState = state;
             setContentView(settingsLock.gate(this::unlocked));
             return;
@@ -600,8 +603,10 @@ public final class SettingsActivity extends Activity {
         // #275: a chat menu's Schedule a message opens straight into its sheet, the same way.
         if (state == null && onlyForTheSchedule()) root.post(() -> scheduledMessages.show(getIntent().getStringExtra(ScheduledMessages.OPEN_EXTRA),
             getIntent().getStringExtra(ScheduledMessages.NAME_EXTRA), null, 0));
+        // #425: a chat menu's Add to folder and the logo's long press open straight into their folder sheet too.
+        if (state == null && onlyForFolders()) root.post(() -> chatFolders.showSheet(getIntent()));
         // #248: opened for the log, settings never shows behind it, and closing the log closes this screen too.
-        if (onlyForTheLog() || onlyForTheSchedule()) root.setVisibility(View.INVISIBLE);
+        if (onlyForTheLog() || onlyForTheSchedule() || onlyForFolders()) root.setVisibility(View.INVISIBLE);
     }
 
     /** Whether this screen was opened by the clock, the Menu tab row or a chat menu's row, just to show the log. */
@@ -614,9 +619,14 @@ public final class SettingsActivity extends Activity {
         return getIntent().getStringExtra(ScheduledMessages.OPEN_EXTRA) != null;
     }
 
-    /** Closing the schedule sheet goes back to Messenger when that's all this screen was opened for. */
+    /** Whether a chat menu's Add to folder or the logo's long press opened this screen, just for a folder sheet. */
+    boolean onlyForFolders() {
+        return getIntent().getStringExtra(ChatFolders.CHAT_EXTRA) != null || getIntent().getBooleanExtra(ChatFolders.PICK_EXTRA, false);
+    }
+
+    /** Closing the schedule sheet or a folder sheet goes back to Messenger when that's all this screen was opened for. */
     void finishIfOnlyForASheet() {
-        if (onlyForTheSchedule() && !isChangingConfigurations() && !isFinishing()) finish();
+        if ((onlyForTheSchedule() || onlyForFolders()) && !isChangingConfigurations() && !isFinishing()) finish();
     }
 
     @Override public Object onRetainNonConfigurationInstance() { return built ? messageLog.retained() : null; }
@@ -637,7 +647,7 @@ public final class SettingsActivity extends Activity {
         inRecents(this, false);
         // #356: locked again while they were away. After any result from a screen they opened has arrived, so remaking
         // the screen keeps it, along with the page and any open sheet.
-        if (built && SettingsLock.asks(this) && !onlyForTheLog() && !onlyForTheSchedule()) {
+        if (built && SettingsLock.asks(this) && !onlyForTheLog() && !onlyForTheSchedule() && !onlyForFolders()) {
             View content = findViewById(android.R.id.content);
             if (content != null) content.setVisibility(View.INVISIBLE);
             recreate();
@@ -662,6 +672,7 @@ public final class SettingsActivity extends Activity {
         menuRows.fill(null);
         specialContacts.fill(null);
         scheduledMessages.fill(null);
+        chatFolders.fill();
         quietMode.fill();
         updates.syncUpdateChoice(false);
         showGmsCoreNotice();
@@ -1427,7 +1438,8 @@ public final class SettingsActivity extends Activity {
                     || MenuBlur.KEY.equals(spec[0]) || "hide_read_receipts".equals(spec[0]) || CallRecording.KEY.equals(spec[0])
                     || RefreshRate.KEY.equals(spec[0]) || ChatJump.KEY.equals(spec[0]) || SeeThroughTabBar.KEY.equals(spec[0])
                     || StoryRowSize.KEY.equals(spec[0]) || TabSwipe.KEY.equals(spec[0]) || "use_system_emoji".equals(spec[0])
-                    || Settings.THIN_STORY_RINGS.equals(spec[0]) || ScheduledMessages.KEY.equals(spec[0]) || LocalPins.KEY.equals(spec[0]) || BubbleCorners.SQUARE.equals(spec[0])
+                    || Settings.THIN_STORY_RINGS.equals(spec[0]) || ScheduledMessages.KEY.equals(spec[0]) || ChatFolders.KEY.equals(spec[0]) || LocalPins.KEY.equals(spec[0]) || BubbleCorners.SQUARE.equals(spec[0])
+                    || ExactTime.KEY.equals(spec[0])
                     || ("allow_screenshot".equals(spec[0]) && Build.VERSION.SDK_INT >= 29)) {
                 // Below the row, where TalkBack reaches them: the row's label column hides its descendants.
                 LinearLayout wrapper = ui.column();
@@ -1463,6 +1475,8 @@ public final class SettingsActivity extends Activity {
                     text.format(ChatJump.PAGES), text.format("chat_page_buttons_help"), false), 8);
                 else if (LocalPins.KEY.equals(spec[0])) ui.add(wrapper, controlRow(LocalPins.SORT,
                     text.format(LocalPins.SORT), text.format("pinned_chats_by_activity_help"), false), 8);
+                else if (ExactTime.KEY.equals(spec[0])) ui.add(wrapper, controlRow(ExactTime.FULL,
+                    text.format(ExactTime.FULL), text.format("exact_time_full_help"), false), 8);
                 else if (Settings.TAB_BADGES.equals(spec[0])) {
                     for (String keep : Settings.KEEP_BADGES.values()) ui.add(wrapper, controlRow(keep, text.format(keep), "", false), 8);
                 }
@@ -1472,6 +1486,7 @@ public final class SettingsActivity extends Activity {
                 else if (ChatHiding.KEY.equals(spec[0])) addHiddenChats(wrapper);
                 else if (SpecialContacts.KEY.equals(spec[0])) specialContacts.addTo(wrapper);
                 else if (ScheduledMessages.KEY.equals(spec[0])) scheduledMessages.addTo(wrapper);
+                else if (ChatFolders.KEY.equals(spec[0])) chatFolders.addTo(wrapper);
                 else if (OwnFont.KEY.equals(spec[0])) fontFile.addTo(wrapper);
                 else if (HomeHeader.KEY.equals(spec[0])) {
                     homeHeader.addTo(wrapper);
@@ -2298,6 +2313,9 @@ public final class SettingsActivity extends Activity {
         descriptionsToggle = CategoryRows.row(ui, "descriptions_toggle", SettingsIcons.ABOUT, CategoryTiles.color("view_list"),
             text.get("show_descriptions"), false, this::flipDescriptions);
         viewCard.addView(descriptionsToggle, new LinearLayout.LayoutParams(-1, -2));
+        // #373: how long the dot after a new switch stays. A card of its own, since a search hides the view switches.
+        homeCard(rightToLeft, 22).addView(findable(newRowMark.row(), NewRowMarkRow.ROW, "dot dots badge new update updates"),
+            new LinearLayout.LayoutParams(-1, -2));
         // Copy and Paste, the same as Your choices' buttons.
         LinearLayout backupCard = homeCard(rightToLeft, 22);
         backupCard.addView(findable(CategoryRows.row(ui, "home_export", SettingsIcons.EXPORT, CategoryTiles.color("backup_export"), text.get("export"),
@@ -2880,7 +2898,8 @@ public final class SettingsActivity extends Activity {
         return false;
     }
 
-    @Override @SuppressWarnings("deprecation") public void onBackPressed() {
+    // Below Android 13 only: syncBackCallback's OnBackInvokedCallback takes Back from 13 on.
+    @Override @SuppressWarnings("deprecation") @android.annotation.SuppressLint("GestureBackNavigation") public void onBackPressed() {
         if (!backInside()) super.onBackPressed();
     }
 
@@ -2970,6 +2989,7 @@ public final class SettingsActivity extends Activity {
                 + " " + text.get("hide_read_receipts_scope_help");
             if (ChatJump.KEY.equals(spec[0])) inside = text.get(ChatJump.PAGES) + " " + text.get("chat_page_buttons_help");
             if (LocalPins.KEY.equals(spec[0])) inside = text.get(LocalPins.SORT) + " " + text.get("pinned_chats_by_activity_help");
+            if (ExactTime.KEY.equals(spec[0])) inside = text.get(ExactTime.FULL) + " " + text.get("exact_time_full_help");
             if (InvisibleButtons.KEY.equals(spec[0])) inside = text.get(InvisibleButtonsPick.KEY) + " " + text.get("invisible_buttons_pick_help");
             if (TabSwipe.KEY.equals(spec[0])) inside = text.get(TabFollow.KEY) + " " + text.get("tab_swipe_follow_help") + " "
                 + text.get(TabSlide.KEY) + " " + text.get("tab_bar_slide_help");
