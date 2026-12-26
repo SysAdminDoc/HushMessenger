@@ -50,6 +50,7 @@ internal const val GMS_CORE_VENDOR = "app.revanced"
 /**
  * Morphe MicroG's vendor. MicroG-RE was renamed Morphe MicroG for 8.0 (2026-12-24, #423), under app.morphe.android.gms,
  * and installs beside microG-RE instead of updating it. It answers to app.morphe wherever microG-RE answers to app.revanced.
+ * The MicroG option starts on it since 8.0.0 and morphe-patches 2.8.0 went stable (2026-12-25).
  */
 internal const val MORPHE_MICROG_VENDOR = "app.morphe"
 
@@ -610,7 +611,7 @@ internal val gmsCorePreflightPatch = patch(description = "Check GmsCore support'
     finalize { plannedGmsCore = null }
 }
 
-internal val gmsCoreManifestPatch = patch(description = "Point Messenger's manifest at microG-RE") {
+internal val gmsCoreManifestPatch = patch(description = "Point Messenger's manifest at MicroG") {
     dependsOn(gmsCorePreflightPatch)
     execute {
         val vendor = chosenGmsCoreVendor()
@@ -631,10 +632,10 @@ val gmsCoreSupportPatch = patch(
 
     gmsCoreVendorOption = stringOption(
         key = GMS_CORE_VENDOR_OPTION,
-        default = GMS_CORE_VENDOR,
+        default = MORPHE_MICROG_VENDOR,
         values = GMS_CORE_VENDORS,
         title = "MicroG",
-        description = "Which MicroG the phone has. microG-RE (app.revanced.android.gms) is MicroG 7 and older. Morphe MicroG (app.morphe.android.gms) is 8.0 and newer, and installs beside microG-RE instead of updating it. Patch again if you move from one to the other.",
+        description = "Which MicroG the phone has. Morphe MicroG (app.morphe.android.gms) is 8.0 and newer, and what MicroG's download page gives now. microG-RE (app.revanced.android.gms) is MicroG 7 and older. Morphe MicroG installs beside microG-RE instead of updating it. Patch again if you move from one to the other.",
         required = true,
     ) { it in GMS_CORE_VENDORS.values }
 

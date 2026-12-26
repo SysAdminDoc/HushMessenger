@@ -142,18 +142,25 @@ class GmsCoreSupportTest {
         val mark = fixtureClass(GMS_CORE_BUNDLED.substringBefore("->"), listOf(fixtureMethod(GMS_CORE_BUNDLED, "const/4 v0, 0x0\nreturn v0", 1,
             AccessFlags.PUBLIC.value or AccessFlags.STATIC.value)))
         val classes = supportedClasses() + mark + probe
-        withPatcherContext(lifecycleApk(temporary.resolve("input"), classes), temporary.resolve("work")) { _, context ->
-            context.useClasses(classes.toSet())
-            probe.reset()
-            gmsCorePreflightPatch.execute(context)
-            gmsCoreSupportPatch.execute(context)
-            assertEquals(1, probe.listed, "the app was read for the plan more than once")
-            assertNull(plannedGmsCore)
-            val texts = context.classDefBy("LX/3Ua;").methods.single().implementation!!.instructions
-                .mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string }
-            assertEquals(listOf("app.revanced.android.c2dm.intent.REGISTER", "app.revanced.iid.TOKEN_REQUEST"), texts)
-            val flipped = context.classDefBy(mark.type).methods.single().implementation!!.instructions.first()
-            assertEquals(1, (flipped as NarrowLiteralInstruction).narrowLiteral)
+        // microG-RE, whose names the extension is built with, so the vendor mark stays out of this run.
+        val option = gmsCoreSupportPatch.options[GMS_CORE_VENDOR_OPTION]
+        gmsCoreSupportPatch.options.set(GMS_CORE_VENDOR_OPTION, GMS_CORE_VENDOR)
+        try {
+            withPatcherContext(lifecycleApk(temporary.resolve("input"), classes), temporary.resolve("work")) { _, context ->
+                context.useClasses(classes.toSet())
+                probe.reset()
+                gmsCorePreflightPatch.execute(context)
+                gmsCoreSupportPatch.execute(context)
+                assertEquals(1, probe.listed, "the app was read for the plan more than once")
+                assertNull(plannedGmsCore)
+                val texts = context.classDefBy("LX/3Ua;").methods.single().implementation!!.instructions
+                    .mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string }
+                assertEquals(listOf("app.revanced.android.c2dm.intent.REGISTER", "app.revanced.iid.TOKEN_REQUEST"), texts)
+                val flipped = context.classDefBy(mark.type).methods.single().implementation!!.instructions.first()
+                assertEquals(1, (flipped as NarrowLiteralInstruction).narrowLiteral)
+            }
+        } finally {
+            option.reset()
         }
     }
 
@@ -264,14 +271,19 @@ class GmsCoreSupportTest {
         }
     }
 
-    /** #423: with the MicroG option on Morphe MicroG 8.0, every rewritten name and the extension's mark say app.morphe. */
-    @Test fun theMicroGOptionCarriesMorpheMicroGsVendorThroughEveryEdit(@TempDir temporary: Path) {
+    /**
+     * #423: the MicroG option starts on Morphe MicroG 8.0, which MicroG's stable releases are since 2026-12-25, and every
+     * rewritten name and the extension's mark say app.morphe.
+     */
+    @Test fun theMicroGOptionStartsOnMorpheMicroGAndCarriesItThroughEveryEdit(@TempDir temporary: Path) {
         val gmsCore = GMS_CORE_BUNDLED.substringBefore("->")
         val flags = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value
         val mark = fixtureClass(gmsCore, listOf(fixtureMethod(GMS_CORE_BUNDLED, "const/4 v0, 0x0\nreturn v0", 1, flags),
             fixtureMethod(GMS_CORE_VENDOR_MARK, "const-string v0, \"$GMS_CORE_VENDOR\"\nreturn-object v0", 1, flags)))
         val classes = supportedClasses() + mark
-        gmsCoreSupportPatch.options.set(GMS_CORE_VENDOR_OPTION, MORPHE_MICROG_VENDOR)
+        val option = gmsCoreSupportPatch.options[GMS_CORE_VENDOR_OPTION]
+        option.reset()
+        assertEquals(MORPHE_MICROG_VENDOR, option.value)
         try {
             withPatcherContext(lifecycleApk(temporary.resolve("input"), classes), temporary.resolve("work")) { _, context ->
                 context.useClasses(classes.toSet())
@@ -285,7 +297,7 @@ class GmsCoreSupportTest {
                 assertEquals(MORPHE_MICROG_VENDOR, ((vendor as ReferenceInstruction).reference as StringReference).string)
             }
         } finally {
-            gmsCoreSupportPatch.options.set(GMS_CORE_VENDOR_OPTION, GMS_CORE_VENDOR)
+            option.reset()
         }
         // The manifest takes the same vendor, and one already pointed at either MicroG isn't rerouted again.
         val document = xml(MANIFEST)

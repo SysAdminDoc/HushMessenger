@@ -1557,7 +1557,7 @@
                 {
                     "type": "Patch",
                     "name": null,
-                    "description": "Point Messenger's manifest at microG-RE",
+                    "description": "Point Messenger's manifest at MicroG",
                     "dependencies": [
                         {
                             "type": "Patch",
@@ -1594,10 +1594,10 @@
                 {
                     "key": "gmsCoreVendorGroupId",
                     "title": "MicroG",
-                    "description": "Which MicroG the phone has. microG-RE (app.revanced.android.gms) is MicroG 7 and older. Morphe MicroG (app.morphe.android.gms) is 8.0 and newer, and installs beside microG-RE instead of updating it. Patch again if you move from one to the other.",
+                    "description": "Which MicroG the phone has. Morphe MicroG (app.morphe.android.gms) is 8.0 and newer, and what MicroG's download page gives now. microG-RE (app.revanced.android.gms) is MicroG 7 and older. Morphe MicroG installs beside microG-RE instead of updating it. Patch again if you move from one to the other.",
                     "required": true,
                     "type": "kotlin.String",
-                    "default": "app.revanced",
+                    "default": "app.morphe",
                     "values": {
                         "Morphe MicroG (8.0 and newer)": "app.morphe",
                         "microG-RE (MicroG 7 and older)": "app.revanced"
