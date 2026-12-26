@@ -9,6 +9,7 @@
 ### Changed and fixed
 
 - `Record the screen too` asks Android for the whole screen. From Android 14 the question could offer one app, and a recording of one app is black whenever that app isn't in front, so with the call screen in front a call could be saved as a black video with only its sound. Now the whole screen is the only choice. Refs #426.
+- `Custom launcher icon` takes a picture of your own up to 10 MB, up from 1 MB. One of 1 MB or less still goes in as it is; a bigger one goes in shrunk to 512 by 512 pixels as a .png, since a launcher draws the icon from the whole picture and a big one could make the home screen slow. Refs #368.
 - **Tooling:** The release walk turns Messenger's Appear on top off while it walks a chat and puts the old setting back afterwards, even when the walk stops partway. With Appear on top allowed, Messenger opened the walk's chat link as a chat head over the home screen, so the chat step failed with the launcher in front, as the 0.35.0 walk did until the setting was turned off by hand. A walk that finds it off already leaves it alone.
 
 ## 0.35.0 (2026-12-26)
