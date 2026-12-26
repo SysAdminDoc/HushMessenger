@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed and fixed
+
+- **Tooling:** The release walk turns Messenger's Appear on top off while it walks a chat and puts the old setting back afterwards, even when the walk stops partway. With Appear on top allowed, Messenger opened the walk's chat link as a chat head over the home screen, so the chat step failed with the launcher in front, as the 0.35.0 walk did until the setting was turned off by hand. A walk that finds it off already leaves it alone.
+
 ## 0.35.0 (2026-12-26)
 
 ### New
