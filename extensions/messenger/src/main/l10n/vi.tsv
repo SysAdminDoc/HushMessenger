@@ -603,6 +603,16 @@ tab_badges_keep_menu	Giữ huy hiệu menu
 tab_badges_keep_facebook	Giữ huy hiệu nút Facebook
 experimental	Tính năng thử nghiệm
 new_setting	Mới
+new_setting_mark	Đánh dấu cài đặt mới
+new_setting_mark_off	Tắt
+new_setting_mark_visit	Đến khi tôi rời trang
+new_setting_mark_3d	3 ngày
+new_setting_mark_7d	7 ngày
+new_setting_mark_help_off	Cài đặt do bản cập nhật thêm vào không có dấu chấm.
+new_setting_mark_help_visit	Một dấu chấm đánh dấu mỗi cài đặt do bản cập nhật thêm vào, cho đến khi bạn rời trang chứa nó.
+new_setting_mark_help_days	Một dấu chấm đánh dấu mỗi cài đặt do bản cập nhật thêm vào, trong %1$s kể từ lần đầu bạn mở trang của nó.
+new_setting_mark_hint	Chọn thời gian dấu chấm hiển thị bên cạnh mỗi cài đặt do bản cập nhật thêm vào.
+new_setting_mark_picked	Cài đặt mới: %1$s
 choice_on	Đã bật: %s
 choice_off	Đã tắt: %s
 appearance	Giao diện

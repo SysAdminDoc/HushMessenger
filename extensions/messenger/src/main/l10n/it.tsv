@@ -603,6 +603,16 @@ tab_badges_keep_menu	Mantieni il badge di Menu
 tab_badges_keep_facebook	Mantieni il badge del pulsante Facebook
 experimental	Sperimentale
 new_setting	Nuovo
+new_setting_mark	Segna le nuove impostazioni
+new_setting_mark_off	Off
+new_setting_mark_visit	Finché non lascio la pagina
+new_setting_mark_3d	3 giorni
+new_setting_mark_7d	7 giorni
+new_setting_mark_help_off	Le impostazioni aggiunte da un aggiornamento non ricevono il pallino.
+new_setting_mark_help_visit	Un pallino segna ogni impostazione aggiunta da un aggiornamento, finché non lasci la pagina in cui si trova.
+new_setting_mark_help_days	Un pallino segna ogni impostazione aggiunta da un aggiornamento, per %1$s dalla prima volta che apri la sua pagina.
+new_setting_mark_hint	Scegli per quanto tempo resta il pallino accanto a ogni impostazione aggiunta da un aggiornamento.
+new_setting_mark_picked	Nuove impostazioni: %1$s
 choice_on	Attivo: %s
 choice_off	Disattivo: %s
 appearance	Aspetto

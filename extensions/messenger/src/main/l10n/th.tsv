@@ -603,6 +603,16 @@ tab_badges_keep_menu	คงป้ายแจ้งเตือนแท็บ�
 tab_badges_keep_facebook	คงป้ายแจ้งเตือนปุ่ม Facebook ไว้
 experimental	ทดลอง
 new_setting	ใหม่
+new_setting_mark	ทำเครื่องหมายการตั้งค่าใหม่
+new_setting_mark_off	ปิด
+new_setting_mark_visit	จนกว่าฉันจะออกจากหน้านี้
+new_setting_mark_3d	3 วัน
+new_setting_mark_7d	7 วัน
+new_setting_mark_help_off	การตั้งค่าที่เพิ่มเข้ามาจากการอัปเดตจะไม่มีจุดกำกับ
+new_setting_mark_help_visit	จุดกำกับจะแสดงบนการตั้งค่าแต่ละรายการที่เพิ่มเข้ามาจากการอัปเดต จนกว่าคุณจะออกจากหน้าที่มีการตั้งค่านั้น
+new_setting_mark_help_days	จุดกำกับจะแสดงบนการตั้งค่าแต่ละรายการที่เพิ่มเข้ามาจากการอัปเดต เป็นเวลา %1$s นับจากครั้งแรกที่คุณเปิดหน้านั้น
+new_setting_mark_hint	เลือกระยะเวลาที่จุดกำกับจะแสดงข้างการตั้งค่าแต่ละรายการที่เพิ่มเข้ามาจากการอัปเดต
+new_setting_mark_picked	การตั้งค่าใหม่: %1$s
 choice_on	เปิดใช้งาน "%s"
 choice_off	ปิดใช้งาน "%s"
 appearance	หน้าตาและการแสดงผล

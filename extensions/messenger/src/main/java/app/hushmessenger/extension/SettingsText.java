@@ -717,6 +717,16 @@ final class SettingsText {
         ENGLISH.put("tab_badges_keep_facebook", "Keep the Facebook button's badge");
         ENGLISH.put("experimental", "Experimental");
         ENGLISH.put("new_setting", "New");
+        ENGLISH.put("new_setting_mark", "Mark new settings");
+        ENGLISH.put("new_setting_mark_off", "Off");
+        ENGLISH.put("new_setting_mark_visit", "Until I leave the page");
+        ENGLISH.put("new_setting_mark_3d", "3 days");
+        ENGLISH.put("new_setting_mark_7d", "7 days");
+        ENGLISH.put("new_setting_mark_help_off", "Settings an update adds get no dot.");
+        ENGLISH.put("new_setting_mark_help_visit", "A dot marks each setting an update adds, until you leave the page it's on.");
+        ENGLISH.put("new_setting_mark_help_days", "A dot marks each setting an update adds, for %1$s from the first time you open its page.");
+        ENGLISH.put("new_setting_mark_hint", "Pick how long a dot stays beside each setting an update adds.");
+        ENGLISH.put("new_setting_mark_picked", "New settings: %1$s");
         ENGLISH.put("choice_on", "%s is on");
         ENGLISH.put("choice_off", "%s is off");
         ENGLISH.put("appearance", "Appearance");

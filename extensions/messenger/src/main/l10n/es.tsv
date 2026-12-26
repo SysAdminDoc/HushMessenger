@@ -603,6 +603,16 @@ tab_badges_keep_menu	Mantener el indicador de Menú
 tab_badges_keep_facebook	Mantener el indicador del botón de Facebook
 experimental	Experimental
 new_setting	Nuevo
+new_setting_mark	Marcar ajustes nuevos
+new_setting_mark_off	Desactivado
+new_setting_mark_visit	Hasta que salga de la página
+new_setting_mark_3d	3 días
+new_setting_mark_7d	7 días
+new_setting_mark_help_off	Los ajustes que añade una actualización no llevan punto.
+new_setting_mark_help_visit	Un punto marca cada ajuste que añade una actualización, hasta que salgas de la página donde está.
+new_setting_mark_help_days	Un punto marca cada ajuste que añade una actualización, durante %1$s desde la primera vez que abras su página.
+new_setting_mark_hint	Elige cuánto tiempo se queda el punto junto a cada ajuste que añade una actualización.
+new_setting_mark_picked	Ajustes nuevos: %1$s
 choice_on	Activado: %s
 choice_off	Desactivado: %s
 appearance	Apariencia

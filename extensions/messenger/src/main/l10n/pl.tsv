@@ -596,6 +596,16 @@ tab_badges_keep_menu	Zostaw plakietkę Menu
 tab_badges_keep_facebook	Zostaw plakietkę przycisku Facebook
 experimental	Eksperymentalne
 new_setting	Nowe
+new_setting_mark	Oznaczaj nowe ustawienia
+new_setting_mark_off	Wyłączone
+new_setting_mark_visit	Dopóki nie opuszczę strony
+new_setting_mark_3d	3 dni
+new_setting_mark_7d	7 dni
+new_setting_mark_help_off	Ustawienia dodane w aktualizacji nie dostają kropki.
+new_setting_mark_help_visit	Kropka oznacza każde ustawienie dodane w aktualizacji, dopóki nie opuścisz jego strony.
+new_setting_mark_help_days	Kropka oznacza każde ustawienie dodane w aktualizacji przez %1$s od pierwszego otwarcia jego strony.
+new_setting_mark_hint	Wybierz, jak długo kropka zostaje przy każdym ustawieniu dodanym w aktualizacji.
+new_setting_mark_picked	Nowe ustawienia: %1$s
 choice_on	%s: włączone
 choice_off	%s: wyłączone
 appearance	Wygląd

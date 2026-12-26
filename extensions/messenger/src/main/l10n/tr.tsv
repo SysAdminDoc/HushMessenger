@@ -603,6 +603,16 @@ tab_badges_keep_menu	Menü rozetini koru
 tab_badges_keep_facebook	Facebook düğmesinin rozetini koru
 experimental	Deneysel
 new_setting	Yeni
+new_setting_mark	Yeni ayarları işaretle
+new_setting_mark_off	Kapalı
+new_setting_mark_visit	Sayfadan çıkana kadar
+new_setting_mark_3d	3 gün
+new_setting_mark_7d	7 gün
+new_setting_mark_help_off	Bir güncellemenin eklediği ayarlara nokta konmaz.
+new_setting_mark_help_visit	Bir güncellemenin eklediği her ayar, bulunduğu sayfadan çıkana kadar bir noktayla işaretlenir.
+new_setting_mark_help_days	Bir güncellemenin eklediği her ayar, sayfasını ilk açtığından itibaren %1$s boyunca bir noktayla işaretlenir.
+new_setting_mark_hint	Bir güncellemenin eklediği her ayarın yanındaki noktanın ne kadar kalacağını seç.
+new_setting_mark_picked	Yeni ayarlar: %1$s
 choice_on	Açık: %s
 choice_off	Kapalı: %s
 appearance	Görünüm

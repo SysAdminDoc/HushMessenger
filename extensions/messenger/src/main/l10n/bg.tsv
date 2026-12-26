@@ -603,6 +603,16 @@ tab_badges_keep_menu	Запазване на значката на Меню
 tab_badges_keep_facebook	Запазване на значката на бутона Facebook
 experimental	Експериментални
 new_setting	Ново
+new_setting_mark	Отбелязване на новите настройки
+new_setting_mark_off	Изключено
+new_setting_mark_visit	Докато не напусна страницата
+new_setting_mark_3d	3 дни
+new_setting_mark_7d	7 дни
+new_setting_mark_help_off	Настройките, добавени с актуализация, не получават точка.
+new_setting_mark_help_visit	Точка отбелязва всяка настройка, добавена с обновление, докато не излезеш от страницата, на която е.
+new_setting_mark_help_days	Точка отбелязва всяка настройка, добавена с обновление, за %1$s от първото отваряне на страницата ѝ.
+new_setting_mark_hint	Изберете колко дълго да стои точката до всяка настройка, добавена с обновление.
+new_setting_mark_picked	Нови настройки: %1$s
 choice_on	Включено: %s
 choice_off	Изключено: %s
 appearance	Външен вид

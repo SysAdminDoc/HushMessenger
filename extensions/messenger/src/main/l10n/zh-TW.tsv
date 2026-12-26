@@ -603,6 +603,16 @@ tab_badges_keep_menu	保留選單標記
 tab_badges_keep_facebook	保留 Facebook 按鈕標記
 experimental	實驗性功能
 new_setting	新功能
+new_setting_mark	標記新設定
+new_setting_mark_off	停用
+new_setting_mark_visit	直到離開頁面
+new_setting_mark_3d	3 天
+new_setting_mark_7d	7 天
+new_setting_mark_help_off	更新新增的設定不顯示圓點。
+new_setting_mark_help_visit	更新新增的每項設定旁會顯示圓點，直到你離開它所在的頁面。
+new_setting_mark_help_days	更新新增的每項設定旁會顯示圓點，從第一次開啟其頁面起保留%1$s。
+new_setting_mark_hint	選擇更新新增的每項設定旁的圓點要保留多久。
+new_setting_mark_picked	新設定：%1$s
 choice_on	「%s」已啟用
 choice_off	「%s」已停用
 appearance	外觀

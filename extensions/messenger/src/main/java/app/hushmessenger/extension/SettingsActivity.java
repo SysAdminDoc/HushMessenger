@@ -102,6 +102,7 @@ public final class SettingsActivity extends Activity {
     private final CallCaptionsRow callCaptions = new CallCaptionsRow(this);
     private final RefreshRateRow refreshRates = new RefreshRateRow(this);
     private final SettingsLanguageRow settingsLanguage = new SettingsLanguageRow(this);
+    final NewRowMarkRow newRowMark = new NewRowMarkRow(this);
     private final SeeThroughTabBarRow seeThroughLevels = new SeeThroughTabBarRow(this);
     private final StoryRowSizeRow storyRowSizes = new StoryRowSizeRow(this);
     private final ThinStoryRingsRow thinRingWidths = new ThinStoryRingsRow(this);
@@ -2293,6 +2294,9 @@ public final class SettingsActivity extends Activity {
         descriptionsToggle = CategoryRows.row(ui, "descriptions_toggle", SettingsIcons.ABOUT, CategoryTiles.color("view_list"),
             text.get("show_descriptions"), false, this::flipDescriptions);
         viewCard.addView(descriptionsToggle, new LinearLayout.LayoutParams(-1, -2));
+        // #373: how long the dot after a new switch stays. A card of its own, since a search hides the view switches.
+        homeCard(rightToLeft, 22).addView(findable(newRowMark.row(), NewRowMarkRow.ROW, "dot dots badge new update updates"),
+            new LinearLayout.LayoutParams(-1, -2));
         // Copy and Paste, the same as Your choices' buttons.
         LinearLayout backupCard = homeCard(rightToLeft, 22);
         backupCard.addView(findable(CategoryRows.row(ui, "home_export", SettingsIcons.EXPORT, CategoryTiles.color("backup_export"), text.get("export"),

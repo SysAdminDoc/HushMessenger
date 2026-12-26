@@ -603,6 +603,16 @@ tab_badges_keep_menu	Оставить счётчик на вкладке «Ме�
 tab_badges_keep_facebook	Оставить счётчик на кнопке Facebook
 experimental	Экспериментально
 new_setting	Новое
+new_setting_mark	Отмечать новые настройки
+new_setting_mark_off	Выкл.
+new_setting_mark_visit	Пока я не уйду со страницы
+new_setting_mark_3d	3 дня
+new_setting_mark_7d	7 дней
+new_setting_mark_help_off	Настройки, добавленные обновлением, не отмечаются точкой.
+new_setting_mark_help_visit	Точка отмечает каждую настройку, добавленную обновлением, пока вы не уйдете со страницы, где она находится.
+new_setting_mark_help_days	Точка отмечает каждую настройку, добавленную обновлением, на %1$s с первого открытия ее страницы.
+new_setting_mark_hint	Выберите, как долго точка остаётся рядом с каждой настройкой, добавленной обновлением.
+new_setting_mark_picked	Новые настройки: %1$s
 choice_on	Включено: %s
 choice_off	Выключено: %s
 appearance	Внешний вид
