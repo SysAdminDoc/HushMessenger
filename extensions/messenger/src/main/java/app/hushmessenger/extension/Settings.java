@@ -149,6 +149,20 @@ public final class Settings {
         recordHookError(key, failure);
     }
 
+    /** The longest search note kept as a control's failure, so Report a problem still has room for it. */
+    static final int MAX_SEARCH_NOTE = 180;
+
+    /**
+     * For a control that ran but couldn't find what it needed in Messenger's objects: keeps [what], counts and class names
+     * only and never chat content, as its failure, so its settings row and Report a problem say where the search stopped.
+     */
+    static void searchMissed(String key, String what) {
+        String failure = what.replace('|', '/');
+        if (failure.length() > MAX_SEARCH_NOTE) failure = failure.substring(0, MAX_SEARCH_NOTE);
+        if (logDue(key, failure)) android.util.Log.i("HushMessenger", key + ": " + failure);
+        recordHookError(key, failure);
+    }
+
     /** A hook can fail on every screen draw, so each kind of failure goes to the log once a minute. */
     private static synchronized boolean logDue(String key, String failure) {
         long now = System.currentTimeMillis();

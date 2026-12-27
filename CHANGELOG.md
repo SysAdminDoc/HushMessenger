@@ -9,6 +9,7 @@
 
 ### Changed and fixed
 
+- `Select all` in `Unsend several messages` and the list `Forward several messages` opens look further into each row of the chat for its message. Messenger 591 keeps a row's message a few steps deeper than they looked, which could leave Select all saying `No messages to select` and Forward opening Messenger's own forward screen with no list. When they still find nothing, the switch's row says so with where the search stopped, and `Report a problem` includes it. Refs #429, #398.
 - `Keep voice messages playing` keeps a voice message going when you leave the chat. Leaving a chat pauses the voice player and then stops it outright, and the switch only kept the pause from ending the message, so the notification came up for half a second and the message stopped. The switch now keeps the stop from ending it too. Refs #308.
 - `Record the screen too` asks Android for the whole screen. From Android 14 the question could offer one app, and a recording of one app is black whenever that app isn't in front, so with the call screen in front a call could be saved as a black video with only its sound. Now the whole screen is the only choice. Refs #426.
 - `Custom launcher icon` takes a picture of your own up to 10 MB, up from 1 MB. One of 1 MB or less still goes in as it is; a bigger one goes in shrunk to 512 by 512 pixels as a .png, since a launcher draws the icon from the whole picture and a big one could make the home screen slow. Refs #368.
