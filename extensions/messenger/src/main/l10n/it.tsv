@@ -172,6 +172,9 @@ call_recording_notify	Avvisa quando una chiamata viene salvata
 call_recording_notify_help	Una notifica quando la registrazione è scritta, con il nome del file. Toccala per ascoltare la registrazione, Invia in una chat per metterla in una tua chat, o Condividi per mandarla altrove.
 call_recording_hide_buttons	Nascondi Pausa e Ferma durante la registrazione
 call_recording_hide_buttons_help	Pausa e Ferma non compaiono sulla schermata della chiamata mentre viene registrata. Ferma la registrazione dalla sua notifica o riattaccando. Se Messenger non può mostrare notifiche, o scorri via quella notifica, i pulsanti tornano.
+call_recording_fold_buttons	Raccogli Pausa e Ferma
+call_recording_fold_buttons_help	Mentre una chiamata viene registrata, Pausa e Ferma si raccolgono in un piccolo pulsante con un punto e il tempo. Toccalo per Pausa e Ferma; si raccolgono di nuovo dopo 5 secondi. Se è attivo anche Nascondi Pausa e Ferma durante la registrazione, vale quello.
+call_recording_folded_open	Registrazione, %1$s. Tocca per Pausa e Ferma
 call_recording_video	Registra anche lo schermo
 call_recording_video_help	Quando inizia una registrazione, viene chiesto ad Android anche di registrare lo schermo. Se accetti, la chiamata viene salvata come un unico video con l'audio di entrambe le parti, in Movies/Messenger Calls o nella cartella che hai scelto, al posto del file audio. Android lo chiede ogni volta, e da Android 14 niente può saltare questa domanda. Se rifiuti, o se il video non si può creare, ottieni il file audio come sempre. Viene registrato tutto ciò che è sullo schermo, anche le notifiche. Una chiamata che si registra da sola con Messenger in background salva solo l'audio.
 call_recording_video_on	Registrazione dello schermo in corso

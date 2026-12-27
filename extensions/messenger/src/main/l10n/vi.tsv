@@ -172,6 +172,9 @@ call_recording_notify	Thông báo khi lưu xong cuộc gọi
 call_recording_notify_help	Một thông báo ngay khi bản ghi được ghi xuống, kèm tên tệp. Nhấn để nghe, chọn Gửi vào một đoạn chat để cất vào đoạn chat của chính bạn, hoặc Chia sẻ để gửi đi nơi khác.
 call_recording_hide_buttons	Ẩn Tạm dừng và Dừng khi đang ghi
 call_recording_hide_buttons_help	Tạm dừng và Dừng không hiện trên màn hình cuộc gọi khi cuộc gọi đang được ghi âm. Dừng ghi từ thông báo ghi âm hoặc bằng cách gác máy. Nếu Messenger không thể hiện thông báo, hoặc bạn vuốt bỏ thông báo đó, các nút sẽ hiện lại.
+call_recording_fold_buttons	Thu gọn Tạm dừng và Dừng
+call_recording_fold_buttons_help	Khi đang ghi cuộc gọi, Tạm dừng và Dừng thu gọn thành một nút nhỏ có dấu chấm và thời gian. Chạm vào để mở Tạm dừng và Dừng; sau 5 giây chúng tự thu gọn lại. Nếu Ẩn Tạm dừng và Dừng khi đang ghi cũng bật thì tùy chọn đó được ưu tiên.
+call_recording_folded_open	Đang ghi, %1$s. Chạm để Tạm dừng hoặc Dừng
 call_recording_video	Ghi cả màn hình
 call_recording_video_help	Khi bắt đầu ghi, Android cũng được yêu cầu ghi màn hình. Nếu bạn đồng ý, cuộc gọi được lưu thành một video duy nhất có âm thanh của cả hai bên, trong Movies/Messenger Calls hoặc thư mục bạn đã chọn, thay cho tệp âm thanh. Android hỏi mỗi lần, và từ Android 14 không gì có thể bỏ qua câu hỏi đó. Nếu bạn từ chối, hoặc không tạo được video, bạn vẫn nhận tệp âm thanh như thường lệ. Mọi thứ trên màn hình đều được ghi, kể cả thông báo. Cuộc gọi tự ghi khi Messenger đang chạy nền chỉ lưu âm thanh.
 call_recording_video_on	Đang ghi màn hình

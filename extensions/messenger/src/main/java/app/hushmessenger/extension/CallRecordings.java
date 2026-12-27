@@ -35,6 +35,8 @@ final class CallRecordings {
     static final String NOTIFY = "call_recording_notify";
     /** Takes Pause and Stop off the call while it records, leaving the recording notification to stop it (#341). Off to start with. */
     static final String HIDE_BUTTONS = "call_recording_hide_buttons";
+    /** Folds Pause and Stop into one small button with the time while it records, opened by a tap (#432). Off to start with. */
+    static final String FOLD_BUTTONS = "call_recording_fold_buttons";
     /** Asks Android for the screen too as a recording starts, for one video of the call (#411). Off to start with. */
     static final String VIDEO = "call_recording_video";
     /** The choices the settings row offers, in days. */

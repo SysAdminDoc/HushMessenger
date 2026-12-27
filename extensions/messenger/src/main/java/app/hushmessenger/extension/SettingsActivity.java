@@ -1508,6 +1508,8 @@ public final class SettingsActivity extends Activity {
                         text.format("call_recording_notify_help"), false), 8);
                     ui.add(wrapper, controlRow(CallRecordings.HIDE_BUTTONS, text.format(CallRecordings.HIDE_BUTTONS),
                         text.format("call_recording_hide_buttons_help"), false), 8);
+                    ui.add(wrapper, controlRow(CallRecordings.FOLD_BUTTONS, text.format(CallRecordings.FOLD_BUTTONS),
+                        text.format("call_recording_fold_buttons_help"), false), 8);
                     ui.add(wrapper, controlRow(CallRecordings.VIDEO, text.format(CallRecordings.VIDEO),
                         text.format("call_recording_video_help"), false), 8);
                     callRecording.addVideoQualityTo(wrapper);
@@ -3037,6 +3039,7 @@ public final class SettingsActivity extends Activity {
                     inside += " " + text.get("0".equals(days) ? "call_recording_keep_all" : "call_recording_keep_days", days);
                 inside += " " + text.get(CallRecordings.NOTIFY) + " " + text.get("call_recording_notify_help");
                 inside += " " + text.get(CallRecordings.HIDE_BUTTONS) + " " + text.get("call_recording_hide_buttons_help");
+                inside += " " + text.get(CallRecordings.FOLD_BUTTONS) + " " + text.get("call_recording_fold_buttons_help");
                 inside += " " + text.get(CallRecordings.VIDEO) + " " + text.get("call_recording_video_help");
                 inside += " " + text.get(CallRecordings.VIDEO_QUALITY) + " " + text.get("call_recording_video_quality_help");
                 for (String quality : CallRecordings.VIDEO_QUALITIES) inside += " " + CallRecordingRow.videoQualityLabel(text, quality);

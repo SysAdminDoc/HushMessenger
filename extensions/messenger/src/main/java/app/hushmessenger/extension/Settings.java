@@ -599,6 +599,7 @@ public final class Settings {
         owners.put(HomeHeader.CENTER, HomeHeader.KEY);
         owners.put(StoryEye.KEY, StoryEye.OWNER);
         owners.put(CallRecordings.HIDE_BUTTONS, CallRecording.KEY);
+        owners.put(CallRecordings.FOLD_BUTTONS, CallRecording.KEY);
         owners.put(CallRecordings.VIDEO, CallRecording.KEY);
         owners.put(CallRecordings.HEVC, CallRecording.KEY);
         owners.put(CallCaptions.SPEAK, CallCaptions.KEY);

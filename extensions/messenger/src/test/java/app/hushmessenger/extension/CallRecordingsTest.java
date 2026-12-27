@@ -442,6 +442,7 @@ public class CallRecordingsTest {
                 "call_recording_keep_days", "call_recording_keep_picked", CallRecordings.NOTIFY, "call_recording_notify_help",
                 "call_recording_saved_channel", "call_recording_saved_title", "call_recording_share",
                 "call_recording_send", CallRecordings.HIDE_BUTTONS, "call_recording_hide_buttons_help",
+                CallRecordings.FOLD_BUTTONS, "call_recording_fold_buttons_help", "call_recording_folded_open",
                 CallRecordings.VIDEO, "call_recording_video_help", "call_recording_video_on",
                 CallRecordings.SCOPE, "call_recording_scope_tap", "call_recording_scope_all", "call_recording_scope_chosen",
                 "call_recording_scope_help", "call_recording_scope_picked", "call_recording_recent_empty",
