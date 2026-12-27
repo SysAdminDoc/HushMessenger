@@ -1037,7 +1037,7 @@ mark_read	Okundu olarak işaretle
 mark_read_done	Okundu olarak işaretlendi
 mark_read_nothing	Okundu olarak işaretlenecek yeni bir şey yok
 save_view_once	Tek seferlik medyada Kaydet düğmesi
-save_view_once_help	Ekran görüntüsüne izin ver açıkken tek seferlik fotoğraflara ve Quicksnap'e bir Kaydet düğmesi ekler. Tek dokunuş, ekranda olanı Pictures/Messenger altındaki resimlerine kaydeder, böylece fotoğraf kapandığında veya geri alındığında onu kaybetmezsin. Videoda baktığın kareyi kaydeder.
+save_view_once_help	Ekran görüntüsüne izin ver açıkken tek seferlik fotoğraflara ve Quicksnap'e bir Kaydet düğmesi ekler. Tek dokunuş, fotoğrafın kendisini Messenger'ın düğmeleri ve mesaj kutusu olmadan Pictures/Messenger altındaki resimlerine kaydeder, böylece fotoğraf kapandığında veya geri alındığında onu kaybetmezsin. Videoda baktığın kareyi kaydeder.
 save_view_once_button	Kaydet
 save_view_once_saved	%1$s konumuna kaydedildi
 save_view_once_failed	Bu kaydedilemedi.

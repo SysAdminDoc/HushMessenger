@@ -1037,7 +1037,7 @@ mark_read	Marcar como leído
 mark_read_done	Marcado como leído
 mark_read_nothing	No hay nada nuevo que marcar como leído
 save_view_once	Botón Guardar en el contenido de una sola vez
-save_view_once_help	Pone un botón Guardar en las fotos de una sola vez y en Quicksnap mientras Permitir capturas de pantalla está activado. Un toque guarda lo que hay en pantalla en tus imágenes, en Pictures/Messenger, para que no lo pierdas cuando la foto se cierre o la eliminen. En un video guarda el fotograma que estás viendo.
+save_view_once_help	Pone un botón Guardar en las fotos de una sola vez y en Quicksnap mientras Permitir capturas de pantalla está activado. Un toque guarda la foto en sí, sin los botones ni el cuadro de mensaje de Messenger, en tus imágenes, en Pictures/Messenger, para que no la pierdas cuando la foto se cierre o la eliminen. En un video guarda el fotograma que estás viendo.
 save_view_once_button	Guardar
 save_view_once_saved	Guardado en %1$s
 save_view_once_failed	No se pudo guardar.

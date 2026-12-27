@@ -1037,7 +1037,7 @@ mark_read	Oznacz jako przeczytane
 mark_read_done	Oznaczono jako przeczytane
 mark_read_nothing	Nic nowego do oznaczenia jako przeczytane
 save_view_once	Przycisk Zapisz na multimediach do jednorazowego wyświetlenia
-save_view_once_help	Dodaje przycisk Zapisz na zdjęciach do jednorazowego wyświetlenia i Quicksnap, gdy włączone jest Zezwalaj na zrzuty ekranu. Jedno stuknięcie zachowuje to, co widać na ekranie, w obrazach w folderze Pictures/Messenger, więc nie stracisz tego, gdy zdjęcie się zamknie albo zostanie cofnięte. Na filmie zachowuje klatkę, którą właśnie oglądasz.
+save_view_once_help	Dodaje przycisk Zapisz na zdjęciach do jednorazowego wyświetlenia i Quicksnap, gdy włączone jest Zezwalaj na zrzuty ekranu. Jedno stuknięcie zachowuje samo zdjęcie, bez przycisków i pola wiadomości Messengera, w obrazach w folderze Pictures/Messenger, więc nie stracisz go, gdy zdjęcie się zamknie albo zostanie cofnięte. Na filmie zachowuje klatkę, którą właśnie oglądasz.
 save_view_once_button	Zapisz
 save_view_once_saved	Zapisano w %1$s
 save_view_once_failed	Nie udało się tego zapisać.

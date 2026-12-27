@@ -1037,7 +1037,7 @@ mark_read	Đánh dấu là đã đọc
 mark_read_done	Đã đánh dấu là đã đọc
 mark_read_nothing	Không có tin nhắn mới nào để đánh dấu là đã đọc
 save_view_once	Nút Lưu trên nội dung xem một lần
-save_view_once_help	Thêm nút Lưu vào ảnh xem một lần và Quicksnap khi Cho phép chụp màn hình đang bật. Một lần chạm sẽ giữ những gì đang hiện trên màn hình vào ảnh của bạn trong Pictures/Messenger, nên bạn không mất nó khi ảnh đóng lại hoặc bị thu hồi. Với video, nó giữ khung hình bạn đang xem.
+save_view_once_help	Thêm nút Lưu vào ảnh xem một lần và Quicksnap khi Cho phép chụp màn hình đang bật. Một lần chạm sẽ giữ chính bức ảnh, không kèm các nút và ô tin nhắn của Messenger, vào ảnh của bạn trong Pictures/Messenger, nên bạn không mất nó khi ảnh đóng lại hoặc bị thu hồi. Với video, nó giữ khung hình bạn đang xem.
 save_view_once_button	Lưu
 save_view_once_saved	Đã lưu vào %1$s
 save_view_once_failed	Không lưu được mục đó.

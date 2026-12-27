@@ -1037,7 +1037,7 @@ mark_read	Segna come letto
 mark_read_done	Segnato come letto
 mark_read_nothing	Niente di nuovo da segnare come letto
 save_view_once	Pulsante Salva sui contenuti visualizzabili una volta
-save_view_once_help	Mette un pulsante Salva su foto visualizzabili una volta e Quicksnap mentre Consenti gli screenshot è attivo. Un tocco conserva quello che c'è sullo schermo tra le tue immagini in Pictures/Messenger, così non lo perdi quando la foto si chiude o ne viene annullato l'invio. Su un video conserva il fotogramma che stai guardando.
+save_view_once_help	Mette un pulsante Salva su foto visualizzabili una volta e Quicksnap mentre Consenti gli screenshot è attivo. Un tocco conserva la foto stessa, senza i pulsanti e la casella del messaggio di Messenger, tra le tue immagini in Pictures/Messenger, così non la perdi quando la foto si chiude o ne viene annullato l'invio. Su un video conserva il fotogramma che stai guardando.
 save_view_once_button	Salva
 save_view_once_saved	Salvato in %1$s
 save_view_once_failed	Impossibile salvarlo.

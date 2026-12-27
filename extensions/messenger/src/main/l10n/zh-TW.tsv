@@ -1037,7 +1037,7 @@ mark_read	標示為已讀
 mark_read_done	已標示為已讀
 mark_read_nothing	沒有可標示為已讀的新訊息
 save_view_once	一次性內容的儲存按鈕
-save_view_once_help	在允許截圖開啟時，於一次性照片和 Quicksnap 上加入儲存按鈕。點一下就把畫面上的內容存到你的圖片中的 Pictures/Messenger，照片關閉或被收回也不會不見。影片會存下你正在看的那一格。
+save_view_once_help	在允許截圖開啟時，於一次性照片和 Quicksnap 上加入儲存按鈕。點一下就把照片本身存到你的圖片中的 Pictures/Messenger，不含 Messenger 的按鈕和訊息框，照片關閉或被收回也不會不見。影片會存下你正在看的那一格。
 save_view_once_button	儲存
 save_view_once_saved	已儲存到 %1$s
 save_view_once_failed	這個存不起來。
