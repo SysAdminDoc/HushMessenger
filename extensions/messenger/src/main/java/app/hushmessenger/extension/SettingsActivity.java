@@ -1510,6 +1510,9 @@ public final class SettingsActivity extends Activity {
                         text.format("call_recording_hide_buttons_help"), false), 8);
                     ui.add(wrapper, controlRow(CallRecordings.VIDEO, text.format(CallRecordings.VIDEO),
                         text.format("call_recording_video_help"), false), 8);
+                    callRecording.addVideoQualityTo(wrapper);
+                    ui.add(wrapper, controlRow(CallRecordings.HEVC, text.format(CallRecordings.HEVC),
+                        text.format("call_recording_video_hevc_help"), false), 8);
                 }
                 else if (CallCaptions.KEY.equals(spec[0])) {
                     callCaptions.addTo(wrapper);
@@ -3035,6 +3038,9 @@ public final class SettingsActivity extends Activity {
                 inside += " " + text.get(CallRecordings.NOTIFY) + " " + text.get("call_recording_notify_help");
                 inside += " " + text.get(CallRecordings.HIDE_BUTTONS) + " " + text.get("call_recording_hide_buttons_help");
                 inside += " " + text.get(CallRecordings.VIDEO) + " " + text.get("call_recording_video_help");
+                inside += " " + text.get(CallRecordings.VIDEO_QUALITY) + " " + text.get("call_recording_video_quality_help");
+                for (String quality : CallRecordings.VIDEO_QUALITIES) inside += " " + CallRecordingRow.videoQualityLabel(text, quality);
+                inside += " " + text.get(CallRecordings.HEVC) + " " + text.get("call_recording_video_hevc_help");
             }
             if (QuietMode.KEY.equals(spec[0])) {
                 inside = text.get("quiet_mode_break") + " " + text.get(QuietMode.DAILY) + " " + text.get("quiet_mode_daily_help");

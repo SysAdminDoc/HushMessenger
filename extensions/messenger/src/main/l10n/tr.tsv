@@ -175,6 +175,12 @@ call_recording_hide_buttons_help	Bir arama kaydedilirken Duraklat ve Durdur aram
 call_recording_video	Ekranı da kaydet
 call_recording_video_help	Bir kayıt başladığında Android'den ekranı da kaydetmesi istenir. Kabul ederseniz arama, ses dosyasının yerine her iki tarafın sesiyle tek bir video olarak Movies/Messenger Calls klasörüne veya seçtiğiniz klasöre kaydedilir. Android her seferinde sorar ve Android 14'ten itibaren bu soruyu hiçbir şey atlayamaz. Reddederseniz veya video oluşturulamazsa her zamanki gibi ses dosyasını alırsınız. Ekrandaki her şey kayda girer, bildirimler de. Messenger arka plandayken kendiliğinden kaydedilen bir arama yalnızca ses olarak kalır.
 call_recording_video_on	Ekran kaydediliyor
+call_recording_video_quality	Ekran videosu kalitesi
+call_recording_video_quality_size	%1$dp, saniyede %2$d kare
+call_recording_video_quality_help	Ekranı da kaydet için. Otomatik, uzun kenarı 1280'de ve saniyede 30 karede tutar. Boyut ekranın kısa kenarıdır; ekranın kendisinden ya da telefonun kodlayıcısının aldığından büyük olmaz. Daha çok piksel ve kare daha büyük dosya demektir.
+call_recording_video_quality_picked	Ekran videosu: %1$s
+call_recording_video_hevc	Daha küçük ekran videoları (H.265)
+call_recording_video_hevc_help	Ekranı H.265 olarak kaydeder; aynı görüntüyü daha küçük bir dosyada tutar. Bazı eski telefonlar, tarayıcılar ve bilgisayarlar H.265 oynatamaz. H.265 kodlayıcısı olmayan bir telefon eskisi gibi H.264 kaydeder.
 call_recording_saved_channel	Kaydedilmiş arama kayıtları
 call_recording_saved_title	Arama kaydı kaydedildi
 call_recording_share	Paylaş

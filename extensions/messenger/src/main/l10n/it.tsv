@@ -175,6 +175,12 @@ call_recording_hide_buttons_help	Pausa e Ferma non compaiono sulla schermata del
 call_recording_video	Registra anche lo schermo
 call_recording_video_help	Quando inizia una registrazione, viene chiesto ad Android anche di registrare lo schermo. Se accetti, la chiamata viene salvata come un unico video con l'audio di entrambe le parti, in Movies/Messenger Calls o nella cartella che hai scelto, al posto del file audio. Android lo chiede ogni volta, e da Android 14 niente può saltare questa domanda. Se rifiuti, o se il video non si può creare, ottieni il file audio come sempre. Viene registrato tutto ciò che è sullo schermo, anche le notifiche. Una chiamata che si registra da sola con Messenger in background salva solo l'audio.
 call_recording_video_on	Registrazione dello schermo in corso
+call_recording_video_quality	Qualità del video dello schermo
+call_recording_video_quality_size	%1$dp, %2$d fotogrammi al secondo
+call_recording_video_quality_help	Per Registra anche lo schermo. Automatica tiene il lato lungo a 1280 e 30 fotogrammi al secondo. La dimensione è il lato corto dello schermo, mai più grande dello schermo stesso o di quanto accetta il codificatore del telefono. Più pixel e fotogrammi fanno file più grandi.
+call_recording_video_quality_picked	Video dello schermo: %1$s
+call_recording_video_hevc	Video dello schermo più piccoli (H.265)
+call_recording_video_hevc_help	Registra lo schermo in H.265, che tiene la stessa immagine in un file più piccolo. Alcuni telefoni, browser e computer più vecchi non riproducono H.265. Un telefono senza codificatore H.265 registra in H.264 come prima.
 call_recording_saved_channel	Registrazioni delle chiamate salvate
 call_recording_saved_title	Registrazione della chiamata salvata
 call_recording_share	Condividi

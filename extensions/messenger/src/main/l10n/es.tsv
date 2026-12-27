@@ -175,6 +175,12 @@ call_recording_hide_buttons_help	Pausar y Detener no aparecen en la pantalla de 
 call_recording_video	Grabar también la pantalla
 call_recording_video_help	Al empezar una grabación, también se pide a Android que grabe la pantalla. Si aceptas, la llamada se guarda como un solo vídeo con el sonido de ambas partes, en Movies/Messenger Calls o en la carpeta que elegiste, en lugar del archivo de sonido. Android lo pregunta cada vez, y desde Android 14 nada puede saltarse esa pregunta. Si dices que no, o si no se puede crear el vídeo, obtienes el archivo de sonido como siempre. Todo lo que aparece en la pantalla queda grabado, también las notificaciones. Una llamada que se graba sola con Messenger en segundo plano solo guarda el sonido.
 call_recording_video_on	Grabando la pantalla
+call_recording_video_quality	Calidad del vídeo de la pantalla
+call_recording_video_quality_size	%1$dp, %2$d fotogramas por segundo
+call_recording_video_quality_help	Para Grabar también la pantalla. Automática deja el lado largo en 1280 y 30 fotogramas por segundo. El tamaño es el lado corto de la pantalla, nunca mayor que la propia pantalla ni que lo que admite el codificador del teléfono. Más píxeles y fotogramas dan archivos más grandes.
+call_recording_video_quality_picked	Vídeo de la pantalla: %1$s
+call_recording_video_hevc	Vídeos de pantalla más pequeños (H.265)
+call_recording_video_hevc_help	Graba la pantalla en H.265, que guarda la misma imagen en un archivo más pequeño. Algunos teléfonos, navegadores y ordenadores antiguos no reproducen H.265. Un teléfono sin codificador de H.265 graba en H.264 como antes.
 call_recording_saved_channel	Grabaciones de llamadas guardadas
 call_recording_saved_title	Grabación de llamada guardada
 call_recording_share	Compartir

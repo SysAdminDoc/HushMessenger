@@ -331,6 +331,12 @@ final class SettingsText {
         ENGLISH.put("call_recording_video", "Record the screen too");
         ENGLISH.put("call_recording_video_help", "A recording that starts also asks Android to record the screen. Say yes and the call is saved as one video with both sides' sound, in Movies/Messenger Calls or the folder you picked, in place of the sound file. Android asks every time, and from Android 14 nothing can skip that question. Say no, or if the video can't be made, and you get the sound file as usual. Everything on the screen goes in, notifications too. A call that records itself while Messenger is in the background is sound only.");
         ENGLISH.put("call_recording_video_on", "Recording the screen");
+        ENGLISH.put("call_recording_video_quality", "Screen video quality");
+        ENGLISH.put("call_recording_video_quality_size", "%1$dp, %2$d frames a second");
+        ENGLISH.put("call_recording_video_quality_help", "For Record the screen too. Automatic keeps the long side at 1280 and 30 frames a second. A size is the screen's short side, never bigger than the screen itself or more than the phone's encoder takes. More pixels and frames make bigger files.");
+        ENGLISH.put("call_recording_video_quality_picked", "Screen video: %1$s");
+        ENGLISH.put("call_recording_video_hevc", "Smaller screen videos (H.265)");
+        ENGLISH.put("call_recording_video_hevc_help", "Records the screen as H.265, which keeps the same picture in a smaller file. Some older phones, browsers and computers can't play H.265. A phone with no H.265 encoder records H.264 as before.");
         ENGLISH.put("call_recording_saved_channel", "Saved call recordings");
         ENGLISH.put("call_recording_saved_title", "Call recording saved");
         ENGLISH.put("call_recording_share", "Share");

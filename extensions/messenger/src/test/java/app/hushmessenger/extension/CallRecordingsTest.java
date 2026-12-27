@@ -451,7 +451,9 @@ public class CallRecordingsTest {
                 "call_recording_format_ogg", "call_recording_format_help", "call_recording_format_picked",
                 "call_recording_format_unavailable", "call_recording_format_m4a", CallRecordings.BITRATE,
                 "call_recording_bitrate_auto", "call_recording_bitrate_rate", "call_recording_bitrate_kbps", "call_recording_bitrate_help",
-                "call_recording_bitrate_picked", CallRecordings.TRACKS, "call_recording_tracks_mixed",
+                "call_recording_bitrate_picked", CallRecordings.VIDEO_QUALITY, "call_recording_video_quality_size",
+                "call_recording_video_quality_help", "call_recording_video_quality_picked", CallRecordings.HEVC,
+                "call_recording_video_hevc_help", CallRecordings.TRACKS, "call_recording_tracks_mixed",
                 "call_recording_tracks_sides", "call_recording_tracks_help", "call_recording_tracks_picked"}) {
             assertNotNull("English " + id, SettingsText.ENGLISH.get(id));
         }
@@ -634,6 +636,24 @@ public class CallRecordingsTest {
         assertEquals(96_000, CallEncoder.bitsPerSecond(CallEncoder.Codec.OPUS, 2));
         assertEquals(48_000, CallEncoder.bitsPerSecond(CallEncoder.Codec.AAC, 1));
         assertEquals(48_000, CallRecordings.bitsPerSecond(32_000));
+    }
+
+    @Test public void settingsOffersTheScreenVideosQualityAndH265() {
+        Settings.preferences.edit().putBoolean(CallRecording.KEY, true).commit();
+        try (var page = org.robolectric.Robolectric.buildActivity(SettingsActivity.class).setup()) {
+            android.view.View root = page.get().getWindow().getDecorView();
+            android.widget.RadioButton automatic = root.findViewWithTag("call_recording_video_quality_auto");
+            android.widget.RadioButton picked = root.findViewWithTag("call_recording_video_quality_720_30");
+            assertTrue("Automatic to start with", automatic.isChecked());
+            assertEquals("720p, 30 frames a second", picked.getText().toString());
+            assertNotNull(root.findViewWithTag(CallRecordings.HEVC));
+
+            picked.performClick();
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            assertEquals("720_30", Settings.preferences.getString(CallRecordings.VIDEO_QUALITY, null));
+            assertTrue(picked.isChecked());
+            assertFalse(automatic.isChecked());
+        }
     }
 
     @Test public void recordingsGoToThePhonesOwnFolderUntilOneIsPicked() {

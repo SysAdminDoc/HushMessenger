@@ -63,6 +63,11 @@ final class CallRecordings {
     static final String AUTOMATIC = "auto";
     /** The call comes in as speech at {@link CallMix#RATE}, where more than 64 kbps adds nothing anyone can hear. */
     static final List<String> BITRATES = Arrays.asList(AUTOMATIC, "16", "32", "48", "64");
+    /** How big and smooth Record the screen too's video is (#432): a short side and frames a second, or Automatic. */
+    static final String VIDEO_QUALITY = "call_recording_video_quality";
+    static final List<String> VIDEO_QUALITIES = Arrays.asList(AUTOMATIC, "480_15", "720_30", "1080_30", "1080_60");
+    /** Records the screen as H.265 where the phone has an encoder for it, for smaller videos (#432). Off to start with. */
+    static final String HEVC = "call_recording_video_hevc";
 
     /** Whether the two sides of a call share one track or get one each. */
     static final String TRACKS = "call_recording_tracks";
@@ -108,6 +113,24 @@ final class CallRecordings {
         if (OGG.equals(picked) && CallEncoder.available(CallEncoder.Codec.OPUS, channels())) return VoiceMessages.Format.OGG;
         if (M4A.equals(picked) && CallEncoder.available(CallEncoder.Codec.AAC, channels())) return VoiceMessages.Format.M4A;
         return VoiceMessages.Format.WAV;
+    }
+
+    /** What's written down for the screen video's quality. Anything else in the store reads as Automatic. */
+    static String videoQualityPicked() {
+        String saved = Settings.preferences == null ? null : Settings.preferences.getString(VIDEO_QUALITY, AUTOMATIC);
+        return VIDEO_QUALITIES.contains(saved) ? saved : AUTOMATIC;
+    }
+
+    /** The picked quality's short side, or 0 for Automatic. */
+    static int videoShortSide() {
+        String picked = videoQualityPicked();
+        return AUTOMATIC.equals(picked) ? 0 : Integer.parseInt(picked.substring(0, picked.indexOf('_')));
+    }
+
+    /** The picked quality's frames a second, or 30 for Automatic, which is what the video has always had. */
+    static int videoFramesPerSecond() {
+        String picked = videoQualityPicked();
+        return AUTOMATIC.equals(picked) ? 30 : Integer.parseInt(picked.substring(picked.indexOf('_') + 1));
     }
 
     /** What's written down for the quality. Anything else in the store reads as Automatic. */

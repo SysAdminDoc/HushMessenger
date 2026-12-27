@@ -24,6 +24,7 @@ final class CallRecordingRow {
     private final List<RadioButton> formats = new ArrayList<>();
     private final List<RadioButton> trackChoices = new ArrayList<>();
     private final List<RadioButton> bitrates = new ArrayList<>();
+    private final List<RadioButton> videoQualities = new ArrayList<>();
     private TextView folder;
     private Button useDefault;
 
@@ -129,6 +130,38 @@ final class CallRecordingRow {
         page.feedback(page.text.get("call_recording_bitrate_picked", rate(page.text, bitrate)), Toast.LENGTH_SHORT);
     }
 
+    /** How big and smooth Record the screen too's video is (#432). */
+    void addVideoQualityTo(LinearLayout content) {
+        page.ui.add(content, page.ui.text(page.text.get(CallRecordings.VIDEO_QUALITY), 15, page.ui.text, true), 8);
+        RadioGroup group = new RadioGroup(page);
+        group.setTag("call_recording_video_quality_choices");
+        group.setOrientation(LinearLayout.VERTICAL);
+        for (String quality : CallRecordings.VIDEO_QUALITIES) {
+            RadioButton choice = page.radio(CallRecordings.VIDEO_QUALITY + "_" + quality,
+                page.text.display(videoQualityLabel(page.text, quality)));
+            choice.setOnClickListener(clicked -> pickVideoQuality(quality));
+            group.addView(choice, new RadioGroup.LayoutParams(-1, -2));
+            videoQualities.add(choice);
+        }
+        page.ui.add(content, group, 4);
+        page.ui.add(content, page.ui.text(page.text.get("call_recording_video_quality_help"), 13, page.ui.muted, false), 8);
+        fill();
+    }
+
+    /** "720p, 30 frames a second", or Automatic, as text to place inside other text. */
+    static String videoQualityLabel(SettingsText text, String quality) {
+        if (CallRecordings.AUTOMATIC.equals(quality)) return text.format("call_recording_bitrate_auto");
+        int split = quality.indexOf('_');
+        return text.format("call_recording_video_quality_size",
+            Integer.parseInt(quality.substring(0, split)), Integer.parseInt(quality.substring(split + 1)));
+    }
+
+    private void pickVideoQuality(String quality) {
+        if (Settings.preferences != null) Settings.preferences.edit().putString(CallRecordings.VIDEO_QUALITY, quality).apply();
+        fill();
+        page.feedback(page.text.get("call_recording_video_quality_picked", videoQualityLabel(page.text, quality)), Toast.LENGTH_SHORT);
+    }
+
     /** Whether the two sides share a track or get one each. */
     void addTracksTo(LinearLayout content) {
         page.ui.add(content, page.ui.text(page.text.get(CallRecordings.TRACKS), 15, page.ui.text, true), 8);
@@ -218,6 +251,9 @@ final class CallRecordingRow {
             choice.setChecked(choice.getTag().equals(CallRecordings.TRACKS + "_" + tracks));
         String bitrate = CallRecordings.bitratePicked();
         for (RadioButton choice : bitrates) choice.setChecked(choice.getTag().equals(CallRecordings.BITRATE + "_" + bitrate));
+        String quality = CallRecordings.videoQualityPicked();
+        for (RadioButton choice : videoQualities)
+            choice.setChecked(choice.getTag().equals(CallRecordings.VIDEO_QUALITY + "_" + quality));
     }
 
     private String label(String days) {

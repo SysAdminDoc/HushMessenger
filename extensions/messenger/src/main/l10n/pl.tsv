@@ -169,6 +169,12 @@ call_recording_hide_buttons_help	Wstrzymaj i Zatrzymaj znikają z ekranu połąc
 call_recording_video	Nagrywaj też ekran
 call_recording_video_help	Gdy zaczyna się nagrywanie, Android jest też proszony o nagranie ekranu. Jeśli się zgodzisz, połączenie zostanie zapisane jako jeden film z dźwiękiem obu stron, w Movies/Messenger Calls albo w wybranym folderze, zamiast pliku dźwiękowego. Android pyta za każdym razem, a od Androida 14 nic nie może pominąć tego pytania. Jeśli odmówisz albo filmu nie da się utworzyć, dostaniesz plik dźwiękowy jak zwykle. Nagrywa się wszystko, co jest na ekranie, także powiadomienia. Połączenie, które nagrywa się samo, gdy Messenger działa w tle, zapisuje tylko dźwięk.
 call_recording_video_on	Nagrywanie ekranu
+call_recording_video_quality	Jakość wideo z ekranu
+call_recording_video_quality_size	%1$dp, %2$d klatek na sekundę
+call_recording_video_quality_help	Dla opcji Nagrywaj też ekran. Automatycznie trzyma dłuższy bok na 1280 i 30 klatek na sekundę. Rozmiar to krótszy bok ekranu, nigdy większy niż sam ekran ani niż przyjmie koder telefonu. Więcej pikseli i klatek daje większe pliki.
+call_recording_video_quality_picked	Wideo z ekranu: %1$s
+call_recording_video_hevc	Mniejsze nagrania ekranu (H.265)
+call_recording_video_hevc_help	Nagrywa ekran w H.265, który mieści ten sam obraz w mniejszym pliku. Niektóre starsze telefony, przeglądarki i komputery nie odtworzą H.265. Telefon bez kodera H.265 nagrywa w H.264 jak dotąd.
 call_recording_saved_channel	Zapisane nagrania połączeń
 call_recording_saved_title	Nagranie połączenia zapisane
 call_recording_share	Udostępnij
