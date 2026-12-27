@@ -134,7 +134,7 @@ internal fun pinOrderControl(key: String, title: String, description: String) = 
     description = "$description Select in Expert mode. Starts off. Turn it on in HushMessenger settings > Controls.",
     default = false,
 ) {
-    category("Chat menu")
+    category("Photos and videos")
     compatibleWith(pinOrderTarget)
     dependsOn(settingsExtension, pinOrderCore)
     execute {

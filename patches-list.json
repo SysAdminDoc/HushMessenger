@@ -6187,7 +6187,7 @@
             "name": "Pinned and recent chats when sharing",
             "description": "Puts eligible loaded pinned chats first, then recent conversations. Its settings include optional sorting inside the pinned group. Select in Expert mode. Starts off. Turn it on in HushMessenger settings > Controls.",
             "default": false,
-            "category": "Chat menu",
+            "category": "Photos and videos",
             "dependencies": [
                 {
                     "type": "Patch",
