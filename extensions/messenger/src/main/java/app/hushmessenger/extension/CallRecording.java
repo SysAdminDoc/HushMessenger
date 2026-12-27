@@ -701,15 +701,17 @@ public final class CallRecording {
     }
 
     /**
-     * How the file is written: Opus when that's what the name says, since the format is settled before the file is
-     * made, and the plain WAV otherwise. An encoder that won't start takes the WAV rather than the call (#193).
+     * How the file is written: Opus or M4A when that's what the name says, since the format is settled before the file
+     * is made, and the plain WAV otherwise. An encoder that won't start takes the WAV rather than the call (#193).
      */
     private static CallMix.Sink sink(Target target, String name, int channels) throws IOException {
-        if (name.endsWith("." + VoiceMessages.Format.OGG.extension) && target.descriptor() != null) {
+        CallEncoder.Codec codec = name.endsWith("." + VoiceMessages.Format.OGG.extension) ? CallEncoder.Codec.OPUS
+            : name.endsWith("." + VoiceMessages.Format.M4A.extension) ? CallEncoder.Codec.AAC : null;
+        if (codec != null && target.descriptor() != null) {
             try {
-                return new CallOpus(target.descriptor(), channels);
+                return new CallEncoder(target.descriptor(), channels, codec);
             } catch (IOException | RuntimeException unusable) {
-                Settings.hookFailedPrivately(KEY, "Couldn't record this call as Opus", unusable);
+                Settings.hookFailedPrivately(KEY, "Couldn't record this call as " + codec.label, unusable);
             }
         }
         return new CallMix.Wav(target.channel(), channels);

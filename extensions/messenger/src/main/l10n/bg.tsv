@@ -148,9 +148,16 @@ call_recording_folder_refused	Тази папка не може да се изп
 call_recording_format	Формат на записите
 call_recording_format_wav	WAV, най-добро качество
 call_recording_format_ogg	OGG Opus, около десет пъти по-малък
-call_recording_format_help	Час разговор е около 115 MB като WAV и близо 10 MB като Opus, а гласовете звучат почти еднакво. WAV се пуска навсякъде, докато някои по-стари плейъри не разпознават Opus.
+call_recording_format_m4a	M4A (AAC), пуска се навсякъде
+call_recording_format_help	Час разговор е около 115 MB като WAV, близо 10 MB като Opus и около 30 MB като M4A, а гласовете звучат почти еднакво. WAV и M4A се пускат навсякъде, докато някои по-стари плейъри не разпознават Opus.
 call_recording_format_picked	Формат на записите: %1$s
-call_recording_format_unavailable	Този телефон няма енкодер за Opus, затова обажданията се запазват като WAV, каквото и да изберете.
+call_recording_format_unavailable	Този телефон няма енкодер за Opus, затова OGG Opus се запазва като WAV.
+call_recording_bitrate	Качество на Opus и M4A
+call_recording_bitrate_auto	Автоматично
+call_recording_bitrate_rate	%1$d kbps
+call_recording_bitrate_kbps	%1$s, около %2$s MB на минута
+call_recording_bitrate_help	По-високото звучи малко по-ясно и прави файловете по-големи. Обажданията идват като реч при 16 kHz, така че над 64 kbps не добавя нищо, което се чува. Автоматично дава 24 kbps за Opus и 64 kbps за M4A. При отделна писта за всяка страна всяка страна получава толкова. WAV не се компресира, затова това не го засяга. „Записвай и екрана“ го ползва за звука на видеото, който е 32 kbps на Автоматично.
+call_recording_bitrate_picked	Качество на Opus и M4A: %1$s
 call_recording_tracks	Двете страни
 call_recording_tracks_mixed	Заедно в една писта
 call_recording_tracks_sides	Отделно, вие отляво

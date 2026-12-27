@@ -148,9 +148,16 @@ call_recording_folder_refused	Không dùng được thư mục đó. Hãy chọn
 call_recording_format	Lưu cuộc gọi dưới dạng
 call_recording_format_wav	WAV, chất lượng tốt nhất
 call_recording_format_ogg	OGG Opus, nhẹ hơn khoảng mười lần
-call_recording_format_help	Một giờ gọi chiếm khoảng 115 MB ở dạng WAV và chừng 10 MB ở dạng Opus, giọng nói nghe gần như nhau. WAV mở được ở mọi nơi, còn vài trình phát cũ thì không biết Opus.
+call_recording_format_m4a	M4A (AAC), mở được ở mọi nơi
+call_recording_format_help	Một giờ gọi chiếm khoảng 115 MB ở dạng WAV, chừng 10 MB ở dạng Opus và khoảng 30 MB ở dạng M4A, giọng nói nghe gần như nhau. WAV và M4A mở được ở mọi nơi, còn vài trình phát cũ thì không biết Opus.
 call_recording_format_picked	Lưu cuộc gọi dưới dạng: %1$s
-call_recording_format_unavailable	Điện thoại này không có bộ mã hóa Opus, nên dù bạn chọn gì thì cuộc gọi vẫn được lưu ở dạng WAV.
+call_recording_format_unavailable	Điện thoại này không có bộ mã hóa Opus, nên OGG Opus được lưu ở dạng WAV.
+call_recording_bitrate	Chất lượng Opus và M4A
+call_recording_bitrate_auto	Tự động
+call_recording_bitrate_rate	%1$d kbps
+call_recording_bitrate_kbps	%1$s, khoảng %2$s MB mỗi phút
+call_recording_bitrate_help	Cao hơn thì nghe rõ hơn một chút và tệp lớn hơn. Cuộc gọi đến dưới dạng giọng nói 16 kHz, nên trên 64 kbps không thêm được gì nghe thấy. Tự động dùng 24 kbps cho Opus và 64 kbps cho M4A. Khi mỗi bên một kênh, mỗi bên nhận mức này. WAV không nén nên không bị ảnh hưởng. Ghi cả màn hình dùng mức này cho tiếng của video, ở mức Tự động là 32 kbps.
+call_recording_bitrate_picked	Chất lượng Opus và M4A: %1$s
 call_recording_tracks	Hai bên
 call_recording_tracks_mixed	Chung một kênh
 call_recording_tracks_sides	Mỗi bên một kênh, bạn ở bên trái

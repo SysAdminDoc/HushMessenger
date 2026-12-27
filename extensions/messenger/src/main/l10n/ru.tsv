@@ -148,9 +148,16 @@ call_recording_folder_refused	Не удалось использовать эт�
 call_recording_format	Сохранять звонки как
 call_recording_format_wav	WAV, лучшее качество
 call_recording_format_ogg	OGG Opus, примерно в десять раз меньше
-call_recording_format_help	Час звонка занимает около 115 МБ в WAV и около 10 МБ в Opus, а голоса звучат почти одинаково. WAV воспроизводится везде, а некоторые старые плееры не знают Opus.
+call_recording_format_m4a	M4A (AAC), воспроизводится везде
+call_recording_format_help	Час звонка занимает около 115 МБ в WAV, около 10 МБ в Opus и около 30 МБ в M4A, а голоса звучат почти одинаково. WAV и M4A воспроизводятся везде, а некоторые старые плееры не знают Opus.
 call_recording_format_picked	Сохранять звонки как: %1$s
-call_recording_format_unavailable	На этом телефоне нет кодировщика Opus, поэтому звонки сохраняются в WAV, что бы вы ни выбрали.
+call_recording_format_unavailable	На этом телефоне нет кодировщика Opus, поэтому OGG Opus сохраняется в WAV.
+call_recording_bitrate	Качество Opus и M4A
+call_recording_bitrate_auto	Автоматически
+call_recording_bitrate_rate	%1$d кбит/с
+call_recording_bitrate_kbps	%1$s, около %2$s МБ в минуту
+call_recording_bitrate_help	Выше звучит чуть чище, а файлы больше. Звонки приходят как речь с частотой 16 кГц, поэтому больше 64 кбит/с ничего слышимого не добавит. «Автоматически» даёт 24 кбит/с для Opus и 64 кбит/с для M4A. С отдельной дорожкой для каждой стороны каждая сторона получает столько. WAV не сжимается, поэтому это его не меняет. «Записывать и экран» берёт это для звука видео, который в режиме «Автоматически» идёт с 32 кбит/с.
+call_recording_bitrate_picked	Качество Opus и M4A: %1$s
 call_recording_tracks	Две стороны
 call_recording_tracks_mixed	Вместе на одной дорожке
 call_recording_tracks_sides	Каждая отдельно, вы слева

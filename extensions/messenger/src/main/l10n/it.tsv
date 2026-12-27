@@ -148,9 +148,16 @@ call_recording_folder_refused	Impossibile usare quella cartella. Scegline una in
 call_recording_format	Salva le chiamate come
 call_recording_format_wav	WAV, la qualità migliore
 call_recording_format_ogg	OGG Opus, circa un decimo delle dimensioni
-call_recording_format_help	Un'ora di chiamata pesa circa 115 MB in WAV e più o meno 10 MB in Opus, e le voci suonano quasi uguali. WAV si apre con qualsiasi lettore, mentre alcuni lettori più vecchi non conoscono Opus.
+call_recording_format_m4a	M4A (AAC), si apre ovunque
+call_recording_format_help	Un'ora di chiamata pesa circa 115 MB in WAV, più o meno 10 MB in Opus e circa 30 MB in M4A, e le voci suonano quasi uguali. WAV e M4A si aprono con qualsiasi lettore, mentre alcuni lettori più vecchi non conoscono Opus.
 call_recording_format_picked	Salva le chiamate come: %1$s
-call_recording_format_unavailable	Questo telefono non ha un codificatore Opus, quindi le chiamate vengono salvate in WAV qualunque cosa scegli.
+call_recording_format_unavailable	Questo telefono non ha un codificatore Opus, quindi OGG Opus viene salvato in WAV.
+call_recording_bitrate	Qualità di Opus e M4A
+call_recording_bitrate_auto	Automatica
+call_recording_bitrate_rate	%1$d kbps
+call_recording_bitrate_kbps	%1$s, circa %2$s MB al minuto
+call_recording_bitrate_help	Più alta suona un po' più chiara e fa file più grandi. Le chiamate arrivano come voce a 16 kHz, quindi oltre 64 kbps non si sente nessuna differenza. Automatica dà 24 kbps a Opus e 64 kbps a M4A. Con una traccia per lato, ogni lato ne riceve tanto. Il WAV non è compresso, quindi questo non lo cambia. Registra anche lo schermo la usa per l'audio del video, che con Automatica va a 32 kbps.
+call_recording_bitrate_picked	Qualità di Opus e M4A: %1$s
 call_recording_tracks	Le due parti
 call_recording_tracks_mixed	Insieme in una traccia
 call_recording_tracks_sides	Una ciascuno, tu a sinistra

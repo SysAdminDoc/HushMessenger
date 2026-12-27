@@ -148,9 +148,16 @@ call_recording_folder_refused	那個資料夾用不了，挑一個你寫得進�
 call_recording_format	通話存成
 call_recording_format_wav	WAV，音質最好
 call_recording_format_ogg	OGG Opus，大小約十分之一
-call_recording_format_help	一小時的通話存成 WAV 大約 115 MB，存成 Opus 大約 10 MB，人聲聽起來差不多。WAV 什麼都播得出來，少數舊播放器不認得 Opus。
+call_recording_format_m4a	M4A（AAC），什麼都播得出來
+call_recording_format_help	一小時的通話存成 WAV 大約 115 MB，存成 Opus 大約 10 MB，存成 M4A 大約 30 MB，人聲聽起來差不多。WAV 和 M4A 什麼都播得出來，少數舊播放器不認得 Opus。
 call_recording_format_picked	通話存成：%1$s
-call_recording_format_unavailable	這支手機沒有 Opus 編碼器，所以不管你挑哪個，通話都會存成 WAV。
+call_recording_format_unavailable	這支手機沒有 Opus 編碼器，所以 OGG Opus 會存成 WAV。
+call_recording_bitrate	Opus 和 M4A 的品質
+call_recording_bitrate_auto	自動
+call_recording_bitrate_rate	%1$d kbps
+call_recording_bitrate_kbps	%1$s，每分鐘大約 %2$s MB
+call_recording_bitrate_help	越高聽起來稍微清楚一點，檔案也越大。通話進來的是 16 kHz 的人聲，所以超過 64 kbps 聽不出差別。選自動時 Opus 用 24 kbps，M4A 用 64 kbps。兩邊各一軌時，每一邊各用這麼多。WAV 不壓縮，所以不受影響。同時錄製畫面的影片聲音也用這個，選自動時是 32 kbps。
+call_recording_bitrate_picked	Opus 和 M4A 的品質：%1$s
 call_recording_tracks	兩邊的聲音
 call_recording_tracks_mixed	合在同一軌
 call_recording_tracks_sides	各自一軌，你在左邊

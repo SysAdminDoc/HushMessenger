@@ -148,9 +148,16 @@ call_recording_folder_refused	O klasör kullanılamadı. Yazabileceğin bir klas
 call_recording_format	Aramaları şu biçimde kaydet
 call_recording_format_wav	WAV, en iyi kalite
 call_recording_format_ogg	OGG Opus, onda biri kadar yer
-call_recording_format_help	Bir saatlik arama WAV olarak yaklaşık 115 MB, Opus olarak 10 MB civarı tutar ve sesler neredeyse aynı duyulur. WAV her yerde çalar, bazı eski oynatıcılar ise Opus'u tanımaz.
+call_recording_format_m4a	M4A (AAC), her yerde çalar
+call_recording_format_help	Bir saatlik arama WAV olarak yaklaşık 115 MB, Opus olarak 10 MB civarı, M4A olarak yaklaşık 30 MB tutar ve sesler neredeyse aynı duyulur. WAV ve M4A her yerde çalar, bazı eski oynatıcılar ise Opus'u tanımaz.
 call_recording_format_picked	Aramaları şu biçimde kaydet: %1$s
-call_recording_format_unavailable	Bu telefonda Opus kodlayıcı yok, bu yüzden hangisini seçersen seç aramalar WAV olarak kaydedilir.
+call_recording_format_unavailable	Bu telefonda Opus kodlayıcı yok, bu yüzden OGG Opus WAV olarak kaydedilir.
+call_recording_bitrate	Opus ve M4A kalitesi
+call_recording_bitrate_auto	Otomatik
+call_recording_bitrate_rate	%1$d kbps
+call_recording_bitrate_kbps	%1$s, dakikada yaklaşık %2$s MB
+call_recording_bitrate_help	Yüksek olan biraz daha net duyulur ve dosyaları büyütür. Aramalar 16 kHz konuşma olarak gelir, bu yüzden 64 kbps'nin üstü duyulan bir şey katmaz. Otomatik, Opus'a 24 kbps ve M4A'ya 64 kbps verir. Her taraf ayrı kanaldaysa her taraf bu kadar alır. WAV sıkıştırılmaz, bu yüzden bu onu değiştirmez. Ekranı da kaydet bunu videonun sesi için kullanır; Otomatik'te 32 kbps'dir.
+call_recording_bitrate_picked	Opus ve M4A kalitesi: %1$s
 call_recording_tracks	İki taraf
 call_recording_tracks_mixed	Tek kanalda birlikte
 call_recording_tracks_sides	Ayrı ayrı, siz solda

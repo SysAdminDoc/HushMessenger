@@ -52,10 +52,17 @@ final class CallRecordings {
     /** One switch per chat, this prefix and the chat's key, so each binds like any other switch. */
     static final String CHAT_PREFIX = "call_recording_chat_";
 
-    /** What a recording is written as: a plain WAV, or Opus in an OGG for a file a tenth the size. */
+    /** What a recording is written as: a plain WAV, Opus in an OGG for a file a tenth the size, or AAC in an M4A (#432). */
     static final String FORMAT = "call_recording_format";
-    static final String WAV = "wav", OGG = "ogg";
-    static final List<String> FORMATS = Arrays.asList(WAV, OGG);
+    static final String WAV = "wav", OGG = "ogg", M4A = "m4a";
+    static final List<String> FORMATS = Arrays.asList(WAV, OGG, M4A);
+
+    /** The kilobits a second Opus, M4A and the screen video's sound take for each track (#432). */
+    static final String BITRATE = "call_recording_bitrate";
+    /** Each format's own, which is what a recording has always been. */
+    static final String AUTOMATIC = "auto";
+    /** The call comes in as speech at {@link CallMix#RATE}, where more than 64 kbps adds nothing anyone can hear. */
+    static final List<String> BITRATES = Arrays.asList(AUTOMATIC, "16", "32", "48", "64");
 
     /** Whether the two sides of a call share one track or get one each. */
     static final String TRACKS = "call_recording_tracks";
@@ -97,8 +104,22 @@ final class CallRecordings {
      * WAV rather than a file that was never written, so this is asked before the file is named.
      */
     static VoiceMessages.Format format() {
-        return OGG.equals(formatPicked()) && CallOpus.available(channels())
-            ? VoiceMessages.Format.OGG : VoiceMessages.Format.WAV;
+        String picked = formatPicked();
+        if (OGG.equals(picked) && CallEncoder.available(CallEncoder.Codec.OPUS, channels())) return VoiceMessages.Format.OGG;
+        if (M4A.equals(picked) && CallEncoder.available(CallEncoder.Codec.AAC, channels())) return VoiceMessages.Format.M4A;
+        return VoiceMessages.Format.WAV;
+    }
+
+    /** What's written down for the quality. Anything else in the store reads as Automatic. */
+    static String bitratePicked() {
+        String saved = Settings.preferences == null ? null : Settings.preferences.getString(BITRATE, AUTOMATIC);
+        return BITRATES.contains(saved) ? saved : AUTOMATIC;
+    }
+
+    /** Bits a second for one track: the quality picked, or [automatic], the format's own, when that's Automatic. */
+    static int bitsPerSecond(int automatic) {
+        String picked = bitratePicked();
+        return AUTOMATIC.equals(picked) ? automatic : Integer.parseInt(picked) * 1000;
     }
 
     /** What's written down for the tracks. Anything else in the store reads as both sides together. */
@@ -117,8 +138,9 @@ final class CallRecordings {
      * changed since, so a file that was written as Opus still goes out as Opus.
      */
     static VoiceMessages.Format formatOf(String name) {
-        return name != null && name.endsWith("." + VoiceMessages.Format.OGG.extension)
-            ? VoiceMessages.Format.OGG : VoiceMessages.Format.WAV;
+        if (name != null && name.endsWith("." + VoiceMessages.Format.OGG.extension)) return VoiceMessages.Format.OGG;
+        if (name != null && name.endsWith("." + VoiceMessages.Format.M4A.extension)) return VoiceMessages.Format.M4A;
+        return VoiceMessages.Format.WAV;
     }
 
     /** The type a saved recording goes out as: a call's video, or the sound format its name ends in. */

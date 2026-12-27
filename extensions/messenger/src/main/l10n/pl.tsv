@@ -142,9 +142,16 @@ call_recording_folder_refused	Nie można użyć tego folderu. Wybierz taki, w kt
 call_recording_format	Zapisuj połączenia jako
 call_recording_format_wav	WAV, najlepsza jakość
 call_recording_format_ogg	OGG Opus, około dziesięć razy mniejszy
-call_recording_format_help	Godzina rozmowy to około 115 MB w WAV i bliżej 10 MB w Opus, a głosy brzmią prawie tak samo. WAV odtworzy wszystko, a kilka starszych odtwarzaczy nie zna Opus.
+call_recording_format_m4a	M4A (AAC), odtworzy się wszędzie
+call_recording_format_help	Godzina rozmowy to około 115 MB w WAV, bliżej 10 MB w Opus i około 30 MB w M4A, a głosy brzmią prawie tak samo. WAV i M4A odtworzy wszystko, a kilka starszych odtwarzaczy nie zna Opus.
 call_recording_format_picked	Zapisuj połączenia jako: %1$s
-call_recording_format_unavailable	Ten telefon nie ma kodera Opus, więc połączenia są zapisywane jako WAV bez względu na wybór.
+call_recording_format_unavailable	Ten telefon nie ma kodera Opus, więc OGG Opus jest zapisywany jako WAV.
+call_recording_bitrate	Jakość Opus i M4A
+call_recording_bitrate_auto	Automatycznie
+call_recording_bitrate_rate	%1$d kb/s
+call_recording_bitrate_kbps	%1$s, około %2$s MB na minutę
+call_recording_bitrate_help	Wyższa brzmi trochę wyraźniej i daje większe pliki. Połączenia przychodzą jako mowa w 16 kHz, więc powyżej 64 kb/s nie słychać już różnicy. Automatycznie daje 24 kb/s dla Opus i 64 kb/s dla M4A. Przy osobnej ścieżce dla każdej strony każda strona dostaje tyle. WAV nie jest kompresowany, więc to go nie zmienia. Nagrywaj też ekran używa tego do dźwięku wideo, który w trybie Automatycznie ma 32 kb/s.
+call_recording_bitrate_picked	Jakość Opus i M4A: %1$s
 call_recording_tracks	Dwie strony rozmowy
 call_recording_tracks_mixed	Razem na jednej ścieżce
 call_recording_tracks_sides	Osobno, Ty po lewej

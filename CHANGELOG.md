@@ -4,6 +4,7 @@
 
 ### New
 
+- `Record calls` can save a call as M4A (AAC) beside WAV and OGG Opus, and has an `Opus and M4A quality` choice: `Automatic`, 16, 32, 48 or 64 kbps, each with about what a minute takes. Automatic keeps Opus at 24 kbps and the screen video's sound at 32 as before, and gives M4A 64. Calls come in as speech at 16 kHz, so more than 64 kbps would sound no different. With one track a side, each side gets that much.
 - The main page of HushMessenger's settings has `Save choices to a file` and `Restore choices from a file` under `Copy choices` and `Paste choices`. They were only on the App page, under Your choices, before. Refs #430.
 - `Exact times in your chat list` has a choice under it, `Always show the date and time`. With it on, every chat shows the date with its year and the time its last message came, like 12/25/2026, 12:34 PM, in the order your phone writes dates, instead of the time alone for today and the weekday for this week. Refs #372.
 - `Mark new settings` on the main page, under the view switches, picks how long the dot after a setting an update adds stays: `Until I leave the page`, as before and to start with, `3 days` or `7 days` from the first time you open its page, or `Off` for no dots. Search finds it too. It stays on this phone and isn't part of Copy choices. Refs #373.

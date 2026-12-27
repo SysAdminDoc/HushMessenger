@@ -304,9 +304,16 @@ final class SettingsText {
         ENGLISH.put("call_recording_format", "Save calls as");
         ENGLISH.put("call_recording_format_wav", "WAV, the best quality");
         ENGLISH.put("call_recording_format_ogg", "OGG Opus, about a tenth the size");
-        ENGLISH.put("call_recording_format_help", "An hour of call is around 115 MB as a WAV and nearer 10 MB as Opus, and the voices sound much the same. WAV plays in anything, where a few older players don't know Opus.");
+        ENGLISH.put("call_recording_format_m4a", "M4A (AAC), plays in anything");
+        ENGLISH.put("call_recording_format_help", "An hour of call is around 115 MB as a WAV, nearer 10 MB as Opus and about 30 MB as M4A, and the voices sound much the same. WAV and M4A play in anything, where a few older players don't know Opus.");
         ENGLISH.put("call_recording_format_picked", "Save calls as: %1$s");
-        ENGLISH.put("call_recording_format_unavailable", "This phone has no Opus encoder, so calls are saved as WAV whichever you pick.");
+        ENGLISH.put("call_recording_format_unavailable", "This phone has no Opus encoder, so OGG Opus is saved as WAV.");
+        ENGLISH.put("call_recording_bitrate", "Opus and M4A quality");
+        ENGLISH.put("call_recording_bitrate_auto", "Automatic");
+        ENGLISH.put("call_recording_bitrate_rate", "%1$d kbps");
+        ENGLISH.put("call_recording_bitrate_kbps", "%1$s, about %2$s MB a minute");
+        ENGLISH.put("call_recording_bitrate_help", "Higher sounds a little clearer and makes bigger files. Calls come in as speech at 16 kHz, so more than 64 kbps would add nothing you can hear. Automatic gives Opus 24 kbps and M4A 64 kbps. With one track a side, each side gets this much. WAV isn't compressed, so this leaves it alone. Record the screen too uses it for the video's sound, which takes 32 kbps on Automatic.");
+        ENGLISH.put("call_recording_bitrate_picked", "Opus and M4A quality: %1$s");
         ENGLISH.put("call_recording_tracks", "The two sides");
         ENGLISH.put("call_recording_tracks_mixed", "Together in one track");
         ENGLISH.put("call_recording_tracks_sides", "One each, you on the left");

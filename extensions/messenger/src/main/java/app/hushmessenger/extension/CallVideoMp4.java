@@ -73,12 +73,16 @@ final class CallVideoMp4 implements CallVideo.Pipeline {
 
     CallVideoMp4(int channels) throws IOException {
         this.channels = channels;
-        MediaFormat format = MediaFormat.createAudioFormat(SOUND, CallMix.RATE, channels);
-        format.setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC);
-        format.setInteger(MediaFormat.KEY_BIT_RATE, 32_000 * channels);
-        format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, CallMix.RATE / 5 * 2 * channels);
         sound = MediaCodec.createEncoderByType(SOUND);
         try {
+            // The quality picked under Record calls, or 32 kbps a channel when that's Automatic (#432).
+            int bits = CallRecordings.bitsPerSecond(32_000) * channels;
+            MediaCodecInfo.AudioCapabilities can = sound.getCodecInfo().getCapabilitiesForType(SOUND).getAudioCapabilities();
+            if (can != null) bits = can.getBitrateRange().clamp(bits);
+            MediaFormat format = MediaFormat.createAudioFormat(SOUND, CallMix.RATE, channels);
+            format.setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC);
+            format.setInteger(MediaFormat.KEY_BIT_RATE, bits);
+            format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, CallMix.RATE / 5 * 2 * channels);
             sound.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
             sound.start();
         } catch (RuntimeException unusable) {
