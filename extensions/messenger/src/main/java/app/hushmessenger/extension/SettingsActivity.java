@@ -2297,12 +2297,18 @@ public final class SettingsActivity extends Activity {
         // #373: how long the dot after a new switch stays. A card of its own, since a search hides the view switches.
         homeCard(rightToLeft, 22).addView(findable(newRowMark.row(), NewRowMarkRow.ROW, "dot dots badge new update updates"),
             new LinearLayout.LayoutParams(-1, -2));
-        // Copy and Paste, the same as Your choices' buttons.
+        // Copy and Paste, and Save to a file and Restore from a file (#430), the same as Your choices' buttons.
         LinearLayout backupCard = homeCard(rightToLeft, 22);
         backupCard.addView(findable(CategoryRows.row(ui, "home_export", SettingsIcons.EXPORT, CategoryTiles.color("backup_export"), text.get("export"),
             false, backup::exportChoices), "export", "backup copy save"), new LinearLayout.LayoutParams(-1, -2));
         backupCard.addView(findable(CategoryRows.row(ui, "home_import", SettingsIcons.DOWNLOADS, CategoryTiles.color("backup_import"),
             text.get("import_choices"), false, backup::importChoices), "import_choices", "backup paste restore"), new LinearLayout.LayoutParams(-1, -2));
+        backupCard.addView(findable(CategoryRows.row(ui, "home_save_file", SettingsIcons.STORAGE, CategoryTiles.color("backup_export"),
+            text.get("save_choices_file"), false, backup::saveFile), "save_choices_file", "backup file export save json zip"),
+            new LinearLayout.LayoutParams(-1, -2));
+        backupCard.addView(findable(CategoryRows.row(ui, "home_read_file", SettingsIcons.STORAGE, CategoryTiles.color("backup_import"),
+            text.get("read_choices_file"), false, backup::readFile), "read_choices_file", "backup file import restore load json zip"),
+            new LinearLayout.LayoutParams(-1, -2));
         // "If your account gets suspended" opens in place, with its chevron turned down.
         LinearLayout suspendedCard = homeCard(rightToLeft, 22);
         LinearLayout suspended = CategoryRows.row(ui, RiskNotice.SUSPENDED, SettingsIcons.BLOCK, CategoryTiles.color("suspended"),
