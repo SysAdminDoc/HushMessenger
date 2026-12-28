@@ -557,13 +557,14 @@ tab_icons_tab_mesetting	Twój profil
 tab_icons_size	Rozmiar ikon
 tab_icons_size_help	Twoje obrazki i konturowe ikony mają ten rozmiar. %1$s wypełnia całe miejsce, które Messenger daje ikonie, a %2$s jest mniej więcej jak ikony Messengera. Uruchom Messengera ponownie, żeby zobaczyć zmianę.
 tab_icons_size_picked	Ikony %1$s po restarcie Messengera
-own_chat_sounds_help	Wysyłanie gra, gdy wiadomość wychodzi, Wysłano, gdy już dotrze, a Wiadomość w aplikacji, gdy jakaś przyjdzie przy otwartym Messengerze. Wyświetlono gra, gdy ktoś zobaczy Twoją wiadomość, a Pisze, gdy ktoś zacznie pisać, oba tylko w otwartym czacie i tylko wtedy, gdy Messenger zagrałby swój dźwięk. Dostarczono gra, gdy Twoja wiadomość zostanie dostarczona w otwartym czacie. Messenger nie ma na to dźwięku, więc jest cicho, dopóki go nie wybierzesz. Dla każdego wybierz plik .ogg, .mp3, .m4a lub .wav do %1$d MB albo Bez dźwięku, żeby go wyciszyć. Powiadomienie o nowej wiadomości dzwoni, gdy przyjdzie powiadomienie o wiadomości, z głośnością powiadomień, z własnego kanału w ustawieniach powiadomień Androida. Pozostałe grają z głośnością wybraną wyżej, domyślnie z głośnością systemu telefonu, i dotyczy to też dźwięków samego Messengera.
+own_chat_sounds_help	Wysyłanie gra, gdy wiadomość wychodzi, Wysłano, gdy już dotrze, a Wiadomość w aplikacji, gdy jakaś przyjdzie przy otwartym Messengerze. Wyświetlono gra, gdy ktoś zobaczy Twoją wiadomość, a Pisze, gdy ktoś zacznie pisać, oba tylko w otwartym czacie i tylko wtedy, gdy Messenger zagrałby swój dźwięk. Dostarczono gra, gdy Twoja wiadomość zostanie dostarczona w otwartym czacie. Messenger nie ma na to dźwięku, więc jest cicho, dopóki go nie wybierzesz. Klawiatura gra, gdy dotkniesz pola wiadomości i otworzy się klawiatura. Dla każdego wybierz plik .ogg, .mp3, .m4a lub .wav do %1$d MB albo Bez dźwięku, żeby go wyciszyć. Powiadomienie o nowej wiadomości dzwoni, gdy przyjdzie powiadomienie o wiadomości, z głośnością powiadomień, z własnego kanału w ustawieniach powiadomień Androida. Pozostałe grają z głośnością wybraną wyżej, domyślnie z głośnością systemu telefonu, i dotyczy to też dźwięków samego Messengera.
 own_chat_sounds_sound_send	Wysyłanie
 own_chat_sounds_sound_sent	Wysłano
 own_chat_sounds_sound_in_app	Wiadomość w aplikacji
 own_chat_sounds_sound_seen	Wyświetlono
 own_chat_sounds_sound_typing	Pisze
 own_chat_sounds_sound_delivered	Dostarczono
+own_chat_sounds_sound_keyboard	Klawiatura
 own_chat_sounds_volume_title	Głośność, z jaką grają
 own_chat_sounds_volume_system	Głośność systemu
 own_chat_sounds_volume_notification	Głośność powiadomień

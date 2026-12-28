@@ -25,7 +25,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * #224: Your own chat sounds. Messenger plays its send, sent, in-app message, seen and typing sounds through one method
+ * #224: Your own chat sounds. Messenger plays its send, sent, in-app message, seen, typing and keyboard sounds through one method
  * of its sound player, which opens the sound's raw resource as a file descriptor and hands that to a MediaPlayer. The
  * patch sends the open here. A sound picked in settings answers with a descriptor of its copy in Messenger's files, and
  * every other sound gets Messenger's own open, so the player and everything that decides when a sound plays stay
@@ -46,9 +46,10 @@ public final class OwnChatSounds {
      * The sounds the settings page offers: out, through, one coming in, then the two Messenger plays in the open chat,
      * your message seen and the other person typing, then the new-message notification (#393), which rings through a
      * channel of HushMessenger's rather than this player ([MessageSound]), then Delivered (#224), which Messenger doesn't
-     * have. New ones go at the end, since a sound's place is how it's known.
+     * have, then Keyboard, the pop a chat's message box plays when it opens the keyboard (#224). New ones go at the end,
+     * since a sound's place is how it's known.
      */
-    static final String[] SOUNDS = {"send", "sent", "in_app", "seen", "typing", MessageSound.SOUND, "delivered"};
+    static final String[] SOUNDS = {"send", "sent", "in_app", "seen", "typing", MessageSound.SOUND, "delivered", "keyboard"};
     /** The sound Messenger has none of, so nothing plays for it until one is picked. */
     static final String DELIVERED = "delivered";
     /** Which of the phone's volumes the sounds follow, by the stream they play on. */
@@ -67,11 +68,18 @@ public final class OwnChatSounds {
     interface Player {
         void play(File file, int stream) throws IOException;
     }
-    /** Messenger's raw resources these sounds are, Seen's two being the one-to-one and the group chat one. */
-    private static final String[] RESOURCES = {"sound_send", "sound_sent", "in_app_notification", "sound_seen", "group_read", "sound_typing"};
+    /**
+     * Messenger's raw resources these sounds are, Seen's two being the one-to-one and the group chat one. The keyboard's
+     * is the composer's tab sound, which the message box plays through the same player when tapping it opens the keyboard.
+     */
+    private static final String[] RESOURCES = {"sound_send", "sound_sent", "in_app_notification", "sound_seen", "group_read", "sound_typing",
+        "orca_composer_tab_selected"};
     /** Which of {@link #SOUNDS} each of {@link #RESOURCES} is. */
-    private static final int[] RESOURCE_SOUND = {0, 1, 2, 3, 3, 4};
-    /** Each stock sound file's SHA-256, in the order of {@link #RESOURCES}, read from Messenger 588. Tests put their own in. */
+    private static final int[] RESOURCE_SOUND = {0, 1, 2, 3, 3, 4, 7};
+    /**
+     * Each stock sound file's SHA-256, in the order of {@link #RESOURCES}, read from Messenger 588, the keyboard's from
+     * 591 (the same file on every 591 build). Tests put their own in.
+     */
     static String[] stockHashes = {
         "f4751c0839ad07327aec9c097221e4a3fcbdd461bc6b303a2522051366498c9c",
         "e765cf8d429db8aa6e24cfea5ecb7a147b940ebf837523ca0161df63365524f7",
@@ -79,6 +87,7 @@ public final class OwnChatSounds {
         "41935f4db4d82631fd172e38caa427418d698b4da7e152a55552636546a11af0",
         "fa8b2c9f98d45cba8c106772a21d21c591b01eb8ceead16f0ac87fabbf6082c2",
         "238b366b969d692493de1dccbf968eec86b77572bb2e05161bc4dd65ff410e64",
+        "f44e04bbb16350a45a92ed3e3b7729202d341a24a0afd578e194f9b6b610ff46",
     };
     /** No sound: a tenth of a second of quiet as a mono 16-bit .wav at 8 kHz, a file every Android player takes. */
     private static final byte[] SILENCE = wave(8000, 800);

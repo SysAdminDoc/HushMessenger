@@ -54,7 +54,8 @@ public class OwnChatSoundsTest {
     private static final int SEND = 0x7f130101, SENT = 0x7f130102, IN_APP = 0x7f130103, OTHER = 0x7f130104,
         NOT_RAW = 0x7f080105, RENAMED = 0x7f130106, UNKNOWN = 0x7f130107, HUGE = 0x7f130108,
         SEEN = 0x7f130109, GROUP_SEEN = 0x7f13010a, TYPING = 0x7f13010b, RENAMED_GROUP_SEEN = 0x7f13010c,
-        RENAMED_TYPING = 0x7f13010d;
+        RENAMED_TYPING = 0x7f13010d, KEYBOARD = 0x7f13010e, RENAMED_KEYBOARD = 0x7f13010f;
+    private static final byte[] STOCK_KEYBOARD = "the stock keyboard pop".getBytes(StandardCharsets.US_ASCII);
     private static final byte[] STOCK = "stock!!".getBytes(StandardCharsets.US_ASCII);
     private static final byte[] RENAMED_SENT = "the stock sent sound".getBytes(StandardCharsets.US_ASCII);
     private static final byte[] STOCK_GROUP_SEEN = "the stock group seen sound".getBytes(StandardCharsets.US_ASCII);
@@ -121,6 +122,8 @@ public class OwnChatSoundsTest {
             names.put(TYPING, "raw/sound_typing");
             files.put(RENAMED_GROUP_SEEN, STOCK_GROUP_SEEN);
             files.put(RENAMED_TYPING, STOCK_TYPING);
+            names.put(KEYBOARD, "raw/orca_composer_tab_selected");
+            files.put(RENAMED_KEYBOARD, STOCK_KEYBOARD);
         }
 
         private String part(int id, int index) {
@@ -258,6 +261,28 @@ public class OwnChatSoundsTest {
         assertArrayEquals(typing, played(OwnChatSounds.rawSound(resources, TYPING)));
         assertEquals(0, resources.stockOpens);
         assertArrayEquals("nothing picked for it", STOCK, played(OwnChatSounds.rawSound(resources, SEND)));
+    }
+
+    @Test public void theKeyboardPopIsKnownByNameOrStockFileAndCanBeYoursOrQuiet() throws Exception {
+        SoundResources resources = new SoundResources();
+        String[] hashes = new String[7];
+        Arrays.fill(hashes, "none");
+        hashes[6] = sha256(STOCK_KEYBOARD);
+        OwnChatSounds.stockHashes = hashes;
+        assertEquals("keyboard", sound(resources, KEYBOARD));
+        assertEquals("a renamed keyboard pop by its file", "keyboard", sound(resources, RENAMED_KEYBOARD));
+        assertEquals("delivered keeps its place", "delivered", OwnChatSounds.SOUNDS[6]);
+
+        Settings.preferences.edit().putBoolean(OwnChatSounds.KEY, true).commit();
+        assertArrayEquals("Messenger's own pop until one is picked", STOCK, played(OwnChatSounds.rawSound(resources, KEYBOARD)));
+        byte[] pop = ogg(" my keyboard pop");
+        pick("keyboard", pop);
+        assertArrayEquals(pop, played(OwnChatSounds.rawSound(resources, KEYBOARD)));
+        assertTrue(OwnChatSounds.silence(app, "keyboard"));
+        assertQuiet(played(OwnChatSounds.rawSound(resources, KEYBOARD)));
+        OwnChatSounds.resources = context -> resources;
+        Settings.preferences.edit().putString(OwnChatSounds.VOLUME, "media").commit();
+        assertEquals(android.media.AudioManager.STREAM_MUSIC, OwnChatSounds.stream(KEYBOARD, android.media.AudioManager.STREAM_SYSTEM));
     }
 
     @Test public void noSoundKeepsOneQuietAndUndoPutsBackWhatItHad() throws Exception {
