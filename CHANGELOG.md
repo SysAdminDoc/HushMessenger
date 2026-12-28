@@ -14,6 +14,8 @@
 - `How loud they play` under Your own chat sounds turns every chat sound down to three quarters, half or a quarter. Refs #224.
 - `Only your own story and note` keeps just your own tile in the row of stories and notes above your chats. With `Hide Create story` on too, the row is empty. It's off to start. Refs #224.
 - `Pure black menus and bars` sits under `Pure black dark mode`. With both on, the gray menus, sheets, profile pages and the search bar turn black too. Incoming message bubbles and dividers keep their gray so you can still tell them apart. Refs #224.
+- `Show Search tab` puts Messenger's own Search tab in the bar at the bottom, before Menu, and takes the search bar off the top of your chat list. Turn on `Keep the search bar` too if you'd like both. Swiping between tabs skips Search. Refs #435.
+- `Mark all as read`: press and hold Chats in the bar at the bottom to mark every unread chat in your list read, the same way Messenger's own Mark as read does it one chat at a time. People see Seen unless `Mark as read stays on this phone` is on. The same menu has `Clear the unread number` for a count that's stuck, and a new message after that counts again. Refs #433.
 
 ### Changed and fixed
 
