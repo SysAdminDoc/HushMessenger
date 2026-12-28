@@ -561,7 +561,7 @@ tab_icons_tab_mesetting	Tu perfil
 tab_icons_size	Tamaño de los iconos
 tab_icons_size_help	Tus imágenes y los iconos de contorno se dibujan a este tamaño. %1$s ocupa todo el espacio que Messenger da a un icono, y %2$s es más o menos como los iconos de Messenger. Reinicia Messenger para ver el cambio.
 tab_icons_size_picked	Iconos al %1$s cuando Messenger se reinicie
-own_chat_sounds_help	Enviando suena mientras sale tu mensaje, Enviado cuando ya llegó y Mensaje en la app cuando entra uno con Messenger abierto. Visto suena cuando alguien ve tu mensaje y Escribiendo cuando empieza a escribir, los dos solo en el chat que tienes abierto y solo cuando Messenger pondría el suyo. Entregado suena cuando tu mensaje se entrega en el chat que tienes abierto. Messenger no tiene sonido para eso, así que no suena nada hasta que eliges uno. Teclado suena cuando tocas el cuadro de mensaje y se abre el teclado. Elige un archivo .ogg, .mp3, .m4a o .wav de hasta %1$d MB para cualquiera de ellos, o Sin sonido para dejarlo en silencio. Notificación de mensaje nuevo suena cuando llega una notificación de mensaje, con el volumen de notificaciones, desde un canal propio en los ajustes de notificaciones de Android. Los demás suenan con el volumen elegido arriba, que es el del sistema del teléfono si no lo cambias, y eso vale también para los sonidos de Messenger.
+own_chat_sounds_help	Enviando suena mientras sale tu mensaje, Enviado cuando ya llegó y Mensaje en la app cuando entra uno con Messenger abierto. Visto suena cuando alguien ve tu mensaje y Escribiendo cuando empieza a escribir, los dos solo en el chat que tienes abierto y solo cuando Messenger pondría el suyo. Entregado suena cuando tu mensaje se entrega en el chat que tienes abierto. Messenger no tiene sonido para eso, así que no suena nada hasta que eliges uno. Teclado suena cuando tocas el cuadro de mensaje y se abre el teclado. Elige un archivo .ogg, .mp3, .m4a o .wav de hasta %1$d MB para cualquiera de ellos, o Sin sonido para dejarlo en silencio. Notificación de mensaje nuevo suena cuando llega una notificación de mensaje, con el volumen de notificaciones, desde un canal propio en los ajustes de notificaciones de Android. Los demás suenan con el volumen elegido arriba, que es el del sistema del teléfono si no lo cambias, y eso vale también para los sonidos de Messenger. Qué tan fuerte suenan los baja desde ahí a tres cuartos, la mitad o un cuarto.
 own_chat_sounds_sound_send	Enviando
 own_chat_sounds_sound_sent	Enviado
 own_chat_sounds_sound_in_app	Mensaje en la app
@@ -576,6 +576,12 @@ own_chat_sounds_volume_system	Volumen del sistema
 own_chat_sounds_volume_notification	Volumen de notificaciones
 own_chat_sounds_volume_media	Volumen multimedia
 own_chat_sounds_volume_picked	Sonidos del chat: %1$s
+own_chat_sounds_level_title	Qué tan fuerte suenan
+own_chat_sounds_level_100	Completo
+own_chat_sounds_level_75	Tres cuartos
+own_chat_sounds_level_50	La mitad
+own_chat_sounds_level_25	Un cuarto
+own_chat_sounds_level_picked	Nivel de los sonidos del chat: %1$s
 own_chat_sounds_choose	Elegir
 own_chat_sounds_remove	Quitar
 own_chat_sounds_silent	Sin sonido

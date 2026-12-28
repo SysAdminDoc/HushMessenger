@@ -3075,6 +3075,8 @@ public final class SettingsActivity extends Activity {
                 for (String sound : OwnChatSounds.SOUNDS) inside += " " + text.get("own_chat_sounds_sound_" + sound);
                 inside += " " + text.get("own_chat_sounds_volume_title");
                 for (String volume : OwnChatSounds.VOLUMES) inside += " " + text.get(OwnChatSounds.VOLUME + "_" + volume);
+                inside += " " + text.get("own_chat_sounds_level_title");
+                for (String level : OwnChatSounds.LEVELS) inside += " " + text.get(OwnChatSounds.LEVEL + "_" + level);
             }
             if (AutoReply.KEY.equals(spec[0])) {
                 inside = text.get("auto_reply_pick_title") + " " + text.get("auto_reply_pick_help");

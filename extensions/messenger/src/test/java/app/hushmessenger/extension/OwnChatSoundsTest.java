@@ -641,6 +641,61 @@ public class OwnChatSoundsTest {
         assertNull("a volume this build doesn't offer", ChoiceCodec.clean(spec, "ring"));
     }
 
+    /** The level turns every listed sound down from the volume Messenger sets, and leaves every other sound alone. */
+    @Test public void theLevelTurnsDownEveryListedSoundAndNothingElse() throws Exception {
+        SoundResources resources = new SoundResources();
+        OwnChatSounds.resources = context -> resources;
+        Settings.preferences.edit().putString(OwnChatSounds.LEVEL, "25").commit();
+        assertEquals("off", 0.8f, OwnChatSounds.level(0.8f, SEND), 0f);
+
+        Settings.preferences.edit().putBoolean(OwnChatSounds.KEY, true).remove(OwnChatSounds.LEVEL).commit();
+        assertEquals("Full until one is picked", 0.8f, OwnChatSounds.level(0.8f, SEND), 0f);
+        assertTrue(Settings.activeAt.isEmpty());
+
+        Settings.preferences.edit().putString(OwnChatSounds.LEVEL, "50").commit();
+        assertEquals(0.4f, OwnChatSounds.level(0.8f, SEND), 1e-6f);
+        assertEquals("Messenger's own sound too", 0.5f, OwnChatSounds.level(1f, SENT), 1e-6f);
+        assertEquals(0.5f, OwnChatSounds.level(1f, KEYBOARD), 1e-6f);
+        assertEquals("another raw sound", 0.8f, OwnChatSounds.level(0.8f, OTHER), 0f);
+        assertTrue(Settings.activeAt.containsKey(OwnChatSounds.KEY));
+        Settings.preferences.edit().putString(OwnChatSounds.LEVEL, "75").commit();
+        assertEquals(0.75f, OwnChatSounds.level(1f, TYPING), 1e-6f);
+        Settings.preferences.edit().putString(OwnChatSounds.LEVEL, "10").commit();
+        assertEquals("a level this build doesn't offer", 1f, OwnChatSounds.level(1f, TYPING), 0f);
+        Settings.preferences.edit().putString(OwnChatSounds.LEVEL, "25").putBoolean("paused", true).commit();
+        assertEquals("paused", 1f, OwnChatSounds.level(1f, SEND), 0f);
+        Settings.preferences.edit().putBoolean("paused", false).commit();
+
+        resources.broken = new IllegalStateException("table gone");
+        assertEquals(1f, OwnChatSounds.level(1f, IN_APP), 0f);
+        assertTrue("the failure is recorded", Settings.hookErrors.containsKey(OwnChatSounds.KEY));
+    }
+
+    @Test public void theLevelChoiceSavesATapAndABackupCarriesIt() throws Exception {
+        Settings.preferences.edit().putBoolean(OwnChatSounds.KEY, true).commit();
+        OpenSections.all();
+        try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
+            View root = screen.get().getWindow().getDecorView();
+            android.widget.RadioGroup group = root.findViewWithTag("own_chat_sounds_level_choices");
+            assertEquals(OwnChatSounds.LEVELS.length, group.getChildCount());
+            android.widget.RadioButton full = root.findViewWithTag(OwnChatSounds.LEVEL + "_100");
+            assertTrue("Full shows until one is picked", full.isChecked());
+            android.widget.RadioButton quarter = root.findViewWithTag(OwnChatSounds.LEVEL + "_25");
+            assertEquals("A quarter", quarter.getText().toString());
+            quarter.performClick();
+            assertEquals("25", Settings.preferences.getString(OwnChatSounds.LEVEL, null));
+            assertTrue(quarter.isChecked());
+            assertFalse(full.isChecked());
+            assertEquals("Chat sound level: A quarter", ShadowToast.getTextOfLatestToast());
+        }
+        String backup = ChoiceCodec.encode(Settings.preferences, Set.of(OwnChatSounds.KEY));
+        assertEquals("25", ChoiceCodec.parse(backup).get(OwnChatSounds.LEVEL));
+        assertFalse(ChoiceCodec.encode(Settings.preferences, Set.of("stories")).contains(OwnChatSounds.LEVEL));
+        ChoiceCodec.Value spec = ChoiceCodec.value(OwnChatSounds.LEVEL);
+        assertEquals("75", ChoiceCodec.clean(spec, "75"));
+        assertNull("a level this build doesn't offer", ChoiceCodec.clean(spec, "10"));
+    }
+
     /** The name of the sound the raw resource [id] is, or null. */
     private static String sound(Resources resources, int id) {
         int sound = OwnChatSounds.soundOf(resources, id);

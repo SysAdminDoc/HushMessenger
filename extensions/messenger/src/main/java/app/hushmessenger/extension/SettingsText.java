@@ -666,7 +666,7 @@ final class SettingsText {
         ENGLISH.put("square_bubbles_size_dp", "%1$d dp");
         ENGLISH.put("square_bubbles_size_help", "Every corner of your bubbles draws at this size. %1$s is the squarest, and %2$s is as round as the small corners Messenger draws where messages sent one after another meet. Restart Messenger to see the change.");
         ENGLISH.put("square_bubbles_size_picked", "Bubble corners at %1$s once Messenger restarts");
-        ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Delivered plays when your message is delivered in the chat you have open. Messenger has no sound for that, so it stays quiet until you pick one. Keyboard plays when you tap the message box and the keyboard opens. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. New message notification rings when a message notification comes in, at your notification volume, from a channel of its own in Android's notification settings. The others play at the volume picked above, your phone's system volume unless you change it, and that counts for Messenger's own sounds too.");
+        ENGLISH.put("own_chat_sounds_help", "Sending plays as your message goes out, Sent once it has gone through, and In-app message when one comes in while Messenger is open. Seen plays when someone sees your message and Typing when they start typing, both only in the chat you have open and only when Messenger would play its own. Delivered plays when your message is delivered in the chat you have open. Messenger has no sound for that, so it stays quiet until you pick one. Keyboard plays when you tap the message box and the keyboard opens. Pick an .ogg, .mp3, .m4a or .wav file of up to %1$d MB for any of them, or No sound to keep one quiet. New message notification rings when a message notification comes in, at your notification volume, from a channel of its own in Android's notification settings. The others play at the volume picked above, your phone's system volume unless you change it, and that counts for Messenger's own sounds too. How loud they play turns them down from there, to three quarters, half or a quarter.");
         ENGLISH.put("own_chat_sounds_sound_send", "Sending");
         ENGLISH.put("own_chat_sounds_sound_sent", "Sent");
         ENGLISH.put("own_chat_sounds_sound_in_app", "In-app message");
@@ -681,6 +681,12 @@ final class SettingsText {
         ENGLISH.put("own_chat_sounds_volume_notification", "Notification volume");
         ENGLISH.put("own_chat_sounds_volume_media", "Media volume");
         ENGLISH.put("own_chat_sounds_volume_picked", "Chat sounds: %1$s");
+        ENGLISH.put("own_chat_sounds_level_title", "How loud they play");
+        ENGLISH.put("own_chat_sounds_level_100", "Full");
+        ENGLISH.put("own_chat_sounds_level_75", "Three quarters");
+        ENGLISH.put("own_chat_sounds_level_50", "Half");
+        ENGLISH.put("own_chat_sounds_level_25", "A quarter");
+        ENGLISH.put("own_chat_sounds_level_picked", "Chat sound level: %1$s");
         ENGLISH.put("own_chat_sounds_choose", "Choose");
         ENGLISH.put("own_chat_sounds_remove", "Remove");
         ENGLISH.put("own_chat_sounds_silent", "No sound");

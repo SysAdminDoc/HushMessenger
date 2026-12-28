@@ -1353,6 +1353,8 @@ public class ChoiceBackupTest {
         assertEquals(CallCaptions.UNTRANSLATED, ChoiceCodec.clean(ChoiceCodec.value(CallCaptions.SHOWN_LANGUAGE), CallCaptions.UNTRANSLATED));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(CallCaptions.DETECT_LANGUAGES), "en-US,not a tag"));
         assertEquals("en-US,es-ES", ChoiceCodec.clean(ChoiceCodec.value(CallCaptions.DETECT_LANGUAGES), "en-US,es-ES"));
+        assertNull(ChoiceCodec.clean(ChoiceCodec.value(OwnChatSounds.LEVEL), "110"));
+        assertEquals("50", ChoiceCodec.clean(ChoiceCodec.value(OwnChatSounds.LEVEL), "50"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(ChatMenuItems.HIDDEN), "row\u0000evil"));
         assertEquals("Archive\nMute", ChoiceCodec.clean(ChoiceCodec.value(ChatMenuItems.HIDDEN), "Archive\nMute"));
     }

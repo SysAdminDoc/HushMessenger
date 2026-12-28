@@ -69,6 +69,7 @@ final class ChoiceCodec {
         text(AutoReply.WAIT, AutoReply.KEY),
         text(AutoReply.PICK, AutoReply.KEY),
         text(OwnChatSounds.VOLUME, OwnChatSounds.KEY),
+        text(OwnChatSounds.LEVEL, OwnChatSounds.KEY),
         bools(AutoReply.CHAT_PREFIX, AutoReply.KEY),
         text(ChatMenuItems.HIDDEN, ChatMenuItems.KEY),
         text(ProfileMenu.HIDDEN, ProfileMenu.KEY),
@@ -285,6 +286,7 @@ final class ChoiceCodec {
                     return text.isEmpty() || CallCaptions.UNTRANSLATED.equals(text) || validLanguageTag(text) ? text : null;
                 if (CallCaptions.DETECT_LANGUAGES.equals(spec.key)) return cleanLanguageList(text);
                 if (OwnChatSounds.VOLUME.equals(spec.key)) return Arrays.asList(OwnChatSounds.VOLUMES).contains(text) ? text : null;
+                if (OwnChatSounds.LEVEL.equals(spec.key)) return Arrays.asList(OwnChatSounds.LEVELS).contains(text) ? text : null;
                 if (HomeHeader.TEXT.equals(spec.key)) return HomeHeader.clean(text);
                 if (HiddenWords.WORDS.equals(spec.key)) return cut(text, HiddenWords.MAX_LENGTH);
                 if (MaterialYouTheme.STYLE_KEY.equals(spec.key))

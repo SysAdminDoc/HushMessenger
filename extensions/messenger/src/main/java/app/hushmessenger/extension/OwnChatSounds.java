@@ -37,8 +37,9 @@ import java.util.function.Predicate;
  *
  * <p>The patch also hands this class the stream each sound plays on, which Messenger always passes as the system
  * stream, so the page's volume choice moves every sound it lists, Messenger's own included, to the notification or media
- * volume. Delivered is the one sound Messenger doesn't have: the open chat's delivery receipt calls {@link #delivered()},
- * which plays the file picked for it and nothing when there's none.
+ * volume, and the volume Messenger sets its player to, so the page's level plays them at a share of it ({@link #level}).
+ * Delivered is the one sound Messenger doesn't have: the open chat's delivery receipt calls {@link #delivered()}, which
+ * plays the file picked for it and nothing when there's none.
  */
 public final class OwnChatSounds {
     static final String KEY = "own_chat_sounds";
@@ -57,6 +58,13 @@ public final class OwnChatSounds {
     static final String[] VOLUMES = {"system", "notification", "media"};
     private static final int[] STREAMS = {AudioManager.STREAM_SYSTEM, AudioManager.STREAM_NOTIFICATION, AudioManager.STREAM_MUSIC};
     static final String DEFAULT_VOLUME = "system";
+    /**
+     * How loud the sounds play, in percent of the volume Messenger plays them at (#224): Full, three quarters, half or a
+     * quarter, the way HushPinterest offers its save sound.
+     */
+    static final String LEVEL = "own_chat_sounds_level";
+    static final String[] LEVELS = {"100", "75", "50", "25"};
+    static final String DEFAULT_LEVEL = "100";
     /** Messenger's resources, for a sound's name. Tests put their own in. */
     static Function<Context, Resources> resources = Context::getResources;
     /** Plays a picked file on a stream. Tests put their own in, since Robolectric's MediaPlayer plays nothing. */
@@ -160,6 +168,43 @@ public final class OwnChatSounds {
         return DEFAULT_VOLUME;
     }
 
+    /**
+     * The volume Messenger sets its player to for the raw sound [id]: [volume], the one Messenger picked, times the level
+     * picked for a sound the page lists, and [volume] as it came for every other sound, at Full, and whenever the switch
+     * isn't in effect. Public, since the call comes from Messenger's sound code.
+     */
+    public static float level(float volume, int id) {
+        try {
+            if (!Settings.wouldUse(KEY)) return volume;
+            String level = levelPicked(Settings.preferences);
+            Context context = Settings.appContext;
+            if (DEFAULT_LEVEL.equals(level) || context == null || soundOf(resources.apply(context), id) < 0) return volume;
+            Settings.enabled(KEY);
+            return volume * share(level);
+        } catch (Throwable error) {
+            Settings.hookFailedPrivately(KEY, "Can't set how loud your chat sounds play", error);
+            return volume;
+        }
+    }
+
+    /** The picked level, one of {@link #LEVELS}. One this build doesn't offer, or none, reads as Full. */
+    static String levelPicked(SharedPreferences prefs) {
+        Object saved;
+        try {
+            saved = prefs == null ? null : prefs.getString(LEVEL, null);
+        } catch (ClassCastException damaged) {
+            saved = null;
+        }
+        for (String level : LEVELS) if (level.equals(saved)) return level;
+        return DEFAULT_LEVEL;
+    }
+
+    /** [level] as a share of the volume, 1 for Full. */
+    static float share(String level) {
+        for (String offered : LEVELS) if (offered.equals(level)) return Integer.parseInt(level) / 100f;
+        return 1f;
+    }
+
     /** The stream [volume] plays on. */
     static int streamOf(String volume) {
         for (int i = 0; i < VOLUMES.length; i++) if (VOLUMES[i].equals(volume)) return STREAMS[i];
@@ -185,11 +230,16 @@ public final class OwnChatSounds {
         }
     }
 
-    /** Plays [file] once on [stream], getting it ready off the caller's thread, and lets the player go when it's done. */
+    /**
+     * Plays [file] once on [stream] at the picked level, getting it ready off the caller's thread, and lets the player go
+     * when it's done.
+     */
     private static void play(File file, int stream) throws IOException {
         MediaPlayer media = new MediaPlayer();
         try {
             media.setAudioAttributes(new AudioAttributes.Builder().setLegacyStreamType(stream).build());
+            float share = share(levelPicked(Settings.preferences));
+            media.setVolume(share, share);
             media.setDataSource(file.getPath());
             media.setOnPreparedListener(MediaPlayer::start);
             media.setOnCompletionListener(OwnChatSounds::done);
