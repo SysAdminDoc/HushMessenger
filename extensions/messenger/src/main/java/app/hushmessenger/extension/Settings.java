@@ -2536,8 +2536,12 @@ public final class Settings {
         settling.clear();
     }
 
-    /** Record the account and thread only after the native composer dispatch returns. */
+    /**
+     * Record the account and thread only after the native composer dispatch returns. Hide the keyboard after you send
+     * (#224) shares the hook, so ComposerBox hears of the message first.
+     */
     public static void noteMessageSent(Object session, Object thread) {
+        ComposerBox.messageSent();
         if (session != null && thread != null && wouldUse("hide_read_receipts")) {
             lastReply = new ReplyMarker(session, thread, SystemClock.elapsedRealtime());
         }

@@ -1467,6 +1467,10 @@ hide_status_bar.title	隱藏狀態列
 hide_status_bar.description	在 Messenger 的畫面上隱藏 Android 的狀態列（時鐘和電池），包括聊天、通話和這些設定。從螢幕頂端向下滑動，就能暫時看到它。畫面底部的 Android 系統導覽列維持不變。
 enter_sends.title	用鍵盤的 Enter 鍵傳送
 enter_sends.description	在聊天中，按下已連接或配對的鍵盤上的 Enter 鍵會傳送訊息，按 Shift+Enter 則會換行。螢幕鍵盤的 Enter 鍵維持不變。
+hide_keyboard_on_send.title	傳送後隱藏鍵盤
+hide_keyboard_on_send.description	你從聊天室的訊息框傳送訊息後，立即關閉螢幕鍵盤，讓你看到更多聊天內容。點選訊息框即可再叫出鍵盤。
+thick_cursor.title	訊息框中的游標更粗
+thick_cursor.description	讓聊天室訊息框中閃爍的游標畫得更粗，並使用 Messenger 的藍色，或在開啟 Material You 時使用你的 Material You 顏色，讓游標更容易看到。需要 Android 10 以上版本。
 keep_old_icons.title	保留舊圖示
 keep_old_icons.description	當 Meta 在你的帳號上試用重新設計的圖示時，在分頁列、聊天和選單中保留你熟悉的圖示。如果 Messenger 從未對你顯示新圖示，就不會有任何變化。變更後請重新啟動 Messenger。
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.

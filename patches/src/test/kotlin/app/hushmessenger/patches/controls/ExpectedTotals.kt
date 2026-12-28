@@ -6,11 +6,11 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 165
+    const val CONTROLS = 167
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 164
+    const val DIRECTED_CONTROLS = 166
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 160
+    const val REPLAYED_CONTROLS = 162
     /**
      * Hook methods per 591 build, not counting Keep the old icons, whose 14 or 15 follow where Redex copied one flag read
      * (#386), as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth

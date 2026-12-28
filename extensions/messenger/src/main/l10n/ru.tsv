@@ -1467,6 +1467,10 @@ hide_status_bar.title	Скрыть строку состояния
 hide_status_bar.description	Скрывает строку состояния Android с часами и зарядом батареи на экранах Messenger, включая чаты, звонки и эти настройки. Проведите вниз от верхнего края экрана, чтобы ненадолго её увидеть. Панель навигации Android внизу остаётся как есть.
 enter_sends.title	Отправка клавишей Enter на клавиатуре
 enter_sends.description	В чате клавиша Enter подключённой или сопряжённой клавиатуры отправляет сообщение, а Shift+Enter начинает новую строку. Enter экранной клавиатуры остаётся как есть.
+hide_keyboard_on_send.title	Скрывать клавиатуру после отправки
+hide_keyboard_on_send.description	Закрывает экранную клавиатуру, как только вы отправляете сообщение из поля сообщения в чате, чтобы было видно больше чата. Нажмите на поле, чтобы вернуть её.
+thick_cursor.title	Более толстый курсор в поле сообщения
+thick_cursor.description	Рисует мигающий курсор в поле сообщения чата толще, синим цветом Messenger или вашим цветом Material You, если он включён, чтобы его было легче заметить. Нужен Android 10 или новее.
 keep_old_icons.title	Оставить старые значки
 keep_old_icons.description	Оставляет привычные значки на панели вкладок, в чатах и меню, когда Meta пробует на вашем аккаунте свои перерисованные значки. Если Messenger никогда не показывал вам новые значки, ничего не меняется. После изменения перезапустите Messenger.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.

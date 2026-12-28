@@ -165,6 +165,8 @@
         <meta-data android:name="hush.feature.hide_status_bar" android:value="true" />
         <meta-data android:name="hush.feature.enter_sends" android:value="true" />
         <meta-data android:name="hush.feature.message_effect" android:value="true" />
+        <meta-data android:name="hush.feature.hide_keyboard_on_send" android:value="true" />
+        <meta-data android:name="hush.feature.thick_cursor" android:value="true" />
         <meta-data android:name="hush.feature.keep_old_icons" android:value="true" />
         <provider android:name="app.hushmessenger.extension.SettingsProvider" android:authorities="${applicationId}.hush.settings" android:exported="false" />
         <activity android:name="app.hushmessenger.extension.SettingsActivity" android:icon="@android:drawable/ic_menu_preferences" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="app.hushmessenger.settings" />

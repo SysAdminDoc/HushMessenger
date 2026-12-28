@@ -1467,6 +1467,10 @@ hide_status_bar.title	Скриване на лентата на състояни
 hide_status_bar.description	Скрива лентата на състоянието на Android, с часовника и батерията, на екраните на Messenger, включително чатовете, обажданията и тези настройки. Плъзнете надолу от горния край на екрана, за да я видите за момент. Лентата за навигация на Android долу остава същата.
 enter_sends.title	Изпращане с Enter от клавиатура
 enter_sends.description	В чат клавишът Enter на клавиатура, която сте свързали с кабел или по Bluetooth, изпраща съобщението ви, а Shift+Enter започва нов ред. Enter на екранната клавиатура остава същият.
+hide_keyboard_on_send.title	Скриване на клавиатурата след изпращане
+hide_keyboard_on_send.description	Затваря екранната клавиатура, щом изпратите съобщение от полето за съобщение в чат, за да се вижда повече от чата. Докоснете полето, за да я върнете.
+thick_cursor.title	По-дебел курсор в полето за съобщение
+thick_cursor.description	Рисува мигащия курсор в полето за съобщение на чата по-дебел, в синьото на Messenger или във вашия цвят от Material You, когато е включен, за да се забелязва по-лесно. Изисква Android 10 или по-нов.
 keep_old_icons.title	Запазване на старите икони
 keep_old_icons.description	Запазва познатите ви икони в лентата с раздели, чатовете и менютата, когато Meta пробва новите си прерисувани икони във вашия акаунт. Ако Messenger никога не ви е показвал новите икони, нищо не се променя. Рестартирайте Messenger, след като го промените.
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.

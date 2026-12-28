@@ -1467,6 +1467,10 @@ hide_status_bar.title	ซ่อนแถบสถานะ
 hide_status_bar.description	ซ่อนแถบสถานะของ Android ที่มีนาฬิกาและแบตเตอรี่บนหน้าจอของ Messenger รวมถึงแชท การโทร และการตั้งค่านี้ ปัดลงจากขอบบนของหน้าจอเพื่อดูแถบสถานะสักครู่ แถบนำทางของ Android ด้านล่างยังคงเหมือนเดิม
 enter_sends.title	ส่งด้วยปุ่ม Enter บนแป้นพิมพ์
 enter_sends.description	ในแชท ปุ่ม Enter ของแป้นพิมพ์ที่เสียบสายหรือจับคู่ไว้จะส่งข้อความ และ Shift+Enter จะขึ้นบรรทัดใหม่ ปุ่ม Enter ของแป้นพิมพ์บนหน้าจอยังคงเหมือนเดิม
+hide_keyboard_on_send.title	ซ่อนแป้นพิมพ์หลังส่ง
+hide_keyboard_on_send.description	ปิดแป้นพิมพ์บนหน้าจอทันทีที่คุณส่งข้อความจากกล่องข้อความของแชท เพื่อให้เห็นแชทได้มากขึ้น แตะกล่องข้อความเพื่อเปิดแป้นพิมพ์อีกครั้ง
+thick_cursor.title	เคอร์เซอร์หนาขึ้นในกล่องข้อความ
+thick_cursor.description	วาดเคอร์เซอร์ที่กะพริบในกล่องข้อความของแชทให้หนาขึ้น เป็นสีน้ำเงินของ Messenger หรือสี Material You ของคุณเมื่อเปิดใช้ เพื่อให้มองเห็นง่ายขึ้น ต้องใช้ Android 10 ขึ้นไป
 keep_old_icons.title	ใช้ไอคอนแบบเดิม
 keep_old_icons.description	คงไอคอนที่คุณคุ้นเคยไว้ในแถบแท็บ แชท และเมนู เมื่อ Meta ทดลองไอคอนที่ออกแบบใหม่กับบัญชีของคุณ หาก Messenger ไม่เคยแสดงไอคอนใหม่ให้คุณ จะไม่มีอะไรเปลี่ยนแปลง เริ่มต้น Messenger ใหม่หลังจากเปลี่ยน
 # context: group_content, a small-caps label over a group of settings pages on the main page (chats, notifications, calls, links). Keep it short.

@@ -255,7 +255,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         MESSAGE_ACTIONS -> validateMessageActions()
         MESSAGE_ACTIONS_MORE -> validateMessageActionsMore()
         HIDE_READ_RECEIPTS -> validateChatSeen()
-        REPLY_READ -> validateReplyRead()
+        REPLY_READ -> if (!replyReadHooked()) validateReplyRead()
         DELIVERY_RECEIPT -> validateDeliveryReceipt()
         REACTION_READ -> validateReactionRead()
         REACTION_BAR_READ -> validateReactionBarRead()
@@ -1442,6 +1442,20 @@ val hideStatusBarPatch = controlPatch("hide_status_bar", "Hide the status bar",
 @Suppress("unused")
 val enterSendsPatch = controlPatch("enter_sends", "Send with Enter on a keyboard",
     "In a chat, the Enter key of a keyboard you plugged in or paired sends your message, and Shift+Enter starts a new line. The on-screen keyboard's Enter stays as it is.",
+    "Fonts and screen", CHAT_JUMP)
+/**
+ * No hook of its own either (#224): Send with Enter's focus watch on the chat fragment's view finds the message box, and
+ * the reply hook Hide read receipts adds to the chat box's send dispatcher says when a message went. Either control can
+ * come first; the one that comes second finds the reply hook in place.
+ */
+@Suppress("unused")
+val hideKeyboardOnSendPatch = controlPatch("hide_keyboard_on_send", "Hide the keyboard after you send",
+    "Closes the on-screen keyboard once you send a message from a chat's message box, so more of the chat shows. Tap the box to bring it back.",
+    "Fonts and screen", CHAT_JUMP, REPLY_READ)
+/** No hook of its own (#224): Send with Enter's focus watch hands over the message box as it takes the focus. */
+@Suppress("unused")
+val thickCursorPatch = controlPatch("thick_cursor", "Thicker cursor in the message box",
+    "Draws the blinking cursor in a chat's message box thicker, in Messenger's blue or your Material You color when that's on, so it's easier to spot. Needs Android 10 or newer.",
     "Fonts and screen", CHAT_JUMP)
 @Suppress("unused")
 val storyRowSizePatch = controlPatch("story_row_size", "Smaller stories row",
