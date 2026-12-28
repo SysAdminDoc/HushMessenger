@@ -16,6 +16,9 @@
 - `Pure black menus and bars` sits under `Pure black dark mode`. With both on, the gray menus, sheets, profile pages and the search bar turn black too. Incoming message bubbles and dividers keep their gray so you can still tell them apart. Refs #224.
 - `Show Search tab` puts Messenger's own Search tab in the bar at the bottom, before Menu, and takes the search bar off the top of your chat list. Turn on `Keep the search bar` too if you'd like both. Swiping between tabs skips Search. Refs #435.
 - `Mark all as read`: press and hold Chats in the bar at the bottom to mark every unread chat in your list read, the same way Messenger's own Mark as read does it one chat at a time. People see Seen unless `Mark as read stays on this phone` is on. The same menu has `Clear the unread number` for a count that's stuck, and a new message after that counts again. Refs #433.
+- `Send every message with an effect`, under Stickers, sends the text you type with Love, Celebration, Fire or Gift, whichever you pick under it. A message you give an effect yourself keeps yours, and photos, stickers and likes go as they are. It's off to start. Refs #438.
+- `Hide the keyboard after you send` closes the keyboard once your message goes. Tap the message box to bring it back. It's off to start. Refs #224.
+- `Thicker cursor in the message box` draws the cursor wider, in Messenger's blue or your Material You color, on Android 10 and newer. It's off to start. Refs #224.
 
 ### Changed and fixed
 
