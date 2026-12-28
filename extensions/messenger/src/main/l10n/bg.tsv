@@ -640,6 +640,8 @@ choice_off	Изключено: %s
 appearance	Външен вид
 material_you_black	Чисто черен тъмен режим
 material_you_black_help	Използва чисто черно с Material You в Messenger. Светлият режим остава без промяна.
+material_you_black_surfaces	Чисто черни менюта и ленти
+material_you_black_surfaces_help	Когато „Чисто черен тъмен режим“ е включен, сивите менюта, панели, профилни страници и полето за търсене в Messenger също стават черни.
 material_you_light	Акцент в светлия режим
 material_you_light_help	Дава и на сините тонове на Messenger в светлия режим вашия акцентен цвят. Сивото и бялото остават както са.
 material_you_light_grays	Сиви тонове в светлия режим

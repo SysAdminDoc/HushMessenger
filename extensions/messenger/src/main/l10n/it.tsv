@@ -640,6 +640,8 @@ choice_off	Disattivo: %s
 appearance	Aspetto
 material_you_black	Modalità scura nero puro
 material_you_black_help	Usa il nero puro con Material You in Messenger. La modalità chiara resta com'è.
+material_you_black_surfaces	Menu e barre nero puro
+material_you_black_surfaces_help	Con la modalità scura nero puro attiva, anche i menu, i pannelli, le pagine profilo e la barra di ricerca grigi di Messenger diventano neri.
 material_you_light	Accento in modalità chiara
 material_you_light_help	Dà il tuo colore di accento anche ai blu di Messenger in modalità chiara. Grigi e bianco restano come sono.
 material_you_light_grays	Grigi in modalità chiara

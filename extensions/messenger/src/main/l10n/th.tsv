@@ -640,6 +640,8 @@ choice_off	ปิดใช้งาน "%s"
 appearance	หน้าตาและการแสดงผล
 material_you_black	โหมดมืดดำสนิท (Pure black)
 material_you_black_help	ใช้พื้นหลังสีดำสนิทร่วมกับ Material You ใน Messenger โดยโหมดสว่างจะไม่ได้รับผลกระทบ
+material_you_black_surfaces	เมนูและแถบสีดำสนิท
+material_you_black_surfaces_help	เมื่อเปิดโหมดมืดดำสนิท เมนู แผ่นเมนู หน้าโปรไฟล์ และแถบค้นหาสีเทาของ Messenger จะกลายเป็นสีดำด้วย
 material_you_light	สีเน้นสำหรับโหมดสว่าง
 material_you_light_help	เปลี่ยนสีฟ้าในโหมดสว่างของ Messenger ให้เป็นสีเน้นของคุณด้วย สีเทาและสีขาวจะคงเดิม
 material_you_light_grays	สีเทาสำหรับโหมดสว่าง

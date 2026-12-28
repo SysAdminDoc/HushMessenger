@@ -633,6 +633,8 @@ choice_off	%s: wyłączone
 appearance	Wygląd
 material_you_black	Czysta czerń w trybie ciemnym
 material_you_black_help	Używa czystej czerni z Material You w Messengerze. Tryb jasny się nie zmienia.
+material_you_black_surfaces	Czarne menu i paski
+material_you_black_surfaces_help	Przy włączonej czystej czerni w trybie ciemnym szare menu, panele, strony profilu i pasek wyszukiwania w Messengerze też stają się czarne.
 material_you_light	Akcent w trybie jasnym
 material_you_light_help	Nadaje niebieskim elementom Messengera w trybie jasnym także Twój kolor akcentu. Szarości i biel zostają bez zmian.
 material_you_light_grays	Szarości w trybie jasnym

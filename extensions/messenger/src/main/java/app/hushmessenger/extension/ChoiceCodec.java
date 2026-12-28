@@ -103,6 +103,7 @@ final class ChoiceCodec {
         text(ThemeFile.KEY, MaterialYouTheme.KEY),
         text(MaterialYouTheme.STYLE_KEY, MaterialYouTheme.KEY),
         bool("material_you_black", MaterialYouTheme.KEY),
+        bool(MaterialYouTheme.BLACK_SURFACES_KEY, MaterialYouTheme.KEY),
         bool(MaterialYouTheme.LIGHT_KEY, MaterialYouTheme.KEY),
         bool(MaterialYouTheme.LIGHT_GRAYS_KEY, MaterialYouTheme.KEY),
         number(OwnFont.SCALE_KEY, OwnFont.KEY),

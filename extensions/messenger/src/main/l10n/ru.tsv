@@ -640,6 +640,8 @@ choice_off	Выключено: %s
 appearance	Внешний вид
 material_you_black	Чисто чёрная тёмная тема
 material_you_black_help	Использует чисто чёрный цвет с Material You в Messenger. Светлая тема не меняется.
+material_you_black_surfaces	Чисто чёрные меню и панели
+material_you_black_surfaces_help	При включённой чисто чёрной тёмной теме серые меню, панели, страницы профилей и строка поиска в Messenger тоже становятся чёрными.
 material_you_light	Акцент в светлой теме
 material_you_light_help	Окрашивает синие цвета Messenger в светлой теме тоже в ваш акцентный цвет. Серые и белый остаются как есть.
 material_you_light_grays	Серые цвета в светлой теме

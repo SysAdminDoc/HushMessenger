@@ -745,6 +745,8 @@ final class SettingsText {
         ENGLISH.put("appearance", "Appearance");
         ENGLISH.put("material_you_black", "Pure black dark mode");
         ENGLISH.put("material_you_black_help", "Uses pure black with Material You in Messenger. Light mode stays unchanged.");
+        ENGLISH.put("material_you_black_surfaces", "Pure black menus and bars");
+        ENGLISH.put("material_you_black_surfaces_help", "With Pure black dark mode on, Messenger's gray menus, sheets, profile pages and the search bar turn black too.");
         ENGLISH.put("material_you_light", "Light mode accent");
         ENGLISH.put("material_you_light_help", "Gives Messenger's blues in light mode your accent color too. Grays and white stay as they are.");
         ENGLISH.put("material_you_light_grays", "Light mode grays");

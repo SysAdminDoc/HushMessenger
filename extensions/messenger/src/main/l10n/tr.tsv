@@ -640,6 +640,8 @@ choice_off	Kapalı: %s
 appearance	Görünüm
 material_you_black	Saf siyah karanlık mod
 material_you_black_help	Messenger'da Material You ile saf siyah kullanır. Açık mod değişmez.
+material_you_black_surfaces	Saf siyah menüler ve çubuklar
+material_you_black_surfaces_help	Saf siyah karanlık mod açıkken Messenger'ın gri menüleri, sayfaları, profil sayfaları ve arama çubuğu da siyah olur.
 material_you_light	Açık modda vurgu rengi
 material_you_light_help	Messenger'ın açık moddaki mavilerine de vurgu rengini verir. Griler ve beyaz olduğu gibi kalır.
 material_you_light_grays	Açık modda griler

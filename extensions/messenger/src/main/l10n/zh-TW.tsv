@@ -640,6 +640,8 @@ choice_off	「%s」已停用
 appearance	外觀
 material_you_black	純黑深色模式
 material_you_black_help	在 Messenger 中搭配 Material You 使用純黑背景。淺色模式不受影響。
+material_you_black_surfaces	純黑選單與列
+material_you_black_surfaces_help	開啟純黑深色模式時，Messenger 灰色的選單、面板、個人檔案頁面和搜尋列也會變成黑色。
 material_you_light	淺色模式強調色
 material_you_light_help	淺色模式中 Messenger 的藍色也會改用你的強調色。灰色和白色保持不變。
 material_you_light_grays	淺色模式灰色

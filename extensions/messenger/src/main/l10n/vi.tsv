@@ -640,6 +640,8 @@ choice_off	Đã tắt: %s
 appearance	Giao diện
 material_you_black	Chế độ tối đen tuyền
 material_you_black_help	Sử dụng nền đen tuyền với Material You trong Messenger. Chế độ sáng không bị ảnh hưởng.
+material_you_black_surfaces	Menu và thanh đen tuyền
+material_you_black_surfaces_help	Khi bật chế độ tối đen tuyền, các menu, bảng, trang cá nhân và thanh tìm kiếm màu xám của Messenger cũng chuyển sang màu đen.
 material_you_light	Màu nhấn cho chế độ sáng
 material_you_light_help	Đổi các màu xanh lam của Messenger trong chế độ sáng sang màu nhấn của bạn. Màu xám và màu trắng giữ nguyên.
 material_you_light_grays	Màu xám cho chế độ sáng
