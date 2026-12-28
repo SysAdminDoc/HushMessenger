@@ -1357,6 +1357,10 @@ val blockAiChatsPatch = controlPatch("ai_chat_block", "Block Meta AI chats",
 @Suppress("unused")
 val hideStoryCreateTilePatch = controlPatch("story_create_tile", "Hide Create story",
     "Takes the Create story tile off the start of the row of stories and notes above your chats. Your own story and note sit on that tile, so they go with it.", "Inbox", STORY_CREATE_TILE)
+/** No hook of its own: rides Hide Create story's hook on the stories row builder. */
+@Suppress("unused")
+val storyOthersPatch = controlPatch("story_others", "Only your own story and note",
+    "Keeps your own tile, with your story and your note, in the row of stories and notes above your chats, and takes everyone else's out of it.", "Inbox", STORY_CREATE_TILE)
 @Suppress("unused")
 val showPinnedBarPatch = controlPatch("pinned_bar", "Show pinned messages",
     "Shows a bar under the chat's name with its newest pinned message, in end-to-end encrypted chats. Tap it to jump to the message.", "Conversations", PINNED_BAR)

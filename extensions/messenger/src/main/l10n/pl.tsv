@@ -1116,6 +1116,8 @@ stories.title	Ukryj relacje i notatki
 stories.description	Ukrywa rząd relacji i notatek nad czatami oraz obwódki relacji wokół zdjęć profilowych.
 story_create_tile.title	Ukryj Utwórz relację
 story_create_tile.description	Usuwa kafelek Utwórz relację z początku rzędu relacji i notatek nad czatami. Na tym kafelku są Twoja relacja i notatka, więc znikają razem z nim.
+story_others.title	Tylko Twoja relacja i notatka
+story_others.description	Zostawia tylko Twój kafelek, z Twoją relacją i notatką, w rzędzie relacji i notatek nad czatami, a kafelki wszystkich innych usuwa.
 instants_button.title	Ukryj przycisk Instants
 instants_button.description	Ukrywa przycisk +, który wysuwa się przy prawej krawędzi listy czatów, i ten pod dymkami czatu. Oba otwierają Instants.
 subtabs.title	Ukryj karty skrzynki

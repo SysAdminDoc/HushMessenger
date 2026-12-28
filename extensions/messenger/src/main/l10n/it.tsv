@@ -1129,6 +1129,8 @@ stories.title	Nascondi storie e note
 stories.description	Nasconde la fila di storie e note sopra le chat, e gli anelli delle storie intorno alle immagini del profilo.
 story_create_tile.title	Nascondi Crea storia
 story_create_tile.description	Toglie il riquadro Crea storia dall'inizio della fila di storie e note sopra le chat. La tua storia e la tua nota stanno su quel riquadro, quindi se ne vanno con lui.
+story_others.title	Solo la tua storia e la tua nota
+story_others.description	Lascia solo il tuo riquadro, con la tua storia e la tua nota, nella fila di storie e note sopra le chat, e toglie quelli di tutti gli altri.
 instants_button.title	Nascondi il pulsante Instants
 instants_button.description	Nasconde il pulsante + che scivola dentro dal bordo destro dell'elenco delle chat e quello sotto le bolle di chat. Entrambi aprono Instants.
 subtabs.title	Nascondi le schede delle chat

@@ -1129,6 +1129,8 @@ stories.title	Ẩn tin và ghi chú
 stories.description	Ẩn thanh tin (stories) và ghi chú phía trên danh sách trò chuyện, cùng vòng tin quanh ảnh đại diện.
 story_create_tile.title	Ẩn Tạo tin
 story_create_tile.description	Bỏ ô Tạo tin ở đầu thanh tin và ghi chú phía trên danh sách trò chuyện. Tin và ghi chú của bạn nằm trên ô đó nên cũng ẩn theo.
+story_others.title	Chỉ tin và ghi chú của bạn
+story_others.description	Chỉ giữ lại ô của bạn, có tin và ghi chú của bạn, trên thanh tin và ghi chú phía trên danh sách trò chuyện, và bỏ ô của mọi người khác.
 instants_button.title	Ẩn nút Instants
 instants_button.description	Ẩn nút + trượt vào từ mép phải danh sách trò chuyện và nút bên dưới bong bóng chat. Cả hai đều mở Instants.
 subtabs.title	Ẩn tab hộp thư đến

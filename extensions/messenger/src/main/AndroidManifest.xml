@@ -10,6 +10,7 @@
         <meta-data android:name="hush.feature.get_started_tip" android:value="true" />
         <meta-data android:name="hush.feature.stories" android:value="true" />
         <meta-data android:name="hush.feature.story_create_tile" android:value="true" />
+        <meta-data android:name="hush.feature.story_others" android:value="true" />
         <meta-data android:name="hush.feature.pinned_bar" android:value="true" />
         <meta-data android:name="hush.feature.instants_button" android:value="true" />
         <meta-data android:name="hush.feature.subtabs" android:value="true" />
