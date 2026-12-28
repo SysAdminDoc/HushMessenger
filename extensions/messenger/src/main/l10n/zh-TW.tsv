@@ -817,6 +817,8 @@ tab_instants_show_pending_on	重新啟動 Messenger 後顯示 Instants 分頁
 tab_instants_show_pending_off	重新啟動 Messenger 後移除 Instants 分頁
 tab_menu_show_pending_on	重新啟動 Messenger 後顯示「選單」分頁
 tab_menu_show_pending_off	重新啟動 Messenger 後移除「選單」分頁
+tab_search_show_pending_on	重新啟動 Messenger 後顯示「搜尋」分頁
+tab_search_show_pending_off	重新啟動 Messenger 後移除「搜尋」分頁
 tab_notifications_pending_on	重新啟動 Messenger 後隱藏「通知」分頁
 tab_notifications_pending_off	重新啟動 Messenger 後恢復顯示「通知」分頁
 tab_stories_pending_on	重新啟動 Messenger 後隱藏「限時動態」分頁
@@ -1141,6 +1143,8 @@ inbox_typing.title	聊天清單顯示正在輸入
 inbox_typing.description	對方正在輸入時，在你清單中該聊天的最後一則訊息上寫出正在輸入，而不是只有進入聊天後才看得到。Messenger 本來就帶著這個功能，是 Meta 的伺服器把它關著。重新啟動 Messenger 就會開始。
 inbox_search_bar.title	保留搜尋列
 inbox_search_bar.description	當 Messenger 把聊天清單頂端的搜尋列換成搜尋圖示時，把搜尋列找回來。重新啟動 Messenger 後生效。若你尚未取得搜尋圖示，則不會有任何變更。
+tab_search_show.title	顯示搜尋分頁
+tab_search_show.description	把搜尋放進底部導覽列，也就是 Messenger 在部分帳號上放的位置，並拿掉聊天清單頂端的搜尋列或搜尋圖示。同時開啟「保留搜尋列」，就能兩者都保留。重新啟動 Messenger 後即可看到變更。
 search_suggested.title	在搜尋中隱藏建議
 search_suggested.description	在你輸入任何內容前，隱藏搜尋頂端的建議人選。你搜尋他們時，他們仍會出現。
 search_reels.title	在搜尋中隱藏最近的 Reels

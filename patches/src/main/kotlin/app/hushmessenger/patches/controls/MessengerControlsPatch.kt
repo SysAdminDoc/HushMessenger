@@ -765,16 +765,18 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 for ((row, helper) in helpers) row.addUnsentRowHelper(helper)
             } else if (key == MEDIA_CAPTION) {
                 injectMediaCaption(key, methods)
-            } else if (key == INBOX_SEARCH_BAR) {
+            } else if (INBOX_SEARCH_BAR in selected) {
+                // Keep the search bar and Show Search tab (#435) share the hook and the stub: whichever goes second finds
+                // the reads swapped and the stub written already.
                 val host = mutableClassDefBy(SETTINGS)
                 val stub = host.methods.singleOrNull { it.hookId() == SEARCH_ICON_STUB }
                     ?: throw PatchException("Messenger controls: the inbox search bar's extension stub is missing")
                 // Built before the first edit, so a changed stub or check stops the patch with Messenger untouched.
                 val readers = discoveredControls.getValue(INBOX_SEARCH_BAR)
                 val check = searchIconCheck(readers) { classDefByOrNull(it) }
-                val built = searchIconReader(stub, check)
+                val built = if (stub.searchIconStubWritten(check)) null else searchIconReader(stub, check)
                 injectControl(key, methods)
-                host.replaceDirectMethod(stub, built)
+                if (built != null) host.replaceDirectMethod(stub, built)
             } else if (key == AUTO_REPLY) {
                 val recipe = autoReplyPictureRecipe
                 val host = mutableClassDefBy(SETTINGS)
@@ -948,6 +950,15 @@ val exactTimePatch = controlPatch("exact_time", "Exact times in your chat list",
 @Suppress("unused")
 val keepSearchBarPatch = controlPatch("inbox_search_bar", "Keep the search bar",
     "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger after changing it. If Messenger never gave you the icon, nothing changes.", "Search")
+/**
+ * No hook of its own: the tab list's, the plugin gate's and Keep the search bar's search icon reads (#435). Messenger
+ * builds a Search tab for the accounts Meta's search icon test puts search in the bar for, and that same yes takes the
+ * search bar off the chat list.
+ */
+@Suppress("unused")
+val showSearchTabPatch = controlPatch("tab_search_show", "Show Search tab",
+    "Puts Search in the bar at the bottom, where Messenger has it on some accounts, and takes the search bar or search icon off the top of your chat list. Turn on Keep the search bar too to keep both. Restart Messenger to see the change.",
+    "Search", TAB_CONFIG, PLUGIN_GATE, INBOX_SEARCH_BAR)
 @Suppress("unused")
 val longerNotesPatch = controlPatch("longer_notes", "Write longer notes",
     "Type more than 60 characters in a note.", "Inbox", LONGER_NOTES, LONGER_STATUS)

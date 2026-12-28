@@ -817,6 +817,8 @@ tab_instants_show_pending_on	La pestaña Instants aparece cuando Messenger se re
 tab_instants_show_pending_off	La pestaña Instants desaparece cuando Messenger se reinicie
 tab_menu_show_pending_on	La pestaña Menú aparece cuando Messenger se reinicie
 tab_menu_show_pending_off	La pestaña Menú desaparece cuando Messenger se reinicie
+tab_search_show_pending_on	La pestaña Búsqueda aparece cuando Messenger se reinicie
+tab_search_show_pending_off	La pestaña Búsqueda desaparece cuando Messenger se reinicie
 tab_notifications_pending_on	La pestaña Notificaciones se oculta cuando Messenger se reinicie
 tab_notifications_pending_off	La pestaña Notificaciones vuelve cuando Messenger se reinicie
 tab_stories_pending_on	La pestaña Historias se oculta cuando Messenger se reinicie
@@ -1141,6 +1143,8 @@ inbox_typing.title	Escribiendo en tu lista de chats
 inbox_typing.description	Pone «escribiendo» sobre el último mensaje de un chat de tu lista mientras la otra persona escribe, en vez de mostrarlo solo cuando ya estás dentro del chat. Messenger ya lo trae y el servidor de Meta lo mantiene apagado. Reinicia Messenger para que empiece.
 inbox_search_bar.title	Mantener la barra de búsqueda
 inbox_search_bar.description	Recupera la barra de búsqueda en la parte superior de tu lista de chats cuando Messenger la cambió por un icono de búsqueda. Reinicia Messenger para ver el cambio. No cambia nada si nunca te apareció el icono.
+tab_search_show.title	Mostrar la pestaña Búsqueda
+tab_search_show.description	Pone Búsqueda en la barra inferior, donde Messenger la tiene en algunas cuentas, y quita la barra o el icono de búsqueda de la parte superior de tu lista de chats. Activa también Mantener la barra de búsqueda para conservar las dos. Reinicia Messenger para ver el cambio.
 search_suggested.title	Ocultar Sugerencias en la búsqueda
 search_suggested.description	Oculta las personas sugeridas que aparecen arriba en la búsqueda antes de escribir. Las personas siguen apareciendo cuando las buscas.
 search_reels.title	Ocultar reels recientes en la búsqueda

@@ -817,6 +817,8 @@ tab_instants_show_pending_on	Instants sekmesi, Messenger yeniden başladıktan s
 tab_instants_show_pending_off	Instants sekmesi, Messenger yeniden başladıktan sonra kaybolur
 tab_menu_show_pending_on	Menü sekmesi, Messenger yeniden başladıktan sonra görünür
 tab_menu_show_pending_off	Menü sekmesi, Messenger yeniden başladıktan sonra kaybolur
+tab_search_show_pending_on	Arama sekmesi, Messenger yeniden başladıktan sonra görünür
+tab_search_show_pending_off	Arama sekmesi, Messenger yeniden başladıktan sonra kaybolur
 tab_notifications_pending_on	Bildirimler sekmesi, Messenger yeniden başladıktan sonra gizlenir
 tab_notifications_pending_off	Bildirimler sekmesi, Messenger yeniden başladıktan sonra geri gelir
 tab_stories_pending_on	Hikayeler sekmesi, Messenger yeniden başladıktan sonra gizlenir
@@ -1141,6 +1143,8 @@ inbox_typing.title	Sohbet listende yazıyor bilgisi
 inbox_typing.description	Karşıdaki kişi yazarken, listendeki sohbetin son mesajının üzerine yazıyor bilgisini koyar, bunu yalnızca sohbete girdiğinde göstermek yerine. Messenger bunu zaten taşıyor ve Meta'nın sunucusu kapalı tutuyor. Başlaması için Messenger'ı yeniden başlat.
 inbox_search_bar.title	Arama çubuğunu koru
 inbox_search_bar.description	Messenger arama çubuğunu bir arama simgesiyle değiştirdiyse sohbet listenin üstündeki arama çubuğunu geri getirir. Değişikliği görmek için Messenger'ı yeniden başlat. Simge sende hiç çıkmadıysa hiçbir şey değişmez.
+tab_search_show.title	Arama sekmesini göster
+tab_search_show.description	Arama'yı alttaki çubuğa, Messenger'ın bazı hesaplarda koyduğu yere koyar ve sohbet listenin üstündeki arama çubuğunu ya da arama simgesini kaldırır. İkisini de tutmak için 'Arama çubuğunu koru'yu da aç. Değişikliği görmek için Messenger'ı yeniden başlat.
 search_suggested.title	Aramada Önerilenleri gizle
 search_suggested.description	Bir şey yazmadan önce aramanın üstünde çıkan önerilen kişileri gizler. Kişiler, onları aradığında yine çıkar.
 search_reels.title	Aramada son reels'leri gizle

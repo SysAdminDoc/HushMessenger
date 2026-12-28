@@ -817,6 +817,8 @@ tab_instants_show_pending_on	Разделът Instants се показва сл�
 tab_instants_show_pending_off	Разделът Instants изчезва след рестарт на Messenger
 tab_menu_show_pending_on	Разделът Меню се показва след рестарт на Messenger
 tab_menu_show_pending_off	Разделът Меню изчезва след рестарт на Messenger
+tab_search_show_pending_on	Разделът Търсене се показва след рестарт на Messenger
+tab_search_show_pending_off	Разделът Търсене изчезва след рестарт на Messenger
 tab_notifications_pending_on	Разделът Известия се скрива след рестарт на Messenger
 tab_notifications_pending_off	Разделът Известия се връща след рестарт на Messenger
 tab_stories_pending_on	Разделът Истории се скрива след рестарт на Messenger
@@ -1141,6 +1143,8 @@ inbox_typing.title	Писане в списъка с чатове
 inbox_typing.description	Показва, че другият пише, на мястото на последното съобщение на чата в списъка, вместо само когато сте в чата. Messenger вече има това, но сървърът на Meta го държи изключено. Рестартирайте Messenger, за да видите как започва.
 inbox_search_bar.title	Запазване на лентата за търсене
 inbox_search_bar.description	Връща лентата за търсене горе в списъка с чатове, когато Messenger я е заменил с икона за търсене. Рестартирайте Messenger, за да видите промяната. Нищо не се променя, ако никога не сте получавали иконата.
+tab_search_show.title	Показване на раздела Търсене
+tab_search_show.description	Слага Търсене в лентата долу, където Messenger го има в някои акаунти, и маха лентата или иконата за търсене от горната част на списъка с чатове. Включете и Запазване на лентата за търсене, за да запазите и двете. Рестартирайте Messenger, за да видите промяната.
 search_suggested.title	Скриване на Предложени в търсенето
 search_suggested.description	Скрива предложените хора горе в търсенето, преди да сте въвели нещо. Хората пак излизат, когато ги потърсите.
 search_reels.title	Скриване на скорошните Reels в търсенето

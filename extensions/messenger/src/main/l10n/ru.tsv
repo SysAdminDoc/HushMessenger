@@ -817,6 +817,8 @@ tab_instants_show_pending_on	Вкладка Instants появится после
 tab_instants_show_pending_off	Вкладка Instants исчезнет после перезапуска Messenger
 tab_menu_show_pending_on	Вкладка «Меню» появится после перезапуска Messenger
 tab_menu_show_pending_off	Вкладка «Меню» исчезнет после перезапуска Messenger
+tab_search_show_pending_on	Вкладка «Поиск» появится после перезапуска Messenger
+tab_search_show_pending_off	Вкладка «Поиск» исчезнет после перезапуска Messenger
 tab_notifications_pending_on	Вкладка «Уведомления» скроется после перезапуска Messenger
 tab_notifications_pending_off	Вкладка «Уведомления» вернётся после перезапуска Messenger
 tab_stories_pending_on	Вкладка «Истории» скроется после перезапуска Messenger
@@ -1141,6 +1143,8 @@ inbox_typing.title	Набор текста в списке чатов
 inbox_typing.description	Пишет «печатает» поверх последнего сообщения чата в списке, пока собеседник набирает текст, а не только когда вы в чате. Эта функция уже есть в Messenger, но сервер Meta держит её выключенной. Перезапустите Messenger, чтобы она заработала.
 inbox_search_bar.title	Оставить строку поиска
 inbox_search_bar.description	Возвращает строку поиска вверху списка чатов, если Messenger заменил её значком поиска. Перезапустите Messenger, чтобы увидеть изменение. Если значка у вас не было, ничего не изменится.
+tab_search_show.title	Показать вкладку «Поиск»
+tab_search_show.description	Добавляет «Поиск» на панель внизу, где Messenger показывает его в некоторых аккаунтах, и убирает строку или значок поиска вверху списка чатов. Включите ещё «Оставить строку поиска», чтобы оставить и то и другое. Перезапустите Messenger, чтобы увидеть изменение.
 search_suggested.title	Скрыть «Рекомендуемые» в поиске
 search_suggested.description	Скрывает предложенных людей вверху поиска, пока вы ничего не ввели. Люди по-прежнему находятся, когда вы их ищете.
 search_reels.title	Скрыть недавние Reels в поиске

@@ -817,6 +817,8 @@ tab_instants_show_pending_on	La scheda Instants compare dopo il riavvio di Messe
 tab_instants_show_pending_off	La scheda Instants sparisce dopo il riavvio di Messenger
 tab_menu_show_pending_on	La scheda Menu compare dopo il riavvio di Messenger
 tab_menu_show_pending_off	La scheda Menu sparisce dopo il riavvio di Messenger
+tab_search_show_pending_on	La scheda Cerca compare dopo il riavvio di Messenger
+tab_search_show_pending_off	La scheda Cerca sparisce dopo il riavvio di Messenger
 tab_notifications_pending_on	La scheda Notifiche sparisce dopo il riavvio di Messenger
 tab_notifications_pending_off	La scheda Notifiche torna dopo il riavvio di Messenger
 tab_stories_pending_on	La scheda Storie sparisce dopo il riavvio di Messenger
@@ -1141,6 +1143,8 @@ inbox_typing.title	Sta scrivendo nell'elenco delle chat
 inbox_typing.description	Scrive sta scrivendo sopra l'ultimo messaggio di una chat nell'elenco mentre l'altra persona scrive, invece di mostrarlo solo quando sei nella chat. Messenger lo include già e il server di Meta lo tiene disattivato. Riavvia Messenger per vederlo partire.
 inbox_search_bar.title	Mantieni la barra di ricerca
 inbox_search_bar.description	Riporta la barra di ricerca in cima all'elenco delle chat quando Messenger l'ha sostituita con un'icona di ricerca. Riavvia Messenger per vedere la modifica. Non cambia niente se non hai mai avuto l'icona.
+tab_search_show.title	Mostra la scheda Cerca
+tab_search_show.description	Mette Cerca nella barra in basso, dove Messenger la ha su alcuni account, e toglie la barra o l'icona di ricerca dalla cima dell'elenco delle chat. Attiva anche Mantieni la barra di ricerca per tenerle entrambe. Riavvia Messenger per vedere la modifica.
 search_suggested.title	Nascondi Suggeriti nella ricerca
 search_suggested.description	Nasconde le persone suggerite in cima alla ricerca prima che tu scriva qualcosa. Le persone compaiono comunque quando le cerchi.
 search_reels.title	Nascondi i reel recenti nella ricerca

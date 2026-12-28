@@ -817,6 +817,8 @@ tab_instants_show_pending_on	แท็บ Instants จะแสดงขึ้�
 tab_instants_show_pending_off	แท็บ Instants จะหายไปหลังจากเริ่มต้น Messenger ใหม่
 tab_menu_show_pending_on	แท็บเมนูจะแสดงขึ้นหลังจากเริ่มต้น Messenger ใหม่
 tab_menu_show_pending_off	แท็บเมนูจะหายไปหลังจากเริ่มต้น Messenger ใหม่
+tab_search_show_pending_on	แท็บค้นหาจะแสดงขึ้นหลังจากเริ่มต้น Messenger ใหม่
+tab_search_show_pending_off	แท็บค้นหาจะหายไปหลังจากเริ่มต้น Messenger ใหม่
 tab_notifications_pending_on	แท็บการแจ้งเตือนจะถูกซ่อนหลังจากเริ่มต้น Messenger ใหม่
 tab_notifications_pending_off	แท็บการแจ้งเตือนจะกลับมาแสดงหลังจากเริ่มต้น Messenger ใหม่
 tab_stories_pending_on	แท็บสตอรี่จะถูกซ่อนหลังจากเริ่มต้น Messenger ใหม่
@@ -1141,6 +1143,8 @@ inbox_typing.title	กำลังพิมพ์ในรายการแช�
 inbox_typing.description	แสดงคำว่ากำลังพิมพ์ทับข้อความล่าสุดของแชทในรายการของคุณขณะที่อีกฝ่ายกำลังพิมพ์ แทนที่จะเห็นเฉพาะตอนที่เข้าไปในแชทแล้ว Messenger มีส่วนนี้อยู่แล้วและเซิร์ฟเวอร์ของ Meta ปิดไว้ รีสตาร์ท Messenger เพื่อให้เริ่มทำงาน
 inbox_search_bar.title	คงแถบค้นหาไว้
 inbox_search_bar.description	นำแถบค้นหาเหนือรายการแชทกลับมา หาก Messenger เปลี่ยนเป็นไอคอนค้นหา มีผลหลังจากเริ่มต้น Messenger ใหม่ และจะไม่มีการเปลี่ยนแปลงหากบัญชีของคุณไม่เคยได้ไอคอนค้นหา (ทดลอง)
+tab_search_show.title	แสดงแท็บค้นหา
+tab_search_show.description	วางแท็บค้นหาไว้ในแถบด้านล่าง ตรงที่ Messenger วางไว้ในบางบัญชี และเอาแถบค้นหาหรือไอคอนค้นหาออกจากด้านบนของรายการแชท เปิด คงแถบค้นหาไว้ ด้วยเพื่อเก็บไว้ทั้งสองอย่าง เริ่มต้น Messenger ใหม่อีกครั้งเพื่อดูการเปลี่ยนแปลง
 search_suggested.title	ซ่อนรายการแนะนำในการค้นหา
 search_suggested.description	ซ่อนคนที่แนะนำด้านบนของการค้นหาก่อนที่คุณจะพิมพ์ คนเหล่านั้นยังขึ้นมาเมื่อคุณค้นหาพวกเขา
 search_reels.title	ซ่อนรีลล่าสุดในการค้นหา

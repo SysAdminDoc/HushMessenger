@@ -815,6 +815,8 @@ tab_instants_show_pending_on	Karta Instants pojawi się po ponownym uruchomieniu
 tab_instants_show_pending_off	Karta Instants zniknie po ponownym uruchomieniu Messengera
 tab_menu_show_pending_on	Karta Menu pojawi się po ponownym uruchomieniu Messengera
 tab_menu_show_pending_off	Karta Menu zniknie po ponownym uruchomieniu Messengera
+tab_search_show_pending_on	Karta Wyszukiwanie pojawi się po ponownym uruchomieniu Messengera
+tab_search_show_pending_off	Karta Wyszukiwanie zniknie po ponownym uruchomieniu Messengera
 tab_notifications_pending_on	Karta Powiadomienia zniknie po ponownym uruchomieniu Messengera
 tab_notifications_pending_off	Karta Powiadomienia wróci po ponownym uruchomieniu Messengera
 tab_stories_pending_on	Karta Relacje zniknie po ponownym uruchomieniu Messengera
@@ -1128,6 +1130,8 @@ inbox_typing.title	Pisanie na liście czatów
 inbox_typing.description	Pokazuje „pisze” zamiast ostatniej wiadomości czatu na liście, gdy druga osoba pisze, a nie tylko wtedy, gdy jesteś w czacie. Messenger już to ma, a serwer Meta trzyma to wyłączone. Uruchom Messengera ponownie, żeby zobaczyć, jak działa.
 inbox_search_bar.title	Zostaw pasek wyszukiwania
 inbox_search_bar.description	Przywraca pasek wyszukiwania u góry listy czatów, gdy Messenger zamienił go na ikonę wyszukiwania. Uruchom Messengera ponownie, żeby zobaczyć zmianę. Nic się nie zmienia, jeśli nigdy nie dostałeś ikony.
+tab_search_show.title	Pokaż kartę Wyszukiwanie
+tab_search_show.description	Umieszcza Wyszukiwanie na pasku na dole, tam gdzie Messenger ma je na niektórych kontach, i zabiera pasek lub ikonę wyszukiwania z góry listy czatów. Włącz też Zostaw pasek wyszukiwania, żeby zachować oba. Uruchom Messengera ponownie, żeby zobaczyć zmianę.
 search_suggested.title	Ukryj Proponowane w wyszukiwaniu
 search_suggested.description	Ukrywa proponowane osoby u góry wyszukiwania, zanim cokolwiek wpiszesz. Ludzie dalej się pojawiają, gdy ich szukasz.
 search_reels.title	Ukryj ostatnie rolki w wyszukiwaniu

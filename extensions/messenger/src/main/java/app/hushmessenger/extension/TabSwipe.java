@@ -395,7 +395,8 @@ public final class TabSwipe {
         private void openUnder(float x) throws Throwable {
             Object tab = bar.tabs.get(bar.indexAt(x));
             Object open = route.current(home);
-            if (open == tab) return;
+            // Search's button opens the search screen, which a finger sliding past it doesn't mean to do.
+            if (open == tab || Settings.opensSearch(tab)) return;
             if (slidFrom == null) slidFrom = open;
             route.select(home, tab);
         }
@@ -435,8 +436,11 @@ public final class TabSwipe {
                 shown = new ArrayList<Object>(all);
                 at = at(shown, open);
             }
+            if (at < 0) return null;
             int next = at + direction;
-            if (at < 0 || next < 0 || next >= shown.size()) return null;
+            // Search has no page to swipe to: its button opens the search screen, so the swipe goes on to the tab past it.
+            while (next >= 0 && next < shown.size() && Settings.opensSearch(shown.get(next))) next += direction;
+            if (next < 0 || next >= shown.size()) return null;
             return shown.get(next);
         }
 
