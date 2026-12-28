@@ -3,6 +3,7 @@ package app.hushmessenger.extension;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.os.SystemClock;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import java.io.ByteArrayOutputStream;
@@ -129,6 +130,16 @@ public final class MessageLog {
      * themselves take it here, or one test's write lands on the log's own thread in the middle of a later one.
      */
     static Runnable drainSoon = () -> WRITER.schedule(MessageLog::drain, NAME_DELAY_MS, TimeUnit.MILLISECONDS);
+    /** Runs an unsend's mark on the log's own thread. Tests run it in place. */
+    static java.util.function.Consumer<Runnable> markLater = WRITER::execute;
+    /**
+     * One unsend reaches the log twice when its notification was still up: from the notification manager as it comes in
+     * and again from the recaller a moment later. The second one inside this window is that same unsend.
+     */
+    static final long MARK_WINDOW_MS = 60_000;
+    private static final int MAX_MARKED = 50;
+    /** Unsent message ids handed over lately, with when. Guarded by itself. */
+    private static final LinkedHashMap<String, Long> MARKED = new LinkedHashMap<>();
 
     /** Runs [task] on the log's own thread after [delayMs], for media that has to be asked for again later. */
     static void runLater(Runnable task, long delayMs) {
@@ -405,6 +416,9 @@ public final class MessageLog {
             NOTED.clear();
             NOTED_FACES.clear();
         }
+        synchronized (MARKED) {
+            MARKED.clear();
+        }
     }
 
     /**
@@ -451,7 +465,7 @@ public final class MessageLog {
      * else the newest one in the same chat with the same text.
      */
     static void markUnsent(String id) {
-        if (id == null || id.isEmpty()) return;
+        if (id == null || id.isEmpty() || markedLately(id, SystemClock.elapsedRealtime())) return;
         String[] shown = null;
         try {
             shown = ChatNotifications.showing(Settings.appContext, id);
@@ -461,7 +475,22 @@ public final class MessageLog {
         String thread = shown == null ? null : clip(shown[0], MAX_THREAD_CHARS);
         String text = shown == null ? null : clip(shown[1], MAX_TEXT_CHARS);
         String clipped = clip(id, MAX_ID_CHARS);
-        WRITER.execute(() -> markNow(clipped, thread, text));
+        markLater.accept(() -> markNow(clipped, thread, text));
+    }
+
+    /** Whether [id] was handed over within {@link #MARK_WINDOW_MS} of [now]. Otherwise remembers it and returns false. */
+    static boolean markedLately(String id, long now) {
+        synchronized (MARKED) {
+            MARKED.values().removeIf(at -> now - at > MARK_WINDOW_MS || at > now);
+            if (MARKED.containsKey(id)) return true;
+            MARKED.put(id, now);
+            while (MARKED.size() > MAX_MARKED) {
+                Iterator<String> oldest = MARKED.keySet().iterator();
+                oldest.next();
+                oldest.remove();
+            }
+            return false;
+        }
     }
 
     /** Marks the message on the calling thread. Tests use it to skip the background thread. Returns whether it found one. */

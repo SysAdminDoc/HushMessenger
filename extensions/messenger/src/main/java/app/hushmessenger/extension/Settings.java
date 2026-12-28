@@ -1268,6 +1268,26 @@ public final class Settings {
      */
     public static boolean logQuietChats() { return QuietChats.wanted() || HiddenWords.wanted(); }
 
+    /**
+     * The notification manager's first question about a new message: whether anything here wants to see it. The log
+     * needs its unsends (see {@link #unsentNotified}), and the two switches above need the rest.
+     */
+    public static boolean watchNewMessages() { return wouldUse(MessageLog.KEY) || logQuietChats(); }
+
+    /**
+     * An unsend reached the notification manager (#377). Messenger only takes a message out of its notification when it
+     * finds one still showing it, so a message from a chat that doesn't notify, or one whose notification Android
+     * blocked or was swiped away, never reaches {@link #unsentRecall}. The log marks it from here instead, before
+     * Messenger looks, while a notification that does show it can still be read.
+     */
+    public static void unsentNotified(String messageId) {
+        try {
+            if (wouldUse(MessageLog.KEY)) MessageLog.markUnsent(messageId);
+        } catch (Throwable failure) {
+            hookFailedPrivately(MessageLog.KEY, "Can't mark an unsent message in the log", failure);
+        }
+    }
+
     /** The push token registration's answer to whether Android shows Messenger's notifications, on its way to Facebook. */
     public static boolean pushShown(boolean shown) { return QuietChats.pushShown(shown); }
 
