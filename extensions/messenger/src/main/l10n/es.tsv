@@ -1061,6 +1061,19 @@ hide_read_receipts_chats_unlisted	Esta versión no puede leer tu lista de chats,
 mark_read	Marcar como leído
 mark_read_done	Marcado como leído
 mark_read_nothing	No hay nada nuevo que marcar como leído
+mark_all_read_row	Marcar todo como leído
+mark_all_read_row_seen	Quien te escribió ve Visto, como en un solo chat
+mark_all_read_row_here	Solo en este teléfono, nadie ve Visto
+mark_all_read_clear_row	Borrar el número de no leídos
+mark_all_read_clear_row_detail	Quita el número actual de Chats y del icono. Los mensajes nuevos siguen contando.
+mark_all_read_done_one	%d chat marcado como leído. Se ve Visto.
+mark_all_read_done_many	%d chats marcados como leídos. Se ve Visto.
+mark_all_read_here_one	%d chat marcado como leído solo aquí.
+mark_all_read_here_many	%d chats marcados como leídos solo aquí.
+mark_all_read_none	No hay chats sin leer
+mark_all_read_failed	No se pudieron marcar los chats
+mark_all_read_cleared	Número de no leídos borrado
+mark_all_read_nothing_counted	No hay número que borrar
 save_view_once	Botón Guardar en el contenido de una sola vez
 save_view_once_help	Pone un botón Guardar en las fotos de una sola vez y en Quicksnap mientras Permitir capturas de pantalla está activado. Un toque guarda la foto en sí, sin los botones ni el cuadro de mensaje de Messenger, en tus imágenes, en Pictures/Messenger, para que no la pierdas cuando la foto se cierre o la eliminen. En un video guarda el fotograma que estás viendo.
 save_view_once_button	Guardar
@@ -1560,6 +1573,8 @@ chats_background.description	Pone una imagen que elijas aquí detrás de tu list
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Hora exacta en tu lista de chats
 exact_time.description	Muestra en tu lista de chats la hora a la que llegó el último mensaje de cada chat, como 3:42 p. m., en vez de cuánto tiempo hace. Los chats de la última semana añaden el día y los más antiguos, la fecha.
+mark_all_read.title	Marcar todo como leído
+mark_all_read.description	Mantén pulsado Chats en la barra inferior para abrir un menú. Marcar todo como leído marca como leídos todos los chats sin leer de tu lista, igual que Marcar como leído en un chat, así que quien te escribió ve Visto, salvo que Marcar leído solo en este teléfono esté activado. Borrar el número de no leídos quita un número atascado de Chats y del icono de la app, y los mensajes nuevos cuentan desde ahí. Reinicia Messenger después de activarlo.
 # context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
 chat_lock.title	Bloquear chats elegidos
 chat_lock.description	Añade Bloquear este chat al menú que aparece al mantener pulsado un chat. Un chat bloqueado se queda en blanco hasta que tu huella, tu cara o el bloqueo de pantalla lo abren, y se vuelve a bloquear cuando sales de Messenger. Sus notificaciones dicen Mensaje nuevo, sin las palabras ni quién las envió. Necesita Android 11 o posterior y un bloqueo de pantalla. Pausar todos los cambios también lo desactiva, así que bloquea también los ajustes de HushMessenger.

@@ -60,8 +60,15 @@ public final class ChatHiding {
         noAccountUntil = 0;
     }
 
-    /** The patched items read hands over its supplier and the chats its filters kept, and walks what comes back. */
+    /**
+     * The patched items read hands over its supplier and the chats its filters kept, and walks what comes back. Mark all
+     * as read (#433) keeps what the list ends up showing, so a long press on Chats marks the chats on screen.
+     */
     public static Object inboxRows(Object supplier, Object rows) {
+        return MarkAllRead.listed(shownRows(supplier, rows));
+    }
+
+    private static Object shownRows(Object supplier, Object rows) {
         try {
             Route target = route();
             if (target == null || supplier == null || !(rows instanceof List)) return rows;

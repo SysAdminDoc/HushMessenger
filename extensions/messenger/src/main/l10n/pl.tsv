@@ -1061,6 +1061,21 @@ hide_read_receipts_chats_unlisted	Ta wersja nie może odczytać listy czatów, w
 mark_read	Oznacz jako przeczytane
 mark_read_done	Oznaczono jako przeczytane
 mark_read_nothing	Nic nowego do oznaczenia jako przeczytane
+mark_all_read_row	Oznacz wszystkie jako przeczytane
+mark_all_read_row_seen	Nadawcy widzą Wyświetlono, jak przy jednym czacie
+mark_all_read_row_here	Tylko na tym telefonie, nikt nie widzi Wyświetlono
+mark_all_read_clear_row	Wyczyść liczbę nieprzeczytanych
+mark_all_read_clear_row_detail	Zdejmuje obecną liczbę z Czatów i ikony. Nowe wiadomości dalej się liczą.
+mark_all_read_done_one	Oznaczono %d czat. Nadawca widzi Wyświetlono.
+mark_all_read_done_many	Oznaczono %d czatów. Widzą Wyświetlono.
+mark_all_read_done_few	Oznaczono %d czaty. Widzą Wyświetlono.
+mark_all_read_here_one	Oznaczono %d czat tylko na tym telefonie.
+mark_all_read_here_many	Oznaczono %d czatów tylko na tym telefonie.
+mark_all_read_here_few	Oznaczono %d czaty tylko na tym telefonie.
+mark_all_read_none	Brak nieprzeczytanych czatów
+mark_all_read_failed	Nie udało się oznaczyć czatów
+mark_all_read_cleared	Liczba nieprzeczytanych wyczyszczona
+mark_all_read_nothing_counted	Brak liczby do wyczyszczenia
 save_view_once	Przycisk Zapisz na multimediach do jednorazowego wyświetlenia
 save_view_once_help	Dodaje przycisk Zapisz na zdjęciach do jednorazowego wyświetlenia i Quicksnap, gdy włączone jest Zezwalaj na zrzuty ekranu. Jedno stuknięcie zachowuje samo zdjęcie, bez przycisków i pola wiadomości Messengera, w obrazach w folderze Pictures/Messenger, więc nie stracisz go, gdy zdjęcie się zamknie albo zostanie cofnięte. Na filmie zachowuje klatkę, którą właśnie oglądasz.
 save_view_once_button	Zapisz
@@ -1571,6 +1586,8 @@ chats_background.description	Umieszcza wybrany tutaj obrazek za listą czatów, 
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Dokładne godziny na liście czatów
 exact_time.description	Pokazuje na liście czatów godzinę, o której przyszła ostatnia wiadomość każdego czatu, na przykład 15:42, zamiast tego, ile czasu minęło. Czaty z ostatniego tygodnia dodają dzień, a starsze datę.
+mark_all_read.title	Oznacz wszystkie jako przeczytane
+mark_all_read.description	Przytrzymaj Czaty na pasku na dole, żeby otworzyć menu. Oznacz wszystkie jako przeczytane oznacza każdy nieprzeczytany czat z listy jako przeczytany, tak jak Oznacz jako przeczytane na jednym czacie, więc nadawcy widzą Wyświetlono, chyba że Oznacz jako przeczytane lokalnie jest włączone. Wyczyść liczbę nieprzeczytanych zdejmuje zablokowaną liczbę z Czatów i ikony aplikacji, a nowe wiadomości liczą się od tego momentu. Po włączeniu uruchom Messengera ponownie.
 # context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
 chat_lock.title	Blokuj wybrane czaty
 chat_lock.description	Dodaje Zablokuj ten czat do menu, które pojawia się po przytrzymaniu czatu. Zablokowany czat jest pusty, dopóki nie otworzy go odcisk palca, twarz albo blokada ekranu, i blokuje się znowu, gdy wyjdziesz z Messengera. Jego powiadomienia mówią Nowa wiadomość, bez słów i bez nadawcy. Wymaga Androida 11 lub nowszego i blokady ekranu. Wstrzymaj wszystkie zmiany też go wyłącza, więc zablokuj również ustawienia HushMessengera.

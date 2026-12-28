@@ -5,10 +5,12 @@ import app.hushmessenger.patches.coexist.lowDensityWarning
 import app.hushmessenger.patches.coexist.validateVersionCode
 import app.hushmessenger.patches.messengerClasses
 import app.hushmessenger.patches.misc.plannedGmsCore
+import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -660,6 +662,13 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
             val swipeRoute = if (TAB_SWIPE in selected) {
                 resolveTabSwipe(discoveredControls.getValue(TAB_SWIPE).single()) { classDefByOrNull(it) } to tabSwipeStub()
             } else null
+            // #433: the read manager, the menu row's check, the account and the folder, proved before the first edit.
+            val markAllRoute = if (key == MARK_ALL_READ) {
+                val home = discoveredControls.getValue(TAB_SWIPE).single().definingClass
+                val route = findMarkAllReadRoute(classDefByStrings(MARK_READ_EVENT, StringComparisonType.EQUALS), home) { classDefByOrNull(it) }
+                    ?: throw PatchException("Messenger controls: Mark as read's read manager changed, so Mark all as read can't reach it")
+                route to markAllReadStub(mutableClassDefBy(HOST_SCREENS).methods.singleOrNull { it.hookId() == MARK_ALL_READ_ROUTE })
+            } else null
             val emojiFontHolder = if ("emoji_typeface" in selected) {
                 discoveredControls.getValue("emoji_typeface").single().emojiFontHolder { classDefByOrNull(it) }
             } else null
@@ -801,6 +810,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
             pinRoute?.let { (route, stub) -> stub.writePinnedChatRoute(route) }
             hiddenRoute?.let { (route, stub) -> stub.writeHiddenChatRoute(route) }
             swipeRoute?.let { (route, stub) -> stub.writeTabSwipeRoute(route) }
+            markAllRoute?.let { (route, stub) -> stub.writeMarkAllReadRoute(route) }
             emojiFontHolder?.let { init ->
                 mutableClassDefBy(init.substringBefore("->")).methods.single { it.hookId() == init }.injectEmojiFontHolder()
             }
@@ -947,6 +957,15 @@ val inboxTypingPatch = controlPatch("inbox_typing", "Typing in your chat list",
 @Suppress("unused")
 val exactTimePatch = controlPatch("exact_time", "Exact times in your chat list",
     "Shows the time each chat's last message came in your chat list, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date.", "Inbox", EXACT_TIME)
+/**
+ * #433: the long press on Chats comes from Swipe between tabs' frame, the chats it marks from Hide chosen chats' list
+ * hook, and Clear the unread number from the badge hook the read-here switches use. The marks themselves are Messenger's
+ * own Mark as read calls, so Mark as read stays on this phone keeps them local the same way.
+ */
+@Suppress("unused")
+val markAllReadPatch = controlPatch("mark_all_read", "Mark all as read",
+    "Press and hold Chats in the bar at the bottom for a menu. Mark all as read marks every unread chat in your list read, the same way Mark as read on one chat does, so senders see Seen unless Mark as read stays on this phone is on. Clear the unread number takes a stuck number off Chats and the app icon, and new messages count from there. Restart Messenger after turning it on.",
+    "Inbox", TAB_SWIPE, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP, UNREAD_BADGE)
 @Suppress("unused")
 val keepSearchBarPatch = controlPatch("inbox_search_bar", "Keep the search bar",
     "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger after changing it. If Messenger never gave you the icon, nothing changes.", "Search")

@@ -1061,6 +1061,19 @@ hide_read_receipts_chats_unlisted	這個版本無法讀取你的聊天室清單�
 mark_read	標示為已讀
 mark_read_done	已標示為已讀
 mark_read_nothing	沒有可標示為已讀的新訊息
+mark_all_read_row	全部標示為已讀
+mark_all_read_row_seen	傳送者會看到已讀，和單一聊天室相同
+mark_all_read_row_here	只在這支手機，沒有人會看到已讀
+mark_all_read_clear_row	清除未讀數字
+mark_all_read_clear_row_detail	從「聊天室」和圖示移除目前的數字，新訊息仍會計算。
+mark_all_read_done_one	已將 %d 個聊天室標示為已讀，對方會看到已讀。
+mark_all_read_done_many	已將 %d 個聊天室標示為已讀，對方會看到已讀。
+mark_all_read_here_one	已將 %d 個聊天室只在這支手機標示為已讀。
+mark_all_read_here_many	已將 %d 個聊天室只在這支手機標示為已讀。
+mark_all_read_none	沒有未讀的聊天室
+mark_all_read_failed	無法標示聊天室
+mark_all_read_cleared	已清除未讀數字
+mark_all_read_nothing_counted	沒有可清除的數字
 save_view_once	一次性內容的儲存按鈕
 save_view_once_help	在允許截圖開啟時，於一次性照片和 Quicksnap 上加入儲存按鈕。點一下就把照片本身存到你的圖片中的 Pictures/Messenger，不含 Messenger 的按鈕和訊息框，照片關閉或被收回也不會不見。影片會存下你正在看的那一格。
 save_view_once_button	儲存
@@ -1560,6 +1573,8 @@ chats_background.description	把你在這裡選的圖片放在聊天列表後面
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	聊天清單顯示確切時間
 exact_time.description	在聊天清單中顯示每個聊天最後一則訊息送達的時間，例如下午3:42，而不是多久以前。最近一週的聊天會加上星期，更早的聊天會加上日期。
+mark_all_read.title	全部標示為已讀
+mark_all_read.description	在底部導覽列按住「聊天室」即可開啟選單。「全部標示為已讀」會把清單中每個未讀聊天室標示為已讀，方式和在單一聊天室使用「標示為已讀」相同，因此除非開啟「「標示為已讀」只留在這支手機」，否則傳送者會看到已讀。「清除未讀數字」會把卡住的數字從「聊天室」和應用程式圖示上移除，新訊息會從那時起重新計算。開啟後請重新啟動 Messenger。
 # context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
 chat_lock.title	鎖定選定的聊天室
 chat_lock.description	在長按聊天室時出現的選單中加入「鎖定這個聊天室」。鎖定的聊天室會保持空白，直到你的指紋、臉部或螢幕鎖定將它打開，離開 Messenger 時會再次鎖定。它的通知只會顯示「新訊息」，不含內容，也不顯示是誰傳的。需要 Android 11 以上版本和螢幕鎖定。「暫停所有變更」也會關閉這項功能，所以請一併鎖定 HushMessenger 的設定。

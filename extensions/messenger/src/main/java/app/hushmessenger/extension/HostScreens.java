@@ -187,6 +187,14 @@ public final class HostScreens {
     }
 
     /**
+     * Rewritten with Mark as read's read manager mark, its menu row's check, the home screen's account getter and the chat
+     * summary's folder field, "mark|check|account|folder", once the patch proves all four (#433).
+     */
+    static String markReadRoute() {
+        return "";
+    }
+
+    /**
      * Starts settings when SettingsProvider never ran, as on a Root Mount install. Only in Messenger's main process,
      * the one SettingsProvider runs in, so the other processes stay stock the way they are on a normal install.
      */

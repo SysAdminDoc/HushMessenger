@@ -55,6 +55,7 @@ public class ToastLengthTest {
         "chat_lock_locked", "chat_lock_unlocked", "chat_lock_failed", "chat_lock_no_screen_lock", "chat_lock_prompt_failed",
         "chat_folders_made", "chat_folders_name_blank", "chat_folders_name_taken", "chat_folders_full", "chat_folders_failed",
         "chat_folders_showing_all",
+        "mark_all_read_none", "mark_all_read_failed", "mark_all_read_cleared", "mark_all_read_nothing_counted",
         UnsendPicking.NOTHING, StoryReactions.FAILED, "chats_background_saved",
     };
 
@@ -80,6 +81,11 @@ public class ToastLengthTest {
         // The longest name a folder can have.
         check(cut, "chat_folders_showing", words.get("chat_folders_showing", "Weekend football friends"));
         check(cut, "chat_folders_deleted", words.get("chat_folders_deleted", "Weekend football friends"));
+        // A chat list loads a few dozen chats at a time, so three figures is more than Mark all as read gets to.
+        for (int count : new int[] {1, 3, 148}) {
+            check(cut, "mark_all_read_done " + count, words.count("mark_all_read_done", count));
+            check(cut, "mark_all_read_here " + count, words.count("mark_all_read_here", count));
+        }
         // The log's kept media is held to a few dozen megabytes, so three figures is more than it gets to.
         check(cut, "message_log_space_freed", words.get("message_log_space_freed", words.megabytes(999_900_000L)));
         check(cut, UnsendMore.DONE, words.get(UnsendMore.DONE, 148, 150));

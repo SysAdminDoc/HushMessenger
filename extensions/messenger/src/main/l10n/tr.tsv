@@ -1061,6 +1061,19 @@ hide_read_receipts_chats_unlisted	Bu sürüm sohbet listenizi okuyamıyor, bu y�
 mark_read	Okundu olarak işaretle
 mark_read_done	Okundu olarak işaretlendi
 mark_read_nothing	Okundu olarak işaretlenecek yeni bir şey yok
+mark_all_read_row	Tümünü okundu olarak işaretle
+mark_all_read_row_seen	Gönderenler Görüldü görür, tek sohbetteki gibi
+mark_all_read_row_here	Yalnızca bu telefonda, kimse Görüldü görmez
+mark_all_read_clear_row	Okunmamış sayısını temizle
+mark_all_read_clear_row_detail	Şu anki sayıyı Sohbetler'den ve simgeden kaldırır. Yeni mesajlar yine sayılır.
+mark_all_read_done_one	%d sohbet okundu yapıldı. Gönderen Görüldü görür.
+mark_all_read_done_many	%d sohbet okundu yapıldı. Gönderenler Görüldü görür.
+mark_all_read_here_one	%d sohbet yalnızca bu telefonda okundu yapıldı.
+mark_all_read_here_many	%d sohbet yalnızca bu telefonda okundu yapıldı.
+mark_all_read_none	Okunmamış sohbet yok
+mark_all_read_failed	Sohbetler işaretlenemedi
+mark_all_read_cleared	Okunmamış sayısı temizlendi
+mark_all_read_nothing_counted	Temizlenecek sayı yok
 save_view_once	Tek seferlik medyada Kaydet düğmesi
 save_view_once_help	Ekran görüntüsüne izin ver açıkken tek seferlik fotoğraflara ve Quicksnap'e bir Kaydet düğmesi ekler. Tek dokunuş, fotoğrafın kendisini Messenger'ın düğmeleri ve mesaj kutusu olmadan Pictures/Messenger altındaki resimlerine kaydeder, böylece fotoğraf kapandığında veya geri alındığında onu kaybetmezsin. Videoda baktığın kareyi kaydeder.
 save_view_once_button	Kaydet
@@ -1560,6 +1573,8 @@ chats_background.description	Burada seçtiğin bir resmi sohbet listenin arkası
 # context: exact_time, a switch for the chat list. The example time follows the language's own clock style.
 exact_time.title	Sohbet listende tam saat
 exact_time.description	Sohbet listende her sohbetin son mesajının geldiği saati, ne kadar önce geldiği yerine gösterir, örneğin 15:42. Son bir haftadaki sohbetlere gün, daha eskilere tarih eklenir.
+mark_all_read.title	Tümünü okundu olarak işaretle
+mark_all_read.description	Menü için alttaki çubukta Sohbetler'e basılı tut. Tümünü okundu olarak işaretle, listendeki okunmamış her sohbeti tek bir sohbette Okundu olarak işaretle'nin yaptığı gibi okundu yapar, bu yüzden Okundu olarak işaretle bu telefonda kalır açık değilse gönderenler Görüldü görür. Okunmamış sayısını temizle, takılı kalan sayıyı Sohbetler'den ve uygulama simgesinden kaldırır ve yeni mesajlar oradan itibaren sayılır. Açtıktan sonra Messenger'ı yeniden başlat.
 # context: chat_lock, a switch that adds Lock this chat to Messenger's chat long-press menu; Pause all changes and Lock these settings are HushMessenger's own rows
 chat_lock.title	Seçilen sohbetleri kilitle
 chat_lock.description	Bir sohbete basılı tuttuğunda açılan menüye Bu sohbeti kilitle'yi ekler. Kilitli bir sohbet, parmak izin, yüzün ya da ekran kilidin açana kadar boş kalır ve Messenger'dan çıktığında yeniden kilitlenir. Bildirimleri, sözcükler ve gönderen olmadan Yeni mesaj der. Android 11 veya daha yenisi ve bir ekran kilidi gerekir. Tüm değişiklikleri duraklat bunu da kapatır, bu yüzden HushMessenger ayarlarını da kilitle.
