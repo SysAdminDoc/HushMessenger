@@ -1335,6 +1335,8 @@ public class ChoiceBackupTest {
         assertEquals(SeeThroughTabBar.FROSTED, ChoiceCodec.clean(ChoiceCodec.value(SeeThroughTabBar.LEVEL), SeeThroughTabBar.FROSTED));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(StoryRowSize.LEVEL), "10"));
         assertEquals("90", ChoiceCodec.clean(ChoiceCodec.value(StoryRowSize.LEVEL), "90"));
+        assertNull(ChoiceCodec.clean(ChoiceCodec.value(MessageEffect.PICK), "1000"));
+        assertEquals("4", ChoiceCodec.clean(ChoiceCodec.value(MessageEffect.PICK), "4"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(Settings.THIN_RING_LEVEL), "99"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(TabIcons.SIZE), "999"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(BubbleCorners.SIZE), "16"));

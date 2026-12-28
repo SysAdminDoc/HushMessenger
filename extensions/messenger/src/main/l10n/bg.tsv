@@ -477,6 +477,14 @@ see_through_tab_bar_picked	%1$s ще се види след рестарт на 
 see_through_tab_bar_help	Матирана размива чатовете ти зад лентата на Android 12 и по-нов, а Най-прозрачна пропуска най-много от тях.
 story_row_size_picked	Редът с истории е на %1$s
 story_row_size_help	%1$s е най-близо до размера на Messenger, а %2$s е най-малкият.
+message_effect_none	Без ефект
+message_effect_love	Любов
+message_effect_celebration	Празненство
+message_effect_fire	Огън
+message_effect_gift	Подарък
+message_effect_picked	Ефект на съобщенията: %1$s
+message_effect_picked_none	Съобщенията тръгват без ефект
+message_effect_help	Това са ефектите, които предлага редът с ефекти на самия Messenger. С „Без ефект“ съобщенията тръгват такива, каквито са.
 thin_story_rings_picked	Пръстените на историите са на %1$s
 thin_story_rings_help	%1$s е най-близо до кръга на Messenger, а %2$s е най-тънкият.
 hidden_words_words	Думи за скриване
@@ -1255,6 +1263,8 @@ emoji_drawer.title	Връщане на старото меню с емоджи
 emoji_drawer.description	Връща по-ранното оформление на клавиатурата с емоджи, като изключва новия дизайн на Meta. Рестартирайте Messenger, за да видите промяната. Нищо не се променя, ако никога не сте получавали новия дизайн.
 emoji_search.title	Търсене на емоджи без стикери
 emoji_search.description	Писането, докато клавиатурата с емоджи е отворена, вече не прескача към търсене на стикери. Клавиатурата остава на емоджи.
+message_effect.title	Изпращане на всяко съобщение с ефект
+message_effect.description	Текстовите съобщения, които пишете в чат, тръгват с ефекта, който изберете по-долу, например Любов или Огън, все едно сте го избрали от реда с ефекти на Messenger. Съобщение, на което сами дадете ефект, запазва вашия, а снимките, стикерите и харесванията тръгват такива, каквито са.
 chat_promotions.title	Скриване на промоциите в чатовете
 chat_promotions.description	Скрива промоционалните банери в разговорите.
 ad_context_banner.title	Скриване на реклами в бизнес чатове

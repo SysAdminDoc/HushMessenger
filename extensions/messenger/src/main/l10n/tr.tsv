@@ -477,6 +477,14 @@ see_through_tab_bar_picked	%1$s, Messenger yeniden başlayınca görünür
 see_through_tab_bar_help	Buzlu, Android 12 ve sonrasında çubuğun arkasındaki sohbetleri bulanıklaştırır, En saydam ise en çoğunu gösterir.
 story_row_size_picked	Hikaye satırı artık %1$s
 story_row_size_help	%1$s Messenger'ın kendi boyutuna en yakın olanı, %2$s en küçüğü.
+message_effect_none	Yok
+message_effect_love	Aşk
+message_effect_celebration	Kutlama
+message_effect_fire	Ateş
+message_effect_gift	Hediye
+message_effect_picked	Mesaj efekti: %1$s
+message_effect_picked_none	Mesajlar efektsiz gider
+message_effect_help	Bunlar Messenger'ın kendi efekt satırının sunduğu efektler. Yok seçiliyken mesajlar olduğu gibi gider.
 thin_story_rings_picked	Hikaye halkaları %1$s kalınlıkta
 thin_story_rings_help	%1$s Messenger'ın kendi halkasına en yakın olanı, %2$s en incesi.
 hidden_words_words	Gizlenecek kelimeler
@@ -1255,6 +1263,8 @@ emoji_drawer.title	Eski emoji çekmecesini geri getir
 emoji_drawer.description	Meta'nın yeni tasarımını kapatarak eski emoji klavyesi düzenini geri getirir. Değişikliği görmek için Messenger'ı yeniden başlat. Yeni tasarım sende hiç çıkmadıysa hiçbir şey değişmez.
 emoji_search.title	Emoji aramasını emojide tut
 emoji_search.description	Emoji klavyesi açıkken yazmak artık çıkartma aramasına atlamaz. Klavye emojide kalır.
+message_effect.title	Her mesajı bir efektle gönder
+message_effect.description	Bir sohbette yazdığın metin mesajları aşağıda seçtiğin efektle gider, örneğin Aşk ya da Ateş, sanki Messenger'ın kendi efekt satırından seçmişsin gibi. Kendin efekt verdiğin bir mesaj seninkini korur, fotoğraflar, çıkartmalar ve beğeniler ise olduğu gibi gider.
 chat_promotions.title	Sohbet tanıtımlarını gizle
 chat_promotions.description	Konuşmaların içindeki tanıtım afişlerini gizler.
 ad_context_banner.title	İşletme sohbeti reklamlarını gizle

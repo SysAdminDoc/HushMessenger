@@ -477,6 +477,14 @@ see_through_tab_bar_picked	Messenger 重新啟動後會顯示%1$s
 see_through_tab_bar_help	霧面會在 Android 12 以上把列後方的聊天模糊化，最透明則透出最多。
 story_row_size_picked	限時動態列現在以 %1$s 顯示
 story_row_size_help	%1$s 最接近 Messenger 原本的大小，%2$s 最小。
+message_effect_none	無
+message_effect_love	愛心
+message_effect_celebration	慶祝
+message_effect_fire	火焰
+message_effect_gift	禮物
+message_effect_picked	訊息會加上「%1$s」效果傳送
+message_effect_picked_none	訊息會不加效果傳送
+message_effect_help	這些是 Messenger 本身效果列提供的效果。選擇「無」時，訊息會照原樣傳送。
 thin_story_rings_picked	限時動態外框現在以 %1$s 顯示
 thin_story_rings_help	%1$s 最接近 Messenger 原本的外框，%2$s 最細。
 hidden_words_words	要隱藏的字詞
@@ -1255,6 +1263,8 @@ emoji_drawer.title	還原舊版表情符號面板
 emoji_drawer.description	停用 Meta 的新版設計，恢復先前的表情符號鍵盤配置。重新啟動 Messenger 後生效。若你尚未取得新版設計，則不會有任何變更。
 emoji_search.title	保持搜尋表情符號
 emoji_search.description	開啟表情符號鍵盤時輸入文字，不再跳至貼圖搜尋。鍵盤會停留在表情符號頁面。
+message_effect.title	每則訊息都加上效果傳送
+message_effect.description	你在聊天室輸入的文字訊息會加上你在下方選擇的效果傳送，例如愛心或火焰，就像你從 Messenger 本身的效果列選擇一樣。你自己加上效果的訊息會保留你的效果，相片、貼圖和讚則照原樣傳送。
 chat_promotions.title	隱藏聊天室宣傳內容
 chat_promotions.description	隱藏對話中的宣傳橫幅。
 ad_context_banner.title	隱藏商家聊天室廣告橫幅

@@ -357,6 +357,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         QUIET_LOG_CHECK -> validateQuietLogCheck()
         QUIET_LOG_DROP -> validateQuietLogDrop()
         QUIET_LOG_PUSH -> validateQuietLogPush()
+        MESSAGE_EFFECT -> validateMessageEffect()
         "original_photo" -> validateOriginalPhoto()
         ORIGINAL_VIDEO -> validateOriginalVideo()
         SYSTEM_CAMERA -> validateSystemCamera()
@@ -585,6 +586,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             QUIET_LOG_CHECK -> method.injectQuietLogCheck()
             QUIET_LOG_DROP -> method.injectQuietLogDrop()
             QUIET_LOG_PUSH -> method.injectQuietLogPush()
+            MESSAGE_EFFECT -> method.injectMessageEffect()
             AUTO_REPLY -> method.injectAutoReply()
             "original_photo" -> method.injectOriginalPhoto()
             ORIGINAL_VIDEO -> method.injectOriginalVideo()
@@ -1088,6 +1090,10 @@ val restoreEmojiDrawerPatch = controlPatch("emoji_drawer", "Restore old emoji dr
 @Suppress("unused")
 val keepEmojiSearchPatch = controlPatch("emoji_search", "Keep emoji search on emoji",
     "Typing while the emoji keyboard is open no longer jumps to sticker search. The keyboard stays on emoji.", "Stickers")
+@Suppress("unused")
+val messageEffectPatch = controlPatch("message_effect", "Send every message with an effect",
+    "Text messages you type in a chat go out with the effect you pick in HushMessenger's settings, like Love or Fire, as if you'd picked it from Messenger's own effect row. A message you give an effect yourself keeps yours, and photos, stickers and likes go as they are.",
+    "Stickers", MESSAGE_EFFECT)
 @Suppress("unused")
 val hideChatPromotionsPatch = controlPatch("chat_promotions", "Hide chat promotions", "Hides promotion banners inside conversations.", "Conversations")
 @Suppress("unused")

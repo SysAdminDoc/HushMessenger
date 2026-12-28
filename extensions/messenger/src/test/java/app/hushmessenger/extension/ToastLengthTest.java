@@ -56,7 +56,7 @@ public class ToastLengthTest {
         "chat_folders_made", "chat_folders_name_blank", "chat_folders_name_taken", "chat_folders_full", "chat_folders_failed",
         "chat_folders_showing_all",
         "mark_all_read_none", "mark_all_read_failed", "mark_all_read_cleared", "mark_all_read_nothing_counted",
-        UnsendPicking.NOTHING, StoryReactions.FAILED, "chats_background_saved",
+        UnsendPicking.NOTHING, StoryReactions.FAILED, "chats_background_saved", "message_effect_picked_none",
     };
 
     @Test public void everyToastFitsOnTwoLinesInEveryLanguage() {
@@ -119,6 +119,8 @@ public class ToastLengthTest {
             check(cut, "new_setting_mark_picked " + mark, words.get("new_setting_mark_picked", words.get("new_setting_mark_" + mark)));
         for (String level : StoryRowSize.LEVELS)
             check(cut, "story_row_size_picked " + level, words.get("story_row_size_picked", words.percent(Integer.parseInt(level))));
+        for (String name : MessageEffect.NAMES)
+            check(cut, "message_effect_picked " + name, words.get("message_effect_picked", words.get(name)));
         for (String level : Settings.THIN_RING_LEVELS)
             check(cut, "thin_story_rings_picked " + level, words.get("thin_story_rings_picked", words.percent(Integer.parseInt(level))));
         for (String wait : AutoReply.WAITS)

@@ -473,6 +473,14 @@ see_through_tab_bar_picked	%1$s po restarcie Messengera
 see_through_tab_bar_help	Matowy rozmywa czaty za paskiem na Androidzie 12 i nowszym, a Najbardziej przezroczysty przepuszcza ich najwięcej.
 story_row_size_picked	Rząd relacji ma rozmiar: %1$s
 story_row_size_help	%1$s jest najbliżej rozmiaru Messengera, a %2$s jest najmniejszy.
+message_effect_none	Brak
+message_effect_love	Miłość
+message_effect_celebration	Świętowanie
+message_effect_fire	Ogień
+message_effect_gift	Prezent
+message_effect_picked	Efekt wiadomości: %1$s
+message_effect_picked_none	Wiadomości wychodzą bez efektu
+message_effect_help	To efekty, które daje własny pasek efektów Messengera. Przy Brak wiadomości wychodzą tak, jak są.
 thin_story_rings_picked	Obwódki relacji mają grubość: %1$s
 thin_story_rings_help	%1$s jest najbliżej obwódki Messengera, a %2$s jest najcieńsza.
 hidden_words_words	Słowa do ukrycia
@@ -1241,6 +1249,8 @@ emoji_drawer.title	Przywróć stary panel emoji
 emoji_drawer.description	Przywraca wcześniejszy układ klawiatury emoji, wyłączając przeprojektowanie Meta. Uruchom Messengera ponownie, żeby zobaczyć zmianę. Nic się nie zmienia, jeśli nigdy nie dostałeś nowego wyglądu.
 emoji_search.title	Wyszukiwanie emoji zostaje przy emoji
 emoji_search.description	Pisanie przy otwartej klawiaturze emoji nie przeskakuje już do wyszukiwania naklejek. Klawiatura zostaje przy emoji.
+message_effect.title	Wysyłaj każdą wiadomość z efektem
+message_effect.description	Wiadomości tekstowe pisane w czacie wychodzą z efektem wybranym poniżej, na przykład Miłość albo Ogień, tak jakbyś wybrał go z paska efektów Messengera. Wiadomość, której sam dasz efekt, zachowuje twój, a zdjęcia, naklejki i polubienia wychodzą bez zmian.
 chat_promotions.title	Ukryj promocje w czatach
 chat_promotions.description	Ukrywa banery promocyjne w rozmowach.
 ad_context_banner.title	Ukryj banery reklam w czatach firm

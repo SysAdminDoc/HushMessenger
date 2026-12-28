@@ -109,6 +109,7 @@ public final class SettingsActivity extends Activity {
     final NewRowMarkRow newRowMark = new NewRowMarkRow(this);
     private final SeeThroughTabBarRow seeThroughLevels = new SeeThroughTabBarRow(this);
     private final StoryRowSizeRow storyRowSizes = new StoryRowSizeRow(this);
+    private final MessageEffectRow messageEffects = new MessageEffectRow(this);
     private final ThinStoryRingsRow thinRingWidths = new ThinStoryRingsRow(this);
     private final BubbleCornersRow bubbleCorners = new BubbleCornersRow(this);
     private final AutoReplyWaitRow autoReplyWaits = new AutoReplyWaitRow(this);
@@ -217,7 +218,7 @@ public final class SettingsActivity extends Activity {
     /** The switches that take a way into these settings away, each with a reason when it can't turn on. */
     static final Set<String> WAYS_IN = Set.of("hide_menu_row", Settings.HIDE_ICON_SHORTCUTS, Settings.HIDE_LOGO_PRESS);
     /** Switches whose effect hasn't been confirmed on a phone. Each shows the Experimental badge. */
-    static final Set<String> EXPERIMENTAL = Set.of("pinned_chats", "hidden_chats", ScheduledMessages.KEY, "nearby_scans", "phone_id_sync", "mark_read_button", "story_hold", "chat_preview", "chat_preview_size", PreviewTaps.KEY, "chat_menu_items", "quiet_calls", QuietMode.KEY, "save_voice", "gallery_to_chat", PastePhoto.KEY, InstantGallery.KEY, "call_recording", "inbox_search_bar", "inbox_typing", "media_caption", "landscape", "restricted_notify", "tab_bar_scroll_away", TabSwipe.KEY, StoryEye.KEY, SpecialContacts.KEY, CallCaptions.KEY, TabIcons.KEY, LinkPlayer.KEY, "profile_menu_items", "chat_bar_plus", "recovery_code_row", "longer_notes", "refresh_rate", "thin_story_rings", SearchSections.SUGGESTED, SearchSections.REELS, SearchSections.STRANGERS, SearchSections.AI_CHATS, StoryTray.KEY, StoryTray.OTHERS_KEY, MaterialYouTheme.BLACK_SURFACES_KEY, StoryRowSize.KEY, PinnedBar.KEY, OpenChatSound.KEY, OwnChatSounds.KEY, Settings.SHOW_INSTANTS_TAB, Settings.SHOW_SEARCH_TAB, "mark_read_locally", MarkAllRead.KEY, StrangerSend.KEY, "remove_contact", Settings.SHOW_MENU_TAB, FriendButton.KEY, SelectAllChats.KEY, UnsendMore.KEY, "hide_call_games", "quiet_chat_head_notice", ChatTranslate.KEY, ChatLock.KEY, ChatFolders.KEY, NotificationChatList.KEY, "hide_call_invite", "voice_autoplay", "voice_keep_playing", ChatGroups.KEY, RequestNotify.KEY, "quick_reaction", PluginGate.QR_CODE, PluginGate.GET_STARTED_TIP, StoryReactions.KEY, BubbleCorners.ROUND, BubbleCorners.SQUARE, ChatsBackground.KEY, ExactTime.KEY, "strip_photo_details", ThemeHistory.KEY, ForwardSeveral.KEY, StatusBar.KEY, EnterSends.KEY, "keep_old_icons", CallRecordings.VIDEO);
+    static final Set<String> EXPERIMENTAL = Set.of("pinned_chats", "hidden_chats", ScheduledMessages.KEY, "nearby_scans", "phone_id_sync", "mark_read_button", "story_hold", "chat_preview", "chat_preview_size", PreviewTaps.KEY, "chat_menu_items", "quiet_calls", QuietMode.KEY, "save_voice", "gallery_to_chat", PastePhoto.KEY, InstantGallery.KEY, "call_recording", "inbox_search_bar", "inbox_typing", "media_caption", "landscape", "restricted_notify", "tab_bar_scroll_away", TabSwipe.KEY, StoryEye.KEY, SpecialContacts.KEY, CallCaptions.KEY, TabIcons.KEY, LinkPlayer.KEY, "profile_menu_items", "chat_bar_plus", "recovery_code_row", "longer_notes", "refresh_rate", "thin_story_rings", SearchSections.SUGGESTED, SearchSections.REELS, SearchSections.STRANGERS, SearchSections.AI_CHATS, StoryTray.KEY, StoryTray.OTHERS_KEY, MaterialYouTheme.BLACK_SURFACES_KEY, StoryRowSize.KEY, PinnedBar.KEY, OpenChatSound.KEY, OwnChatSounds.KEY, Settings.SHOW_INSTANTS_TAB, Settings.SHOW_SEARCH_TAB, "mark_read_locally", MarkAllRead.KEY, StrangerSend.KEY, "remove_contact", Settings.SHOW_MENU_TAB, FriendButton.KEY, SelectAllChats.KEY, UnsendMore.KEY, "hide_call_games", "quiet_chat_head_notice", ChatTranslate.KEY, ChatLock.KEY, ChatFolders.KEY, NotificationChatList.KEY, "hide_call_invite", "voice_autoplay", "voice_keep_playing", ChatGroups.KEY, RequestNotify.KEY, "quick_reaction", PluginGate.QR_CODE, PluginGate.GET_STARTED_TIP, StoryReactions.KEY, BubbleCorners.ROUND, BubbleCorners.SQUARE, ChatsBackground.KEY, ExactTime.KEY, "strip_photo_details", ThemeHistory.KEY, ForwardSeveral.KEY, StatusBar.KEY, EnterSends.KEY, MessageEffect.KEY, "keep_old_icons", CallRecordings.VIDEO);
     static final String[][] CONTROLS = {
         {"people", "Hide People You May Know", "Hides suggested people in chats, search and stories, and on the People and Notifications tabs. Good if you only want people you know.", "inbox"},
         {"friend_requests", "Hide friend request cards", "Hides friend request cards in your chat list. It doesn't accept or decline anyone.", "inbox"},
@@ -286,6 +287,7 @@ public final class SettingsActivity extends Activity {
         {"avatar_stickers", "Hide avatar stickers", "Hides the avatar tab in the sticker keyboard.", "stickers"},
         {"emoji_drawer", "Restore old emoji drawer", "Brings back the earlier emoji keyboard layout by turning off Meta's redesign. Restart Messenger to see the change. Nothing changes if you never got the redesign.", "stickers"},
         {"emoji_search", "Keep emoji search on emoji", "Typing while the emoji keyboard is open no longer jumps to sticker search. The keyboard stays on emoji.", "stickers"},
+        {"message_effect", "Send every message with an effect", "Text messages you type in a chat go out with the effect you pick below, like Love or Fire, as if you'd picked it from Messenger's own effect row. A message you give an effect yourself keeps yours, and photos, stickers and likes go as they are.", "stickers"},
         {"chat_promotions", "Hide chat promotions", "Hides promotion banners inside conversations.", "conversations"},
         {"event_prompts", "Hide event prompts", "Hides event promotion prompts inside chats.", "conversations"},
         {"hide_add_friend", "Hide Add friend", "Takes the Add friend button out of the top bar of a chat with someone you aren't friends with. You can still add them from the chat's details page.", "conversations"},
@@ -1490,7 +1492,7 @@ public final class SettingsActivity extends Activity {
                     || RefreshRate.KEY.equals(spec[0]) || ChatJump.KEY.equals(spec[0]) || SeeThroughTabBar.KEY.equals(spec[0])
                     || StoryRowSize.KEY.equals(spec[0]) || TabSwipe.KEY.equals(spec[0]) || "use_system_emoji".equals(spec[0])
                     || Settings.THIN_STORY_RINGS.equals(spec[0]) || ScheduledMessages.KEY.equals(spec[0]) || ChatFolders.KEY.equals(spec[0]) || LocalPins.KEY.equals(spec[0]) || BubbleCorners.SQUARE.equals(spec[0])
-                    || ExactTime.KEY.equals(spec[0])
+                    || ExactTime.KEY.equals(spec[0]) || MessageEffect.KEY.equals(spec[0])
                     || ("allow_screenshot".equals(spec[0]) && Build.VERSION.SDK_INT >= 29)) {
                 // Below the row, where TalkBack reaches them: the row's label column hides its descendants.
                 LinearLayout wrapper = ui.column();
@@ -1554,6 +1556,7 @@ public final class SettingsActivity extends Activity {
                 else if (RefreshRate.KEY.equals(spec[0])) refreshRates.addTo(wrapper);
                 else if (SeeThroughTabBar.KEY.equals(spec[0])) seeThroughLevels.addTo(wrapper);
                 else if (StoryRowSize.KEY.equals(spec[0])) storyRowSizes.addTo(wrapper);
+                else if (MessageEffect.KEY.equals(spec[0])) messageEffects.addTo(wrapper);
                 else if (Settings.THIN_STORY_RINGS.equals(spec[0])) thinRingWidths.addTo(wrapper);
                 else if (BubbleCorners.SQUARE.equals(spec[0])) bubbleCorners.addTo(wrapper);
                 else if ("use_system_emoji".equals(spec[0])) emojiFont.addTo(wrapper);

@@ -477,6 +477,14 @@ see_through_tab_bar_picked	%1$s sẽ hiện sau khi Messenger khởi động l�
 see_through_tab_bar_help	Mờ làm nhòe các đoạn chat phía sau thanh trên Android 12 trở lên, Trong nhất cho thấy nhiều nhất.
 story_row_size_picked	Thanh tin giờ hiện ở %1$s
 story_row_size_help	%1$s gần nhất với cỡ gốc của Messenger, %2$s là nhỏ nhất.
+message_effect_none	Không có
+message_effect_love	Tình yêu
+message_effect_celebration	Ăn mừng
+message_effect_fire	Lửa
+message_effect_gift	Quà tặng
+message_effect_picked	Tin nhắn được gửi kèm %1$s
+message_effect_picked_none	Tin nhắn được gửi không kèm hiệu ứng
+message_effect_help	Đây là các hiệu ứng mà hàng hiệu ứng của chính Messenger cung cấp. Khi chọn Không có, tin nhắn được gửi như bình thường.
 thin_story_rings_picked	Vòng tin hiện ở %1$s
 thin_story_rings_help	%1$s gần nhất với vòng gốc của Messenger, %2$s là mỏng nhất.
 hidden_words_words	Từ cần ẩn
@@ -1255,6 +1263,8 @@ emoji_drawer.title	Khôi phục bảng biểu tượng cảm xúc phiên bản c
 emoji_drawer.description	Vô hiệu hóa thiết kế mới của Meta, khôi phục bố cục bàn phím biểu tượng cảm xúc trước đó. Có hiệu lực sau khi khởi động lại Messenger. Nếu bạn chưa nhận được thiết kế mới, sẽ không có thay đổi nào xảy ra.
 emoji_search.title	Giữ tìm kiếm biểu tượng cảm xúc
 emoji_search.description	Nhập văn bản khi mở bàn phím biểu tượng cảm xúc sẽ không còn chuyển sang tìm kiếm nhãn dán nữa. Bàn phím sẽ ở lại trang biểu tượng cảm xúc.
+message_effect.title	Gửi mọi tin nhắn kèm hiệu ứng
+message_effect.description	Tin nhắn văn bản bạn nhập trong cuộc trò chuyện sẽ được gửi kèm hiệu ứng bạn chọn bên dưới, như Tình yêu hoặc Lửa, giống như khi bạn chọn từ hàng hiệu ứng của Messenger. Tin nhắn bạn tự thêm hiệu ứng sẽ giữ hiệu ứng của bạn, còn ảnh, nhãn dán và lượt thích vẫn được gửi như bình thường.
 chat_promotions.title	Ẩn nội dung quảng cáo trong phòng chat
 chat_promotions.description	Ẩn banner quảng cáo trong cuộc trò chuyện.
 ad_context_banner.title	Ẩn banner quảng cáo phòng chat doanh nghiệp

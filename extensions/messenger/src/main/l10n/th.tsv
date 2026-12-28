@@ -477,6 +477,14 @@ see_through_tab_bar_picked	%1$s จะแสดงหลังจาก Messenge
 see_through_tab_bar_help	ฝ้าจะเบลอแชทที่อยู่หลังแถบบน Android 12 ขึ้นไป และโปร่งใสที่สุดให้เห็นแชทมากที่สุด
 story_row_size_picked	แถวสตอรี่แสดงที่ %1$s
 story_row_size_help	%1$s ใกล้เคียงขนาดเดิมของ Messenger ที่สุด และ %2$s เล็กที่สุด
+message_effect_none	ไม่มี
+message_effect_love	ความรัก
+message_effect_celebration	ฉลอง
+message_effect_fire	ไฟ
+message_effect_gift	ของขวัญ
+message_effect_picked	ข้อความจะส่งพร้อมเอฟเฟกต์ %1$s
+message_effect_picked_none	ข้อความจะส่งโดยไม่มีเอฟเฟกต์
+message_effect_help	นี่คือเอฟเฟกต์ที่แถวเอฟเฟกต์ของ Messenger เองมีให้ ถ้าเลือกไม่มี ข้อความจะส่งไปตามปกติ
 thin_story_rings_picked	วงแหวนสตอรี่แสดงที่ %1$s
 thin_story_rings_help	%1$s ใกล้เคียงวงแหวนเดิมของ Messenger ที่สุด และ %2$s บางที่สุด
 hidden_words_words	คำที่ต้องการซ่อน
@@ -1255,6 +1263,8 @@ emoji_drawer.title	คืนค่าแผงอิโมจิแบบเด�
 emoji_drawer.description	คงเลย์เอาต์แป้นพิมพ์อิโมจิแบบก่อนหน้าไว้ มีผลหลังจากเริ่มต้น Messenger ใหม่อีกครั้ง
 emoji_search.title	ล็อกการค้นหาให้อยู่ที่อิโมจิ
 emoji_search.description	การพิมพ์ขณะเปิดแป้นพิมพ์อิโมจิจะไม่สลับไปเป็นการค้นหาสติกเกอร์โดยอัตโนมัติอีกต่อไป
+message_effect.title	ส่งทุกข้อความพร้อมเอฟเฟกต์
+message_effect.description	ข้อความที่คุณพิมพ์ในแชทจะส่งไปพร้อมเอฟเฟกต์ที่คุณเลือกด้านล่าง เช่น ความรักหรือไฟ เหมือนคุณเลือกจากแถวเอฟเฟกต์ของ Messenger เอง ข้อความที่คุณใส่เอฟเฟกต์เองจะใช้เอฟเฟกต์ของคุณ ส่วนรูปภาพ สติกเกอร์ และการกดถูกใจจะส่งไปตามปกติ
 chat_promotions.title	ซ่อนโปรโมชันในการสนทนา
 chat_promotions.description	ซ่อนแบนเนอร์โปรโมชันภายในห้องสนทนา
 ad_context_banner.title	ซ่อนแบนเนอร์โฆษณาในแชทธุรกิจ

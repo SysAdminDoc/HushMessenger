@@ -6,11 +6,11 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 164
+    const val CONTROLS = 165
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 163
+    const val DIRECTED_CONTROLS = 164
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 159
+    const val REPLAYED_CONTROLS = 160
     /**
      * Hook methods per 591 build, not counting Keep the old icons, whose 14 or 15 follow where Redex copied one flag read
      * (#386), as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth
@@ -55,9 +55,10 @@ internal object ExpectedTotals {
      * chat's new theme is built, and the theme picker's list on its way in (#282), and one asks the extension before
      * the chat's forward screen opens (#398), and one hands Pin more chats the chat list's time, from the method the
      * exact times hook writes it in (#422), and one hands the push token registration's notifications answers to Log
-     * chats that don't notify (#377).
+     * chats that don't notify (#377), and one hands the SDK text binder's send params to Send every message with an
+     * effect (#438).
      */
-    const val HOOKS_591 = 431
+    const val HOOKS_591 = 432
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 392
+    const val DISCOVERY_FIXTURE_HOOKS = 393
 }

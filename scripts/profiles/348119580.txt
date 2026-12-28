@@ -272,6 +272,7 @@ hook menu_settings LX/gGP;->Ewq(LX/Z9b;I)V
 hook menu_settings LX/gGR;->A0K(Ljava/util/List;)V
 hook message_actions LX/9Ks;->Ajm(LX/Sj2;Ljava/util/EnumMap;)LX/ROR;
 hook message_actions_more LX/Rwz;->FMf(LX/1X0;LX/5nY;LX/RPE;Lcom/facebook/xapp/messaging/map/HeterogeneousMap;LX/Sj2;)V
+hook message_effect LX/97Y;->GF4(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/5SW;LX/PbW;Ljava/lang/String;Ljava/lang/String;Z)V
 hook message_log Lcom/facebook/messaging/notify/type/NewMessageNotification;-><init>(Lcom/facebook/messaging/accountswitch/model/MessengerAccountType;Lcom/facebook/messaging/model/messages/Message;Lcom/facebook/messaging/model/threads/ThreadSummary;LX/82e;LX/9uv;Lcom/facebook/messaging/push/flags/ServerMessageAlertFlags;Lcom/facebook/push/constants/PushProperty;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZZZZZZZ)V
 hook message_log_button LX/2Z9;->DcA()Ljava/util/List;
 hook message_log_click LX/2Z9;->F0K(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;I)V

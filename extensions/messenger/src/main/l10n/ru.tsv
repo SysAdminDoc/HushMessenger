@@ -477,6 +477,14 @@ see_through_tab_bar_picked	«%1$s» появится после перезапу
 see_through_tab_bar_help	«Матовая» размывает чаты под панелью на Android 12 и новее, а сквозь «Самую прозрачную» их видно больше всего.
 story_row_size_picked	Размер ряда историй: %1$s
 story_row_size_help	%1$s ближе всего к размеру в Messenger, а %2$s самый маленький.
+message_effect_none	Без эффекта
+message_effect_love	Любовь
+message_effect_celebration	Праздник
+message_effect_fire	Огонь
+message_effect_gift	Подарок
+message_effect_picked	Эффект сообщений: %1$s
+message_effect_picked_none	Сообщения уходят без эффекта
+message_effect_help	Это эффекты, которые предлагает собственная строка эффектов Messenger. С «Без эффекта» сообщения уходят как есть.
 thin_story_rings_picked	Кольца историй: %1$s
 thin_story_rings_help	%1$s ближе всего к кольцу в Messenger, а %2$s самое тонкое.
 hidden_words_words	Слова для скрытия
@@ -1255,6 +1263,8 @@ emoji_drawer.title	Вернуть старую панель эмодзи
 emoji_drawer.description	Возвращает прежний вид клавиатуры эмодзи, выключая новый дизайн от Meta. Перезапустите Messenger, чтобы увидеть изменение. Если нового дизайна у вас не было, ничего не изменится.
 emoji_search.title	Оставлять поиск на эмодзи
 emoji_search.description	Если печатать при открытой клавиатуре эмодзи, поиск больше не переключается на стикеры. Клавиатура остаётся на эмодзи.
+message_effect.title	Отправлять каждое сообщение с эффектом
+message_effect.description	Текстовые сообщения, которые вы пишете в чате, уходят с эффектом, выбранным ниже, например «Любовь» или «Огонь», как будто вы выбрали его в строке эффектов Messenger. Сообщение, которому вы сами дали эффект, сохраняет ваш, а фото, стикеры и лайки уходят как есть.
 chat_promotions.title	Скрыть промоакции в чатах
 chat_promotions.description	Скрывает рекламные баннеры внутри переписок.
 ad_context_banner.title	Скрыть рекламные баннеры в чатах с компаниями

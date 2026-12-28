@@ -572,6 +572,14 @@ final class SettingsText {
         ENGLISH.put("see_through_tab_bar_help", "Frosted blurs your chats behind the bar on Android 12 and newer, and Most see-through lets the most of them through.");
         ENGLISH.put("story_row_size_picked", "The stories row shows at %1$s");
         ENGLISH.put("story_row_size_help", "%1$s is closest to Messenger's own size and %2$s is the smallest.");
+        ENGLISH.put("message_effect_none", "None");
+        ENGLISH.put("message_effect_love", "Love");
+        ENGLISH.put("message_effect_celebration", "Celebration");
+        ENGLISH.put("message_effect_fire", "Fire");
+        ENGLISH.put("message_effect_gift", "Gift");
+        ENGLISH.put("message_effect_picked", "Messages go out with %1$s");
+        ENGLISH.put("message_effect_picked_none", "Messages go out with no effect");
+        ENGLISH.put("message_effect_help", "These are the effects Messenger's own effect row offers. With None, messages go as they are.");
         ENGLISH.put("thin_story_rings_picked", "Story rings show at %1$s");
         ENGLISH.put("thin_story_rings_help", "%1$s is closest to Messenger's own ring and %2$s is the thinnest.");
         ENGLISH.put("refresh_rate_help", "Faster scrolls smoother and uses more battery. The new rate shows once you're back in Messenger.");

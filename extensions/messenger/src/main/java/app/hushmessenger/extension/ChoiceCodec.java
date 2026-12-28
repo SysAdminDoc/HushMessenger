@@ -80,6 +80,7 @@ final class ChoiceCodec {
         text(InvisibleButtons.LEVELS, InvisibleButtons.KEY),
         text(SeeThroughTabBar.LEVEL, SeeThroughTabBar.KEY),
         text(StoryRowSize.LEVEL, StoryRowSize.KEY),
+        text(MessageEffect.PICK, MessageEffect.KEY),
         text(Settings.THIN_RING_LEVEL, Settings.THIN_STORY_RINGS),
         text(TabIcons.SIZE, TabIcons.KEY),
         text(BubbleCorners.SIZE, BubbleCorners.SQUARE),
@@ -261,6 +262,8 @@ final class ChoiceCodec {
                     return Arrays.asList(SeeThroughTabBar.LEVELS).contains(text) ? text : null;
                 if (StoryRowSize.LEVEL.equals(spec.key))
                     return Arrays.asList(StoryRowSize.LEVELS).contains(text) ? text : null;
+                if (MessageEffect.PICK.equals(spec.key))
+                    return Arrays.asList(MessageEffect.EFFECTS).contains(text) ? text : null;
                 if (Settings.THIN_RING_LEVEL.equals(spec.key))
                     return Arrays.asList(Settings.THIN_RING_LEVELS).contains(text) ? text : null;
                 if (TabIcons.SIZE.equals(spec.key))

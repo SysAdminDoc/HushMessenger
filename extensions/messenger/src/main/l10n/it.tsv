@@ -477,6 +477,14 @@ see_through_tab_bar_picked	%1$s si vedrà dopo il riavvio di Messenger
 see_through_tab_bar_help	Smerigliata sfoca le chat dietro la barra su Android 12 e versioni successive, e La più trasparente ne lascia vedere di più.
 story_row_size_picked	La fila delle storie è ora al %1$s
 story_row_size_help	%1$s è il più vicino alla dimensione di Messenger e %2$s il più piccolo.
+message_effect_none	Nessuno
+message_effect_love	Amore
+message_effect_celebration	Festa
+message_effect_fire	Fuoco
+message_effect_gift	Regalo
+message_effect_picked	I messaggi partono con %1$s
+message_effect_picked_none	I messaggi partono senza effetto
+message_effect_help	Sono gli effetti che offre la fila degli effetti di Messenger. Con Nessuno, i messaggi partono così come sono.
 thin_story_rings_picked	Anelli delle storie al %1$s
 thin_story_rings_help	%1$s è il più vicino all'anello di Messenger e %2$s il più sottile.
 hidden_words_words	Parole da nascondere
@@ -1255,6 +1263,8 @@ emoji_drawer.title	Ripristina la vecchia tastiera emoji
 emoji_drawer.description	Riporta la disposizione precedente della tastiera emoji disattivando il nuovo design di Meta. Riavvia Messenger per vedere la modifica. Non cambia niente se non hai mai avuto il nuovo design.
 emoji_search.title	Ricerca emoji resta sulle emoji
 emoji_search.description	Scrivere con la tastiera emoji aperta non salta più alla ricerca degli sticker. La tastiera resta sulle emoji.
+message_effect.title	Invia ogni messaggio con un effetto
+message_effect.description	I messaggi di testo che scrivi in una chat partono con l'effetto che scegli qui sotto, come Amore o Fuoco, come se l'avessi scelto dalla fila degli effetti di Messenger. Un messaggio a cui dai tu un effetto tiene il tuo, e foto, sticker e Mi piace partono così come sono.
 chat_promotions.title	Nascondi le promozioni nelle chat
 chat_promotions.description	Nasconde i banner promozionali dentro le conversazioni.
 ad_context_banner.title	Nascondi annunci nelle chat aziendali

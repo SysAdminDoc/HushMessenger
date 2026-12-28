@@ -477,6 +477,14 @@ see_through_tab_bar_picked	%1$s se verá cuando Messenger se reinicie
 see_through_tab_bar_help	Esmerilada difumina tus chats detrás de la barra en Android 12 o posterior, y La más transparente deja ver la mayor parte.
 story_row_size_picked	La fila de historias se ve al %1$s
 story_row_size_help	%1$s es lo más parecido al tamaño de Messenger y %2$s, lo más pequeño.
+message_effect_none	Ninguno
+message_effect_love	Amor
+message_effect_celebration	Celebración
+message_effect_fire	Fuego
+message_effect_gift	Regalo
+message_effect_picked	Los mensajes salen con %1$s
+message_effect_picked_none	Los mensajes salen sin efecto
+message_effect_help	Son los efectos que ofrece la propia fila de efectos de Messenger. Con Ninguno, los mensajes salen tal cual.
 thin_story_rings_picked	Los anillos de historias se ven al %1$s
 thin_story_rings_help	%1$s es lo más parecido al anillo de Messenger y %2$s, lo más fino.
 hidden_words_words	Palabras que ocultar
@@ -1255,6 +1263,8 @@ emoji_drawer.title	Restaurar el teclado de emojis anterior
 emoji_drawer.description	Recupera el diseño anterior del teclado de emojis desactivando el rediseño de Meta. Reinicia Messenger para ver el cambio. No cambia nada si nunca te llegó el rediseño.
 emoji_search.title	Mantener la búsqueda de emojis en emojis
 emoji_search.description	Escribir con el teclado de emojis abierto ya no salta a la búsqueda de stickers. El teclado se queda en los emojis.
+message_effect.title	Enviar cada mensaje con un efecto
+message_effect.description	Los mensajes de texto que escribes en un chat salen con el efecto que elijas abajo, como Amor o Fuego, como si lo hubieras elegido en la fila de efectos de Messenger. Un mensaje al que le pones un efecto tú mismo conserva el tuyo, y las fotos, los stickers y los Me gusta salen tal cual.
 chat_promotions.title	Ocultar promociones en los chats
 chat_promotions.description	Oculta los banners de promociones dentro de las conversaciones.
 ad_context_banner.title	Ocultar banners en chats de empresas

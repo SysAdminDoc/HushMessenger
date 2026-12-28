@@ -158,6 +158,7 @@ internal fun sharedChecks(): List<WalkCheck> = listOf(
     themeDeltaHandlers,
     forwardOpeners,
     pushRegistrations,
+    textSendBinders,
     encryptedTranslatorClasses,
     lookupFetcherClasses,
     mediaCaptionSends,
@@ -354,6 +355,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(QUIET_LOG_CHECK).addAll(findQuietLogCheck(classes))
     found.getValue(QUIET_LOG_DROP).addAll(findQuietLogDrop(classes))
     found.getValue(QUIET_LOG_PUSH).addAll(findQuietLogPush(classes))
+    found.getValue(MESSAGE_EFFECT).addAll(findMessageEffect(classes))
     found.getValue(CHAT_CHANNEL_KEEP).addAll(findChatChannelKeep(classes))
     found.getValue(CHAT_CHANNEL_RAISE).addAll(findChatChannelRaise(classes))
     found.getValue(CHAT_HEAD_VIDEO).addAll(findChatHeadVideo(classes))
