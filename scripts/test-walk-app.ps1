@@ -272,6 +272,10 @@ try {
         '</node></hierarchy>'
     Assert-WalkApp ($null -eq (Test-WalkStepScreen -Definition $mainStep -Activity 'com.facebook.orca/app.hushmessenger.extension.SettingsActivity' -Xml $redesigned)) `
         'The redesigned main page, as the S22 showed it, should pass its own step.'
+    # The emulator's first walk of the redesign: the Privacy row had new settings, so TalkBack's name read "Privacy. New".
+    $newMark = $redesigned -replace 'content-desc="Privacy"', 'content-desc="Privacy. New"'
+    Assert-WalkApp ($null -eq (Test-WalkStepScreen -Definition $mainStep -Activity 'com.facebook.orca/app.hushmessenger.extension.SettingsActivity' -Xml $newMark)) `
+        'A Privacy row marked new should still pass the main page step.'
 
     # A patched APK is used again only for the same bundle, stock APK and key, and only while it's unchanged.
     $patchDir = Join-Path $work 'patched'
