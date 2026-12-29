@@ -27,6 +27,7 @@
 - `Stop analytics uploads` keeps Messenger's usage statistics folder small. Messenger only deletes those files once they upload, so with the switch on they piled up for good (one phone had 408 MB in 14,218 files). Now the oldest go whenever an upload is skipped, at most every few hours, and the newest 16 MB stay. Copy setup's `Analytics stores` line shows the size. Refs #427.
 - The patches are built with Morphe patcher 2.9.2, the one that comes with Morphe Manager 2.13.0 and Morphe Desktop 2.9.0. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.13.0 or newer (or Desktop to 2.9.0) before you add the next release.
 - **Tooling:** The release walk turns Messenger's Appear on top off while it walks a chat and puts the old setting back afterwards, even when the walk stops partway. With Appear on top allowed, Messenger opened the walk's chat link as a chat head over the home screen, so the chat step failed with the launcher in front, as the 0.35.0 walk did until the setting was turned off by hand. A walk that finds it off already leaves it alone.
+- **Tooling:** The release walk knows the redesigned settings page. It looked for the main page's group names in capitals, which the redesign dropped, so a walk of the new page failed on `settings-home`. It now looks for HushMessenger in the bar and the Privacy row under it, and a category page or a main page whose rows didn't load still fails.
 
 ## 0.35.0 (2026-12-26)
 
