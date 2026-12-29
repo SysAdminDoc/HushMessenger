@@ -1573,3 +1573,7 @@ forward_several_go	轉寄
 forward_several_step	第 %1$d/%2$d 則訊息
 # context: forward_several_stopped, the toast when a forward screen didn't come up and the rest were left alone. Same numbers, same length.
 forward_several_stopped	已停在第 %1$d/%2$d 則
+# context: risk_short, the one sentence on the card at the top of the settings' main page, under About your account; a red ! marks the switches Meta can see
+risk_short	Meta 看得到帶有紅色 ! 的開關，如果擔心就讓它們維持關閉。
+# context: see_them, a button on that card, before Got it, that searches the settings for the switches marked with a red !
+see_them	查看

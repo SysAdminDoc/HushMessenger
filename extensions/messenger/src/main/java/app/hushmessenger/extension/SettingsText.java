@@ -959,8 +959,11 @@ final class SettingsText {
         // What a changed Messenger means for an account. No Messenger account has been reported banned for these patches.
         ENGLISH.put("risk_title", "About your account");
         ENGLISH.put("risk_summary", "Meta doesn't allow changed versions of Messenger like this one. So far we haven't seen any reports of Messenger accounts being banned for using these patches. Switches with a red ! change what Messenger tells Meta, so Meta can see when they're on.");
+        // The main page's card, cut to one sentence; the whole warning above sits under About.
+        ENGLISH.put("risk_short", "Meta can see the switches with a red !, so leave those off if you're worried.");
+        ENGLISH.put("see_them", "See them");
         ENGLISH.put("got_it", "Got it");
-        ENGLISH.put("suspended", "If your account gets suspended");
+        ENGLISH.put("suspended","If your account gets suspended");
         ENGLISH.put("suspended_step_appeal", "Open Messenger, Facebook or facebook.com in a browser, sign in and follow the steps on the suspension screen. The notice says how long you have to appeal.");
         ENGLISH.put("suspended_step_check", "It may ask for a video selfie or a photo of your ID. That's Meta's normal check.");
         ENGLISH.put("suspended_step_wait", "Don't make a new account while you wait, and ignore anyone who offers to get your account back for money.");

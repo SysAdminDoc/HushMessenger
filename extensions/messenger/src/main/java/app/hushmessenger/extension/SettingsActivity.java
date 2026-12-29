@@ -547,15 +547,16 @@ public final class SettingsActivity extends Activity {
         root.addView(controlsPage, new LinearLayout.LayoutParams(-1, 0, 1));
         controlsScroll = scrollPage(controlsPage);
         controlsContent = pageContent(controlsScroll);
-        // What a changed Messenger means for the account, until Got it.
-        if (!RiskNotice.dismissed(Settings.preferences)) {
-            riskNotice = RiskNotice.create(this, ui, text, this::dismissRiskNotice);
-            LinearLayout.LayoutParams noticeSpace = new LinearLayout.LayoutParams(-1, -2);
-            noticeSpace.topMargin = ui.dp(8);
-            noticeSpace.bottomMargin = ui.dp(14);
-            controlsContent.addView(riskNotice, noticeSpace);
-        }
         buildControls(controlsContent);
+        // What a changed Messenger means for the account, until Got it, first on the page. Made once the switches are in,
+        // so See them shows only for a build with a red ! switch.
+        if (!RiskNotice.dismissed(Settings.preferences)) {
+            riskNotice = RiskNotice.create(this, ui, text, anyMetaSees() ? this::seeMetaSees : null, this::dismissRiskNotice);
+            LinearLayout.LayoutParams noticeSpace = new LinearLayout.LayoutParams(-1, -2);
+            // The first group's label keeps its own 14 dp above.
+            noticeSpace.bottomMargin = ui.dp(4);
+            controlsContent.addView(riskNotice, 0, noticeSpace);
+        }
         reminder = ui.text(text.get("reopen"), 12, ui.muted, false);
         reminder.setPadding(ui.dp(SettingsUi.CARD_SIDE), ui.dp(12), ui.dp(SettingsUi.CARD_SIDE), ui.dp(32));
         ui.add(controlsPage, reminder, 0);
@@ -2238,6 +2239,9 @@ public final class SettingsActivity extends Activity {
         ui.rule(about, 10);
         ui.add(about, controlRow("check_updates", text.format("check_updates"), text.format("check_updates_help"), false), 4);
         updates.addTo(about);
+        // The whole account warning the main page's card cut to one sentence, here whether or not Got it was tapped.
+        ui.rule(about, 10);
+        ui.add(about, RiskNotice.full(ui, text), 10);
         section(content, "about", about);
         updates.syncUpdateChoice(true);
         LinearLayout choices = ui.panel();
@@ -2467,9 +2471,27 @@ public final class SettingsActivity extends Activity {
     private void dismissRiskNotice() {
         RiskNotice.dismiss(Settings.preferences);
         if (riskNotice == null) return;
-        if (riskNotice.hasFocus() && search != null) search.requestFocus();
+        // Search is folded on the main page, so the bar's button takes the focus the card held.
+        if (riskNotice.hasFocus() && searchButton != null && searchButton.isShown()) searchButton.requestFocus();
         ((ViewGroup) riskNotice.getParent()).removeView(riskNotice);
         riskNotice = null;
+    }
+
+    /** Whether this build has a switch with the red !, so See them has something to list. */
+    private boolean anyMetaSees() {
+        for (String[] spec : installedControls) if (MetaSees.marked(spec[0])) return true;
+        return false;
+    }
+
+    /**
+     * The notice's See them, after HushGram's SEE_THEM: there's no page of red ! switches here, so it searches for the red
+     * line each of them carries, and the list shows exactly those.
+     */
+    private void seeMetaSees() {
+        searchOpen = true;
+        search.setText(text.get("meta_sees"));
+        search.setSelection(search.length());
+        controlsScroll.post(() -> controlsScroll.scrollTo(0, 0));
     }
 
     private void toggleSuspended() {
@@ -3088,6 +3110,8 @@ public final class SettingsActivity extends Activity {
                 inside += " " + text.get(MessageLog.KEEP_VIDEOS) + " " + text.get("message_log_keep_videos_help");
                 if (Build.VERSION.SDK_INT >= 29) inside += " " + text.get(MessageLog.SAVE_EXPIRING) + " " + text.get("message_log_save_expiring_help");
             }
+            // A red ! switch is found by its red line too, which is how See them lists them.
+            if (MetaSees.marked(spec[0])) inside += " " + text.get("meta_sees");
             boolean match = SettingsSearch.matches(terms, spec[1], spec[2],
                 SettingsText.english(spec[3]), text.display(text.control(spec, 1)), text.display(text.control(spec, 2)), text.get(spec[3]), inside);
             controlRows.get(i).setVisibility(match ? View.VISIBLE : View.GONE);
