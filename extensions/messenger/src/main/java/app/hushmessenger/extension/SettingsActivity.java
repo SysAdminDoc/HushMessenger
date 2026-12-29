@@ -808,6 +808,33 @@ public final class SettingsActivity extends Activity {
             parent.removeViewAt(at);
             parent.addView(row, at, params);
         }
+        shareReasons();
+    }
+
+    /**
+     * A reason several greyed switches in one card share shows once, under the first of them on show (HushGram's "Turn on
+     * X first." once per card), so a card of "Keep another way in" lines reads as one. Each row still reads its reason out.
+     */
+    private void shareReasons() {
+        for (LinearLayout[] parts : sections.values()) markReasons(parts[0], new java.util.HashSet<>(), true);
+    }
+
+    /** Walks [view], [visible] saying whether everything above it shows. A reason line's own visibility is this pass's to set. */
+    private static void markReasons(View view, java.util.Set<String> shown, boolean visible) {
+        if (view instanceof TextView && String.valueOf(view.getTag()).startsWith("unavailable_")) {
+            // A row out of sight keeps its line, so it has one when a search shows it alone.
+            boolean repeat = visible && !shown.add(((TextView) view).getText().toString());
+            int next = repeat ? View.GONE : View.VISIBLE;
+            if (view.getVisibility() != next) view.setVisibility(next);
+            return;
+        }
+        if (!(view instanceof ViewGroup)) return;
+        ViewGroup group = (ViewGroup) view;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            boolean line = child instanceof TextView && String.valueOf(child.getTag()).startsWith("unavailable_");
+            markReasons(child, shown, visible && (line || child.getVisibility() == View.VISIBLE));
+        }
     }
 
     /** The Light theme row, usable only while Follow your phone's dark mode is off. */
@@ -1437,9 +1464,13 @@ public final class SettingsActivity extends Activity {
                 // Inside the section's 1 dp outline, with HushGram's 4 dp more above the first row and below the last.
                 groupBody.setPadding(ui.dp(1), ui.dp(4), ui.dp(1), ui.dp(4));
                 // Lines only between shown controls: none above the first, none over the card's own border under the last.
+                // Each starts where the rows' names do (HushGram's inset hairlines) and runs to the card's end.
                 android.graphics.drawable.GradientDrawable divider = ui.shape(ui.divider, 0, 0);
                 divider.setSize(1, ui.dp(1));
-                groupBody.setDividerDrawable(divider);
+                int dividerInset = ui.dp(SettingsUi.CARD_TEXT - 1);
+                boolean mirrored = text.layoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                groupBody.setDividerDrawable(new android.graphics.drawable.InsetDrawable(divider, mirrored ? 0 : dividerInset, 0,
+                    mirrored ? dividerInset : 0, 0));
                 groupBody.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
                 group = section(content, last, groupBody);
                 groups.add(group);
@@ -1577,10 +1608,9 @@ public final class SettingsActivity extends Activity {
                     if (Build.VERSION.SDK_INT >= 29) ui.add(wrapper, controlRow(MessageLog.SAVE_EXPIRING,
                         text.format(MessageLog.SAVE_EXPIRING), text.format("message_log_save_expiring_help"), false), 8);
                 }
-                // The wrapper takes the row's side padding, so the row's extras line up with its icon.
+                // The wrapper takes the row's side padding, so the row's extras line up with its name.
                 row.setPadding(0, row.getPaddingTop(), 0, row.getPaddingBottom());
-                ((android.graphics.drawable.LayerDrawable) row.getBackground()).setLayerInsetRelative(1, 0, 0, 0, 0);
-                wrapper.setPadding(ui.dp(11), 0, ui.dp(11), ui.dp(12));
+                wrapper.setPadding(ui.dp(SettingsUi.CARD_TEXT - 1), 0, ui.dp(SettingsUi.CARD_TEXT - 1), ui.dp(12));
                 row = wrapper;
             }
             row.setTag(spec[3]);
@@ -1899,29 +1929,26 @@ public final class SettingsActivity extends Activity {
         LinearLayout row = ui.row();
         LinearLayout labels = ui.column();
         labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        SettingsUi.TitleLine titleLine = ui.titleLine();
+        LinearLayout titleLine = ui.row();
         titleLine.setTag("title_line_" + key);
-        LinearLayout.LayoutParams titleSpace = new LinearLayout.LayoutParams(-1, -2);
-        // A margin, since relative padding set before the row is attached stays on the right in a mirrored layout.
-        if (overlay) titleSpace.setMarginEnd(ui.dp(SettingsUi.TRACK_WIDTH_DP + 12));
+        // The name sits in the middle of the switch's height, so a row with nothing under its name has both on one line.
+        titleLine.setGravity(Gravity.CENTER_VERTICAL);
         // As tall as the switch track beside it, so the description starts under the track.
         if (overlay) titleLine.setMinimumHeight(ui.dp(SettingsUi.TRACK_HEIGHT_DP));
         // HushGram's row type since its 2026-12-28 redesign: a 17 sp regular title over a 14 sp summary, both wrapping, an
-        // unusable row's dimmed.
+        // unusable row's dimmed. With a "?", the name spans the line so the "?" ends it in a column beside the switch
+        // (DescriptionInfo).
         TextView titleView = ui.text(text.display(title), SettingsUi.TITLE_SP, ui.text, false);
         titleView.setLineSpacing(0, 1);
         if (!available) titleView.setAlpha(0.38f);
         boolean fresh = dots != null && dots.fresh(key);
         if (fresh) dots.mark(titleView, key, ui.accent);
         titleLine.addView(titleView, new LinearLayout.LayoutParams(-2, -2));
-        if (EXPERIMENTAL.contains(key)) {
-            TextView badge = ui.text(text.get("experimental"), 11, ui.warning, false);
-            badge.setBackground(ui.shape(ui.warningSurface, 0, 4));
-            badge.setPadding(ui.dp(6), ui.dp(3), ui.dp(6), ui.dp(3));
-            badge.setTag("badge_" + key);
-            titleLine.badge(badge);
-        }
-        labels.addView(titleLine, titleSpace);
+        labels.addView(titleLine, new LinearLayout.LayoutParams(-1, -2));
+        // An experimental switch says so behind its "?" (HushGram puts "Experimental." in the description) rather than in an
+        // amber tag on its name.
+        if (EXPERIMENTAL.contains(key)) description = description.isEmpty() ? text.format("experimental") + "."
+            : text.format("experimental") + ". " + description;
         TextView summary = null;
         if (!description.isEmpty()) {
             summary = ui.text(text.display(description), SettingsUi.SUMMARY_SP, ui.muted, false);
@@ -1937,13 +1964,11 @@ public final class SettingsActivity extends Activity {
             this.described.put(titleView, described);
             describe(described);
         }
-        // #345: a switch that changes what Messenger tells Meta says so in the account notice's red, under its words, and
-        // reads it out after them. Its icon's place gets the red ! (below).
-        boolean metaSees = MetaSees.marked(key);
-        if (metaSees) {
-            TextView sees = ui.text(text.get("meta_sees"), SettingsUi.SUMMARY_SP, RiskNotice.red(ui), false);
+        // #345: a switch that changes what Messenger tells Meta says so in the account notice's red, under its words, led
+        // by the red !, and reads it out after them. Rows have no leading icon since the 2026-12-28 redesign.
+        if (MetaSees.marked(key)) {
+            TextView sees = MetaSees.line(ui, text.get("meta_sees"), available);
             sees.setTag("meta_sees_" + key);
-            sees.setLineSpacing(0, 1);
             ui.add(labels, sees, 4);
             description = description.isEmpty() ? text.format("meta_sees") : description + " " + text.format("meta_sees");
         }
@@ -1965,11 +1990,13 @@ public final class SettingsActivity extends Activity {
             ui.add(labels, activeLabel, 4);
         }
         LinearLayout.LayoutParams labelSpace = new LinearLayout.LayoutParams(overlay ? -1 : 0, -2, overlay ? 0 : 1);
-        // The row's icon sits in this 38 dp: 24 dp of icon and 14 dp before the title.
-        labelSpace.setMarginStart(ui.dp(38));
+        // Over the switch's end of the row, every line keeps the switch's width and 8 dp clear of it, so a long second line
+        // never runs under it. A margin, since relative padding set before the row is attached stays on the right in a
+        // mirrored layout.
+        if (overlay) labelSpace.setMarginEnd(ui.dp(SettingsUi.TRACK_WIDTH_DP + 8));
         row.addView(labels, labelSpace);
         Switch control = ui.toggle(key, text.display(title), text.display((fresh ? text.format("new_setting") + ". " : "")
-            + (EXPERIMENTAL.contains(key) ? text.format("experimental") + ". " : "") + description), Settings.preferences.getBoolean(key, false));
+            + description), Settings.preferences.getBoolean(key, false));
         LinearLayout.LayoutParams switchParams = new LinearLayout.LayoutParams(ui.dp(SettingsUi.TRACK_WIDTH_DP), -2);
         // Normal-size App descriptions span the panel. Large text reserves a separate switch column.
         switchParams.setMarginStart(ui.dp(overlay ? -SettingsUi.TRACK_WIDTH_DP : 12));
@@ -2039,25 +2066,14 @@ public final class SettingsActivity extends Activity {
                 return super.performAccessibilityAction(host, action, arguments);
             }
         });
-        // A group draws the lines between its controls, so a control's own buttons sit above the line, not below it.
-        // The icon is drawn by the background, 30 dp from the screen edge in a section card or an App panel.
-        row.setBackground(metaSees ? ui.rowParts(ui.interactive(0, 0, 6), MetaSees.bang(ui, available), divided ? 11 : 0, false, 0)
-            : ui.rowParts(ui.interactive(0, 0, 6), rowIcon(key), divided ? 11 : 0, false, 0));
+        // A group draws the lines between its controls, so a control's own buttons sit above the line, not below it. No
+        // leading icon (HushGram's 2026-12-28 rows): the name starts 16 dp in from a section card's edge.
+        row.setBackground(ui.interactive(0, 0, 6));
         // After the background, which would otherwise set the padding.
-        row.setPadding(ui.dp(divided ? 11 : 0), ui.dp(divided ? 10 : 0), ui.dp(divided ? 11 : 0), ui.dp(divided ? 10 : 0));
+        int side = ui.dp(divided ? SettingsUi.CARD_TEXT - 1 : 0);
+        row.setPadding(side, ui.dp(divided ? 10 : 0), side, ui.dp(divided ? 10 : 0));
         if (divided) row.setMinimumHeight(ui.dp(SettingsUi.ROW_MIN));
         return row;
-    }
-
-    /** A row's icon: one its key's words call for, else its section's. Fixed per key, since some rows are rebuilt later. */
-    static String rowIcon(String key) {
-        if (WAYS_IN.contains(key) || "hide_drawer_icon".equals(key) || MenuRows.LOG_OUT.equals(key) || IN_RECENTS.equals(key))
-            return SettingsIcons.forKey(key, sectionIcon("quick_access"));
-        if ("light".equals(key) || SettingsTheme.FOLLOW_PHONE.equals(key) || "material_you_black".equals(key)
-                || MaterialYouTheme.LIGHT_KEY.equals(key) || MaterialYouTheme.LIGHT_GRAYS_KEY.equals(key))
-            return SettingsIcons.forKey(key, sectionIcon("appearance"));
-        if ("check_updates".equals(key)) return SettingsIcons.forKey(key, sectionIcon("about"));
-        return SettingsIcons.forKey(key, sectionIcon(sectionOf(key)));
     }
 
     /** The category [key]'s switch sits in, or "" for the App group's own rows. */
@@ -2253,18 +2269,18 @@ public final class SettingsActivity extends Activity {
         ui.add(choices, ui.text(text.get("copy_help"), 13, ui.muted, false), 8);
         backup.addTo(choices);
         section(content, "choices", choices);
-        LinearLayout usage = ui.panel();
-        usage.setPadding(ui.dp(12), ui.dp(14), ui.dp(12), ui.dp(14));
-        ui.add(usage, ui.text(text.get("save_help"), 13, ui.muted, false), 0);
-        ui.add(usage, ui.text(text.get("pause_help"), 13, ui.muted, false), 10);
-        ui.add(usage, ui.text(text.get("account_help"), 13, ui.muted, false), 10);
-        LinearLayout help = ui.column();
-        help.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
-        help.setBackground(ui.shape(ui.infoSurface, ui.infoBorder, 8));
-        ui.add(help, ui.text(text.get("missing"), 15, ui.accent, true), 0);
-        ui.add(help, ui.text(text.get("missing_help"), 13, ui.muted, false), 6);
-        ui.add(usage, help, 12);
+        // Words alone, with nothing to tap, so a grey note with no card or box (HushGram's ScreenColors.note): the lines in
+        // the summary gray on the labels' inset, and "Missing a setting?" titled like a group label.
+        LinearLayout usage = ui.column();
+        usage.setTag("usage_note");
+        usage.setPaddingRelative(ui.dp(CategoryRows.LABEL_START_DP), 0, ui.dp(CategoryRows.LABEL_START_DP), ui.dp(4));
+        ui.add(usage, ui.text(text.get("save_help"), SettingsUi.SUMMARY_SP, ui.muted, false), 4);
+        ui.add(usage, ui.text(text.get("pause_help"), SettingsUi.SUMMARY_SP, ui.muted, false), 10);
+        ui.add(usage, ui.text(text.get("account_help"), SettingsUi.SUMMARY_SP, ui.muted, false), 10);
+        ui.add(usage, ui.label(text.get("missing")), CategoryRows.LABEL_ABOVE_DP);
+        ui.add(usage, ui.text(text.get("missing_help"), SettingsUi.SUMMARY_SP, ui.muted, false), CategoryRows.LABEL_BELOW_DP);
         section(content, "usage", usage);
+        usage.setBackground(null);
     }
 
     /**
@@ -2389,10 +2405,13 @@ public final class SettingsActivity extends Activity {
         content.addView(homeBottom, new LinearLayout.LayoutParams(-1, -2));
     }
 
-    /** Puts what [row] does, text [id]'s "_help", under its title and in what TalkBack reads, for a row that acts. */
+    /**
+     * Puts what [row] does, text [id]'s "_help", behind a "?" at the end of its name's line and in what TalkBack reads, for
+     * a row that acts (HushGram's Row.explained): the name alone shows, so the rows under the categories read as a list.
+     */
     private LinearLayout explained(LinearLayout row, String id) {
         String help = text.get(id + "_help");
-        CategoryRows.line(ui, row, help);
+        CategoryRows.help(ui, row, () -> showHelp(id, text.get(id), help));
         row.setContentDescription(text.get(id) + ". " + help);
         return row;
     }
@@ -2904,6 +2923,7 @@ public final class SettingsActivity extends Activity {
         controlsPage.setAccessibilityPaneTitle(home ? text.get("settings") : text.get(titleId(page)));
         updateViewToggle();
         applyDescriptions();
+        shareReasons();
         syncBackCallback();
         updateBarTitle();
     }

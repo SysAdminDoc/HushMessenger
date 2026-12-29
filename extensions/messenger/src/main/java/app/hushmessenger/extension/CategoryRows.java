@@ -143,6 +143,53 @@ final class CategoryRows {
         return line;
     }
 
+    /**
+     * Puts [words], a short state like On or Off, at the end of the row's title line before its chevron (HushGram's value
+     * at the end, 2026-12-28), and returns it.
+     */
+    static TextView value(SettingsUi ui, LinearLayout row, String words) {
+        TextView value = ui.text(words, SettingsUi.SUMMARY_SP, ui.muted, false);
+        value.setSingleLine(true);
+        value.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+        value.setDuplicateParentStateEnabled(true);
+        LinearLayout.LayoutParams space = new LinearLayout.LayoutParams(-2, -2);
+        space.setMarginStart(ui.dp(12));
+        // After the glyph and the title, before a chevron.
+        row.addView(value, 2, space);
+        endsRow(ui, row, value, END_DP);
+        return value;
+    }
+
+    /** With no chevron after [part], it takes the title's room at the row's end, [end] dp in from it. */
+    private static void endsRow(SettingsUi ui, LinearLayout row, View part, int end) {
+        if (row.indexOfChild(part) != row.getChildCount() - 1) return;
+        ((LinearLayout.LayoutParams) row.getChildAt(1).getLayoutParams()).setMarginEnd(0);
+        ((LinearLayout.LayoutParams) part.getLayoutParams()).setMarginEnd(ui.dp(end));
+    }
+
+    /**
+     * A plain "?" at the end of the row's title line, before its chevron, that runs [open] (HushGram's Row.explained,
+     * 2026-12-28): what the row does sits behind it instead of on a line under the name. A screen reader hears it in the
+     * row's own description, so the "?" itself stays out of its way.
+     */
+    static View help(SettingsUi ui, LinearLayout row, Runnable open) {
+        ImageView mark = new ImageView(ui.context);
+        mark.setTag(row.getTag() + "_help");
+        int size = Math.max(ui.dp(16), Math.round(ui.dp(SettingsUi.TITLE_SP) * 0.9f * ui.context.getResources().getConfiguration().fontScale));
+        DescriptionInfo.Mark glyph = new DescriptionInfo.Mark(ui.hint, size);
+        glyph.setBounds(0, 0, size, size);
+        mark.setImageDrawable(glyph);
+        mark.setScaleType(ImageView.ScaleType.CENTER);
+        mark.setBackground(ui.interactive(0, 0, 12));
+        mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        mark.setFocusable(false);
+        mark.setOnClickListener(view -> open.run());
+        // A fingertip's room around the small glyph, which keeps the rows' end line.
+        row.addView(mark, 2, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+        endsRow(ui, row, mark, END_DP - 12);
+        return mark;
+    }
+
     /** Dims a row that can't do anything here and says why under its title, which keeps its full contrast. */
     static void unavailable(SettingsUi ui, LinearLayout row, String why) {
         row.setOnClickListener(null);

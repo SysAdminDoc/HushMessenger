@@ -53,10 +53,10 @@ final class SettingsLockRow {
         this.page = page;
     }
 
-    /** The App group's row: its name with On or Off under it, and a chevron to the sheet. */
+    /** The App group's row: its name with On or Off at the end of its line, and a chevron to the sheet. */
     void addTo(LinearLayout card) {
         row = CategoryRows.row(page.ui, ROW, SettingsIcons.LOCK, page.text.get(ROW), true, this::openSheet);
-        TextView state = CategoryRows.line(page.ui, row, "");
+        TextView state = CategoryRows.value(page.ui, row, "");
         state.setTag(STATE);
         card.addView(row, new LinearLayout.LayoutParams(-1, -2));
         paint();
