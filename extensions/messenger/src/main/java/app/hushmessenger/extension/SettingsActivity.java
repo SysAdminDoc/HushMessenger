@@ -557,7 +557,7 @@ public final class SettingsActivity extends Activity {
         }
         buildControls(controlsContent);
         reminder = ui.text(text.get("reopen"), 12, ui.muted, false);
-        reminder.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(32));
+        reminder.setPadding(ui.dp(SettingsUi.CARD_SIDE), ui.dp(12), ui.dp(SettingsUi.CARD_SIDE), ui.dp(32));
         ui.add(controlsPage, reminder, 0);
         buildApp(controlsContent);
         buildHome(controlsContent);
@@ -918,12 +918,12 @@ public final class SettingsActivity extends Activity {
         if (compact == next && scrollHeader == nextScrollHeader) return;
         compact = next;
         scrollHeader = nextScrollHeader;
-        // Content pages already pad 18 dp, so a header or reminder moved inside them adds none.
+        // Content pages already pad 16 dp, so a header or reminder moved inside them adds none.
         header.setPadding(ui.dp(scrollHeader ? 0 : 16), ui.dp(compact ? 4 : 8), ui.dp(scrollHeader ? 0 : 16), 0);
         placeBrand();
         placeHeader();
         ((ViewGroup) reminder.getParent()).removeView(reminder);
-        reminder.setPadding(ui.dp(compact ? 0 : 18), ui.dp(12), ui.dp(compact ? 0 : 18), ui.dp(compact ? 16 : 32));
+        reminder.setPadding(ui.dp(compact ? 0 : SettingsUi.CARD_SIDE), ui.dp(12), ui.dp(compact ? 0 : SettingsUi.CARD_SIDE), ui.dp(compact ? 16 : 32));
         ui.add(compact ? controlsContent : controlsPage, reminder, 0);
         // A short window keeps its height for the rows, so the bar names the page instead.
         applyMode();
@@ -977,8 +977,8 @@ public final class SettingsActivity extends Activity {
     /** The brand row's place: into its parent's padding, so Back's touch area starts 4 dp from the edge and its arrow 16. */
     private LinearLayout.LayoutParams brandSpace(LinearLayout parent) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        // The header pads 16 dp, a page 18.
-        params.setMarginStart(-ui.dp(parent == header ? 12 : 14));
+        // The header and a page both pad 16 dp.
+        params.setMarginStart(-ui.dp(12));
         return params;
     }
 
@@ -986,27 +986,22 @@ public final class SettingsActivity extends Activity {
         LinearLayout parent = scrollHeader ? controlsContent : (LinearLayout) controlsPage.getParent();
         if (header.getParent() != parent) {
             ((ViewGroup) header.getParent()).removeView(header);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-            if (scrollHeader) {
-                // Inside a page the bar keeps the 16 dp line it has above one.
-                params.setMarginStart(-ui.dp(2));
-                params.setMarginEnd(-ui.dp(2));
-            }
-            parent.addView(header, 0, params);
+            // Inside a page the bar keeps the 16 dp line it has above one, which is the page's own padding.
+            parent.addView(header, 0, new LinearLayout.LayoutParams(-1, -2));
         }
         placeRestartBar(parent);
     }
 
     /**
-     * The restart bar sits under the list, on the 18 dp line and above the gesture bar the window pads for. When the keyboard
+     * The restart bar sits under the list, on the cards' 16 dp line and above the gesture bar the window pads for. When the keyboard
      * leaves the list almost no room, it goes into the page under the bar, with the header, and scrolls away with it.
      */
     private void placeRestartBar(LinearLayout parent) {
         if (restartRow.getParent() == parent) return;
         if (restartRow.getParent() != null) ((ViewGroup) restartRow.getParent()).removeView(restartRow);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        // A page's content already pads 18 dp at the sides.
-        int side = ui.dp(scrollHeader ? 0 : 18);
+        // A page's content already pads 16 dp at the sides.
+        int side = ui.dp(scrollHeader ? 0 : SettingsUi.CARD_SIDE);
         params.setMargins(side, ui.dp(8), side, ui.dp(8));
         if (scrollHeader) parent.addView(restartRow, parent.indexOfChild(header) + 1, params);
         else parent.addView(restartRow, params);
@@ -1089,7 +1084,7 @@ public final class SettingsActivity extends Activity {
         restartRow.setGravity(Gravity.CENTER_VERTICAL);
         android.graphics.drawable.GradientDrawable restartSurface = new android.graphics.drawable.GradientDrawable();
         restartSurface.setColor(SettingsUi.RESTART_GREEN);
-        restartSurface.setCornerRadius(ui.dp(SettingsUi.CARD_RADIUS));
+        restartSurface.setCornerRadius(ui.dp(SettingsUi.RESTART_RADIUS));
         restartRow.setBackground(new android.graphics.drawable.RippleDrawable(
             android.content.res.ColorStateList.valueOf(SettingsUi.RESTART_TINT), restartSurface, restartSurface));
         restartRow.setElevation(ui.dp(6));
@@ -1137,11 +1132,9 @@ public final class SettingsActivity extends Activity {
         undoButton.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         undoButton.setOnClickListener(view -> undo());
         undoButton.setVisibility(View.GONE);
-        // On the cards' 18 dp line.
+        // On the cards' 16 dp line, which the header's own padding already is.
         LinearLayout.LayoutParams undoSpace = new LinearLayout.LayoutParams(-1, -2);
         undoSpace.topMargin = ui.dp(8);
-        undoSpace.setMarginStart(ui.dp(2));
-        undoSpace.setMarginEnd(ui.dp(2));
         header.addView(undoButton, undoSpace);
         // The header sits above the page, so Undo coming or going would slide every row under the finger. The page scrolls
         // by what the header grew or shrank instead, leaving the swatch or button just tapped where it was.
@@ -1305,8 +1298,8 @@ public final class SettingsActivity extends Activity {
 
     private LinearLayout pageContent(ScrollView scroll) {
         LinearLayout content = ui.column();
-        // HushGram's card line: cards, search and the restart bar all sit 18 dp in from the screen edge.
-        content.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(24));
+        // HushGram's card line: cards, search and the restart bar all sit 16 dp in from the screen edge.
+        content.setPadding(ui.dp(SettingsUi.CARD_SIDE), ui.dp(12), ui.dp(SettingsUi.CARD_SIDE), ui.dp(24));
         // A short window moves the bar in here, and Back's touch area reaches into the padding.
         content.setClipToPadding(false);
         scroll.addView(content);
@@ -1873,8 +1866,9 @@ public final class SettingsActivity extends Activity {
         if (overlay) titleSpace.setMarginEnd(ui.dp(SettingsUi.TRACK_WIDTH_DP + 12));
         // As tall as the switch track beside it, so the description starts under the track.
         if (overlay) titleLine.setMinimumHeight(ui.dp(SettingsUi.TRACK_HEIGHT_DP));
-        // HushGram's row type: a 16 sp medium title over a 13 sp summary, both wrapping, an unusable row's dimmed.
-        TextView titleView = ui.text(text.display(title), 16, ui.text, true);
+        // HushGram's row type since its 2026-12-28 redesign: a 17 sp regular title over a 14 sp summary, both wrapping, an
+        // unusable row's dimmed.
+        TextView titleView = ui.text(text.display(title), SettingsUi.TITLE_SP, ui.text, false);
         titleView.setLineSpacing(0, 1);
         if (!available) titleView.setAlpha(0.38f);
         boolean fresh = dots != null && dots.fresh(key);
@@ -1890,7 +1884,7 @@ public final class SettingsActivity extends Activity {
         labels.addView(titleLine, titleSpace);
         TextView summary = null;
         if (!description.isEmpty()) {
-            summary = ui.text(text.display(description), 13, ui.muted, false);
+            summary = ui.text(text.display(description), SettingsUi.SUMMARY_SP, ui.muted, false);
             summary.setLineSpacing(0, 1);
             if (!available) summary.setAlpha(0.75f);
             ui.add(labels, summary, 4);
@@ -1907,7 +1901,7 @@ public final class SettingsActivity extends Activity {
         // reads it out after them. Its icon's place gets the red ! (below).
         boolean metaSees = MetaSees.marked(key);
         if (metaSees) {
-            TextView sees = ui.text(text.get("meta_sees"), 13, RiskNotice.red(ui), false);
+            TextView sees = ui.text(text.get("meta_sees"), SettingsUi.SUMMARY_SP, RiskNotice.red(ui), false);
             sees.setTag("meta_sees_" + key);
             sees.setLineSpacing(0, 1);
             ui.add(labels, sees, 4);
@@ -1915,7 +1909,7 @@ public final class SettingsActivity extends Activity {
         }
         // Why the switch is off limits, on its own line at full strength: dimmed with the summary it fell under 4.5:1.
         if (!available) {
-            TextView why = ui.text(text.display(reason), 13, ui.muted, false);
+            TextView why = ui.text(text.display(reason), SettingsUi.SUMMARY_SP, ui.muted, false);
             why.setTag("unavailable_" + key);
             why.setLineSpacing(0, 1);
             ui.add(labels, why, 4);
@@ -1925,7 +1919,7 @@ public final class SettingsActivity extends Activity {
         // A failure newer than the last use means the switch isn't doing its job, so that shows instead.
         TextView activeLabel = null;
         if (divided) {
-            activeLabel = ui.text("", 12, ui.muted, false);
+            activeLabel = ui.text("", SettingsUi.SUMMARY_SP, ui.muted, false);
             activeLabel.setTag("active_" + key);
             activityLabels.put(key, activeLabel);
             ui.add(labels, activeLabel, 4);
@@ -2011,7 +2005,7 @@ public final class SettingsActivity extends Activity {
             : ui.rowParts(ui.interactive(0, 0, 6), rowIcon(key), divided ? 11 : 0, false, 0));
         // After the background, which would otherwise set the padding.
         row.setPadding(ui.dp(divided ? 11 : 0), ui.dp(divided ? 10 : 0), ui.dp(divided ? 11 : 0), ui.dp(divided ? 10 : 0));
-        if (divided) row.setMinimumHeight(ui.dp(64));
+        if (divided) row.setMinimumHeight(ui.dp(SettingsUi.ROW_MIN));
         return row;
     }
 
@@ -2267,7 +2261,7 @@ public final class SettingsActivity extends Activity {
                 icons.put(id, sectionIcon(id));
             }
             if (app) addAppActions(card);
-            TextView label = CategoryRows.label(ui, text.heading(group[0]), "home_group_" + group[0]);
+            TextView label = CategoryRows.label(ui, text.get(group[0]), "home_group_" + group[0]);
             homeGroups.addView(label, new LinearLayout.LayoutParams(-1, -2));
             // The same categories as tiles, for the grid switch. The App group's own rows stay on its card under them.
             LinearLayout grid = null;
@@ -2610,8 +2604,9 @@ public final class SettingsActivity extends Activity {
         LinearLayout header = ui.row();
         header.setTag("section_" + id);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPaddingRelative(ui.dp(CategoryRows.LABEL_START_DP), ui.dp(22), ui.dp(CategoryRows.LABEL_START_DP), ui.dp(8));
-        TextView title = CategoryRows.label(ui, text.heading(titleId(id)), "section_title_" + id);
+        header.setPaddingRelative(ui.dp(CategoryRows.LABEL_START_DP), ui.dp(CategoryRows.LABEL_ABOVE_DP), ui.dp(CategoryRows.LABEL_START_DP),
+            ui.dp(CategoryRows.LABEL_BELOW_DP));
+        TextView title = CategoryRows.label(ui, text.get(titleId(id)), "section_title_" + id);
         title.setPadding(0, 0, 0, 0);
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         TextView count = ui.text("", 12, ui.muted, false);

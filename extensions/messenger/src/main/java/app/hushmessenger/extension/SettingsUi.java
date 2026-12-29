@@ -44,22 +44,23 @@ final class SettingsUi {
      */
     SettingsUi(Context context, MessageLogLook look) { this(context, look.light, look); }
 
-    // Ratios are WCAG contrast, measured against the page, card and dialog (dark: page and dialog black, card #1c1c1e;
+    // Ratios are WCAG contrast, measured against the page, card and dialog (dark: page and dialog black, card #121214;
     // light: page #f2f2f7, card and dialog white).
     private SettingsUi(Context context, boolean light, MessageLogLook look) {
         this.context = context;
         this.light = light;
-        // HushGram's grouped look (ScreenColors): raised grey cards on the black page, white cards on a light grey one.
+        // HushGram's grouped look (ScreenColors, its 2026-12-28 redesign): cards just raised enough off the black page to
+        // show the groups, in neutral greys, and white cards on a light grey page.
         background = look != null ? look.ground : light ? 0xfff2f2f7 : 0xff000000;
         surface = look != null ? look.ground : light ? 0xffffffff : 0xff000000;
-        card = look != null ? look.raised : light ? 0xffffffff : 0xff1c1c1e;
+        card = look != null ? look.raised : light ? 0xffffffff : 0xff121214;
         dialog = surface;
-        divider = look != null ? look.raised : light ? 0xffc6c6c8 : 0xff38383a;
-        text = look != null ? look.text : light ? 0xff050505 : 0xfff3f5f9; // light 18.2 / 20.4, dark 19.2
-        muted = look != null ? look.muted : light ? 0xff65676b : 0xffa6afbe; // light 5.05 / 5.67, dark 9.50
-        hint = look != null ? look.muted : light ? 0xff686b71 : 0xff8b95a5; // light 4.76 / 5.35, dark 6.94
+        divider = look != null ? look.raised : light ? 0xffc6c6c8 : 0xff2a2a2d;
+        text = look != null ? look.text : light ? 0xff050505 : 0xfff5f5f7; // light 18.2 / 20.4, dark 17.2 / 19.3
+        muted = look != null ? look.muted : light ? 0xff65676b : 0xffa1a1a6; // light 5.05 / 5.67, dark 7.27 / 8.16
+        hint = look != null ? look.muted : light ? 0xff686b71 : 0xff8e8e93; // light 4.76 / 5.35, dark 5.74 / 6.44
         // No one blue reads as text on both the page and under white text, so each job gets its own.
-        accent = look != null ? look.link : light ? 0xff0064e0 : 0xff4599ff; // light 4.80 / 5.39, dark 7.25
+        accent = look != null ? look.link : light ? 0xff0064e0 : 0xff4599ff; // light 4.80 / 5.39, dark 6.46 / 7.25
         heading = accent;
         accentFill = look != null ? look.fill : 0xff0866ff; // Messenger's launcher blue; white on it 4.82
         onAccent = look != null ? look.onFill : 0xffffffff;
@@ -176,6 +177,16 @@ final class SettingsUi {
     TextView title(String value, int size) {
         TextView view = text(value, size, text, true);
         ShimmerTitle.wear(view, light);
+        return view;
+    }
+
+    /**
+     * A group's or a section's name over its card (HushGram's paintLabelText, the 2026-12-28 redesign): a quiet grey label
+     * in sentence case, 15 sp medium, with no small capitals or letter spacing.
+     */
+    TextView label(String value) {
+        TextView view = text(value, 15, muted, true);
+        view.setAccessibilityHeading(true);
         return view;
     }
 
@@ -300,9 +311,17 @@ final class SettingsUi {
     }
 
     /** HushGram's card corner (ScreenColors.CARD_RADIUS_DP), for every card: the section cards, the cards on the sheets. */
-    static final int CARD_RADIUS = 14;
+    static final int CARD_RADIUS = 12;
     /** How far the cards sit in from the screen's edges (ScreenColors.CARD_SIDE_DP). */
-    static final int CARD_SIDE = 18;
+    static final int CARD_SIDE = 16;
+    /** How far a row's text, or its glyph, keeps from its card's edge (ScreenColors.CARD_TEXT_DP). */
+    static final int CARD_TEXT = 16;
+    /** The least a row in a card is tall (ScreenColors.ROW_MIN_DP). */
+    static final int ROW_MIN = 52;
+    /** A row's name and the line under it (ScreenColors.TITLE_SP and SUMMARY_SP). */
+    static final int TITLE_SP = 17, SUMMARY_SP = 14;
+    /** The green Tap to apply changes keeps its own rounder corners (SettingsDialog.restartBar). */
+    static final int RESTART_RADIUS = 14;
 
     /** A card's background: the raised card fill, with no outline, as HushGram's grouped cards are. */
     GradientDrawable cardShape() { return shape(card, 0, CARD_RADIUS); }

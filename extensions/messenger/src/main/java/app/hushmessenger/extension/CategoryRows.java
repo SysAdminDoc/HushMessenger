@@ -7,7 +7,6 @@
 package app.hushmessenger.extension;
 
 import android.content.Context;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
 import android.view.Gravity;
@@ -24,21 +23,21 @@ import android.widget.TextView;
  */
 final class CategoryRows {
     /** A row's height, and where its tile and title start inside the card. */
-    static final int ROW_DP = 56, TILE_START_DP = 12, TITLE_START_DP = 16;
+    static final int ROW_DP = SettingsUi.ROW_MIN, TILE_START_DP = 12, TITLE_START_DP = 16;
     /** The room after a row's last part, the chevron or the title, to the card's end. */
     static final int END_DP = 16;
-    /** The label's start inside the page's 18 dp, so it lines up with the tiles: 32 dp from the screen's edge. */
-    static final int LABEL_START_DP = 14;
+    /** The label's start inside the page's 16 dp, just in from the cards' edge (HushGram's LABEL_SIDE_DP, 20 dp in all). */
+    static final int LABEL_START_DP = 4;
+    /** A label's room over it and under it (HushGram's LABEL_ABOVE_DP and LABEL_BELOW_DP). */
+    static final int LABEL_ABOVE_DP = 14, LABEL_BELOW_DP = 4;
 
     private CategoryRows() { }
 
-    /** The group's name in small capitals, like PRIVACY. Already in its language's capitals. */
+    /** The group's name in sentence case, like Privacy, as HushGram's redesign labels its groups. */
     static TextView label(SettingsUi ui, String words, String tag) {
-        TextView label = ui.text(words, 13, ui.muted, true);
+        TextView label = ui.label(words);
         label.setTag(tag);
-        label.setLetterSpacing(0.06f);
-        label.setAccessibilityHeading(true);
-        label.setPaddingRelative(ui.dp(LABEL_START_DP), ui.dp(22), ui.dp(LABEL_START_DP), ui.dp(8));
+        label.setPaddingRelative(ui.dp(LABEL_START_DP), ui.dp(LABEL_ABOVE_DP), ui.dp(LABEL_START_DP), ui.dp(LABEL_BELOW_DP));
         return label;
     }
 
@@ -88,8 +87,8 @@ final class CategoryRows {
         LinearLayout.LayoutParams tileSpace = new LinearLayout.LayoutParams(ui.dp(CategoryTiles.TILE_DP), ui.dp(CategoryTiles.TILE_DP));
         tileSpace.setMarginStart(ui.dp(TILE_START_DP));
         row.addView(tile, tileSpace);
-        TextView name = ui.text(title, 16, ui.text, false);
-        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        // Every row's name in one regular weight, 17 sp (HushGram's TITLE_SP).
+        TextView name = ui.text(title, SettingsUi.TITLE_SP, ui.text, false);
         name.setDuplicateParentStateEnabled(true);
         LinearLayout.LayoutParams nameSpace = new LinearLayout.LayoutParams(0, -2, 1);
         nameSpace.setMarginStart(ui.dp(TITLE_START_DP));
@@ -128,7 +127,7 @@ final class CategoryRows {
             column.addView(title, new LinearLayout.LayoutParams(-1, -2));
             row.addView(column, 1, wordsSpace);
         }
-        TextView line = ui.text(words, 13, ui.muted, false);
+        TextView line = ui.text(words, SettingsUi.SUMMARY_SP, ui.muted, false);
         LinearLayout.LayoutParams lineSpace = new LinearLayout.LayoutParams(-1, -2);
         lineSpace.topMargin = ui.dp(2);
         column.addView(line, lineSpace);
@@ -147,7 +146,7 @@ final class CategoryRows {
         row.removeView(title);
         LinearLayout.LayoutParams wordsSpace = (LinearLayout.LayoutParams) title.getLayoutParams();
         words.addView(title, new LinearLayout.LayoutParams(-1, -2));
-        TextView reason = ui.text(why, 13, ui.muted, false);
+        TextView reason = ui.text(why, SettingsUi.SUMMARY_SP, ui.muted, false);
         reason.setTag(row.getTag() + "_unavailable");
         LinearLayout.LayoutParams reasonSpace = new LinearLayout.LayoutParams(-1, -2);
         reasonSpace.topMargin = ui.dp(2);
