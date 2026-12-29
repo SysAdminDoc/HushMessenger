@@ -2253,7 +2253,7 @@ public final class SettingsActivity extends Activity {
             card.setTag("home_card_" + group[0]);
             Map<String, String> names = new java.util.HashMap<>(), icons = new java.util.HashMap<>();
             for (String id : ids) {
-                LinearLayout row = CategoryRows.row(ui, "category_" + id, sectionIcon(id), CategoryTiles.color(id), text.get(titleId(id)), true,
+                LinearLayout row = CategoryRows.row(ui, "category_" + id, sectionIcon(id), text.get(titleId(id)), true,
                     () -> showPage(id));
                 categoryRows.put(id, row);
                 card.addView(row, new LinearLayout.LayoutParams(-1, -2));
@@ -2278,41 +2278,35 @@ public final class SettingsActivity extends Activity {
         homeBottom = ui.column();
         homeBottom.setTag("home_bottom");
         // Built when tapped, so the controls listed are the ones on right then.
-        homeCard(rightToLeft, 22).addView(findable(explained(CategoryRows.row(ui, "report_problem", SettingsIcons.BUG, CategoryTiles.color("report_problem"),
-            text.get("report"), true, () -> openPage(ProblemReport.issueUrl(reportFacts()))), "report"), "report", "bug crash issue feedback"),
+        homeCard(rightToLeft, 22).addView(findable(explained(CategoryRows.row(ui, "report_problem", SettingsIcons.BUG, text.get("report"), true, () -> openPage(ProblemReport.issueUrl(reportFacts()))), "report"), "report", "bug crash issue feedback"),
             new LinearLayout.LayoutParams(-1, -2));
         // HushGram's list switch: every page's settings on the main page under their names, or a row for each category.
         viewCard = homeCard(rightToLeft, 22);
-        viewToggle = CategoryRows.row(ui, "view_toggle", SettingsIcons.MENU, CategoryTiles.color("view_list"), text.get("show_as_list"), false,
+        viewToggle = CategoryRows.row(ui, "view_toggle", SettingsIcons.MENU, text.get("show_as_list"), false,
             this::flipSectionView);
         viewCard.addView(viewToggle, new LinearLayout.LayoutParams(-1, -2));
         // HushGram's grid switch: the categories as tiles, two to a line, or as rows.
-        gridToggle = CategoryRows.row(ui, "view_grid", SettingsIcons.LAYOUT, CategoryTiles.color("view_list"), text.get("show_as_grid"), false,
+        gridToggle = CategoryRows.row(ui, "view_grid", SettingsIcons.LAYOUT, text.get("show_as_grid"), false,
             this::flipGrid);
         viewCard.addView(gridToggle, new LinearLayout.LayoutParams(-1, -2));
         // HushGram's descriptions switch: what each switch does under its name, or behind a "?" beside it.
-        descriptionsToggle = CategoryRows.row(ui, "descriptions_toggle", SettingsIcons.ABOUT, CategoryTiles.color("view_list"),
-            text.get("show_descriptions"), false, this::flipDescriptions);
+        descriptionsToggle = CategoryRows.row(ui, "descriptions_toggle", SettingsIcons.ABOUT, text.get("show_descriptions"), false, this::flipDescriptions);
         viewCard.addView(descriptionsToggle, new LinearLayout.LayoutParams(-1, -2));
         // #373: how long the dot after a new switch stays. A card of its own, since a search hides the view switches.
         homeCard(rightToLeft, 22).addView(findable(newRowMark.row(), NewRowMarkRow.ROW, "dot dots badge new update updates"),
             new LinearLayout.LayoutParams(-1, -2));
         // Copy and Paste, and Save to a file and Restore from a file (#430), the same as Your choices' buttons.
         LinearLayout backupCard = homeCard(rightToLeft, 22);
-        backupCard.addView(findable(CategoryRows.row(ui, "home_export", SettingsIcons.EXPORT, CategoryTiles.color("backup_export"), text.get("export"),
+        backupCard.addView(findable(CategoryRows.row(ui, "home_export", SettingsIcons.EXPORT, text.get("export"),
             false, backup::exportChoices), "export", "backup copy save"), new LinearLayout.LayoutParams(-1, -2));
-        backupCard.addView(findable(CategoryRows.row(ui, "home_import", SettingsIcons.DOWNLOADS, CategoryTiles.color("backup_import"),
-            text.get("import_choices"), false, backup::importChoices), "import_choices", "backup paste restore"), new LinearLayout.LayoutParams(-1, -2));
-        backupCard.addView(findable(CategoryRows.row(ui, "home_save_file", SettingsIcons.STORAGE, CategoryTiles.color("backup_export"),
-            text.get("save_choices_file"), false, backup::saveFile), "save_choices_file", "backup file export save json zip"),
+        backupCard.addView(findable(CategoryRows.row(ui, "home_import", SettingsIcons.DOWNLOADS, text.get("import_choices"), false, backup::importChoices), "import_choices", "backup paste restore"), new LinearLayout.LayoutParams(-1, -2));
+        backupCard.addView(findable(CategoryRows.row(ui, "home_save_file", SettingsIcons.STORAGE, text.get("save_choices_file"), false, backup::saveFile), "save_choices_file", "backup file export save json zip"),
             new LinearLayout.LayoutParams(-1, -2));
-        backupCard.addView(findable(CategoryRows.row(ui, "home_read_file", SettingsIcons.STORAGE, CategoryTiles.color("backup_import"),
-            text.get("read_choices_file"), false, backup::readFile), "read_choices_file", "backup file import restore load json zip"),
+        backupCard.addView(findable(CategoryRows.row(ui, "home_read_file", SettingsIcons.STORAGE, text.get("read_choices_file"), false, backup::readFile), "read_choices_file", "backup file import restore load json zip"),
             new LinearLayout.LayoutParams(-1, -2));
         // "If your account gets suspended" opens in place, with its chevron turned down.
         LinearLayout suspendedCard = homeCard(rightToLeft, 22);
-        LinearLayout suspended = CategoryRows.row(ui, RiskNotice.SUSPENDED, SettingsIcons.BLOCK, CategoryTiles.color("suspended"),
-            text.get("suspended"), true, this::toggleSuspended);
+        LinearLayout suspended = CategoryRows.row(ui, RiskNotice.SUSPENDED, SettingsIcons.BLOCK, text.get("suspended"), true, this::toggleSuspended);
         suspendedCard.addView(findable(suspended, "suspended", "banned ban blocked disabled account"), new LinearLayout.LayoutParams(-1, -2));
         // TalkBack says expanded or collapsed from the action it's offered.
         suspended.setAccessibilityDelegate(new View.AccessibilityDelegate() {
@@ -2337,7 +2331,7 @@ public final class SettingsActivity extends Activity {
         suspendedSteps.setVisibility(View.GONE);
         suspendedCard.addView(suspendedSteps, new LinearLayout.LayoutParams(-1, -2));
         paintSuspended();
-        homeCard(rightToLeft, 22).addView(findable(CategoryRows.row(ui, "support", SettingsIcons.LIKE, CategoryTiles.color("support"), text.get("support"),
+        homeCard(rightToLeft, 22).addView(findable(CategoryRows.row(ui, "support", SettingsIcons.LIKE, text.get("support"),
             true, () -> openPage(SUPPORT_PAGE)), "support", "coffee donate donation ko-fi kofi tip"), new LinearLayout.LayoutParams(-1, -2));
         TextView credits = ui.text(text.get("credits"), 12, ui.muted, false);
         credits.setPaddingRelative(ui.dp(CategoryRows.LABEL_START_DP), 0, ui.dp(CategoryRows.LABEL_START_DP), 0);
@@ -2373,7 +2367,7 @@ public final class SettingsActivity extends Activity {
     private void addAppActions(LinearLayout card) {
         // Messenger hides its Privacy and safety row on some accounts and phones while a lock already on keeps locking,
         // so this is the way back to its switch. A build without the page says where to look.
-        LinearLayout appLock = CategoryRows.row(ui, "app_lock", SettingsIcons.LOCK, CategoryTiles.color("app_lock"), text.get("app_lock"), true,
+        LinearLayout appLock = CategoryRows.row(ui, "app_lock", SettingsIcons.LOCK, text.get("app_lock"), true,
             this::openAppLock);
         if (AppLock.available(this)) explained(appLock, "app_lock");
         else CategoryRows.unavailable(ui, appLock, text.get("app_lock_unavailable"));
@@ -2382,17 +2376,16 @@ public final class SettingsActivity extends Activity {
         settingsLock.addTo(card);
         findable(card.findViewWithTag(SettingsLockRow.ROW), SettingsLockRow.ROW, "pin password fingerprint");
         // Messenger's own Log out, no dialog in front of it. It acts on the spot, so it gets no chevron.
-        LinearLayout logOut = CategoryRows.row(ui, "log_out", SettingsIcons.PERSON, CategoryTiles.color("log_out"), text.get("log_out"), false,
+        LinearLayout logOut = CategoryRows.row(ui, "log_out", SettingsIcons.PERSON, text.get("log_out"), false,
             this::logOut);
         if (LogOut.available()) explained(logOut, "log_out");
         else CategoryRows.unavailable(ui, logOut, text.get("log_out_unavailable"));
         card.addView(findable(logOut, "log_out", "sign out account"), new LinearLayout.LayoutParams(-1, -2));
         // NOTICE itself, in the app, so Morphe's notice reaches whoever uses it with no page to load.
-        card.addView(findable(CategoryRows.row(ui, "source_licenses", SettingsIcons.LICENSE, CategoryTiles.color("about"), text.get("source"), true,
+        card.addView(findable(CategoryRows.row(ui, "source_licenses", SettingsIcons.LICENSE, text.get("source"), true,
             this::showLicenses), "source", "licenses notice open source credits"), new LinearLayout.LayoutParams(-1, -2));
-        card.addView(findable(CategoryRows.row(ui, "open_messenger", SettingsIcons.OPENING, CategoryTiles.color("open_messenger"),
-            text.get("open_messenger"), true, this::openMessenger), "open_messenger", ""), new LinearLayout.LayoutParams(-1, -2));
-        card.addView(findable(CategoryRows.row(ui, "restart_messenger", SettingsIcons.TOOLS, CategoryTiles.color("restart_messenger"), text.get("restart"),
+        card.addView(findable(CategoryRows.row(ui, "open_messenger", SettingsIcons.OPENING, text.get("open_messenger"), true, this::openMessenger), "open_messenger", ""), new LinearLayout.LayoutParams(-1, -2));
+        card.addView(findable(CategoryRows.row(ui, "restart_messenger", SettingsIcons.TOOLS, text.get("restart"),
             false, () -> HostScreens.restartInto(this, page)), "restart", "reboot reload apply"), new LinearLayout.LayoutParams(-1, -2));
     }
 
@@ -2749,8 +2742,7 @@ public final class SettingsActivity extends Activity {
         title.setText(label);
         viewToggle.setContentDescription(label);
         // Stacked rows for the categories, lines for the long list, after HushGram.
-        ((android.widget.ImageView) viewToggle.getChildAt(0)).setImageDrawable(CategoryTiles.tile(this, listView ? SettingsIcons.FEED : SettingsIcons.MENU,
-            CategoryTiles.color("view_list"), CategoryTiles.TILE_DP, CategoryTiles.GLYPH_INSET_DP, CategoryTiles.RADIUS_DP));
+        ((android.widget.ImageView) viewToggle.getChildAt(0)).setImageDrawable(CategoryRows.glyph(ui, listView ? SettingsIcons.FEED : SettingsIcons.MENU));
     }
 
     /** A category with a new switch in it gets a dot after its name, on the main page and over its card (#149). */

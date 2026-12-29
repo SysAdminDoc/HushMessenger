@@ -134,12 +134,12 @@ final class RiskNotice {
             ImageView icon = new ImageView(ui.context);
             icon.setImageDrawable(SettingsIcons.icon(ui.context, step[1], ui.muted));
             icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            LinearLayout.LayoutParams iconSpace = new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24));
-            iconSpace.setMarginStart(ui.dp(CategoryRows.TILE_START_DP + 3));
+            LinearLayout.LayoutParams iconSpace = new LinearLayout.LayoutParams(ui.dp(CategoryRows.GLYPH_DP), ui.dp(CategoryRows.GLYPH_DP));
+            iconSpace.setMarginStart(ui.dp(CategoryRows.GLYPH_START_DP));
             row.addView(icon, iconSpace);
             TextView words = ui.text(text.get(step[0]), 14, ui.text, false);
             LinearLayout.LayoutParams wordsSpace = new LinearLayout.LayoutParams(0, -2, 1);
-            wordsSpace.setMarginStart(ui.dp(CategoryRows.TITLE_START_DP + 3));
+            wordsSpace.setMarginStart(ui.dp(CategoryRows.TITLE_START_DP));
             wordsSpace.setMarginEnd(ui.dp(CategoryRows.END_DP));
             row.addView(words, wordsSpace);
             steps.addView(row, new LinearLayout.LayoutParams(-1, -2));
@@ -148,7 +148,8 @@ final class RiskNotice {
         link.setTag(SUSPENDED_LINK);
         link.setOnClickListener(view -> openHelp.run());
         LinearLayout.LayoutParams linkSpace = new LinearLayout.LayoutParams(-2, -2);
-        linkSpace.setMarginStart(ui.dp(CategoryRows.TILE_START_DP + CategoryTiles.TILE_DP));
+        // The link pads 16 dp itself, so its words start on the titles' line.
+        linkSpace.setMarginStart(ui.dp(CategoryRows.TITLE_INSET_DP - 16));
         steps.addView(link, linkSpace);
         return steps;
     }

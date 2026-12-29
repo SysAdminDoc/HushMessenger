@@ -18,12 +18,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * The main page's groups, after HushGram's CategoryGroups: a small-caps label over a raised card of rows, each a colored
- * tile, a title and a chevron. The lines between rows start under the title, so the tiles stand in one clean column.
+ * The main page's groups, after HushGram's CategoryGroups: a grey label over a raised card of rows, each a small grey line
+ * glyph, a title and a chevron (the 2026-12-28 redesign took the colored tiles off the rows; the grid keeps them). The
+ * lines between rows start under the title, so the glyphs stand in one clean column.
  */
 final class CategoryRows {
-    /** A row's height, and where its tile and title start inside the card. */
-    static final int ROW_DP = SettingsUi.ROW_MIN, TILE_START_DP = 12, TITLE_START_DP = 16;
+    /** A row's height, where its glyph starts inside the card, the glyph's size and the room between it and the title. */
+    static final int ROW_DP = SettingsUi.ROW_MIN, GLYPH_START_DP = SettingsUi.CARD_TEXT, GLYPH_DP = 22, TITLE_START_DP = 16;
     /** The room after a row's last part, the chevron or the title, to the card's end. */
     static final int END_DP = 16;
     /** The label's start inside the page's 16 dp, just in from the cards' edge (HushGram's LABEL_SIDE_DP, 20 dp in all). */
@@ -48,18 +49,26 @@ final class CategoryRows {
         GradientDrawable line = new GradientDrawable();
         line.setColor(ui.divider);
         line.setSize(1, Math.max(1, Math.round(0.5f * ui.context.getResources().getDisplayMetrics().density)));
-        int inset = ui.dp(TILE_START_DP + CategoryTiles.TILE_DP + TITLE_START_DP);
+        int inset = ui.dp(TITLE_INSET_DP);
         card.setDividerDrawable(new InsetDrawable(line, rightToLeft ? 0 : inset, 0, rightToLeft ? inset : 0, 0));
         card.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
         card.setClipToOutline(true);
         return card;
     }
 
+    /** Where a row's title starts inside its card: past the glyph and the room after it. */
+    static final int TITLE_INSET_DP = GLYPH_START_DP + GLYPH_DP + TITLE_START_DP;
+
+    /** [icon] as the row's 22 dp line glyph, in the summary grey (HushGram's SettingsIcons on its home rows). */
+    static android.graphics.drawable.Drawable glyph(SettingsUi ui, String icon) {
+        return SettingsIcons.icon(ui.context, icon, ui.muted);
+    }
+
     /**
-     * One row: [icon] on a [color] tile, [title], and a chevron when it [opens] a page. Read out as one button. The title
-     * is the row's second child, so a dot for something new can go after it.
+     * One row: [icon] as a grey glyph, [title], and a chevron when it [opens] a page. Read out as one button. The title is
+     * the row's second child, so a dot for something new can go after it.
      */
-    static LinearLayout row(SettingsUi ui, String tag, String icon, int color, String title, boolean opens, Runnable tap) {
+    static LinearLayout row(SettingsUi ui, String tag, String icon, String title, boolean opens, Runnable tap) {
         Context context = ui.context;
         LinearLayout row = ui.row();
         row.setTag(tag);
@@ -79,14 +88,14 @@ final class CategoryRows {
                 info.setClassName(Button.class.getName());
             }
         });
-        ImageView tile = new ImageView(context);
-        tile.setImageDrawable(CategoryTiles.tile(context, icon, color, CategoryTiles.TILE_DP, CategoryTiles.GLYPH_INSET_DP,
-            CategoryTiles.RADIUS_DP));
-        tile.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        tile.setDuplicateParentStateEnabled(true);
-        LinearLayout.LayoutParams tileSpace = new LinearLayout.LayoutParams(ui.dp(CategoryTiles.TILE_DP), ui.dp(CategoryTiles.TILE_DP));
-        tileSpace.setMarginStart(ui.dp(TILE_START_DP));
-        row.addView(tile, tileSpace);
+        ImageView glyph = new ImageView(context);
+        glyph.setImageDrawable(glyph(ui, icon));
+        glyph.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        glyph.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        glyph.setDuplicateParentStateEnabled(true);
+        LinearLayout.LayoutParams glyphSpace = new LinearLayout.LayoutParams(ui.dp(GLYPH_DP), ui.dp(GLYPH_DP));
+        glyphSpace.setMarginStart(ui.dp(GLYPH_START_DP));
+        row.addView(glyph, glyphSpace);
         // Every row's name in one regular weight, 17 sp (HushGram's TITLE_SP).
         TextView name = ui.text(title, SettingsUi.TITLE_SP, ui.text, false);
         name.setDuplicateParentStateEnabled(true);
