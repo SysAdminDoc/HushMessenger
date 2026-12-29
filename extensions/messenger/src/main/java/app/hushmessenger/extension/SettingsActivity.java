@@ -1224,7 +1224,8 @@ public final class SettingsActivity extends Activity {
         button.setImageDrawable(icon);
         button.setScaleType(android.widget.ImageView.ScaleType.CENTER);
         button.setPadding(0, 0, 0, 0);
-        button.setBackground(ui.interactive(ui.background, 0, 12, ui.heading));
+        // Clear at rest: Page up, Page down and Restart fill the tabs row's height, and a filled one hid its hairline.
+        button.setBackground(ui.interactive(0x00000000, 0, 12, ui.heading));
         button.setContentDescription(name);
         button.setTooltipText(name);
         button.setOnClickListener(tap);
