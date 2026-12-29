@@ -108,6 +108,8 @@ final class CategoryStrip {
         int side = ui.dp(TAB_SIDE_DP);
         tab.setPaddingRelative(side, 0, side, 0);
         tab.setMinimumHeight(ui.dp(TAB_HEIGHT_DP));
+        // A fingertip's room each way, however short a language's name for the category.
+        tab.setMinimumWidth(ui.dp(TAB_HEIGHT_DP));
         tab.setClickable(true);
         tab.setFocusable(true);
         tab.setContentDescription(name);
