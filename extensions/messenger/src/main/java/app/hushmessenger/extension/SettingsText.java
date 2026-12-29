@@ -71,15 +71,6 @@ final class SettingsText {
 
     String get(String id, Object... arguments) { return display(format(id, arguments)); }
 
-    /**
-     * A section heading in capitals. A translated heading takes its own language's capitals (a Turkish "Gizlilik" is
-     * "GİZLİLİK"), and English keeps English ones on every phone, so a Turkish or Azerbaijani phone never dots its I.
-     */
-    String heading(String id) {
-        String shown = get(id);
-        return shown.toUpperCase(translated.containsKey(id) ? locale : Locale.ROOT);
-    }
-
     /** The id's text with its arguments, without the pseudo-locale markers, for text placed inside other text. */
     String format(String id, Object... arguments) {
         try {
@@ -186,7 +177,6 @@ final class SettingsText {
         // The patches' version, then Messenger's.
         ENGLISH.put("header_version", "Version %1$s for Messenger %2$s");
         ENGLISH.put("header_version_alone", "Version %s");
-        ENGLISH.put("reopen", "Some changes apply after App > Restart Messenger.");
         ENGLISH.put("quick_access", "Quick access");
         ENGLISH.put("access_help", "Long-press Messenger's home screen icon for Patch controls or Restart Messenger. You can also open HushMessenger settings from your app drawer.");
         ENGLISH.put("hide_drawer_icon", "Hide app drawer icon");
@@ -304,9 +294,16 @@ final class SettingsText {
         ENGLISH.put("call_recording_format", "Save calls as");
         ENGLISH.put("call_recording_format_wav", "WAV, the best quality");
         ENGLISH.put("call_recording_format_ogg", "OGG Opus, about a tenth the size");
-        ENGLISH.put("call_recording_format_help", "An hour of call is around 115 MB as a WAV and nearer 10 MB as Opus, and the voices sound much the same. WAV plays in anything, where a few older players don't know Opus.");
+        ENGLISH.put("call_recording_format_m4a", "M4A (AAC), plays in anything");
+        ENGLISH.put("call_recording_format_help", "An hour of call is around 115 MB as a WAV, nearer 10 MB as Opus and about 30 MB as M4A, and the voices sound much the same. WAV and M4A play in anything, where a few older players don't know Opus.");
         ENGLISH.put("call_recording_format_picked", "Save calls as: %1$s");
-        ENGLISH.put("call_recording_format_unavailable", "This phone has no Opus encoder, so calls are saved as WAV whichever you pick.");
+        ENGLISH.put("call_recording_format_unavailable", "This phone has no Opus encoder, so OGG Opus is saved as WAV.");
+        ENGLISH.put("call_recording_bitrate", "Opus and M4A quality");
+        ENGLISH.put("call_recording_bitrate_auto", "Automatic");
+        ENGLISH.put("call_recording_bitrate_rate", "%1$d kbps");
+        ENGLISH.put("call_recording_bitrate_kbps", "%1$s, about %2$s MB a minute");
+        ENGLISH.put("call_recording_bitrate_help", "Higher sounds a little clearer and makes bigger files. Calls come in as speech at 16 kHz, so more than 64 kbps would add nothing you can hear. Automatic gives Opus 24 kbps and M4A 64 kbps. With one track a side, each side gets this much. WAV isn't compressed, so this leaves it alone. Record the screen too uses it for the video's sound, which takes 32 kbps on Automatic.");
+        ENGLISH.put("call_recording_bitrate_picked", "Opus and M4A quality: %1$s");
         ENGLISH.put("call_recording_tracks", "The two sides");
         ENGLISH.put("call_recording_tracks_mixed", "Together in one track");
         ENGLISH.put("call_recording_tracks_sides", "One each, you on the left");
@@ -321,9 +318,18 @@ final class SettingsText {
         ENGLISH.put("call_recording_notify_help", "A notification once the recording is written, with the name of the file. Tap it to play the recording, Send in a chat to put it in a chat of your own, or Share to send it anywhere else.");
         ENGLISH.put("call_recording_hide_buttons", "Hide Pause and Stop while recording");
         ENGLISH.put("call_recording_hide_buttons_help", "Pause and Stop stay off the call screen while a call records. Stop it from the recording notification or by hanging up. If Messenger can't show notifications, or you swipe that one away, the buttons come back.");
+        ENGLISH.put("call_recording_fold_buttons", "Fold Pause and Stop away");
+        ENGLISH.put("call_recording_fold_buttons_help", "While a call records, Pause and Stop fold into one small button with a dot and the time. Tap it for Pause and Stop; they fold back after 5 seconds. Hide Pause and Stop while recording wins when both are on.");
+        ENGLISH.put("call_recording_folded_open", "Recording, %1$s. Tap for Pause and Stop");
         ENGLISH.put("call_recording_video", "Record the screen too");
         ENGLISH.put("call_recording_video_help", "A recording that starts also asks Android to record the screen. Say yes and the call is saved as one video with both sides' sound, in Movies/Messenger Calls or the folder you picked, in place of the sound file. Android asks every time, and from Android 14 nothing can skip that question. Say no, or if the video can't be made, and you get the sound file as usual. Everything on the screen goes in, notifications too. A call that records itself while Messenger is in the background is sound only.");
         ENGLISH.put("call_recording_video_on", "Recording the screen");
+        ENGLISH.put("call_recording_video_quality", "Screen video quality");
+        ENGLISH.put("call_recording_video_quality_size", "%1$dp, %2$d frames a second");
+        ENGLISH.put("call_recording_video_quality_help", "For Record the screen too. Automatic keeps the long side at 1280 and 30 frames a second. A size is the screen's short side, never bigger than the screen itself or more than the phone's encoder takes. More pixels and frames make bigger files.");
+        ENGLISH.put("call_recording_video_quality_picked", "Screen video: %1$s");
+        ENGLISH.put("call_recording_video_hevc", "Smaller screen videos (H.265)");
+        ENGLISH.put("call_recording_video_hevc_help", "Records the screen as H.265, which keeps the same picture in a smaller file. Some older phones, browsers and computers can't play H.265. A phone with no H.265 encoder records H.264 as before.");
         ENGLISH.put("call_recording_saved_channel", "Saved call recordings");
         ENGLISH.put("call_recording_saved_title", "Call recording saved");
         ENGLISH.put("call_recording_share", "Share");
@@ -799,7 +805,6 @@ final class SettingsText {
         ENGLISH.put("theme_change", "theme change");
         ENGLISH.put("theme_file_help", "A theme is a bit of text like {\"name\": \"Sunset\", \"accent\": \"#E1306C\", \"neutral\": \"#1A1418\", \"pure_black\": true}. Accent tints Messenger's blues and neutral tints its grays. Both keep Messenger's own brightness, so text stays easy to read. Copy theme gives you the colors in use to edit or share. Save theme to a file keeps it as a .json file, and Open a theme file uses one.");
         ENGLISH.put("about", "About HushMessenger");
-        ENGLISH.put("version", "Version");
         ENGLISH.put("installed", "Installed controls");
         ENGLISH.put("screen_art_blurry", "This Messenger download only has icons for %1$s dpi screens, and this phone's is %2$s dpi, so they look blurry. To fix it, patch an APKMirror build marked nodpi or one made for your screen.");
         ENGLISH.put("copy", "Copy setup");
@@ -946,8 +951,11 @@ final class SettingsText {
         // What a changed Messenger means for an account. No Messenger account has been reported banned for these patches.
         ENGLISH.put("risk_title", "About your account");
         ENGLISH.put("risk_summary", "Meta doesn't allow changed versions of Messenger like this one. So far we haven't seen any reports of Messenger accounts being banned for using these patches. Switches with a red ! change what Messenger tells Meta, so Meta can see when they're on.");
+        // The main page's card, cut to one sentence; the whole warning above sits under About.
+        ENGLISH.put("risk_short", "Meta can see the switches with a red !, so leave those off if you're worried.");
+        ENGLISH.put("see_them", "See them");
         ENGLISH.put("got_it", "Got it");
-        ENGLISH.put("suspended", "If your account gets suspended");
+        ENGLISH.put("suspended","If your account gets suspended");
         ENGLISH.put("suspended_step_appeal", "Open Messenger, Facebook or facebook.com in a browser, sign in and follow the steps on the suspension screen. The notice says how long you have to appeal.");
         ENGLISH.put("suspended_step_check", "It may ask for a video selfie or a photo of your ID. That's Meta's normal check.");
         ENGLISH.put("suspended_step_wait", "Don't make a new account while you wait, and ignore anyone who offers to get your account back for money.");
@@ -1203,7 +1211,7 @@ final class SettingsText {
         ENGLISH.put("mark_read_done", "Marked as read");
         ENGLISH.put("mark_read_nothing", "Nothing new to mark as read");
         ENGLISH.put("save_view_once", "Save button on view-once media");
-        ENGLISH.put("save_view_once_help", "Puts a Save button on view-once photos and Quicksnap while Allow screenshots is on. One tap keeps what's on screen in your pictures under Pictures/Messenger, so you don't lose it to the photo closing or being unsent. On a video it keeps the frame you're looking at.");
+        ENGLISH.put("save_view_once_help", "Puts a Save button on view-once photos and Quicksnap while Allow screenshots is on. One tap keeps the photo itself in your pictures under Pictures/Messenger, without Messenger's buttons and message box, so you don't lose it to the photo closing or being unsent. On a video it keeps the frame you're looking at.");
         ENGLISH.put("save_view_once_button", "Save");
         ENGLISH.put("save_view_once_saved", "Saved to %1$s");
         ENGLISH.put("save_view_once_failed", "Couldn't save that one.");

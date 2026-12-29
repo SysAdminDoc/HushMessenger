@@ -48,4 +48,37 @@ public class PinnedShareSettingsTest {
             assertFalse(child.isChecked());
         }
     }
+
+    @Test public void sharingSwitchesWorkOnTheRedesignedCategoryPage() {
+        OpenSections.only();
+        try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
+            View root = screen.get().getWindow().getDecorView();
+            Switch parent = root.findViewWithTag(PinnedShareCompletion.SHARE);
+            Switch child = root.findViewWithTag(PinnedShareCompletion.SHARE_ORDER);
+            assertNotNull(parent);
+            assertNotNull(child);
+            assertFalse(parent.isShown());
+            assertFalse(child.isShown());
+            root.findViewWithTag("category_photos_videos").performClick();
+            assertTrue(parent.isShown());
+            assertTrue(child.isShown());
+            assertEquals("Photos and videos",
+                ((android.widget.TextView) root.findViewWithTag("page_name")).getText().toString());
+            assertFalse(child.isEnabled());
+            parent.performClick();
+            assertTrue(child.isEnabled());
+            child.performClick();
+            assertTrue(child.isChecked());
+            screen.get().onBackPressed();
+            assertTrue(root.findViewWithTag("category_photos_videos").isShown());
+            root.findViewWithTag("category_photos_videos").performClick();
+            assertTrue(child.isShown());
+            assertTrue(child.isEnabled());
+            assertTrue(child.isChecked());
+            parent.performClick();
+            assertFalse(child.isEnabled());
+            assertFalse(child.isChecked());
+            assertFalse(Settings.preferences.getBoolean(PinnedShareCompletion.SHARE_ORDER, true));
+        }
+    }
 }

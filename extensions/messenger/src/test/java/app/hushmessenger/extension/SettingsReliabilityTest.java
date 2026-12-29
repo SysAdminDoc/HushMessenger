@@ -14,7 +14,6 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.CompoundButton;
 import android.widget.EditText;
-import android.widget.OverScroller;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -192,7 +191,10 @@ public class SettingsReliabilityTest {
                 Switch choice = root.findViewWithTag("people");
                 TextView label = root.findViewWithTag("active_people");
                 EditText search = root.findViewWithTag("find_control");
-                assertTrue(search.requestFocus());
+                // The bar's search button unfolds the field with the focus in it.
+                root.findViewWithTag("search_button").performClick();
+                Shadows.shadowOf(Looper.getMainLooper()).idle();
+                assertTrue(search.hasFocus());
                 ScrollView list = scroll(root.findViewWithTag("controls_page"));
                 list.scrollTo(0, 100);
                 int position = list.getScrollY();
@@ -311,6 +313,28 @@ public class SettingsReliabilityTest {
                 assertTrue(theme + " inner ring against the fill", contrast(focused[1], focused[2]) >= 3);
                 assertTrue(theme + " ring against the unfocused button", contrast(focused[1], plain[1]) >= 3);
             }
+        }
+    }
+
+    /** Any action but the main one is plain text (HushGram's paintAction): no fill, and no outline until it's focused. */
+    @Test @Config(sdk = 36, qualifiers = "mdpi")
+    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    public void secondaryActionsArePlainTextWithARingOnlyWhileFocused() {
+        for (boolean light : new boolean[] {false, true}) {
+            SettingsUi ui = new SettingsUi(RuntimeEnvironment.getApplication(), light);
+            String theme = light ? "light" : "dark";
+            android.widget.Button[] plain = {ui.button("Cancel"), ui.destructiveButton("Clear log")};
+            int[] rings = {ui.heading, ui.error};
+            for (int i = 0; i < plain.length; i++) {
+                int[] resting = edge(ui, plain[i].getBackground(), false), focused = edge(ui, plain[i].getBackground(), true);
+                String which = theme + " " + plain[i].getText();
+                assertEquals(which + ": no outline at rest", ui.background, resting[0]);
+                assertEquals(which + ": no fill", ui.background, resting[2]);
+                assertEquals(which + ": a ring while focused", rings[i], focused[0]);
+                assertEquals(which + ": still no fill while focused", ui.background, focused[2]);
+                assertEquals(which, rings[i], plain[i].getCurrentTextColor());
+            }
+            assertEquals(theme + ": the main action stays filled", ui.accentFill, edge(ui, ui.primaryButton("Save").getBackground(), false)[2]);
         }
     }
 
@@ -597,6 +621,8 @@ public class SettingsReliabilityTest {
                 content.dispatchApplyWindowInsets(new WindowInsets.Builder().setSystemWindowInsets(Insets.of(0, 24, 0, 24)).build());
                 layout(screen.get(), 320, 360);
                 EditText search = root.findViewWithTag("find_control");
+                root.findViewWithTag("search_button").performClick();
+                layout(screen.get(), 320, 360);
                 ScrollView controls = scroll(root.findViewWithTag("controls_page"));
                 controls.scrollTo(0, search.getTop() - controls.getHeight() + search.getHeight());
                 assertTrue(search.requestFocus());
@@ -605,14 +631,10 @@ public class SettingsReliabilityTest {
                 assertTrue(search.getGlobalVisibleRect(visible));
                 assertEquals(search.getHeight(), visible.height());
                 Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500));
-                OverScroller scroller = ReflectionHelpers.getField(controls, "mScroller");
-                boolean[] pendingScroll = {false};
-                controls.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
-                    pendingScroll[0] |= !scroller.isFinished());
-                // Edge-to-edge IME insets reduce the viewport while the root keeps its old size.
+                // Edge-to-edge IME insets reduce the viewport while the root keeps its old size. The search button unfolds
+                // the field at the top of the list, so the shrink leaves it in sight without a framework scroll.
                 content.dispatchApplyWindowInsets(new WindowInsets.Builder().setSystemWindowInsets(Insets.of(0, 24, 0, 254)).build());
                 layout(screen.get(), 320, 360);
-                assertTrue("Resize created a pending framework scroll before the parent reveal", pendingScroll[0]);
                 assertEquals(360, content.getHeight());
                 assertEquals(82, controls.getHeight());
                 assertTrue("Focused search remains on screen after its position shifts", search.getGlobalVisibleRect(visible));
@@ -709,7 +731,8 @@ public class SettingsReliabilityTest {
             Rect titleBounds = new Rect();
             titleLine.getChildAt(0).getDrawingRect(titleBounds);
             row.offsetDescendantRectToMyCoords(titleLine.getChildAt(0), titleBounds);
-            assertTrue("The visible title stays clear of the switch", titleBounds.left - control.getRight() >= 12);
+            // The name and its "?" keep the switch's width and 8 dp clear of it, so the "?" stands in a column by the switch.
+            assertTrue("The visible title stays clear of the switch", titleBounds.left - control.getRight() >= 8);
             // The space kept for the switch sits on its side, so the title starts at the mirrored edge like its description.
             assertEquals("The title starts at the right edge", labels.getRight() - labels.getPaddingRight(), titleBounds.right);
         } finally { SettingsTranslations.LOCALES.remove("ar"); }
