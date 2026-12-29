@@ -2672,8 +2672,8 @@ public final class SettingsActivity extends Activity {
     private android.content.SharedPreferences sectionStore() { return getSharedPreferences(SECTIONS_STORE, MODE_PRIVATE); }
 
     /**
-     * One category's settings: its name in small capitals, with a count the Controls categories fill in, over its card.
-     * The name shows in the long list and in search; a category's own page has its header instead.
+     * One category's settings: its name as a grey sentence-case label, with a count the Controls categories fill in,
+     * over its card. The name shows in the long list and in search; a category's own page has its header instead.
      */
     private LinearLayout section(LinearLayout parent, String id, View body) {
         LinearLayout group = ui.column();
