@@ -813,7 +813,6 @@ final class SettingsText {
         ENGLISH.put("theme_change", "theme change");
         ENGLISH.put("theme_file_help", "A theme is a bit of text like {\"name\": \"Sunset\", \"accent\": \"#E1306C\", \"neutral\": \"#1A1418\", \"pure_black\": true}. Accent tints Messenger's blues and neutral tints its grays. Both keep Messenger's own brightness, so text stays easy to read. Copy theme gives you the colors in use to edit or share. Save theme to a file keeps it as a .json file, and Open a theme file uses one.");
         ENGLISH.put("about", "About HushMessenger");
-        ENGLISH.put("version", "Version");
         ENGLISH.put("installed", "Installed controls");
         ENGLISH.put("screen_art_blurry", "This Messenger download only has icons for %1$s dpi screens, and this phone's is %2$s dpi, so they look blurry. To fix it, patch an APKMirror build marked nodpi or one made for your screen.");
         ENGLISH.put("copy", "Copy setup");

@@ -699,7 +699,6 @@ theme_cleared	Di nuovo con i colori del tuo sfondo
 theme_change	cambio di tema
 theme_file_help	Un tema è un pezzo di testo come {"name": "Sunset", "accent": "#E1306C", "neutral": "#1A1418", "pure_black": true}. Accent colora i blu di Messenger e neutral i suoi grigi. Entrambi mantengono la luminosità di Messenger, così il testo resta facile da leggere. Copia il tema ti dà i colori in uso da modificare o condividere. Salva il tema in un file lo conserva come file .json, e Apri un file di tema ne usa uno.
 about	Informazioni su HushMessenger
-version	Versione
 installed	Controlli installati
 screen_art_blurry	Questo download di Messenger ha icone solo per schermi a %1$s dpi, e quello di questo telefono è a %2$s dpi, quindi sembrano sfocate. Per risolvere, patcha una build di APKMirror segnata nodpi o una fatta per il tuo schermo.
 copy	Copia la configurazione

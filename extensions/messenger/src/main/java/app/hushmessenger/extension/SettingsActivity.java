@@ -48,11 +48,17 @@ public final class SettingsActivity extends Activity {
     SettingsUi ui;
     SettingsText text;
     private LinearLayout controlsPage;
-    private LinearLayout header, brand, controlsContent, pageHeader;
-    /** The main page's groups of category rows, the rows under them, a category page's title and the account notice. */
+    private LinearLayout header, brand, controlsContent;
+    /** The main page's groups of category rows, the rows under them, a category page's top room and the account notice. */
     private LinearLayout homeGroups, homeBottom, hero, riskNotice, suspendedSteps;
-    private TextView heroTitle;
-    private android.widget.ImageView heroTile;
+    /** The bar's names: Search settings, a category's, and HushMessenger's logo and name. Only one shows at a time. */
+    private TextView searchTitle, pageName;
+    private LinearLayout brandMark;
+    /** The bar's search button, the search field's row, and the tabs' row with Page up, Page down and Restart at its end. */
+    private android.widget.ImageButton searchButton;
+    private LinearLayout searchRow, tabsRow;
+    /** Whether the search button opened the field, which otherwise stays folded until there's something typed in it. */
+    private boolean searchOpen;
     /** Each category's row on the main page, by section id. */
     private final Map<String, LinearLayout> categoryRows = new java.util.LinkedHashMap<>();
     /** Each category's tile in the grid, by section id. */
@@ -69,9 +75,7 @@ public final class SettingsActivity extends Activity {
     /** #356: the App group's Lock these settings row, and the screen in settings' place while the lock asks. */
     final SettingsLockRow settingsLock = new SettingsLockRow(this);
     private ScrollView controlsScroll;
-    private TextView reminder, wordmark, headerName, gmsCoreNotice;
-    /** The bar title's visibility as last set here, so it changes only when what it should show does. */
-    private int barTitleShown = -1;
+    private TextView reminder, gmsCoreNotice;
     private EditText search;
     private SettingsDialog licenses;
     private boolean compact, scrollHeader, binding, lightTheme, recreatingTheme, lightRowFollows;
@@ -191,6 +195,8 @@ public final class SettingsActivity extends Activity {
     /** Results from other screens that came in while the lock asked, handed over once settings are built. */
     private final List<Runnable> afterUnlock = new ArrayList<>();
     static final int UNDO_MILLIS = 10_000;
+    /** The room over a category's first card past the page's own 12 dp, so the tabs' hairline sits 16 dp above it. */
+    static final int HERO_ROOM_DP = 4;
     static final int SAVE_CHOICES = 7101, READ_CHOICES = 7102, PICK_FONT = 7103, PICK_AUTO_REPLY_PICTURE = 7104, SAVE_MESSAGE_LOG = 7105,
         PICK_HOME_HEADER = 7106, PICK_TAB_ICON = 7107, PICK_RECORDING_FOLDER = 7108, SAVE_THEME = 7109, READ_THEME = 7110,
         PICK_HOME_HEADER_FONT = 7111, PICK_CHAT_SOUND = 7112, PICK_EMOJI_FONT = 7113, SAVE_MESSAGE_LOG_MEDIA = 7114,
@@ -541,12 +547,6 @@ public final class SettingsActivity extends Activity {
         root.addView(controlsPage, new LinearLayout.LayoutParams(-1, 0, 1));
         controlsScroll = scrollPage(controlsPage);
         controlsContent = pageContent(controlsScroll);
-        // The page opens on HushMessenger's icon, name and version, and the bar leaves the name off while it shows.
-        pageHeader = SettingsHeader.create(this, ui, text, hostVersion());
-        controlsContent.addView(pageHeader, new LinearLayout.LayoutParams(-1, -2));
-        headerName = pageHeader.findViewWithTag(SettingsHeader.NAME);
-        headerName.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> updateBarTitle());
-        controlsScroll.setOnScrollChangeListener((view, x, y, oldX, oldY) -> updateBarTitle());
         // What a changed Messenger means for the account, until Got it.
         if (!RiskNotice.dismissed(Settings.preferences)) {
             riskNotice = RiskNotice.create(this, ui, text, this::dismissRiskNotice);
@@ -561,13 +561,14 @@ public final class SettingsActivity extends Activity {
         ui.add(controlsPage, reminder, 0);
         buildApp(controlsContent);
         buildHome(controlsContent);
-        // A chip for each category, in the main page's order.
+        // A tab for each category, in the main page's order.
         List<String[]> chips = new ArrayList<>();
-        for (String id : categoryRows.keySet()) chips.add(new String[] {id, text.get(titleId(id)), sectionIcon(id)});
+        for (String id : categoryRows.keySet()) chips.add(new String[] {id, text.get(titleId(id))});
         strip.fill(chips, this::showPage);
         // A page this build doesn't have (an older build's id, a category with nothing installed) opens the main page.
         if (!sections.containsKey(page)) page = "home";
         paintNewSections();
+        searchOpen = state != null && state.getBoolean("search_open");
         search.setText(state == null ? "" : state.getString("query", ""));
         if (state != null) {
             int length = search.length();
@@ -939,29 +940,54 @@ public final class SettingsActivity extends Activity {
     }
 
     /**
-     * The bar's title: Search settings while there's a search, else the page's name, HushMessenger on the main page. It
-     * stays off while the page's own header shows that name, so the bar holds only the back arrow.
+     * The bar's name, after HushGram's showTitle: Search settings while there's a search, else the category's name on its
+     * page, and HushMessenger's logo and name on the main page. The search button ends it while the field is folded.
      */
     private void updateBarTitle() {
-        if (wordmark == null || search == null) return;
-        boolean typed = !search.getText().toString().trim().isEmpty();
+        if (pageName == null || search == null) return;
         boolean home = "home".equals(page);
-        CharSequence shown = typed ? text.get("search_settings") : home ? "HushMessenger" : text.get(titleId(page));
-        if (!android.text.TextUtils.equals(shown, wordmark.getText())) wordmark.setText(shown);
-        // Invisible rather than gone, so the bar keeps its height and the rows don't jump as the header scrolls.
-        int visibility = !typed && onScreen(home ? headerName : heroTitle) ? View.INVISIBLE : View.VISIBLE;
-        if (visibility == barTitleShown) return;
-        barTitleShown = visibility;
-        wordmark.setVisibility(visibility);
+        boolean typed = search.length() > 0;
+        if (!typed && !home) {
+            String name = text.get(titleId(page));
+            if (!name.contentEquals(pageName.getText())) pageName.setText(name);
+        }
+        showIn(searchTitle, typed);
+        showIn(pageName, !typed && !home);
+        showIn(brandMark, !typed && home);
+        // A build with nothing installed has nothing to search.
+        showIn(searchButton, !searchUnfolded() && !controlRows.isEmpty());
     }
 
-    /** Whether any of [name] is on screen in the list, counting one not laid out yet as showing. */
-    private boolean onScreen(View name) {
-        if (name == null || !name.isShown()) return false;
-        if (name.getHeight() == 0) return true;
-        android.graphics.Rect place = new android.graphics.Rect(0, 0, name.getWidth(), name.getHeight());
-        controlsContent.offsetDescendantRectToMyCoords(name, place);
-        return place.bottom > controlsScroll.getScrollY();
+    /** Shows or hides [view], touching it only when that changes, so a page change asks for no needless layout. */
+    private static void showIn(View view, boolean shown) {
+        int visibility = shown ? View.VISIBLE : View.GONE;
+        if (view.getVisibility() != visibility) view.setVisibility(visibility);
+    }
+
+    /** Whether the search field shows: the bar's button opened it, or something is typed in it. */
+    private boolean searchUnfolded() {
+        return searchOpen || search.length() > 0;
+    }
+
+    /** The bar's search button: the field unfolds at the top of the page with the keyboard's focus. */
+    private void openSearch() {
+        searchOpen = true;
+        applyMode();
+        controlsScroll.scrollTo(0, 0);
+        search.requestFocus();
+        ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(search, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    /** Ends a search: the field empties and folds, and lets go of the keyboard. */
+    private void foldSearch() {
+        searchOpen = false;
+        if (search.hasFocus()) {
+            search.clearFocus();
+            ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(search.getWindowToken(), 0);
+        }
+        // Emptying the field runs the filter, which shows the page again.
+        if (search.length() > 0) search.setText("");
+        else applyMode();
     }
 
     private void placeBrand() {
@@ -974,11 +1000,15 @@ public final class SettingsActivity extends Activity {
         parent.addView(brand, 0, params);
     }
 
-    /** The brand row's place: into its parent's padding, so Back's touch area starts 4 dp from the edge and its arrow 16. */
+    /**
+     * The bar's place: into its parent's padding, so Back's touch area starts 4 dp from the edge and its arrow 16, and the
+     * search button's ends the same way at the other edge.
+     */
     private LinearLayout.LayoutParams brandSpace(LinearLayout parent) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         // The header and a page both pad 16 dp.
         params.setMarginStart(-ui.dp(12));
+        params.setMarginEnd(-ui.dp(12));
         return params;
     }
 
@@ -1015,66 +1045,53 @@ public final class SettingsActivity extends Activity {
         // The bar reaches into the padding, so Back's arrow lines up 16 dp from the edge with all 48 dp of it tappable.
         header.setClipToPadding(false);
         ui.add(root, header, 0);
+        // HushGram's bar (the 2026-12-28 redesign): Back, then the one name that fits the moment, then search at the end.
+        // Its children keep that order in every state. Open Messenger is a row in the App group.
         brand = ui.row();
-        if (ui.largeText) brand.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout bar = ui.row();
-        android.widget.ImageButton back = new android.widget.ImageButton(this);
-        back.setTag("back");
-        back.setImageDrawable(SettingsIcons.icon(this, SettingsIcons.BACK, ui.heading));
-        back.setScaleType(android.widget.ImageView.ScaleType.CENTER);
-        back.setPadding(0, 0, 0, 0);
-        back.setBackground(ui.interactive(ui.background, 0, 12, ui.heading));
-        back.setContentDescription(text.get("back"));
-        // What the system Back does, so a settings screen opened from the app drawer closes the same way.
-        back.setOnClickListener(view -> onBackPressed());
+        brand.setTag("bar");
+        brand.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.ImageButton back = headerIcon("back", text.get("back"), SettingsIcons.icon(this, SettingsIcons.BACK, ui.heading),
+            // What the system Back does, so a settings screen opened from the app drawer closes the same way.
+            view -> onBackPressed());
+        back.setTooltipText(null);
         LinearLayout.LayoutParams backSpace = new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48));
         backSpace.setMarginEnd(ui.dp(8));
-        bar.addView(back, backSpace);
-        LinearLayout wordmarkColumn = ui.column();
-        TextView title = ui.title("HushMessenger", 20);
-        title.setTag("wordmark");
-        title.setAccessibilityHeading(true);
-        // Linear font scaling on Android 13 and older could otherwise split the wordmark mid-word.
-        title.setMaxLines(1);
-        title.setAutoSizeTextTypeUniformWithConfiguration(14, 20, 1, TypedValue.COMPLEX_UNIT_SP);
-        ui.add(wordmarkColumn, title, 0);
-        wordmark = title;
+        brand.addView(back, backSpace);
+        LinearLayout names = ui.column();
+        names.setTag("bar_names");
+        searchTitle = SettingsHeader.name(this, ui, text.get("search_settings"));
+        searchTitle.setTag("search_title");
+        searchTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        names.addView(searchTitle, new LinearLayout.LayoutParams(-1, -2));
+        pageName = SettingsHeader.name(this, ui, "");
+        pageName.setTag("page_name");
+        // A long name shrinks to fit rather than losing its last letters.
+        pageName.setAutoSizeTextTypeUniformWithConfiguration(14, SettingsHeader.NAME_SP, 1, TypedValue.COMPLEX_UNIT_SP);
+        names.addView(pageName, new LinearLayout.LayoutParams(-1, -2));
+        brandMark = SettingsHeader.brand(this, ui);
+        names.addView(brandMark, new LinearLayout.LayoutParams(-1, -2));
         // Only a preview build, a Root Mount over the wrong build or GmsCore support without microG-RE says anything
         // under the name, since those are warnings.
         if (Settings.preview) {
             TextView notice = ui.text(text.get("preview_notice"), 13, ui.warning, false);
             notice.setTag("preview_notice");
-            ui.add(wordmarkColumn, notice, 4);
+            ui.add(names, notice, 4);
         } else if (MountedBuild.find(this) != null) {
             TextView notice = ui.text(MountedBuild.notice(text), 13, ui.warning, false);
             notice.setTag("mounted_build_mismatch");
-            ui.add(wordmarkColumn, notice, 4);
+            ui.add(names, notice, 4);
         } else if (GmsCore.patchedIn(this)) {
             // Added whenever the patch is in and shown only while microG-RE is missing, so installing it and coming
             // back clears the warning (onResume).
             gmsCoreNotice = ui.text(text.get("gmscore_without_microg", GmsCore.microGName()), 13, ui.warning, false);
             gmsCoreNotice.setTag("gmscore_without_microg");
-            ui.add(wordmarkColumn, gmsCoreNotice, 4);
+            ui.add(names, gmsCoreNotice, 4);
             showGmsCoreNotice();
         }
-        bar.addView(wordmarkColumn, new LinearLayout.LayoutParams(0, -2, 1));
-        // HushGram's bar: Back, and the page's name only once the page's own header has scrolled away. Open Messenger
-        // is a row in the App group now.
-        brand.addView(bar, new LinearLayout.LayoutParams(ui.largeText ? -1 : 0, -2, ui.largeText ? 0 : 1));
-        // #207: Page up and Page down for the long list, and Restart whether or not a change waits on one. They end the bar,
-        // or under large text and on screens under 360 dp (ui.largeText), where the bar needs the whole width, go under it
-        // at its end. Either way they move with the bar when a short window scrolls it away.
-        LinearLayout pageTools = ui.row();
-        pageTools.setTag("page_tools");
-        pageTools.addView(headerIcon("page_up", text.get("page_up"), SettingsIcons.turned(this, SettingsIcons.BACK, ui.heading, 90),
-            view -> pageBy(-1)));
-        pageTools.addView(headerIcon("page_down", text.get("page_down"), SettingsIcons.turned(this, SettingsIcons.BACK, ui.heading, -90),
-            view -> pageBy(1)));
-        pageTools.addView(headerIcon("restart_icon", text.get("restart"), SettingsIcons.icon(this, SettingsIcons.TOOLS, ui.heading),
-            view -> HostScreens.restartInto(this, page)));
-        LinearLayout.LayoutParams toolsSpace = new LinearLayout.LayoutParams(-2, -2);
-        if (ui.largeText) toolsSpace.gravity = Gravity.END;
-        brand.addView(pageTools, toolsSpace);
+        brand.addView(names, new LinearLayout.LayoutParams(0, -2, 1));
+        searchButton = headerIcon("search_button", text.get("search_settings"), SettingsIcons.icon(this, SettingsIcons.SEARCH, ui.heading),
+            view -> openSearch());
+        brand.addView(searchButton);
         header.addView(brand, brandSpace(header));
         // HushGram's Restart now (SettingsDialog.restartBar and paintRestart): off until a change waits on a restart, then
         // one green button under the list on every page (placeRestartBar puts it there), in every look. The restart glyph's
@@ -1119,14 +1136,40 @@ public final class SettingsActivity extends Activity {
         restartNow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         restartRow.addView(restartNow, new LinearLayout.LayoutParams(-1, -2));
         restartRow.setVisibility(View.GONE);
-        // HushGram's chips (CategoryStrip): every category, on a category's page only. Under the bar, they stay at the top
-        // while the page scrolls. They span the screen, past the bar's 16 dp.
+        // HushGram's tabs (CategoryStrip): every category, on a category's page only. Under the bar, they stay at the top
+        // while the page scrolls, over the hairline. They span the screen, past the bar's 16 dp.
         strip = new CategoryStrip(ui);
+        tabsRow = ui.row();
+        tabsRow.setTag("tabs_row");
+        tabsRow.setBackground(CategoryStrip.surface(ui));
+        // #207: Page up and Page down for the long list, and Restart whether or not a change waits on one. They end the
+        // tabs, where they were first asked for, since the bar now holds the page's name and search. Under large text and on
+        // screens under 360 dp (ui.largeText) the tabs need the whole width, so the buttons go under them at the end.
+        LinearLayout pageTools = ui.row();
+        pageTools.setTag("page_tools");
+        pageTools.addView(headerIcon("page_up", text.get("page_up"), SettingsIcons.turned(this, SettingsIcons.BACK, ui.heading, 90),
+            view -> pageBy(-1)));
+        pageTools.addView(headerIcon("page_down", text.get("page_down"), SettingsIcons.turned(this, SettingsIcons.BACK, ui.heading, -90),
+            view -> pageBy(1)));
+        pageTools.addView(headerIcon("restart_icon", text.get("restart"), SettingsIcons.icon(this, SettingsIcons.TOOLS, ui.heading),
+            view -> HostScreens.restartInto(this, page)));
+        LinearLayout.LayoutParams toolsSpace = new LinearLayout.LayoutParams(-2, -2);
+        if (ui.largeText) {
+            tabsRow.setOrientation(LinearLayout.VERTICAL);
+            tabsRow.addView(strip.view(), new LinearLayout.LayoutParams(-1, -2));
+            toolsSpace.gravity = Gravity.END;
+            toolsSpace.setMarginEnd(ui.dp(4));
+        } else {
+            tabsRow.addView(strip.view(), new LinearLayout.LayoutParams(0, -2, 1));
+            // Back's 4 dp from the edge, mirrored, so Restart's glyph sits on the bar's 16 dp line.
+            toolsSpace.setMarginEnd(ui.dp(4));
+        }
+        tabsRow.addView(pageTools, toolsSpace);
         LinearLayout.LayoutParams stripSpace = new LinearLayout.LayoutParams(-1, -2);
         stripSpace.setMarginStart(-ui.dp(16));
         stripSpace.setMarginEnd(-ui.dp(16));
-        header.addView(strip.view(), stripSpace);
-        strip.view().setVisibility(View.GONE);
+        header.addView(tabsRow, stripSpace);
+        tabsRow.setVisibility(View.GONE);
         undoButton = ui.button("");
         undoButton.setTag("undo");
         undoButton.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -1307,10 +1350,16 @@ public final class SettingsActivity extends Activity {
     }
 
     private void buildControls(LinearLayout content) {
-        // HushGram's order under the header and the notice: Search, then a category page's own header and its card.
-        // ui.field is HushGram's field: 12 dp corners in a 2 dp outline that takes the heading color with focus.
+        // HushGram's order under the bar and the notice: Search, folded until the bar's button opens it, then a category's
+        // card. The field is filled in the cards' color with 12 dp corners and a magnifier, and takes a ring with focus.
         search = ui.field(text.get("search_settings"), 100, true);
         search.setTag("find_control");
+        search.setBackground(ui.interactive(ui.card, 0, SettingsUi.CARD_RADIUS, ui.heading, 2));
+        android.graphics.drawable.Drawable magnifier = SettingsIcons.icon(this, SettingsIcons.SEARCH, ui.hint);
+        magnifier.setBounds(0, 0, ui.dp(20), ui.dp(20));
+        search.setCompoundDrawablesRelative(magnifier, null, null, null);
+        search.setCompoundDrawablePadding(ui.dp(10));
+        search.setPaddingRelative(ui.dp(SettingsUi.CARD_TEXT - 2), ui.dp(10), ui.dp(12), ui.dp(10));
         search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         // The room a reveal added under the matches goes with the keyboard.
         search.setOnFocusChangeListener((view, focused) -> { if (!focused) controlsContent.setMinimumHeight(0); });
@@ -1319,7 +1368,8 @@ public final class SettingsActivity extends Activity {
             ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(search.getWindowToken(), 0);
             return true;
         });
-        LinearLayout searchRow = ui.row();
+        searchRow = ui.row();
+        searchRow.setTag("search_row");
         searchRow.addView(search, new LinearLayout.LayoutParams(0, -2, 1));
         clearQuery = ui.button(text.get("search_clear"));
         clearQuery.setTag("clear_query");
@@ -1341,25 +1391,14 @@ public final class SettingsActivity extends Activity {
             showPage("quick_access");
         });
         ui.add(content, drawerSearchLink, 8);
-        // A category page's own header, after HushGram's PageHero: its tile and name together in the middle.
+        // A category page has no header row of its own (HushGram's PageHero, 2026-12-28): its name is in the bar, and only
+        // a little room stays between the tabs and the first card.
         hero = ui.row();
         hero.setTag("page_hero");
-        hero.setGravity(Gravity.CENTER);
-        hero.setPadding(0, ui.dp(6), 0, ui.dp(8));
-        heroTile = new android.widget.ImageView(this);
-        heroTile.setTag("page_hero_tile");
-        heroTile.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        hero.addView(heroTile, new LinearLayout.LayoutParams(ui.dp(CategoryTiles.HERO_TILE_DP), ui.dp(CategoryTiles.HERO_TILE_DP)));
-        heroTitle = ui.text("", 22, ui.text, true);
-        heroTitle.setTag("page_hero_title");
-        heroTitle.setMaxLines(1);
-        heroTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        heroTitle.setAccessibilityHeading(true);
-        LinearLayout.LayoutParams heroTitleSpace = new LinearLayout.LayoutParams(-2, -2);
-        heroTitleSpace.setMarginStart(ui.dp(12));
-        hero.addView(heroTitle, heroTitleSpace);
+        hero.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        hero.setMinimumHeight(ui.dp(HERO_ROOM_DP));
         hero.setVisibility(View.GONE);
-        ui.add(content, hero, 8);
+        ui.add(content, hero, 0);
         // One small card: how many controls are on, and Pause. It's the Pause page, first in the App group.
         LinearLayout setup = ui.panel();
         // 12 dp in from the card, so its text starts on the rows' 30 dp icon line.
@@ -2182,7 +2221,11 @@ public final class SettingsActivity extends Activity {
         section(content, "appearance", appearance);
         LinearLayout about = ui.panel();
         about.setPadding(ui.dp(12), ui.dp(14), ui.dp(12), ui.dp(14));
-        infoRow(about, text.get("version"), BuildConfig.VERSION_NAME);
+        // The version line the main page's header row carried, with the Messenger build it's for.
+        TextView version = ui.text(SettingsHeader.versionLine(text, hostVersion()), 14, ui.text, false);
+        version.setTag(SettingsHeader.VERSION);
+        version.setPadding(0, ui.dp(3), 0, ui.dp(3));
+        ui.add(about, version, 0);
         int art = ScreenArt.artDpi.applyAsInt(this), screen = getResources().getDisplayMetrics().densityDpi;
         if (ScreenArt.blurry(art, screen)) {
             TextView blurry = ui.text(text.get("screen_art_blurry", text.number(art), text.number(screen)), 13, ui.warning, false);
@@ -2780,6 +2823,8 @@ public final class SettingsActivity extends Activity {
             search.clearFocus();
             ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(search.getWindowToken(), 0);
         }
+        // An open field with nothing in it folds away as the page changes.
+        if (search.length() == 0) searchOpen = false;
         if ("home".equals(page) && !"home".equals(next)) homeScroll = controlsScroll.getScrollY();
         page = next;
         placeBrand();
@@ -2791,23 +2836,18 @@ public final class SettingsActivity extends Activity {
     }
 
     /**
-     * Shows what the page and the search call for. The main page: the header, the notice, Search, the groups and the
-     * bottom rows, or every page's settings under their names in the long list. A category's page: its header and card.
-     * A search: every category's matches under their names, wherever it was typed.
+     * Shows what the page and the search call for. The main page: the notice, the groups and the bottom rows, or every
+     * page's settings under their names in the long list. A category's page: its tabs and card. A search: the field, and
+     * every category's matches under their names, wherever it was typed.
      */
     private void applyMode() {
         if (controlsContent == null || homeBottom == null) return;
         boolean home = "home".equals(page);
         boolean list = home && listView && !searching;
-        if (pageHeader != null) pageHeader.setVisibility(home && !compact ? View.VISIBLE : View.GONE);
-        if (riskNotice != null) riskNotice.setVisibility(home && !searching ? View.VISIBLE : View.GONE);
+        boolean unfolded = searchUnfolded();
+        if (riskNotice != null) riskNotice.setVisibility(home && !unfolded ? View.VISIBLE : View.GONE);
+        searchRow.setVisibility(unfolded ? View.VISIBLE : View.GONE);
         hero.setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
-        if (!home) {
-            String title = text.get(titleId(page));
-            if (!title.contentEquals(heroTitle.getText())) heroTitle.setText(title);
-            heroTile.setImageDrawable(CategoryTiles.tile(this, sectionIcon(page), CategoryTiles.color(page), CategoryTiles.HERO_TILE_DP,
-                CategoryTiles.HERO_INSET_DP, CategoryTiles.HERO_RADIUS_DP));
-        }
         for (Map.Entry<String, LinearLayout[]> entry : sections.entrySet()) {
             String id = entry.getKey();
             LinearLayout[] parts = entry.getValue();
@@ -2817,7 +2857,7 @@ public final class SettingsActivity extends Activity {
             Button reset = pageResets.get(id);
             if (reset != null) reset.setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
         }
-        strip.view().setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
+        tabsRow.setVisibility(!home && !searching ? View.VISIBLE : View.GONE);
         if (!home) strip.select(page);
         placeViewCard(list);
         boolean bottomFound = showFoundHomeRows();
@@ -2857,18 +2897,17 @@ public final class SettingsActivity extends Activity {
         parent.addView(viewCard, at, space);
     }
 
-    /** Back inside settings: a search ends first, then a category's page goes back to the main page. */
+    /**
+     * Back inside settings, after HushGram's closeCategory: an open search ends first and its field folds, typed in or not,
+     * then a category's page goes back to the main page.
+     */
     private boolean backInside() {
         // While the lock asks, Back leaves for Messenger.
         if (!built) return false;
-        if (search != null && search.length() > 0) {
-            search.setText("");
+        if (search != null && searchUnfolded()) {
             // On a phone the keyboard's own Back closes it first, so the search is done with: let go of it, or a later
             // change of the page's height would scroll back up to the empty field.
-            if (search.hasFocus()) {
-                search.clearFocus();
-                ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(search.getWindowToken(), 0);
-            }
+            foldSearch();
             return true;
         }
         if (!"home".equals(page)) {
@@ -2885,11 +2924,11 @@ public final class SettingsActivity extends Activity {
 
     /**
      * On Android 13 and newer, a host that takes predictive back never calls onBackPressed, so a callback takes Back
-     * while there's a search or a category's page to leave, and lets go on the main page.
+     * while there's an open search or a category's page to leave, and lets go on the main page.
      */
     private void syncBackCallback() {
         if (Build.VERSION.SDK_INT < 33 || search == null) return;
-        boolean inside = !"home".equals(page) || search.length() > 0;
+        boolean inside = !"home".equals(page) || searchUnfolded();
         if (inside == (backCallback != null)) return;
         if (inside) {
             backCallback = this::backInside;
@@ -3086,6 +3125,7 @@ public final class SettingsActivity extends Activity {
         backup.saveState(state);
         state.putString("page", page);
         state.putString("query", search.getText().toString());
+        state.putBoolean("search_open", searchOpen);
         state.putInt("selection_start", search.getSelectionStart());
         state.putInt("selection_end", search.getSelectionEnd());
         View focused = getCurrentFocus();

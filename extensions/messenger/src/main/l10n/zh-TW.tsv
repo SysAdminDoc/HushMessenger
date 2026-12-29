@@ -699,7 +699,6 @@ theme_cleared	已改回桌布顏色
 theme_change	主題變更
 theme_file_help	主題是一段文字，例如 {"name": "Sunset", "accent": "#E1306C", "neutral": "#1A1418", "pure_black": true}。accent 會改變 Messenger 的藍色，neutral 會改變灰色。兩者都保留 Messenger 原本的亮度，文字依然清楚易讀。「複製主題」會提供目前使用的顏色，方便編輯或分享。「將主題儲存為檔案」會把它存成 .json 檔案，「開啟主題檔案」則會使用這種檔案。
 about	關於 HushMessenger
-version	版本
 installed	已安裝的控制項
 screen_art_blurry	此 Messenger 下載版本只含 %1$s dpi 螢幕用的圖示，而這支手機是 %2$s dpi，所以圖示會模糊。若要修正，請修補 APKMirror 上標示為 nodpi 或符合你螢幕的版本。
 copy	複製設定資訊

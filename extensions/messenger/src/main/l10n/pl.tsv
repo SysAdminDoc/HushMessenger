@@ -692,7 +692,6 @@ theme_cleared	Znowu kolory Twojej tapety
 theme_change	zmianę motywu
 theme_file_help	Motyw to kawałek tekstu, na przykład {"name": "Sunset", "accent": "#E1306C", "neutral": "#1A1418", "pure_black": true}. Accent barwi niebieskie elementy Messengera, a neutral jego szarości. Oba zachowują jasność Messengera, więc tekst dalej łatwo się czyta. Kopiuj motyw daje Ci używane kolory do edycji albo udostępnienia. Zapisz motyw do pliku zachowuje go jako plik .json, a Otwórz plik motywu go używa.
 about	O HushMessenger
-version	Wersja
 installed	Zainstalowane funkcje
 screen_art_blurry	To wydanie Messengera ma ikony tylko dla ekranów %1$s dpi, a ten telefon ma %2$s dpi, więc są rozmyte. Żeby to naprawić, spatchuj wersję z APKMirror oznaczoną nodpi albo zrobioną dla Twojego ekranu.
 copy	Kopiuj konfigurację

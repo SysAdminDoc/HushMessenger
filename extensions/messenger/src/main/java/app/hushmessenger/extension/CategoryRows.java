@@ -28,7 +28,7 @@ final class CategoryRows {
     /** The room after a row's last part, the chevron or the title, to the card's end. */
     static final int END_DP = 16;
     /** The label's start inside the page's 16 dp, just in from the cards' edge (HushGram's LABEL_SIDE_DP, 20 dp in all). */
-    static final int LABEL_START_DP = 4;
+    static final int LABEL_START_DP = 4, LABEL_SIDE_DP = SettingsUi.CARD_SIDE + LABEL_START_DP;
     /** A label's room over it and under it (HushGram's LABEL_ABOVE_DP and LABEL_BELOW_DP). */
     static final int LABEL_ABOVE_DP = 14, LABEL_BELOW_DP = 4;
 
