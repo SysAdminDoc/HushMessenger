@@ -618,6 +618,27 @@ public class ChoiceBackupTest {
         }
     }
 
+    /** #452: Messenger closed while the picker was open, and the page that came back for its answer left the file empty. */
+    @Test public void aSaveWaitingOnItsPickerStillWritesTheFileAfterThePageOpensAgain() throws Exception {
+        Settings.preferences.edit().putBoolean("stories", true).commit();
+        Bundle saved = new Bundle();
+        try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
+            screen.get().getWindow().getDecorView().findViewWithTag("save_choices_file").performClick();
+            screen.get().onSaveInstanceState(saved);
+        }
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        try (var screen = Robolectric.buildActivity(SettingsActivity.class).create(saved).start().resume()) {
+            Uri uri = Uri.parse("content://choices/save-after-reopen");
+            Shadows.shadowOf(screen.get().getContentResolver()).registerOutputStream(uri, output);
+            ShadowToast.reset();
+            screen.get().onActivityResult(SettingsActivity.SAVE_CHOICES, Activity.RESULT_OK, new Intent().setData(uri));
+            awaitToast("Choices file saved");
+        }
+        String written = output.toString(StandardCharsets.UTF_8);
+        assertTrue(written, written.startsWith(ChoiceCodec.HEADER));
+        assertEquals(true, ChoiceCodec.parse(written).get("stories"));
+    }
+
     @Test public void pickerCannotReadOrOverwritePrivateFiles() throws Exception {
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             SettingsActivity activity = screen.get();
