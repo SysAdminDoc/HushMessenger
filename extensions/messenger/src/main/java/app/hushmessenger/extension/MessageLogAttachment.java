@@ -169,8 +169,10 @@ final class MessageLogAttachment {
         /** Null for media read from inside the app, whose kind only the file itself shows. */
         final String kind;
         /**
-         * Whether Messenger's attachment lookup gave the address rather than the message itself. Its message came with
-         * words only ("Sent a photo"), so its entry isn't an attachment yet and becomes one when the file is kept.
+         * Whether the entry may hold words only and becomes an attachment when the file is kept, with its words. True for
+         * an address Messenger's attachment lookup gave, whose message came with words only ("Sent a photo"), and for an
+         * encrypted chat's in-app media on the message itself: Messenger's push translator gives that message the
+         * notification's words as its text beside the attachment (#70).
          */
         final boolean lookedUp;
 
@@ -286,7 +288,8 @@ final class MessageLogAttachment {
         String address = image == null ? null : largest(image);
         if (address == null) return heldFor(attachment);
         // An encrypted chat's picture may be a video's preview, so it's carried with either switch on and sorted later.
-        if (inApp(address)) return kept(PHOTO) || kept(VIDEO) ? new Found(inAppAddresses(address), null) : null;
+        // Its message has the notification's words as text, so the entry takes the file with them (#70).
+        if (inApp(address)) return kept(PHOTO) || kept(VIDEO) ? new Found(inAppAddresses(address), null, true) : null;
         return kept(PHOTO) ? new Found(address, PHOTO) : null;
     }
 
@@ -444,12 +447,15 @@ final class MessageLogAttachment {
         return scheme.isEmpty() ? "at an address of no known kind" : "at a " + scheme + " address";
     }
 
-    /** The address held for [attachment]'s clip, with no kind, since the file read says what it is. Null for none. */
+    /**
+     * The address held for [attachment]'s clip, with no kind, since the file read says what it is. Null for none. Its
+     * message is the translator's too, with the notification's words as text (#70).
+     */
     private static Found heldFor(Object attachment) {
         if (!kept(VIDEO) && !kept(AUDIO)) return null;
         String key = textOf(attachment);
         String[] addresses = key == null ? null : HELD.get(key);
-        return addresses == null ? null : new Found(addresses, null);
+        return addresses == null ? null : new Found(addresses, null, true);
     }
 
     /** VIDEO or AUDIO by the type [attachment] names, or null for anything else. */

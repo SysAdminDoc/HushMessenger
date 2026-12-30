@@ -548,6 +548,67 @@ public class MessageLogAttachmentTest {
         assertTrue(Settings.hookErrors.isEmpty());
     }
 
+    /**
+     * #70: an encrypted chat's push comes through Messenger's translator, which gives one message both the notification's
+     * words ("Sent a photo") as its text and the in-app picture as its attachment (591's 9wz.A01 on 348119500, the same
+     * on every profile). The file read from it is that message's own, so the entry takes the photo at full size and keeps
+     * its words. It used to keep the words alone, since only an entry with no words could take a file.
+     */
+    @Test public void anEncryptedPushPhotoWithTheNotificationsWordsIsKept() throws Exception {
+        MessageLogAttachment.fetchOn = Runnable::run;
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        Settings.incomingMessageId(ID);
+        Settings.incomingMessageMedia(encryptedMessage());
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        MessageLog.drain();
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals("Sent a photo", kept.text);
+        assertEquals("", kept.mediaType);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertEquals(List.of(fileItselfAddress()), TamServer.opened);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /**
+     * #70: the push's file usually isn't on the phone yet when its message is logged and lands a few seconds later, after
+     * the message's words are already written. A later try still turns the saved entry into the photo.
+     */
+    @Test public void anEncryptedPushPhotoThatLandsLaterStillTakesItsWrittenEntry() throws Exception {
+        MessageLogAttachment.fetchOn = Runnable::run;
+        Settings.incomingMessageId(ID);
+        Settings.incomingMessageMedia(encryptedMessage());
+        Settings.recordReceivedMessage("Sent a photo", THREAD);
+        MessageLog.drain();
+        assertEquals("", MessageLog.entries().get(0).media);
+        assertEquals(1, tries.size());
+        TamServer.files.put(PREVIEW_TOKEN, PREVIEW_JPEG);
+        TamServer.files.put(FILE_TOKEN, FULL_JPEG);
+        tries.remove(0).run();
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals("Sent a photo", kept.text);
+        assertArrayEquals(FULL_JPEG, MessageLogMedia.open(Settings.appContext, kept.media));
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
+    /** A clip the translator held an address for goes the same way: its message has the words, and takes the clip. */
+    @Test public void anEncryptedPushVoiceClipWithTheNotificationsWordsIsKept() throws Exception {
+        MessageLogAttachment.fetchOn = Runnable::run;
+        assertNull(throughTheTranslator(Attachment.pushed(ID, "audio/mpeg"), 0, encryptedPicture()));
+        TamServer.files.put(FILE_TOKEN, mp4("soun"));
+        Settings.incomingMessageId(ID);
+        Settings.incomingMessageMedia(Message.with(Attachment.pushed(ID, "audio/mpeg")));
+        Settings.recordReceivedMessage("Sent a voice message", THREAD);
+        MessageLog.drain();
+        MessageLog.Entry kept = MessageLog.entries().get(0);
+        assertTrue(kept.attachment);
+        assertEquals("Sent a voice message", kept.text);
+        assertEquals(MessageLogAttachment.AUDIO, kept.mediaType);
+        assertTrue(Settings.hookErrors.isEmpty());
+    }
+
     /** A picture, and anything that isn't a clip, gets Messenger's own answer and keeps the picture it built. */
     @Test public void anEncryptedChatsPictureIsLeftAsMessengerBuiltIt() {
         ImageData built = encryptedPicture();
@@ -1305,10 +1366,7 @@ public class MessageLogAttachmentTest {
         assertEquals(3, runs[0]);
     }
 
-    /**
-     * Only an address Messenger serves from inside the app is taken, and only while a photo, video or voice switch is on.
-     * A fetch that didn't come from a lookup still leaves an entry with words of its own as it was.
-     */
+    /** Only an address Messenger serves from inside the app is taken, and only while a photo, video or voice switch is on. */
     @Test public void aLookupTakesOnlyInAppMediaOnItsSwitches() throws Exception {
         List<Runnable> fetches = new java.util.ArrayList<>();
         MessageLogAttachment.fetchOn = fetches::add;
@@ -1325,7 +1383,6 @@ public class MessageLogAttachmentTest {
         assertNull(MessageLogAttachment.takeLookedUp(ID));
         Settings.preferences.edit().putBoolean(MessageLog.KEEP_PHOTOS, true).commit();
         TamServer.files.put(FILE_TOKEN, FULL_JPEG);
-        MessageLogAttachment.keepNow(THREAD, ID, MessageLogAttachment.found(encryptedMessage()));
         MessageLog.Entry entry = MessageLog.entries().get(0);
         assertFalse(entry.attachment);
         assertTrue(entry.media.isEmpty());
