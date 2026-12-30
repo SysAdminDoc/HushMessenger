@@ -41,6 +41,9 @@ quick_access	Hızlı erişim
 access_help	'Patch controls' veya 'Restart Messenger' kısayolları için Messenger'ın ana ekran simgesine uzun bas. HushMessenger ayarlarını uygulama çekmecenden de açabilirsin.
 hide_drawer_icon	Uygulama çekmecesi simgesini gizle
 hide_drawer_icon_help	Ayarlara yine Messenger'ın Menü'sünden veya ana ekran simgesindeki kısayoldan ulaşabilirsin.
+second_icon_title	İkinci simge hakkında
+second_icon_text	Uygulama çekmecende ikinci bir Messenger simgesi görebilirsin. Bu simge Messenger'ın başka bir kopyasını değil, HushMessenger ayarlarını açar. Kaldırmak için 'Uygulama çekmecesi simgesini gizle' seçeneğini aç.
+second_icon_open	Ayarı aç
 settings_in_recents	Ayarlar son uygulamalarda
 settings_in_recents_help	Ayarlardan Ana ekran veya Son uygulamalar düğmesiyle çıkarsan kartı Son uygulamalar'da kalır, böylece kaldığın yere dönebilirsin. Geri ile kapatırsan kart kalmaz. Bu kapalıyken kart, çıktığın anda kaybolur.
 hide_menu_row	Menü satırını gizle

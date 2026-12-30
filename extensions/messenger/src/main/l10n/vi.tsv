@@ -41,6 +41,9 @@ quick_access	Truy cập nhanh
 access_help	Nhấn giữ biểu tượng Messenger trên màn hình chính để chọn 'Điều khiển bản vá (Patch controls)' hoặc 'Khởi động lại Messenger (Restart Messenger)'. Bạn cũng có thể mở Cài đặt HushMessenger từ ngăn kéo ứng dụng.
 hide_drawer_icon	Ẩn biểu tượng trong ngăn kéo ứng dụng
 hide_drawer_icon_help	Vẫn có thể mở cài đặt thông qua menu của Messenger hoặc phím tắt trên màn hình chính.
+second_icon_title	Về biểu tượng thứ hai
+second_icon_text	Bạn có thể thấy biểu tượng Messenger thứ hai trong ngăn kéo ứng dụng. Biểu tượng này mở Cài đặt HushMessenger, không phải một bản Messenger khác. Để gỡ nó, hãy bật 'Ẩn biểu tượng trong ngăn kéo ứng dụng'.
+second_icon_open	Mở cài đặt này
 settings_in_recents	Giữ cài đặt trong Gần đây
 settings_in_recents_help	Rời cài đặt bằng nút Màn hình chính hoặc nút Gần đây thì thẻ của nó vẫn nằm trong Gần đây, để bạn quay lại đúng chỗ cũ. Đóng bằng nút Quay lại thì không còn thẻ nào. Khi tắt mục này, thẻ biến mất ngay khi bạn rời đi.
 hide_menu_row	Ẩn mục cài đặt trong menu

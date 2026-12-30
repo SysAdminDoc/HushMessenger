@@ -41,6 +41,9 @@ quick_access	Acceso rápido
 access_help	Mantén presionado el icono de Messenger en la pantalla de inicio para usar Patch controls o Restart Messenger. También puedes abrir los ajustes de HushMessenger desde el cajón de aplicaciones.
 hide_drawer_icon	Ocultar el icono del cajón de aplicaciones
 hide_drawer_icon_help	Mantén el acceso a través del Menú de Messenger o del acceso directo de su icono en la pantalla de inicio.
+second_icon_title	Sobre el segundo icono
+second_icon_text	Puede que veas un segundo icono de Messenger en el cajón de aplicaciones. Abre los ajustes de HushMessenger, no otra copia de Messenger. Para quitarlo, activa Ocultar el icono del cajón de aplicaciones.
+second_icon_open	Abrir el ajuste
 settings_in_recents	Ajustes en Recientes
 settings_in_recents_help	Sal de los ajustes con Inicio o con el botón Recientes y su tarjeta se queda en Recientes, para que vuelvas donde estabas. Si los cierras con Atrás, no queda ninguna tarjeta. Con esto desactivado, la tarjeta desaparece en cuanto sales.
 hide_menu_row	Ocultar la fila del Menú

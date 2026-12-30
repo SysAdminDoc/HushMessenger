@@ -41,6 +41,9 @@ quick_access	Szybki dostęp
 access_help	Przytrzymaj ikonę Messengera na ekranie głównym, żeby użyć Patch controls albo Restart Messenger. Ustawienia HushMessenger otworzysz też z szuflady aplikacji.
 hide_drawer_icon	Ukryj ikonę w szufladzie aplikacji
 hide_drawer_icon_help	Dostęp zostaje przez Menu Messengera albo skrót na jego ikonie na ekranie głównym.
+second_icon_title	O drugiej ikonie
+second_icon_text	W szufladzie aplikacji może być widoczna druga ikona Messengera. Otwiera ona ustawienia HushMessenger, a nie kolejną kopię Messengera. Aby ją usunąć, włącz Ukryj ikonę w szufladzie aplikacji.
+second_icon_open	Otwórz ustawienie
 settings_in_recents	Zostaw ustawienia w Ostatnich
 settings_in_recents_help	Kiedy wyjdziesz z ustawień przyciskiem Ekran główny albo Ostatnie, ich karta zostaje w Ostatnich i możesz wrócić tam, gdzie byłeś. Zamknięte przyciskiem Wstecz nie zostawiają karty. Po wyłączeniu karta znika, gdy tylko wyjdziesz.
 hide_menu_row	Ukryj wiersz w Menu

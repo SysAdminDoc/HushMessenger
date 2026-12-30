@@ -76,6 +76,11 @@ public final class HostScreens {
             Log.e("HushMessenger", "Can't watch for the first screen after a restart", error);
         }
         try {
+            if (app != null) SecondIconNote.watch(app);
+        } catch (RuntimeException | LinkageError error) {
+            Log.e("HushMessenger", "Can't watch for the chat list to explain the second icon", error);
+        }
+        try {
             if (app != null) app.registerActivityLifecycleCallbacks(new LeavingMessenger());
         } catch (RuntimeException | LinkageError error) {
             Log.e("HushMessenger", "Can't watch for Messenger leaving the screen", error);

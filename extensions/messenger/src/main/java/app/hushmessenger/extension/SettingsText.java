@@ -182,6 +182,10 @@ final class SettingsText {
         ENGLISH.put("access_help", "Long-press Messenger's home screen icon for Patch controls or Restart Messenger. You can also open HushMessenger settings from your app drawer.");
         ENGLISH.put("hide_drawer_icon", "Hide app drawer icon");
         ENGLISH.put("hide_drawer_icon_help", "Keep access through Messenger's Menu or its home screen icon shortcut.");
+        // #449: the one-time note over the chat list after a patch.
+        ENGLISH.put("second_icon_title", "About the second icon");
+        ENGLISH.put("second_icon_text", "You may see a second Messenger icon in your app drawer. It opens HushMessenger settings, not another copy of Messenger. To remove it, turn on Hide app drawer icon.");
+        ENGLISH.put("second_icon_open", "Open setting");
         ENGLISH.put("settings_in_recents", "Keep settings in Recents");
         ENGLISH.put("settings_in_recents_help", "Leave settings with Home or the Recents button and their card stays in Recents, so you can come back where you were. Close them with Back and they leave no card. With this off, the card goes as soon as you leave.");
         ENGLISH.put("hide_menu_row", "Hide the Menu row");
