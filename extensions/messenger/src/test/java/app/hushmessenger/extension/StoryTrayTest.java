@@ -61,7 +61,7 @@ public class StoryTrayTest {
         }
         assertEquals(stories + 1, own);
         assertEquals("Hide Create story", SettingsActivity.CONTROLS[own][1]);
-        assertEquals("inbox", SettingsActivity.CONTROLS[own][3]);
+        assertEquals("stories_notes", SettingsActivity.CONTROLS[own][3]);
         assertTrue(Settings.installed.contains(StoryTray.KEY));
         assertFalse(Settings.preferences.getBoolean(StoryTray.KEY, false));
     }
@@ -93,7 +93,7 @@ public class StoryTrayTest {
         }
         assertEquals(create + 1, others);
         assertEquals("Only your own story and note", SettingsActivity.CONTROLS[others][1]);
-        assertEquals("inbox", SettingsActivity.CONTROLS[others][3]);
+        assertEquals("stories_notes", SettingsActivity.CONTROLS[others][3]);
         assertTrue(Settings.installed.contains(StoryTray.OTHERS_KEY));
         assertTrue(SettingsActivity.EXPERIMENTAL.contains(StoryTray.OTHERS_KEY));
         assertFalse(Settings.preferences.getBoolean(StoryTray.OTHERS_KEY, false));

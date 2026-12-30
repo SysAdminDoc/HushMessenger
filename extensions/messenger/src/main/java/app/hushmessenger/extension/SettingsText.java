@@ -135,6 +135,7 @@ final class SettingsText {
         ENGLISH.put("controls", "Controls");
         ENGLISH.put("app", "App");
         ENGLISH.put("inbox", "Inbox");
+        ENGLISH.put("stories_notes", "Stories and notes");
         ENGLISH.put("search", "Search");
         ENGLISH.put("chat_menu", "Chat menu");
         ENGLISH.put("chat_previews", "Chat preview");

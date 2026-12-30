@@ -945,7 +945,7 @@ val hideQrCodePatch = controlPatch("qr_code", "Hide QR code",
 val hideGetStartedTipPatch = controlPatch("get_started_tip", "Hide the Get started tip",
     "Takes the Get started title and the Tap to send a message line off an empty chat list. Restart Messenger to see it go.", "Inbox", PLUGIN_GATE)
 @Suppress("unused")
-val hideStoriesPatch = controlPatch("stories", "Hide stories and notes", "Hides the row of stories and notes above your chats, and the story rings around profile pictures.", "Inbox",
+val hideStoriesPatch = controlPatch("stories", "Hide stories and notes", "Hides the row of stories and notes above your chats, and the story rings around profile pictures.", "Stories and notes",
     "stories", STORY_RING)
 @Suppress("unused")
 val hideInstantsButtonPatch = controlPatch("instants_button", "Hide the Instants button",
@@ -982,7 +982,7 @@ val showSearchTabPatch = controlPatch("tab_search_show", "Show Search tab",
     "Search", TAB_CONFIG, PLUGIN_GATE, INBOX_SEARCH_BAR)
 @Suppress("unused")
 val longerNotesPatch = controlPatch("longer_notes", "Write longer notes",
-    "Type more than 60 characters in a note.", "Inbox", LONGER_NOTES, LONGER_STATUS)
+    "Type more than 60 characters in a note.", "Stories and notes", LONGER_NOTES, LONGER_STATUS)
 @Suppress("unused")
 val hideMarkReadPatch = controlPatch("mark_read_action", "Hide Mark as read", "Hides Mark as read in the menu you get when you press and hold a chat in your chat list, so you can't mark a chat read by accident. Mark as unread stays.", "Chat menu")
 @Suppress("unused")
@@ -1392,11 +1392,11 @@ val blockAiChatsPatch = controlPatch("ai_chat_block", "Block Meta AI chats",
     "Stops chats with Meta AI and other AI bots from opening, from search, a link or your chat list. A group with an AI in it still opens.", "Navigation", AI_CHAT_OPEN)
 @Suppress("unused")
 val hideStoryCreateTilePatch = controlPatch("story_create_tile", "Hide Create story",
-    "Takes the Create story tile off the start of the row of stories and notes above your chats. Your own story and note sit on that tile, so they go with it.", "Inbox", STORY_CREATE_TILE)
+    "Takes the Create story tile off the start of the row of stories and notes above your chats. Your own story and note sit on that tile, so they go with it.", "Stories and notes", STORY_CREATE_TILE)
 /** No hook of its own: rides Hide Create story's hook on the stories row builder. */
 @Suppress("unused")
 val storyOthersPatch = controlPatch("story_others", "Only your own story and note",
-    "Keeps your own tile, with your story and your note, in the row of stories and notes above your chats, and takes everyone else's out of it.", "Inbox", STORY_CREATE_TILE)
+    "Keeps your own tile, with your story and your note, in the row of stories and notes above your chats, and takes everyone else's out of it.", "Stories and notes", STORY_CREATE_TILE)
 @Suppress("unused")
 val showPinnedBarPatch = controlPatch("pinned_bar", "Show pinned messages",
     "Shows a bar under the chat's name with its newest pinned message, in end-to-end encrypted chats. Tap it to jump to the message.", "Conversations", PINNED_BAR)

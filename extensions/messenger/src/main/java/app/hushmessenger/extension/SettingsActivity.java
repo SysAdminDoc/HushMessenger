@@ -227,15 +227,15 @@ public final class SettingsActivity extends Activity {
         {"inbox_promotions", "Hide inbox promotions", "Hides promotion banners in your chat list.", "inbox"},
         {"qr_code", "Hide QR code", "Takes the QR code button out of your chat list's top bar and search bar, and the QR code out of the side menu and your profile. Restart Messenger to see it go.", "inbox"},
         {"get_started_tip", "Hide the Get started tip", "Takes the Get started title and the Tap to send a message line off an empty chat list. Restart Messenger to see it go.", "inbox"},
-        {"stories", "Hide stories and notes", "Hides the row of stories and notes above your chats, and the story rings around profile pictures.", "inbox"},
-        {"story_create_tile", "Hide Create story", "Takes the Create story tile off the start of the row of stories and notes above your chats. Your own story and note sit on that tile, so they go with it.", "inbox"},
-        {"story_others", "Only your own story and note", "Keeps your own tile, with your story and your note, in the row of stories and notes above your chats, and takes everyone else's out of it.", "inbox"},
         {"subtabs", "Hide inbox tabs", "Hides the All, Unread and Groups tabs above your chats.", "inbox"},
         {"inbox_typing", "Typing in your chat list", "Writes typing over a chat's last message in your list while the other person types, instead of only showing it once you're in the chat. Messenger carries this already and Meta's server keeps it off. Restart Messenger to see it start.", "inbox"},
         {"exact_time", "Exact times in your chat list", "Shows the time each chat's last message came in your chat list, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date.", "inbox"},
         {"mark_all_read", "Mark all as read", "Press and hold Chats in the bar at the bottom for a menu. Mark all as read marks every unread chat in your list read, the same way Mark as read on one chat does, so senders see Seen unless Mark as read stays on this phone is on. Clear the unread number takes a stuck number off Chats and the app icon, and new messages count from there. Restart Messenger after turning it on.", "inbox"},
         {"confirm_strangers", "Ask before messaging people you don't know", "Holds the first Send in a chat with someone you aren't friends with and asks you to tap Send again. A second tap within 5 seconds sends it as a message request. Groups, pages and chats where they've written to you send right away.", "inbox"},
-        {"longer_notes", "Write longer notes", "Lets the note box take up to 600 characters instead of 60. Facebook decides whether a long note goes through.", "inbox"},
+        {"stories", "Hide stories and notes", "Hides the row of stories and notes above your chats, and the story rings around profile pictures.", "stories_notes"},
+        {"story_create_tile", "Hide Create story", "Takes the Create story tile off the start of the row of stories and notes above your chats. Your own story and note sit on that tile, so they go with it.", "stories_notes"},
+        {"story_others", "Only your own story and note", "Keeps your own tile, with your story and your note, in the row of stories and notes above your chats, and takes everyone else's out of it.", "stories_notes"},
+        {"longer_notes", "Write longer notes", "Lets the note box take up to 600 characters instead of 60. Facebook decides whether a long note goes through.", "stories_notes"},
         {"inbox_search_bar", "Keep the search bar", "Brings back the search bar at the top of your chat list when Messenger has swapped it for a search icon. Restart Messenger to see the change. Nothing changes if you never got the icon.", "search"},
         {"tab_search_show", "Show Search tab", "Puts Search in the bar at the bottom, where Messenger has it on some accounts, and takes the search bar or search icon off the top of your chat list. Turn on Keep the search bar too to keep both. Restart Messenger to see the change.", "search"},
         {"search_suggested", "Hide Suggested in search", "Hides the suggested people at the top of search before you type anything. People still come up when you search for them.", "search"},
@@ -2100,6 +2100,7 @@ public final class SettingsActivity extends Activity {
     static String sectionIcon(String section) {
         switch (section) {
             case "inbox": return SettingsIcons.CHATS;
+            case "stories_notes": return SettingsIcons.STORIES;
             case "search": return SettingsIcons.SEARCH;
             case "chat_menu": return SettingsIcons.CHATS;
             case "chat_previews": return SettingsIcons.CHATS;
@@ -2299,7 +2300,7 @@ public final class SettingsActivity extends Activity {
      */
     static final String[][] HOME_GROUPS = {
         {"privacy", "privacy", "tracking"},
-        {"group_content", "inbox", "search", "conversations", "business_chats", "chat_menu", "chat_previews", "navigation", "notifications", "calls", "stickers", "links_bubbles"},
+        {"group_content", "inbox", "stories_notes", "search", "conversations", "business_chats", "chat_menu", "chat_previews", "navigation", "notifications", "calls", "stickers", "links_bubbles"},
         {"group_media", "photos_videos", "voice_messages"},
         {"group_look", "theme", "fonts_screen", "tab_bar"},
         {"app", "pause", "quick_access", "menu_tab", "appearance", "about", "choices", "usage"},
