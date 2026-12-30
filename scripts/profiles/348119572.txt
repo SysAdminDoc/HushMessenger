@@ -131,6 +131,7 @@ hook emoji_typeface LX/1LB;->A00()Landroid/graphics/Typeface;
 hook emoticon_table LX/2kG;->A01(Ljava/lang/String;)Ljava/lang/String;
 hook event_prompts LX/KGP;->A06()Z
 hook event_prompts LX/KGP;->A07()Z
+hook exact_time LX/3Ct;->invoke()Ljava/lang/Object;
 hook exact_time Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;
 hook external_gallery LX/75a;->onActivityResult(IILandroid/content/Intent;)V
 hook external_gallery LX/9Az;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9o;LX/76e;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V

@@ -166,7 +166,10 @@ internal val PROFILE_348119500 = ControlProfile(
         "emoji_typeface" to setOf("LX/1LB;->A00()Landroid/graphics/Typeface;"),
         "emoticon_table" to setOf("LX/2kG;->A02(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/KEF;->A06()Z", "LX/KEF;->A07()Z"),
-        "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
+        "exact_time" to setOf(
+            "LX/3Cs;->invoke()Ljava/lang/Object;",
+            "Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;",
+        ),
         "external_gallery" to setOf(
             "LX/741;->onActivityResult(IILandroid/content/Intent;)V",
             "LX/99e;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9D;LX/755;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
@@ -662,7 +665,10 @@ internal val PROFILE_348119478 = ControlProfile(
         "emoji_typeface" to setOf("LX/1Lb;->A00()Landroid/graphics/Typeface;"),
         "emoticon_table" to setOf("LX/2kg;->A01(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/PmP;->A06()Z", "LX/PmP;->A07()Z"),
-        "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
+        "exact_time" to setOf(
+            "LX/3DK;->invoke()Ljava/lang/Object;",
+            "Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;",
+        ),
         "external_gallery" to setOf(
             "LX/75z;->onActivityResult(IILandroid/content/Intent;)V",
             "LX/9AR;->EAY(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/PmA;LX/773;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
@@ -1158,7 +1164,10 @@ internal val PROFILE_348119480 = ControlProfile(
         "emoji_typeface" to setOf("LX/1LB;->A00()Landroid/graphics/Typeface;"),
         "emoticon_table" to setOf("LX/2kG;->A01(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/KGP;->A06()Z", "LX/KGP;->A07()Z"),
-        "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
+        "exact_time" to setOf(
+            "LX/3Ct;->invoke()Ljava/lang/Object;",
+            "Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;",
+        ),
         "external_gallery" to setOf(
             "LX/75a;->onActivityResult(IILandroid/content/Intent;)V",
             "LX/9Az;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9o;LX/76e;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
@@ -1654,7 +1663,10 @@ internal val PROFILE_348119485 = ControlProfile(
         "emoji_typeface" to setOf("LX/1LB;->A00()Landroid/graphics/Typeface;"),
         "emoticon_table" to setOf("LX/2kG;->A01(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/KGN;->A06()Z", "LX/KGN;->A07()Z"),
-        "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
+        "exact_time" to setOf(
+            "LX/3Ct;->invoke()Ljava/lang/Object;",
+            "Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;",
+        ),
         "external_gallery" to setOf(
             "LX/75Y;->onActivityResult(IILandroid/content/Intent;)V",
             "LX/9B2;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9p;LX/76c;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
@@ -2149,7 +2161,10 @@ internal val PROFILE_348119494 = ControlProfile(
         "emoji_typeface" to setOf("LX/1Lb;->A00()Landroid/graphics/Typeface;"),
         "emoticon_table" to setOf("LX/2kg;->A02(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/PkM;->A06()Z", "LX/PkM;->A07()Z"),
-        "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
+        "exact_time" to setOf(
+            "LX/3DK;->invoke()Ljava/lang/Object;",
+            "Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;",
+        ),
         "external_gallery" to setOf(
             "LX/74A;->onActivityResult(IILandroid/content/Intent;)V",
             "LX/98i;->EAX(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/Pk7;LX/75E;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
@@ -2644,7 +2659,10 @@ internal val PROFILE_348119501 = ControlProfile(
         "emoji_typeface" to setOf("LX/1LB;->A00()Landroid/graphics/Typeface;"),
         "emoticon_table" to setOf("LX/2kG;->A02(Ljava/lang/String;)Ljava/lang/String;"),
         "event_prompts" to setOf("LX/KEC;->A06()Z", "LX/KEC;->A07()Z"),
-        "exact_time" to setOf("Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;"),
+        "exact_time" to setOf(
+            "LX/3Cs;->invoke()Ljava/lang/Object;",
+            "Lcom/facebook/messaging/threadlist/plugins/messengerui/threadtimestamp/MessengerThreadListTimestamp;->A00(Lcom/facebook/messaging/model/threads/ThreadSummary;)Ljava/lang/String;",
+        ),
         "external_gallery" to setOf(
             "LX/742;->onActivityResult(IILandroid/content/Intent;)V",
             "LX/99l;->EAQ(Lcom/facebook/xapp/messaging/capability/vector/Capabilities;LX/c9F;LX/756;Lcom/facebook/xapp/messaging/composer/event/ComposerEvent;)V",
