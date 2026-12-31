@@ -340,6 +340,7 @@ hook profile_menu_items LX/9g5;->A06(Landroid/view/View;Lcom/facebook/mig/scheme
 hook quick_reaction LX/9VY;->render(LX/2KW;)LX/1HM;
 hook quick_reaction LX/9yG;->render(LX/2KW;)LX/1HM;
 hook quick_reaction LX/Awz;->render(LX/2KW;)LX/1HM;
+hook quick_reaction_ring LX/Mna;->render(LX/2KW;)LX/1HM;
 hook quiet_call_notification Lcom/facebook/rtc/notification/RtcNotificationForegroundService;->A00(Landroid/app/Notification;Landroid/content/Context;LX/AqF;LX/BE0;LX/AoP;Lcom/facebook/rtc/notification/RtcNotificationForegroundService;LX/PRw;Ljava/lang/Integer;Ljava/lang/String;IZZZ)V
 hook quiet_call_ring LX/An7;->run()V
 hook quiet_chat_head_notice LX/67O;->A02(Lcom/facebook/auth/usersession/FbUserSession;I)Ljava/lang/Integer;

@@ -394,6 +394,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         SELECT_ALL_CLICK -> validateSelectAllClick()
         HIDE_CALL_INVITE -> validateHideCallInvite()
         QUICK_REACTION -> validateQuickReaction()
+        QUICK_REACTION_RING -> validateQuickReactionRing()
         CHAT_READ_STATE -> validateChatReadState()
         PLUGIN_GATE -> validateOverrideGate()
         SEARCH_QR -> validateSearchQr()
@@ -569,6 +570,8 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             STORY_ROW_MOUNT -> method.injectStoryRowMount()
             CHAT_BAR_PLUS -> method.injectChatBarPlus()
             QUICK_REACTION -> method.injectQuickReaction()
+            // The pieces' own hooks name the classes the round button checks what it holds against (#439).
+            QUICK_REACTION_RING -> method.injectQuickReactionRing(methods[QUICK_REACTION].orEmpty().map { it.definingClass })
             CHAT_READ_STATE -> method.injectChatReadState()
             PLUGIN_GATE -> method.injectPluginGate()
             SEARCH_QR -> method.injectSearchQr()
@@ -1265,7 +1268,7 @@ val chatBarPlusPatch = controlPatch("chat_bar_plus", "Chat bar buttons in the + 
     "Move the camera, gallery and mic buttons into the + menu.", "Conversations", CHAT_BAR_PLUS, CHAT_BAR_PLUS_MENU)
 @Suppress("unused")
 val quickReactionPatch = controlPatch("quick_reaction", "Hide the quick reaction button",
-    "Takes the like, or the emoji your chat uses instead, off the end of the message box, so a slip of the thumb can't send it. Start typing and Send shows up there as usual.", "Conversations", QUICK_REACTION)
+    "Takes the like, or the emoji your chat uses instead, off the end of the message box, so a slip of the thumb can't send it. Start typing and Send shows up there as usual.", "Conversations", QUICK_REACTION, QUICK_REACTION_RING)
 @Suppress("unused")
 val callRecordingPatch = controlPatch("call_recording", "Record calls",
     "Adds a Record button over Messenger during a call. The call goes into one sound file in Recordings/Messenger Calls on your phone (Music/Messenger Calls on Android 10 and 11). While it's on, calls use Android's regular audio path instead of Messenger's own, and Messenger needs a restart after you change it. Messenger doesn't tell the other people, and recording laws differ from place to place, so get everyone's OK first.", "Calls",
