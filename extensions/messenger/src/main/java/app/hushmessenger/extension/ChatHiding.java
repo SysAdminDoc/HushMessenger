@@ -79,6 +79,8 @@ public final class ChatHiding {
                 Map<String, String> saved = saved();
                 // The newest chats are the ones Hide read receipts can be told to keep unseen or not, named without this account.
                 ReadReceiptChats.listed(target, list, savedUnder);
+                // #441: a message you send names its chat the way this list does.
+                MessageLogSent.listed(target, list, savedUnder);
                 if (list.isEmpty()) return rows;
                 boolean hiding = !saved.isEmpty() && Settings.enabled(KEY);
                 // #425: a folder shown leaves every chat outside it out too.
