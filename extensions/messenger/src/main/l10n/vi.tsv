@@ -1398,6 +1398,8 @@ external_browser.title	Mở liên kết web trong trình duyệt ngoài
 external_browser.description	Sử dụng trình duyệt mặc định để mở liên kết web (http và https). Các loại liên kết khác giữ nguyên hành vi ban đầu.
 link_player.title	Phát liên kết video ngay trong đoạn chat
 link_player.description	Video YouTube, TikTok, Instagram hoặc Facebook được chia sẻ sẽ phát trong một cửa sổ phía trên đoạn chat, thay vì đưa bạn sang ứng dụng hoặc trình duyệt. Video đến từ trình phát của chính trang web đó và cửa sổ này không lưu cookie. Liên kết rút gọn (trừ youtu.be), tin Facebook và mọi liên kết không phải trang video vẫn mở như trước.
+facebook_links_app.title	Mở liên kết Facebook trong ứng dụng Facebook
+facebook_links_app.description	Mở liên kết Facebook (facebook.com, fb.com và fb.watch) trong ứng dụng Facebook thay vì trình duyệt riêng của Messenger. Messenger đã vá không biết được bạn đang đăng nhập Facebook bằng tài khoản của mình, nên nếu không bật mục này, mọi liên kết Facebook đều mở trong trình duyệt của nó. Nếu không có ứng dụng Facebook, liên kết vẫn mở như trước.
 bubbles.title	Cho phép bong bóng thông báo trò chuyện
 bubbles.description	Chọn 'Mặc định gốc', 'Bong bóng chat' hoặc 'Bong bóng thông báo Android' bên dưới. Bong bóng thông báo Android yêu cầu phiên bản Android 11 trở lên, tài khoản được hỗ trợ và quyền thông báo. Vui lòng khởi động lại Messenger sau khi thay đổi.
 analytics_uploads.title	Ngừng tải lên dữ liệu phân tích

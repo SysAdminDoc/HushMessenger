@@ -1398,6 +1398,8 @@ external_browser.title	在外部開啟網頁連結
 external_browser.description	使用預設瀏覽器開啟網頁連結（http 與 https）。其他類型的連結維持原本的行為。
 link_player.title	在聊天室中播放影片連結
 link_player.description	別人分享的 YouTube、TikTok、Instagram 或 Facebook 影片會在聊天室上方的視窗播放，不會把你帶到應用程式或瀏覽器。影片來自網站本身的播放器，視窗也不會保留 Cookie。縮網址（youtu.be 除外）、Facebook 限時動態，以及任何不是影片頁面的連結都維持原本的行為。
+facebook_links_app.title	在 Facebook 應用程式中開啟 Facebook 連結
+facebook_links_app.description	在 Facebook 應用程式中開啟 Facebook 連結（facebook.com、fb.com 與 fb.watch），而不是用 Messenger 內建的瀏覽器。修補過的 Messenger 無法得知 Facebook 已登入你的帳號，所以不開啟這個選項時，每個 Facebook 連結都會在它的瀏覽器中開啟。沒有 Facebook 應用程式時，連結會照原本的方式開啟。
 bubbles.title	允許聊天泡泡通知
 bubbles.description	在下方選擇「原始設定」、「聊天大頭貼」或「Android 泡泡通知」。Android 泡泡通知需要 Android 11 以上版本、支援的帳號及通知權限。變更後請重新啟動 Messenger。
 analytics_uploads.title	停止上傳分析資料

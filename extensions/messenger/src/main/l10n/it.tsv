@@ -1398,6 +1398,8 @@ external_browser.title	Apri i link web all'esterno
 external_browser.description	Apre i link web (http e https) nel browser predefinito. Gli altri tipi di link funzionano come prima.
 link_player.title	Riproduci i link video nella chat
 link_player.description	Un video condiviso di YouTube, TikTok, Instagram o Facebook si riproduce in una finestra sopra la chat invece di mandarti nell'app o nel browser. Il video arriva dal lettore del sito stesso, e la finestra non tiene cookie. I link accorciati (youtu.be a parte), le storie di Facebook e tutto ciò che non è una pagina video si aprono come hanno sempre fatto.
+facebook_links_app.title	Apri i link di Facebook nell'app Facebook
+facebook_links_app.description	Apre i link di Facebook (facebook.com, fb.com e fb.watch) nell'app Facebook invece che nel browser di Messenger. Un Messenger patchato non riesce a capire che nell'app Facebook hai effettuato l'accesso al tuo account, quindi senza questa opzione apre ogni link di Facebook nel suo browser. Senza l'app Facebook, i link si aprono come hanno sempre fatto.
 bubbles.title	Consenti le bolle della chat
 bubbles.description	Scegli Originale, Bolle di chat o Bolle di Android qui sotto. Le bolle di Android richiedono Android 11 o versioni successive, un account supportato e il permesso per le notifiche. Riavvia Messenger dopo averlo cambiato.
 analytics_uploads.title	Blocca l'invio delle statistiche

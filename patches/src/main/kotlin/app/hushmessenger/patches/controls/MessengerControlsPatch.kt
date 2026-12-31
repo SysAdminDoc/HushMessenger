@@ -171,6 +171,7 @@ internal fun resetDiscovery() {
     tileShapeSetter = ""
     shareStoryRow = ""
     screenshotViewerRefusal = null
+    iabLaunchedResult = null
     walkedShortcutWriters = null
     plannedGmsCore = null
     messageTextGetterName = ""
@@ -215,6 +216,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         "browser" -> validateBrowserPreference()
         BROWSER_REASON -> browserReasonAnswer()
         FACEBOOK_APP -> facebookAppAnswers()
+        FACEBOOK_LINKS_APP -> validateFacebookLinksApp()
         EMOTICON_TABLE -> validateEmoticonTable()
         "people_jewel" -> validatePeopleSection()
         "people_tab" -> validatePeopleTab()
@@ -419,6 +421,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             "browser" -> method.injectBrowserPreference()
             BROWSER_REASON -> method.injectBrowserReason()
             FACEBOOK_APP -> method.injectFacebookApp()
+            FACEBOOK_LINKS_APP -> method.injectFacebookLinksApp()
             EMOTICON_TABLE -> method.injectKeepEmoticons()
             "people_jewel" -> method.injectPeopleSection()
             "people_tab" -> method.injectPeopleTab()
@@ -1125,6 +1128,10 @@ val externalBrowserPatch = controlPatch("external_browser", "Open web links exte
 val linkPlayerPatch = controlPatch("link_player", "Play video links in the chat",
     "Plays a shared YouTube, TikTok, Instagram or Facebook video in a window over the chat instead of sending you to the app or the browser. The video comes from the site's own player, so nothing is downloaded and the window keeps no cookies. Shortened links (youtu.be aside), Facebook stories and anything that isn't a video page open the way they always did.",
     "Links and bubbles")
+@Suppress("unused")
+val facebookLinksAppPatch = controlPatch("facebook_links_app", "Open Facebook links in the Facebook app",
+    "Opens Facebook links (facebook.com, fb.com and fb.watch) in the Facebook app instead of Messenger's own browser. A patched Messenger can't tell that Facebook is signed in to your account, so without this it opens every Facebook link in its browser. Without the Facebook app, links open the way they always did.",
+    "Links and bubbles", FACEBOOK_LINKS_APP)
 @Suppress("unused")
 val enableBubblesPatch = controlPatch("bubbles", "Allow chat bubbles", "Lets you pick Stock, Chat heads or Android bubbles for floating chats. Needs Android 11 or newer. Chat heads also needs Messenger's own Chat heads switch, and Android bubbles need Messenger's bubbles allowed in Android's notification settings.", "Links and bubbles", "bubbles", "bubble_mode", "bubble_keyboard")
 @Suppress("unused")

@@ -187,6 +187,7 @@ internal val PROFILE_348119500 = ControlProfile(
             "LX/RP8;->A01(Landroid/content/Context;Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/linkhandling/logger/model/DeepLinkLauncherSource;)Z",
         ),
         "facebook_badge" to setOf("Lcom/facebook/messaging/inbox/tab/plugins/core/tabtoolbarbutton/facebookbutton/facebooktoolbarbutton/FacebookButtonTabButtonImplementation;->A02()LX/2ZL;"),
+        "facebook_links_app" to setOf("Lcom/facebook/messaging/appswitch/msgrtofb/platform/strategy/iab/IabStrategy;->AuS(Landroid/content/Context;LX/ifF;LX/RQ1;LX/4GO;)Ljava/lang/Object;"),
         "facebook_profile" to setOf(
             "LX/M03;->A00()Z", "LX/M0C;->A02()Z", "LX/M0D;->A01()Z", "LX/M0F;->A02()Z", "LX/M0H;->A02()Z",
             "LX/M0K;->A03()Z", "LX/M0N;->A01()Z", "LX/M0O;->A01()Z", "LX/M0R;->A04()Z", "LX/M0S;->A06()Z",
@@ -689,6 +690,7 @@ internal val PROFILE_348119478 = ControlProfile(
             "LX/RV0;->A01(Landroid/content/Context;Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/linkhandling/logger/model/DeepLinkLauncherSource;)Z",
         ),
         "facebook_badge" to setOf("Lcom/facebook/messaging/inbox/tab/plugins/core/tabtoolbarbutton/facebookbutton/facebooktoolbarbutton/FacebookButtonTabButtonImplementation;->A02()LX/2Zl;"),
+        "facebook_links_app" to setOf("Lcom/facebook/messaging/appswitch/msgrtofb/platform/strategy/iab/IabStrategy;->AuW(Landroid/content/Context;LX/fmf;LX/eOl;LX/4It;)Ljava/lang/Object;"),
         "facebook_profile" to setOf(
             "LX/LaS;->A00()Z", "LX/Lab;->A02()Z", "LX/Lac;->A01()Z", "LX/Lae;->A02()Z", "LX/Lag;->A02()Z",
             "LX/Laj;->A03()Z", "LX/Lam;->A01()Z", "LX/Lan;->A01()Z", "LX/Laq;->A04()Z", "LX/Lar;->A06()Z",
@@ -1193,6 +1195,7 @@ internal val PROFILE_348119480 = ControlProfile(
             "LX/RQa;->A01(Landroid/content/Context;Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/linkhandling/logger/model/DeepLinkLauncherSource;)Z",
         ),
         "facebook_badge" to setOf("Lcom/facebook/messaging/inbox/tab/plugins/core/tabtoolbarbutton/facebookbutton/facebooktoolbarbutton/FacebookButtonTabButtonImplementation;->A02()LX/2ZL;"),
+        "facebook_links_app" to setOf("Lcom/facebook/messaging/appswitch/msgrtofb/platform/strategy/iab/IabStrategy;->AuS(Landroid/content/Context;LX/ifX;LX/RRT;LX/4I3;)Ljava/lang/Object;"),
         "facebook_profile" to setOf(
             "LX/M23;->A00()Z", "LX/M2C;->A02()Z", "LX/M2D;->A01()Z", "LX/M2F;->A02()Z", "LX/M2H;->A02()Z",
             "LX/M2K;->A03()Z", "LX/M2N;->A01()Z", "LX/M2O;->A01()Z", "LX/M2R;->A04()Z", "LX/M2S;->A06()Z",
@@ -1696,6 +1699,7 @@ internal val PROFILE_348119485 = ControlProfile(
             "LX/RQW;->A01(Landroid/content/Context;Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/linkhandling/logger/model/DeepLinkLauncherSource;)Z",
         ),
         "facebook_badge" to setOf("Lcom/facebook/messaging/inbox/tab/plugins/core/tabtoolbarbutton/facebookbutton/facebooktoolbarbutton/FacebookButtonTabButtonImplementation;->A02()LX/2ZL;"),
+        "facebook_links_app" to setOf("Lcom/facebook/messaging/appswitch/msgrtofb/platform/strategy/iab/IabStrategy;->AuS(Landroid/content/Context;LX/ifS;LX/RRP;LX/4I0;)Ljava/lang/Object;"),
         "facebook_profile" to setOf(
             "LX/M29;->A00()Z", "LX/M2I;->A02()Z", "LX/M2J;->A01()Z", "LX/M2L;->A02()Z", "LX/M2N;->A02()Z",
             "LX/M2Q;->A03()Z", "LX/M2T;->A01()Z", "LX/M2U;->A01()Z", "LX/M2X;->A04()Z", "LX/M2Y;->A06()Z",
@@ -2197,6 +2201,7 @@ internal val PROFILE_348119494 = ControlProfile(
             "LX/RT3;->A01(Landroid/content/Context;Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/linkhandling/logger/model/DeepLinkLauncherSource;)Z",
         ),
         "facebook_badge" to setOf("Lcom/facebook/messaging/inbox/tab/plugins/core/tabtoolbarbutton/facebookbutton/facebooktoolbarbutton/FacebookButtonTabButtonImplementation;->A02()LX/2Zl;"),
+        "facebook_links_app" to setOf("Lcom/facebook/messaging/appswitch/msgrtofb/platform/strategy/iab/IabStrategy;->AuW(Landroid/content/Context;LX/fmA;LX/eOE;LX/4H8;)Ljava/lang/Object;"),
         "facebook_profile" to setOf(
             "LX/LY0;->A00()Z", "LX/LY9;->A02()Z", "LX/LYA;->A01()Z", "LX/LYC;->A02()Z", "LX/LYE;->A02()Z",
             "LX/LYH;->A03()Z", "LX/LYK;->A01()Z", "LX/LYL;->A01()Z", "LX/LYO;->A04()Z", "LX/LYP;->A06()Z",
@@ -2700,6 +2705,7 @@ internal val PROFILE_348119501 = ControlProfile(
             "LX/ROx;->A01(Landroid/content/Context;Landroid/net/Uri;Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/linkhandling/logger/model/DeepLinkLauncherSource;)Z",
         ),
         "facebook_badge" to setOf("Lcom/facebook/messaging/inbox/tab/plugins/core/tabtoolbarbutton/facebookbutton/facebooktoolbarbutton/FacebookButtonTabButtonImplementation;->A02()LX/2ZL;"),
+        "facebook_links_app" to setOf("Lcom/facebook/messaging/appswitch/msgrtofb/platform/strategy/iab/IabStrategy;->AuS(Landroid/content/Context;LX/ifE;LX/RPq;LX/4GM;)Ljava/lang/Object;"),
         "facebook_profile" to setOf(
             "LX/M03;->A00()Z", "LX/M0C;->A02()Z", "LX/M0D;->A01()Z", "LX/M0F;->A02()Z", "LX/M0H;->A02()Z",
             "LX/M0K;->A03()Z", "LX/M0N;->A01()Z", "LX/M0O;->A01()Z", "LX/M0R;->A04()Z", "LX/M0S;->A06()Z",

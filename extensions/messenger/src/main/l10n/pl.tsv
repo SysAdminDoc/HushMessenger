@@ -1371,6 +1371,8 @@ external_browser.title	Otwieraj linki na zewnątrz
 external_browser.description	Otwiera linki do stron (http i https) w domyślnej przeglądarce. Inne rodzaje linków działają jak dawniej.
 link_player.title	Odtwarzaj linki do filmów w czacie
 link_player.description	Udostępniony film z YouTube, TikToka, Instagrama albo Facebooka odtwarza się w oknie nad czatem, zamiast przenosić Cię do aplikacji albo przeglądarki. Film pochodzi z odtwarzacza samej strony, a okno nie zachowuje plików cookie. Skrócone linki (poza youtu.be), relacje na Facebooku i wszystko, co nie jest stroną filmu, otwiera się jak zawsze.
+facebook_links_app.title	Otwieraj linki do Facebooka w aplikacji Facebook
+facebook_links_app.description	Otwiera linki do Facebooka (facebook.com, fb.com i fb.watch) w aplikacji Facebook zamiast we własnej przeglądarce Messengera. Spatchowany Messenger nie widzi, że w Facebooku jesteś zalogowany na swoje konto, więc bez tego otwiera każdy link do Facebooka w swojej przeglądarce. Bez aplikacji Facebook linki otwierają się jak dawniej.
 bubbles.title	Zezwalaj na dymki czatu
 bubbles.description	Wybierz poniżej Domyślnie, Dymki czatu albo Dymki Androida. Dymki Androida wymagają Androida 11 lub nowszego, obsługiwanego konta i zgody na powiadomienia. Po zmianie uruchom Messengera ponownie.
 analytics_uploads.title	Zatrzymaj wysyłanie statystyk

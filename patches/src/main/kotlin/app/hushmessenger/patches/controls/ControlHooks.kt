@@ -357,6 +357,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(QUIET_LOG_DROP).addAll(findQuietLogDrop(classes))
     found.getValue(QUIET_LOG_PUSH).addAll(findQuietLogPush(classes))
     found.getValue(MESSAGE_EFFECT).addAll(findMessageEffect(classes))
+    found.getValue(FACEBOOK_LINKS_APP).addAll(findFacebookLinksApp(classes))
     found.getValue(CHAT_CHANNEL_KEEP).addAll(findChatChannelKeep(classes))
     found.getValue(CHAT_CHANNEL_RAISE).addAll(findChatChannelRaise(classes))
     found.getValue(CHAT_HEAD_VIDEO).addAll(findChatHeadVideo(classes))

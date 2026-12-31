@@ -6,11 +6,11 @@ package app.hushmessenger.patches.controls
  */
 internal object ExpectedTotals {
     /** Settings controls, each its own patch. */
-    const val CONTROLS = 167
+    const val CONTROLS = 168
     /** Controls whose description sends people to HushMessenger settings > Controls. */
-    const val DIRECTED_CONTROLS = 166
+    const val DIRECTED_CONTROLS = 167
     /** Controls declared through controlPatch, whose injection HookInjectionReplayTest replays on the real builds. */
-    const val REPLAYED_CONTROLS = 162
+    const val REPLAYED_CONTROLS = 163
     /**
      * Hook methods per 591 build, not counting Keep the old icons, whose 14 or 15 follow where Redex copied one flag read
      * (#386), as many as 590 had: 591 picks Roboto in three places (590: one), shows its growth
@@ -59,9 +59,10 @@ internal object ExpectedTotals {
      * effect (#438), and one more hands the chat list's time to the extension where the chat row writes it itself, when
      * Messenger's flag skips the timestamp plugin (#372), and one hands the Calls list's call sheet to the extension as
      * its view is made, for Find recordings in Calls and chats (#443), and three put the chat folders in the inbox tabs:
-     * the row's chip list, its tap listener and the binder's lookup of the chip to light (#447).
+     * the row's chip list, its tap listener and the binder's lookup of the chip to light (#447), and one asks the
+     * extension at the top of the in-app browser strategy whether the Facebook app takes a Facebook link (#450).
      */
-    const val HOOKS_591 = 437
+    const val HOOKS_591 = 438
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 398
+    const val DISCOVERY_FIXTURE_HOOKS = 399
 }
