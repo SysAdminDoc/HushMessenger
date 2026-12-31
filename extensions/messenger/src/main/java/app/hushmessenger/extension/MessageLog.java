@@ -55,6 +55,10 @@ import javax.crypto.spec.GCMParameterSpec;
  * {@link #KEEP_VIDEOS} or {@link #KEEP_VOICE} on ({@link MessageLogAttachment}). Names picked for chats in the log's screen sit in a file of their own, sealed with the
  * same key, so a clear takes them along. So do the faces the notifications showed for each chat and sender
  * ({@link MessageLogFaces}).
+ *
+ * With {@link MessageLogSent#KEY} on, the messages you send go in too, from the send itself rather than a notification
+ * ({@link MessageLogSent}): the words, or for an attachment what kind it was, never the file. They share the file, its
+ * limits, its retention and Clear with everyone else's, and are marked as yours.
  */
 public final class MessageLog {
     private MessageLog() {}
@@ -186,6 +190,11 @@ public final class MessageLog {
          * {@link #linked}. Empty when it shared none. Never stored on its own.
          */
         final String link;
+        /**
+         * #441: a message you sent, handed over by the send itself ({@link MessageLogSent}). Its sender and chat stay
+         * empty, so it never names a chat or takes a face, and the log's screen shows it as yours.
+         */
+        public final boolean mine;
         Entry(long time, String thread, String text) {
             this(time, thread, text, "", "");
         }
@@ -207,6 +216,10 @@ public final class MessageLog {
         }
         Entry(long time, String thread, String text, String sender, String chat, String id, boolean unsent, boolean attachment,
             String media, String mediaType, String link) {
+            this(time, thread, text, sender, chat, id, unsent, attachment, media, mediaType, link, false);
+        }
+        Entry(long time, String thread, String text, String sender, String chat, String id, boolean unsent, boolean attachment,
+            String media, String mediaType, String link, boolean mine) {
             this.time = time;
             this.thread = thread;
             this.text = text;
@@ -218,15 +231,16 @@ public final class MessageLog {
             this.media = media == null ? "" : media;
             this.mediaType = mediaType == null ? "" : mediaType;
             this.link = link == null ? "" : link;
+            this.mine = mine;
         }
 
         Entry markedUnsent() {
-            return new Entry(time, thread, text, sender, chat, id, true, attachment, media, mediaType, link);
+            return new Entry(time, thread, text, sender, chat, id, true, attachment, media, mediaType, link, mine);
         }
 
         /** The same message pointed at the file [name], which holds a [kind]. */
         Entry withMedia(String name, String kind) {
-            return new Entry(time, thread, text, sender, chat, id, unsent, attachment, name, kind, link);
+            return new Entry(time, thread, text, sender, chat, id, unsent, attachment, name, kind, link, mine);
         }
 
         /**
@@ -234,7 +248,7 @@ public final class MessageLog {
          * photo"). Messenger's attachment lookup found its file after the message came in with words only (#239).
          */
         Entry asAttachment(String name, String kind) {
-            return new Entry(time, thread, text, sender, chat, id, unsent, true, name, kind, link);
+            return new Entry(time, thread, text, sender, chat, id, unsent, true, name, kind, link, mine);
         }
 
         /**
@@ -245,7 +259,7 @@ public final class MessageLog {
         Entry linked() {
             if (link.isEmpty()) return this;
             return new Entry(time, thread, MessageLogLink.joined(attachment ? "" : text, link), sender, chat, id, unsent, attachment,
-                media, mediaType);
+                media, mediaType, "", mine);
         }
     }
 
@@ -326,6 +340,29 @@ public final class MessageLog {
             clip(id == null ? "" : id, MAX_ID_CHARS), false, text == null, "", "", link);
         synchronized (PENDING) {
             if (repeated(entry.thread, entry.id, entry.text, now)) return false;
+            if (PENDING.size() >= MAX_QUEUED) PENDING.removeFirst();
+            PENDING.addLast(entry);
+            if (drainScheduled) return false;
+            drainScheduled = true;
+            return true;
+        }
+    }
+
+    /**
+     * #441: a message you sent, from the send itself, with its words or, for a photo or another attachment, what kind it
+     * was ([attachment]). It's written like a notification's message, on the log's own thread a moment later, but it's
+     * never named from a notification and never paired with another capture: Messenger hands each send over once, and a
+     * retry isn't handed over at all.
+     */
+    static void recordOwn(String text, String thread, boolean attachment) {
+        if (queueOwn(text, thread, attachment)) drainSoon.run();
+    }
+
+    /** Queues a message you sent. Returns true when no write is scheduled for the queue yet. */
+    static boolean queueOwn(String text, String thread, boolean attachment) {
+        Entry entry = new Entry(System.currentTimeMillis(), clip(thread == null ? "" : thread, MAX_THREAD_CHARS),
+            text == null ? "" : clip(text, MAX_TEXT_CHARS), "", "", "", false, attachment, "", "", "", true);
+        synchronized (PENDING) {
             if (PENDING.size() >= MAX_QUEUED) PENDING.removeFirst();
             PENDING.addLast(entry);
             if (drainScheduled) return false;
@@ -530,7 +567,8 @@ public final class MessageLog {
         for (int i = entries.size() - 1; i >= 0 && found < 0; i--) if (id.equals(entries.get(i).id)) found = i;
         for (int i = entries.size() - 1; i >= 0 && found < 0 && thread != null && text != null; i--) {
             Entry entry = entries.get(i);
-            if (thread.equals(entry.thread) && text.equals(entry.text)) found = i;
+            // The notification read for the unsend shows their message, so one of yours that says the same isn't it.
+            if (!entry.mine && thread.equals(entry.thread) && text.equals(entry.text)) found = i;
         }
         if (found < 0) return null;
         if (entries.get(found).unsent) return false;
@@ -893,7 +931,8 @@ public final class MessageLog {
      * the line shows for it and the picture on it.
      */
     static Entry named(Context context, Entry entry) {
-        if (!entry.sender.isEmpty()) return entry;
+        // A message you sent is yours already, and the chat's notification names the other side.
+        if (entry.mine || !entry.sender.isEmpty()) return entry;
         String[] noted = null;
         if (!entry.id.isEmpty()) {
             synchronized (NOTED) {
@@ -1384,7 +1423,7 @@ public final class MessageLog {
         for (String line : plain.split("\n", -1)) {
             if (line.isEmpty()) continue;
             // Logs written before names were kept have three columns, before unsends were marked five, before
-            // attachments were kept seven, and before voice clips were kept eight.
+            // attachments were kept seven, and before voice clips were kept eight. A message you sent has ten (#441).
             String[] parts = line.split("\t", -1);
             if (parts.length < 3) continue;
             long time;
@@ -1404,10 +1443,13 @@ public final class MessageLog {
                 parts.length > 6 && "1".equals(parts[6]),
                 parts.length > 7 && !parts[7].isEmpty(),
                 parts.length > 7 && !NO_PICTURE.equals(parts[7]) ? clip(unescape(parts[7]), MAX_ID_CHARS) : "",
-                parts.length > 8 ? kind(parts[8]) : ""));
+                parts.length > 8 ? kind(parts[8]) : "", "", parts.length > 9 && MINE.equals(parts[9])));
         }
         return entries;
     }
+
+    /** The tenth column of a message you sent. */
+    private static final String MINE = "1";
 
     /** The eighth column of an attachment the notification showed no picture for. */
     private static final String NO_PICTURE = "-";
@@ -1468,6 +1510,12 @@ public final class MessageLog {
 
     private static String line(Entry entry) {
         String start = entry.time + "\t" + escape(entry.thread) + "\t" + escape(entry.text);
+        if (entry.mine) {
+            // Every column up to the tenth. A log of anyone else's messages reads and writes as it always did.
+            return start + "\t" + escape(entry.sender) + "\t" + escape(entry.chat) + "\t" + escape(entry.id) + "\t" + (entry.unsent ? "1" : "") +
+                "\t" + (entry.attachment ? entry.media.isEmpty() ? NO_PICTURE : escape(entry.media) : "") + "\t" + escape(entry.mediaType) +
+                "\t" + MINE + "\n";
+        }
         if (entry.attachment) {
             // The kind is written only for what isn't a picture, so a log of pictures reads and writes as it always did.
             return start + "\t" + escape(entry.sender) + "\t" + escape(entry.chat) + "\t" + escape(entry.id) + "\t" + (entry.unsent ? "1" : "") +

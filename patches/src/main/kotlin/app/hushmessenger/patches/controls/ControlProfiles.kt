@@ -327,6 +327,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "message_log_lookup" to setOf("LX/8pD;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8pC;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9wz;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9ws;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_sent" to setOf("LX/AP2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
         "message_log_voice" to setOf("LX/5m0;-><init>(LX/8VU;)V"),
         "moments" to setOf("LX/j76;->A05()Z", "LX/kkT;->A05()Z"),
         "mqtt_telemetry" to setOf(
@@ -833,6 +834,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "message_log_lookup" to setOf("LX/8q0;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8pz;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9xm;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9xf;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2ks;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_sent" to setOf("LX/APp;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
         "message_log_voice" to setOf("LX/5ny;-><init>(LX/8WH;)V"),
         "moments" to setOf("LX/jKe;->A05()Z", "LX/krK;->A05()Z"),
         "mqtt_telemetry" to setOf(
@@ -1339,6 +1341,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "message_log_lookup" to setOf("LX/8qY;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8qX;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9yK;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9yD;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_sent" to setOf("LX/AQN;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
         "message_log_voice" to setOf("LX/5nZ;-><init>(LX/8Wp;)V"),
         "moments" to setOf("LX/j7N;->A05()Z", "LX/kkY;->A05()Z"),
         "mqtt_telemetry" to setOf(
@@ -1845,6 +1848,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "message_log_lookup" to setOf("LX/8qb;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8qa;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9yN;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9yG;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_sent" to setOf("LX/AQQ;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
         "message_log_voice" to setOf("LX/5nX;-><init>(LX/8Ws;)V"),
         "moments" to setOf("LX/j7H;->A05()Z", "LX/kkS;->A05()Z"),
         "mqtt_telemetry" to setOf(
@@ -2350,6 +2354,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "message_log_lookup" to setOf("LX/8oH;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8oG;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9w3;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9vw;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2ks;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_sent" to setOf("LX/AO6;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
         "message_log_voice" to setOf("LX/5m9;-><init>(LX/8UY;)V"),
         "moments" to setOf("LX/jKS;->A05()Z", "LX/krF;->A05()Z"),
         "mqtt_telemetry" to setOf(
@@ -2855,6 +2860,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "message_log_lookup" to setOf("LX/8pK;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8pJ;)Landroid/net/Uri;"),
         "message_log_media" to setOf("LX/9x6;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9wz;)Lcom/facebook/messaging/model/messages/Message;"),
         "message_log_prefetch" to setOf("LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V"),
+        "message_log_sent" to setOf("LX/AP9;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"),
         "message_log_voice" to setOf("LX/5m1;-><init>(LX/8Vb;)V"),
         "moments" to setOf("LX/j74;->A05()Z", "LX/kkO;->A05()Z"),
         "mqtt_telemetry" to setOf(

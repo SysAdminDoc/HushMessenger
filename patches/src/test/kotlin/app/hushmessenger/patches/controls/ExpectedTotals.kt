@@ -62,9 +62,10 @@ internal object ExpectedTotals {
      * the row's chip list, its tap listener and the binder's lookup of the chip to light (#447), and one asks the
      * extension at the top of the in-app browser strategy whether the Facebook app takes a Facebook link (#450), and one
      * hands each chat row's snippet and its thread to Chat tags right after the snippet plugins answer (#448), and one
-     * hands the Instants shutter ring to the extension as it's laid out, for the gallery button beside it (#427).
+     * hands the Instants shutter ring to the extension as it's laid out, for the gallery button beside it (#427), and
+     * one hands MailboxSendBinder's call to the binder it picked to Log messages you send (#441).
      */
-    const val HOOKS_591 = 440
+    const val HOOKS_591 = 441
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 401
+    const val DISCOVERY_FIXTURE_HOOKS = 402
 }

@@ -361,6 +361,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         QUIET_LOG_DROP -> validateQuietLogDrop()
         QUIET_LOG_PUSH -> validateQuietLogPush()
         MESSAGE_EFFECT -> validateMessageEffect()
+        MESSAGE_LOG_SENT -> validateMessageLogSent()
         "original_photo" -> validateOriginalPhoto()
         ORIGINAL_VIDEO -> validateOriginalVideo()
         SYSTEM_CAMERA -> validateSystemCamera()
@@ -600,6 +601,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             QUIET_LOG_DROP -> method.injectQuietLogDrop()
             QUIET_LOG_PUSH -> method.injectQuietLogPush()
             MESSAGE_EFFECT -> method.injectMessageEffect()
+            MESSAGE_LOG_SENT -> method.injectMessageLogSent()
             AUTO_REPLY -> method.injectAutoReply()
             "original_photo" -> method.injectOriginalPhoto()
             ORIGINAL_VIDEO -> method.injectOriginalVideo()
@@ -1200,7 +1202,8 @@ val hideShareStoryPatch = controlPatch("share_story", "Hide Your story when shar
 val keepMessageLogPatch = controlPatch("message_log", "Keep a message log",
     "Saves each message when its notification arrives, so you can still read it if it's unsent, and marks the ones that were. Works in end-to-end encrypted chats too. Stays on your phone. A clock next to the new message button in Chats can open the log too, and so can a row in the menu you get when you press and hold a chat, which opens just that chat's messages. Log chats that don't notify, under it, adds muted and restricted chats without notifying you.", "Privacy",
     MESSAGE_LOG, UNSENT_RECALL, UNSENT_CLEAR, MESSAGE_LOG_BUTTON, MESSAGE_LOG_CLICK, QUIET_LOG_CHECK, QUIET_LOG_DROP, QUIET_LOG_PUSH,
-    MESSAGE_LOG_MEDIA, MESSAGE_LOG_LOOKUP, MESSAGE_LOG_PREFETCH, MESSAGE_LOG_VOICE, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
+    MESSAGE_LOG_MEDIA, MESSAGE_LOG_LOOKUP, MESSAGE_LOG_PREFETCH, MESSAGE_LOG_VOICE, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP,
+    MESSAGE_LOG_SENT)
 @Suppress("unused")
 val autoReplyPatch = controlPatch("auto_reply", "Auto reply",
     "Answers messages with replies you write in HushMessenger settings, when they have words you pick or any message at all. Replies go out through Messenger's own notification reply, encrypted chats too, once every five minutes per chat or as often as you pick, every message included.", "Conversations")

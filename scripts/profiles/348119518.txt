@@ -286,6 +286,7 @@ hook message_log_click LX/2Yj;->F0D(Landroid/view/View;Ljava/lang/String;Ljava/l
 hook message_log_lookup LX/8qb;->A00(Lcom/facebook/auth/usersession/FbUserSession;Lcom/facebook/messaging/model/threadkey/ThreadKey;LX/8qa;)Landroid/net/Uri;
 hook message_log_media LX/9yN;->A01(Lcom/facebook/messaging/model/messages/ParticipantInfo;LX/9yG;)Lcom/facebook/messaging/model/messages/Message;
 hook message_log_prefetch LX/2kS;->A05(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V
+hook message_log_sent LX/AQQ;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 hook message_log_voice LX/5nX;-><init>(LX/8Ws;)V
 hook moments LX/j7H;->A05()Z
 hook moments LX/kkS;->A05()Z

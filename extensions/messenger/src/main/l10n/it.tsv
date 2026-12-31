@@ -925,6 +925,15 @@ message_log_now	Proprio ora
 message_log_ago	%s fa
 message_log_quiet_chats	Registra le chat che non notificano
 message_log_quiet_chats_help	Registra anche i messaggi delle chat silenziate e di quelle che hai limitato, senza notifica. Se le notifiche di Messenger sono disattivate nelle impostazioni di Android, dice a Facebook che sono attive, così i messaggi continuano ad arrivare al telefono per il registro e Android comunque non mostra nulla. Le chat crittografate limitate non mandano niente al telefono, quindi compaiono solo quando cerchi la persona.
+message_log_own	Registra i messaggi che invii
+message_log_own_help	Registra anche i messaggi che invii da questo telefono, come Tu, così il registro di una chat mostra entrambe le parti. Foto, video e altri allegati vengono registrati per tipo, senza il file. I tuoi messaggi annullati non vengono segnati.
+message_log_you	Tu
+message_log_you_to	Tu a %s
+message_log_sent_voice	Messaggio vocale
+message_log_sent_sticker	Sticker
+message_log_sent_file	File
+message_log_sent_gif	GIF
+message_log_sent_other	Allegato
 message_log_save_expiring	Salva i messaggi prima che vengano rimossi
 message_log_save_expiring_help	Subito prima che il registro rimuova un messaggio, questo viene aggiunto a un file di testo in Download/Messenger, un file al mese. Quel file non è crittografato, quindi le app che possono leggere i tuoi file possono leggerlo.
 message_log_search	Cerca messaggi e nomi

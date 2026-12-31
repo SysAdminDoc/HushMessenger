@@ -642,6 +642,7 @@ public final class Settings {
         owners.put(MessageLog.KEEP_PHOTOS, MessageLog.KEY);
         owners.put(MessageLog.KEEP_VIDEOS, MessageLog.KEY);
         owners.put(QuietChats.KEY, MessageLog.KEY);
+        owners.put(MessageLogSent.KEY, MessageLog.KEY);
         owners.put(MessageLogButton.KEY, MessageLog.KEY);
         owners.put(MessageLogButton.MENU_KEY, MessageLog.KEY);
         owners.put(MessageLogButton.CHAT_KEY, MessageLog.KEY);

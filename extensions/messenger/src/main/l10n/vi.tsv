@@ -925,6 +925,15 @@ message_log_now	Vừa xong
 message_log_ago	Cách đây %s
 message_log_quiet_chats	Ghi lại các đoạn chat không thông báo
 message_log_quiet_chats_help	Ghi lại cả tin nhắn từ các đoạn chat đã tắt thông báo và các đoạn chat bạn đã hạn chế, mà không báo cho bạn. Khi thông báo của Messenger bị tắt trong cài đặt Android, nó báo với Facebook là đang bật, nên tin nhắn vẫn đến điện thoại để ghi lại, còn Android vẫn không hiện gì. Đoạn chat mã hóa bạn đã hạn chế không gửi gì đến điện thoại, nên chỉ thấy được khi bạn tìm tên người đó.
+message_log_own	Ghi lại tin nhắn bạn gửi
+message_log_own_help	Ghi lại cả tin nhắn bạn gửi từ điện thoại này, hiển thị là Bạn, để nhật ký của đoạn chat có đủ hai phía. Ảnh, video và tệp đính kèm khác được ghi theo loại, không kèm tệp. Tin nhắn bạn tự thu hồi sẽ không được đánh dấu.
+message_log_you	Bạn
+message_log_you_to	Bạn (%s)
+message_log_sent_voice	Tin nhắn thoại
+message_log_sent_sticker	Nhãn dán
+message_log_sent_file	Tệp
+message_log_sent_gif	GIF
+message_log_sent_other	Tệp đính kèm
 message_log_save_expiring	Lưu tin nhắn trước khi bị xóa
 message_log_save_expiring_help	Ngay trước khi nhật ký xóa một tin nhắn, tin nhắn đó được thêm vào một tệp văn bản trong Download/Messenger, mỗi tháng một tệp. Tệp này không được mã hóa nên các ứng dụng đọc được tệp của bạn cũng đọc được nó.
 message_log_search	Tìm tin nhắn và tên

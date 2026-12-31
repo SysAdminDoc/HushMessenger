@@ -1105,6 +1105,15 @@ final class SettingsText {
         ENGLISH.put("message_log_ago", "%s ago");
         ENGLISH.put("message_log_quiet_chats", "Log chats that don't notify");
         ENGLISH.put("message_log_quiet_chats_help", "Also logs messages from muted chats and from chats you restricted, with no notification. With Messenger's notifications off in Android's settings, it tells Facebook they're on, so messages keep reaching your phone for the log while Android still shows nothing. Restricted encrypted chats send your phone nothing, so those still only show up when you search for the person.");
+        ENGLISH.put("message_log_own", "Log messages you send");
+        ENGLISH.put("message_log_own_help", "Also logs the messages you send from this phone, as You, so a chat's log reads both ways. Photos, videos and other attachments are logged by kind, without the file. Your own unsent messages aren't marked.");
+        ENGLISH.put("message_log_you", "You");
+        ENGLISH.put("message_log_you_to", "You to %s");
+        ENGLISH.put("message_log_sent_voice", "Voice message");
+        ENGLISH.put("message_log_sent_sticker", "Sticker");
+        ENGLISH.put("message_log_sent_file", "File");
+        ENGLISH.put("message_log_sent_gif", "GIF");
+        ENGLISH.put("message_log_sent_other", "Attachment");
         ENGLISH.put("message_log_save_expiring", "Save messages before they're removed");
         ENGLISH.put("message_log_save_expiring_help", "Right before the log removes a message, it's added to a text file in Download/Messenger, one file a month. That file isn't encrypted, so apps that can read your files can read it.");
         ENGLISH.put("message_log_search", "Search messages and names");
