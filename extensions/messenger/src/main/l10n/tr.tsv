@@ -1707,3 +1707,7 @@ chat_tags_folders_help	Messenger logosuna uzun bastığında etiketlerin klasör
 # context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
 chat_tags.title	Sohbet etiketleri
 chat_tags.description	Bir sohbete basılı tuttuğunda açılan menüye Etiketler seçeneğini ekler, böylece sohbetleri İş veya Aile gibi kendi etiketlerinle, her biri ayrı bir renkte işaretleyebilirsin. Bir sohbetin etiketleri, sohbet listende son mesajının önünde küçük renkli etiketler olarak görünür. Etiketler bu telefonda kalır. Etiketleri aşağıda oluştur, yeniden adlandır, rengini değiştir ve sil.
+pinned_recent_share.title	Paylaşırken sabitlenmiş ve son sohbetler
+pinned_recent_share.description	Önce kullanılabilir sabitlenmiş sohbetleri, ardından son etkinliğe göre son sohbetleri gösterir. Messenger’ın alıcı denetimlerini korur.
+sort_pinned_share	Paylaşırken sabitlenmiş sohbetleri sırala
+sort_pinned_share_help	Sabitlenmiş sohbet grubunu son etkinliğe göre sıralar. Önce Paylaşırken sabitlenmiş ve son sohbetler ayarını açın.

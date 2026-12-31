@@ -111,7 +111,7 @@ object CatalogTool {
 
     /** The control keys, once patches, settings and manifest agree on them and on the built patch names. */
     fun validateDefinitions(patchSource: String, uiSource: String, manifest: String, names: Set<String>): Set<String> {
-        val declarations = (Regex("""controlPatch\("([a-z_]+)",\s*"([^"]+)"""").findAll(patchSource)
+        val declarations = (Regex("""(?:controlPatch|pinOrderControl)\("([a-z_]+)",\s*"([^"]+)"""").findAll(patchSource)
             .map { it.groupValues[1] to it.groupValues[2] } +
             // Standalone patches that use recordControl directly instead of controlPatch:
             sequenceOf("material_you" to "Material You theme", "anonymous_stories" to "View stories anonymously",

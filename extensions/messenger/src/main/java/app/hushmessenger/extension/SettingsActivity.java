@@ -332,6 +332,7 @@ public final class SettingsActivity extends Activity {
         {"media_caption", "Put your words above the photo", "Type something, attach a photo or video, and your words go out first, as their own message above it, instead of underneath it. Mentions come along. With nothing typed, the photo goes out on its own, the way it always did.", "photos_videos"},
         {"recent_media", "Hide the recent photo card", "Opening a chat right after you take a screenshot, photo or video no longer shows a card above the message box offering to send it. You can still pick it from the gallery.", "photos_videos"},
         {"share_story", "Hide Your story when sharing", "When you share a photo, video or link into Messenger from another app, your phone's share menu no longer offers Messenger's Your story, so it goes straight to Chats. The Send to list drops Your story too, so a tap on Add can't post it by mistake. Your chats and groups are still there.", "photos_videos"},
+        {"pinned_recent_share", "Pinned and recent chats when sharing", "Shows available pinned chats first, then recent conversations by latest activity. Leaves Messenger's recipient checks in place.", "photos_videos"},
         {"system_camera", "Use the phone's camera app", "The camera button in a chat opens your phone's camera app. The photo opens in Messenger's editor, ready to send. Turn on Ask photo or video to record videos too.", "photos_videos"},
         {"external_gallery", "Open your gallery app", "The gallery button in a chat opens your phone's own gallery app. One photo or video opens in Messenger's editor for that chat, ready to send. Pick several and Messenger's Send to sheet opens with all of them and that chat at the top.", "photos_videos"},
         {"gallery_to_chat", "Put gallery picks in the chat", "With Open your gallery app on, what you pick goes into the chat's message box like Messenger's own gallery, instead of the editor or the Send to sheet. Nothing sends until you tap Send. A chat that was already open needs opening again.", "photos_videos"},
@@ -940,9 +941,11 @@ public final class SettingsActivity extends Activity {
             String help = accessHelpText();
             if (!help.contentEquals(accessHelp.getText())) accessHelp.setText(help);
         }
+        PinnedShareCompletion.normalizeSort();
         binding = true;
         try {
             for (Switch control : switches) {
+                if (PinnedShareCompletion.SHARE_ORDER.equals(control.getTag())) bindShareSort(control);
                 control.setChecked(Settings.preferences.getBoolean((String) control.getTag(), false));
                 refreshStatus(control);
             }
@@ -958,6 +961,17 @@ public final class SettingsActivity extends Activity {
         callRecording.fill();
         readReceiptChats.fill();
         updateSetup();
+    }
+
+    private void bindShareSort(Switch control) {
+        boolean allowed = PinnedShareCompletion.sortAvailable();
+        control.setEnabled(allowed);
+        if (control.getParent() instanceof View) {
+            View row = (View) control.getParent();
+            row.setEnabled(allowed);
+            View title = row.findViewWithTag("title_line_" + PinnedShareCompletion.SHARE_ORDER);
+            if (title != null) title.setAlpha(allowed ? 1f : 0.38f);
+        }
     }
 
     private void adaptToHeight(int height) {
@@ -1499,7 +1513,7 @@ public final class SettingsActivity extends Activity {
                 addPageReset(group, last);
             }
             LinearLayout row = controlRow(spec[0], text.control(spec, 1), text.control(spec, 2), true);
-            if ("bubbles".equals(spec[0]) || "facebook".equals(spec[0]) || Settings.TAB_BADGES.equals(spec[0]) || OwnFont.KEY.equals(spec[0])
+            if (PinnedShareCompletion.SHARE.equals(spec[0]) || "bubbles".equals(spec[0]) || "facebook".equals(spec[0]) || Settings.TAB_BADGES.equals(spec[0]) || OwnFont.KEY.equals(spec[0])
                     || MessageLog.KEY.equals(spec[0]) || AutoReply.KEY.equals(spec[0]) || Settings.AVATAR_SHAPE.equals(spec[0])
                     || QuietCalls.KEY.equals(spec[0]) || HomeHeader.KEY.equals(spec[0]) || ChatHiding.KEY.equals(spec[0])
                     || HiddenWords.KEY.equals(spec[0])
@@ -1517,7 +1531,12 @@ public final class SettingsActivity extends Activity {
                 // Below the row, where TalkBack reaches them: the row's label column hides its descendants.
                 LinearLayout wrapper = ui.column();
                 ui.add(wrapper, row, 0);
-                if ("bubbles".equals(spec[0])) addBubbleModes(wrapper);
+                if (PinnedShareCompletion.SHARE.equals(spec[0])) {
+                    LinearLayout child = controlRow(PinnedShareCompletion.SHARE_ORDER,
+                        text.format("sort_pinned_share"), text.format("sort_pinned_share_help"), false);
+                    ui.add(wrapper, child, 8);
+                    bindShareSort(child.findViewWithTag(PinnedShareCompletion.SHARE_ORDER));
+                } else if ("bubbles".equals(spec[0])) addBubbleModes(wrapper);
                 else if ("facebook".equals(spec[0])) ui.add(wrapper, controlRow(Settings.KEEP_FACEBOOK_PROFILE,
                     text.format("facebook_keep_profile"), text.format("facebook_keep_profile_help"), false), 8);
                 else if (Settings.AVATAR_SHAPE.equals(spec[0])) ui.add(wrapper, controlRow(Settings.AVATAR_ROUNDED,

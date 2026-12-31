@@ -22,6 +22,7 @@ import kotlin.test.assertTrue
 class DefaultSelectionPolicyTest {
     /** The patches left out of the default selection, and why each one is. */
     private val keptOptIn = mapOf(
+        "Pinned and recent chats when sharing" to "The exact recipient mapper and filter have only been verified for one stock APK variant.",
         "Clone install under another package name" to "It installs Messenger under a second package name and " +
             "app name, so it's a different app on the phone, with no switch to turn it back.",
         "Spoof package version" to "It raises the version code in the manifest, so going back to Meta's number " +
@@ -59,8 +60,19 @@ class DefaultSelectionPolicyTest {
     @Test fun theDeclarationsLeaveOutExactlyTheKeptPatches() {
         val sources = File("src/main/kotlin").takeIf { it.isDirectory } ?: File("patches/src/main/kotlin")
         assertTrue(sources.isDirectory, "could not find the patch sources from ${File(".").absolutePath}")
+        val helperSource = sources.resolve("app/hushmessenger/patches/controls/PinnedChatOrdering.kt").readText()
+        val helperCalls = sources.resolve("app/hushmessenger/patches/controls/MessengerControlsPatch.kt").readText()
+        val helperOptIns = if (Regex("""\bdefault\s*=\s*false""").containsMatchIn(helperSource)) {
+            Regex("""pinOrderControl\("[a-z_]+",\s*"([^"]+)"""").findAll(helperCalls)
+                .map { it.groupValues[1] }.toSet()
+        } else emptySet()
         val leftOut = sources.walkTopDown().filter { it.extension == "kt" }.flatMap { file ->
             val text = file.readText()
+            if (file.name == "PinnedChatOrdering.kt") {
+                assertEquals(1, Regex("""\bdefault\s*=\s*false""").findAll(text).count())
+                assertTrue(helperOptIns.isNotEmpty(), "opt-in helper has no named callers")
+                return@flatMap helperOptIns.asSequence()
+            }
             Regex("""\bdefault\s*=\s*false""").findAll(text).map { match ->
                 // A name is a string or a constant declared in the same file, the way all three kept patches name themselves.
                 val declared = Regex("""\bname\s*=\s*(?:"([^"]+)"|([A-Z][A-Z0-9_]*))""")

@@ -1707,3 +1707,7 @@ chat_tags_folders_help	Le tue etichette compaiono accanto alle cartelle quando t
 # context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
 chat_tags.title	Etichette delle chat
 chat_tags.description	Aggiunge Etichette al menu che compare quando tieni premuta una chat, così puoi etichettare le chat a modo tuo, come Lavoro o Famiglia, ogni etichetta con il suo colore. Le etichette di una chat compaiono come piccole etichette colorate davanti all'ultimo messaggio nell'elenco delle chat. Le etichette restano su questo telefono. Crea, rinomina, ricolora ed elimina le etichette qui sotto.
+pinned_recent_share.title	Chat fissate e recenti in invio
+pinned_recent_share.description	Mostra prima le chat fissate disponibili, poi le conversazioni recenti per attività. Mantiene i controlli sui destinatari di Messenger.
+sort_pinned_share	Ordina le chat fissate durante la condivisione
+sort_pinned_share_help	Ordina il gruppo delle chat fissate per attività recente. Attiva prima Chat fissate e recenti durante la condivisione.

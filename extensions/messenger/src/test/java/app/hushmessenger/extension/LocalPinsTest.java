@@ -149,6 +149,57 @@ public class LocalPinsTest {
         LocalPins.route = LocalPins.Route.of(ROUTE, LocalPinsTest.class.getClassLoader());
     }
 
+    // The verified share build's key, flags and optional inbox timestamp. The other three parts
+    // are not consumed by savedForShare; Route.of separately validates them for the inbox hook.
+    private static final String SHARE_SUMMARY = "Lcom/facebook/messaging/model/threads/ThreadSummary;->";
+    private static final String SHARE_ROUTE = SHARE_SUMMARY + "A0f:Lcom/facebook/messaging/model/threadkey/ThreadKey;|"
+        + SHARE_SUMMARY + "A2T:Z|" + SHARE_SUMMARY + "A2S:Z|"
+        + SUPPLIER + "->list:Lapp/hushmessenger/extension/LocalPinsTest$Rows;|"
+        + SUPPLIER + "->subscribe(" + SUPPLIER + "Z)V|" + SUPPLIER + "->count:I";
+    private static final String SHARE_TIME = "|" + SHARE_SUMMARY + "A0M:J";
+
+    @Test public void sharingReadsSavedPinsWithBothLegacyAndTimedRoutes() throws Exception {
+        assertTrue(LocalPins.pinFull(new Key("second")));
+        assertTrue(LocalPins.pinFull(new Key("first")));
+        restart();
+        for (String route : Arrays.asList(SHARE_ROUTE, SHARE_ROUTE + SHARE_TIME,
+                SHARE_ROUTE.replace("A2T:Z|" + SHARE_SUMMARY + "A2S:Z",
+                    "A2S:Z|" + SHARE_SUMMARY + "A2T:Z") + SHARE_TIME)) {
+            Set<String> saved = LocalPins.savedForShare("100", route);
+            assertNotNull(saved);
+            assertEquals(Arrays.asList("second", "first"), new ArrayList<>(saved));
+            try {
+                saved.clear();
+                fail("The share hook must not mutate saved pins");
+            } catch (UnsupportedOperationException expected) {
+                // A read-only copy of this account's pins.
+            }
+        }
+        assertEquals(Collections.emptySet(), LocalPins.savedForShare("100", ""));
+    }
+
+    @Test public void sharingRefusesUnexpectedRouteFields() {
+        for (String bad : Arrays.asList(null, SHARE_ROUTE + "|", SHARE_ROUTE + SHARE_TIME + SHARE_TIME,
+                SHARE_ROUTE + "|" + SHARE_SUMMARY + "A0N:J", SHARE_ROUTE + "|" + SHARE_SUMMARY + "A0M:I",
+                SHARE_ROUTE.replace("A0f:", "A0g:"), SHARE_ROUTE.replace("A2S:Z", "A2T:Z"))) {
+            assertNull(bad, LocalPins.savedForShare("100", bad));
+        }
+    }
+
+    @Test public void sharingCannotReadPinsFromAnotherAccount() throws Exception {
+        assertTrue(LocalPins.pinFull(new Key("mine")));
+        String timed = SHARE_ROUTE + SHARE_TIME;
+        assertNull(LocalPins.savedForShare("200", timed));
+        assertNull(LocalPins.savedForShare(null, timed));
+        File folder = context.getDatabasePath(LocalPins.KEY).getParentFile();
+        assertTrue(new File(folder, "msys_database_100").delete());
+        account("200");
+        assertNull("A cached previous account must not leak its pins", LocalPins.savedForShare("200", timed));
+        assertNull(LocalPins.savedForShare("100", timed));
+        restart();
+        assertEquals(Collections.emptySet(), LocalPins.savedForShare("200", timed));
+    }
+
     @Test public void aPinPastTheAccountsLimitStaysHereAndSitsUnderItsServerPins() {
         Summary server = new Summary("server");
         server.other = true;
@@ -472,6 +523,32 @@ public class LocalPinsTest {
         LocalPins.arrange(supplier);
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3));
         assertEquals(1, supplier.subscribed);
+    }
+
+    @Test public void sharingKeepsStockPinOrderWhenTheInboxSortChanges() throws Exception {
+        sortOn();
+        Settings.preferences.edit().putBoolean(LocalPins.KEY, false).commit();
+        assertTrue(Settings.installed.contains(PinnedShareCompletion.SHARE));
+        Summary old = Summary.pinnedAt("old", 10);
+        Summary newer = Summary.pinnedAt("newer", 20);
+        Summary plain = Summary.at("plain", 40);
+        Supplier supplier = new Supplier(old, newer, plain);
+        LocalPins.arrange(supplier);
+        assertEquals(Arrays.asList("newer", "old", "plain"), order(supplier));
+        assertEquals(Arrays.asList(old, newer, plain), new ArrayList<>(ShareInboxOrder.original(supplier.list)));
+
+        old.time = 30;
+        LocalPins.arrange(supplier);
+        assertEquals(Arrays.asList("old", "newer", "plain"), order(supplier));
+        assertEquals(Arrays.asList(old, newer, plain), new ArrayList<>(ShareInboxOrder.original(supplier.list)));
+        LocalPins.arrange(supplier);
+        assertEquals(Arrays.asList(old, newer, plain), new ArrayList<>(ShareInboxOrder.original(supplier.list)));
+
+        // A new stock list (even with the same row identities) gets its own order.
+        supplier.list = Rows.copyOf(Arrays.asList(newer, old, plain));
+        LocalPins.arrange(supplier);
+        assertEquals(Arrays.asList("old", "newer", "plain"), order(supplier));
+        assertEquals(Arrays.asList(newer, old, plain), new ArrayList<>(ShareInboxOrder.original(supplier.list)));
     }
 
     @Test public void theSortTakesThePinsKeptOnThisPhoneByTheirTimeNotTheOrderTheyWerePinned() throws Exception {

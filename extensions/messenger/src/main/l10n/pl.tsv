@@ -1722,3 +1722,7 @@ chat_tags_folders_help	Po przytrzymaniu logo Messengera twoje etykiety pojawiaj�
 # context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
 chat_tags.title	Etykiety czatów
 chat_tags.description	Dodaje Etykiety do menu, które otwierasz przytrzymaniem czatu, żeby oznaczać czaty po swojemu, np. Praca czy Rodzina, każdą etykietą w innym kolorze. Etykiety czatu widać jako małe kolorowe znaczki przed jego ostatnią wiadomością na liście czatów. Etykiety zostają na tym telefonie. Twórz etykiety, zmieniaj ich nazwy i kolory oraz usuwaj je poniżej.
+pinned_recent_share.title	Przypięte i ostatnie przy wysyłaniu
+pinned_recent_share.description	Pokazuje najpierw dostępne przypięte czaty, a następnie ostatnie rozmowy według aktywności. Zachowuje sprawdzanie odbiorców przez Messengera.
+sort_pinned_share	Sortuj przypięte czaty przy udostępnianiu
+sort_pinned_share_help	Sortuje przypięte czaty według ostatniej aktywności. Najpierw włącz przypięte i ostatnie czaty przy udostępnianiu.

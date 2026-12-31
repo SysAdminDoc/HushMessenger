@@ -1707,3 +1707,7 @@ chat_tags_folders_help	Nhãn của bạn hiện cạnh các thư mục khi bạn
 # context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
 chat_tags.title	Nhãn phòng chat
 chat_tags.description	Thêm mục Nhãn vào menu hiện ra khi bạn nhấn giữ một phòng chat, để bạn gắn nhãn cho phòng chat theo cách của mình, như Công việc hay Gia đình, mỗi nhãn một màu. Nhãn của phòng chat hiện thành những nhãn màu nhỏ trước tin nhắn cuối trong danh sách trò chuyện. Nhãn chỉ lưu trên điện thoại này. Tạo, đổi tên, đổi màu và xóa nhãn ở bên dưới.
+pinned_recent_share.title	Đoạn chat đã ghim và gần đây khi chia sẻ
+pinned_recent_share.description	Hiển thị các đoạn chat đã ghim có sẵn trước, sau đó là các cuộc trò chuyện gần đây theo hoạt động. Giữ nguyên việc kiểm tra người nhận của Messenger.
+sort_pinned_share	Sắp xếp đoạn chat đã ghim khi chia sẻ
+sort_pinned_share_help	Sắp xếp nhóm đoạn chat đã ghim theo hoạt động gần nhất. Trước tiên hãy bật Đoạn chat đã ghim và gần đây khi chia sẻ.

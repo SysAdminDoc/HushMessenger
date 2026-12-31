@@ -1707,3 +1707,7 @@ chat_tags_folders_help	長按 Messenger 標誌時，你的標籤會顯示在資�
 # context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
 chat_tags.title	聊天室標籤
 chat_tags.description	在長按聊天室所顯示的選單中加入「標籤」，讓你用自己的方式標記聊天室，例如「工作」或「家人」，每個標籤各有顏色。聊天室的標籤會以彩色小標示顯示在聊天清單中最後一則訊息的前面。標籤只保存在這支手機上。可在下方建立、重新命名、換顏色和刪除標籤。
+pinned_recent_share.title	分享時顯示置頂與最近的聊天室
+pinned_recent_share.description	先顯示可用的置頂聊天室，再依最近活動顯示近期對話。保留 Messenger 的收件者檢查機制。
+sort_pinned_share	分享時排序置頂聊天室
+sort_pinned_share_help	依最近活動排序置頂聊天室群組。請先開啟「分享時顯示置頂與最近的聊天室」。
