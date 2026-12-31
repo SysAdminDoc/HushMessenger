@@ -69,7 +69,7 @@ class ControlDiscoveryTest {
                     """.trimIndent()
                     "ai_fab" -> "const-string v0, \"AiFabComponent\"\nconst/4 v0, 0x0\nreturn-object v0"
                     "muse_fab" -> "const/4 v0, 0x0\nreturn-object v0"
-                    "subtabs", "typing" -> "return-void"
+                    "subtabs", "typing", CALL_RECORDING_CALLS -> "return-void"
                     "allow_screenshot" -> if (id.contains("(Landroid/view/Window;)")) SECURE_WINDOW_BODY else "return-void"
                     "keep_unsent" -> "const-string v0, \"com.facebook.stella.ipc.messenger.ACTION_REVOKE_MESSAGE\"\nreturn-void"
                     UNSENT_RECALL -> "const-string v0, \"NotificationRecaller\"\nconst/4 v0, 0x0\nreturn v0"

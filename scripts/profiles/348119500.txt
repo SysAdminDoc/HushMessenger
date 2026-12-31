@@ -89,6 +89,7 @@ hook call_recording Lorg/webrtc/voiceengine/WebRtcAudioRecord$AudioRecordThread;
 hook call_recording Lorg/webrtc/voiceengine/WebRtcAudioTrack$AudioTrackThread;->run()V
 hook call_recording Lorg/webrtc/voiceengine/WebRtcAudioTrack;->startPlayout()Z
 hook call_recording Lorg/webrtc/voiceengine/WebRtcAudioTrack;->stopPlayout()Z
+hook call_recording_calls Lcom/facebook/messaging/callstab/components/CallLogBottomSheetFragment;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
 hook car_extension_gate LX/A0x;->A00(Landroid/graphics/Bitmap;)V
 hook car_messages LX/0Os;->Av7(LX/0JO;)V
 hook chat_animation Landroidx/fragment/app/Fragment;->onCreateAnimation(IZI)Landroid/view/animation/Animation;

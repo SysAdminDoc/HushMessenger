@@ -191,6 +191,21 @@ call_recording_saved_channel	ไฟล์บันทึกเสียงกา
 call_recording_saved_title	บันทึกเสียงการโทรแล้ว
 call_recording_share	แชร์
 call_recording_send	ส่งในแชท
+call_recording_lists	หาไฟล์บันทึกในการโทรและแชท
+call_recording_lists_help	แตะการโทรที่คุณบันทึกไว้ในรายการการโทร แล้วแผงของการโทรนั้นจะมีปุ่มเล่นไฟล์บันทึก แชทที่มีไฟล์บันทึกจะมีไฟล์บันทึกการโทรในหน้ารายละเอียดและในเมนูที่ขึ้นเมื่อกดแชทค้างไว้ในรายการแชท ข้อมูลว่าการโทรแต่ละครั้งเป็นกับใครจะเก็บไว้ในรายการบนโทรศัพท์เครื่องนี้เท่านั้น ไฟล์บันทึกที่ทำก่อนเปิดตัวเลือกนี้จะจับคู่จากชื่อไฟล์
+call_recording_see_all	ดูไฟล์บันทึก
+call_recording_play	เล่นไฟล์บันทึก
+call_recording_list_row	ไฟล์บันทึกการโทร
+call_recording_list_count	ไฟล์บันทึกการโทร (%d)
+call_recording_list_for	การโทรกับ %s ใหม่สุดก่อน
+call_recording_list_all	ทุกการโทรที่บันทึกในโทรศัพท์เครื่องนี้ ใหม่สุดก่อน
+call_recording_list_empty	ไม่มีไฟล์บันทึกให้แสดง
+call_recording_list_play	เล่น
+call_recording_list_delete	ลบ
+call_recording_list_deleted	ลบไฟล์บันทึกแล้ว
+call_recording_list_gone	ไม่มีไฟล์บันทึกนั้นแล้ว
+call_recording_list_cant_open	เปิดไฟล์บันทึกนั้นไม่ได้
+call_recording_list_cant_delete	ลบไฟล์บันทึกนั้นไม่ได้
 call_captions_unsupported	ฟังก์ชันนี้ต้องใช้ Android 13 ขึ้นไป ตัวเลือกของคุณได้รับการบันทึกแล้ว
 call_captions_speak	อ่านคำบรรยายออกเสียง
 call_captions_speak_help	อ่านคำบรรยายแต่ละบรรทัดออกเสียงด้วยเสียงของโทรศัพท์เมื่อจบประโยค ใช้หูฟังเพื่อไม่ให้คู่สนทนาได้ยินด้วย

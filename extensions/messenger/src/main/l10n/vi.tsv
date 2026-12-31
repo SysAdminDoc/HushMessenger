@@ -191,6 +191,21 @@ call_recording_saved_channel	Bản ghi âm cuộc gọi đã lưu
 call_recording_saved_title	Đã lưu bản ghi âm cuộc gọi
 call_recording_share	Chia sẻ
 call_recording_send	Gửi vào một đoạn chat
+call_recording_lists	Tìm bản ghi âm trong Cuộc gọi và đoạn chat
+call_recording_lists_help	Chạm vào một cuộc gọi bạn đã ghi âm trong danh sách Cuộc gọi, bảng của nó sẽ có nút Phát bản ghi âm. Đoạn chat có bản ghi âm sẽ có mục Bản ghi âm cuộc gọi trong trang chi tiết và trong menu hiện ra khi bạn nhấn giữ đoạn chat trong danh sách. Thông tin mỗi cuộc gọi là với ai chỉ được lưu trong một danh sách trên điện thoại này. Bản ghi âm làm trước khi bật mục này được nhận ra theo tên tệp.
+call_recording_see_all	Xem bản ghi âm
+call_recording_play	Phát bản ghi âm
+call_recording_list_row	Bản ghi âm cuộc gọi
+call_recording_list_count	Bản ghi âm cuộc gọi (%d)
+call_recording_list_for	Cuộc gọi với %s, mới nhất trước.
+call_recording_list_all	Mọi cuộc gọi đã ghi âm trên điện thoại này, mới nhất trước.
+call_recording_list_empty	Không có bản ghi âm nào.
+call_recording_list_play	Phát
+call_recording_list_delete	Xóa
+call_recording_list_deleted	Đã xóa bản ghi âm
+call_recording_list_gone	Bản ghi âm đó không còn nữa
+call_recording_list_cant_open	Không mở được bản ghi âm
+call_recording_list_cant_delete	Không xóa được bản ghi âm
 call_captions_unsupported	Tính năng này cần Android 13 trở lên. Lựa chọn của bạn đã được lưu.
 call_captions_speak	Đọc to phụ đề
 call_captions_speak_help	Đọc to từng câu phụ đề bằng giọng của điện thoại khi câu nói kết thúc. Hãy dùng tai nghe để người kia không nghe thấy.

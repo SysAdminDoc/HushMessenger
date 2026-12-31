@@ -191,6 +191,21 @@ call_recording_saved_channel	Сохранённые записи звонков
 call_recording_saved_title	Запись звонка сохранена
 call_recording_share	Поделиться
 call_recording_send	Отправить в чат
+call_recording_lists	Находить записи в звонках и чатах
+call_recording_lists_help	Нажмите в списке «Звонки» на записанный звонок, и в его панели появится кнопка «Воспроизвести запись». У чата с записями появляется «Записи звонков» на странице сведений и в меню, которое открывается, если нажать и удерживать чат в списке. С кем был каждый звонок, хранится в списке только на этом телефоне. Записи, сделанные до включения, узнаются по имени файла.
+call_recording_see_all	Посмотреть записи
+call_recording_play	Воспроизвести запись
+call_recording_list_row	Записи звонков
+call_recording_list_count	Записи звонков (%d)
+call_recording_list_for	Звонки с %s, сначала новые.
+call_recording_list_all	Все звонки, записанные на этом телефоне, сначала новые.
+call_recording_list_empty	Записей нет.
+call_recording_list_play	Воспроизвести
+call_recording_list_delete	Удалить
+call_recording_list_deleted	Запись удалена
+call_recording_list_gone	Этой записи больше нет
+call_recording_list_cant_open	Не удалось открыть запись
+call_recording_list_cant_delete	Не удалось удалить запись
 call_captions_unsupported	Нужен Android 13 или новее. Ваш выбор сохранён.
 call_captions_speak	Читать субтитры вслух
 call_captions_speak_help	Читает каждый субтитр вслух голосом телефона, когда он закончен. Используйте наушники, чтобы собеседники его не слышали.

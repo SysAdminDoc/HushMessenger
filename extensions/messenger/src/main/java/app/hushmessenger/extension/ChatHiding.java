@@ -141,6 +141,7 @@ public final class ChatHiding {
         PreviewTaps.menuRow(target, rows);
         ScheduledMessages.menuRow(target, rows);
         ChatExport.menuRow(target, rows);
+        CallRecordingLists.menuRow(target, summary, rows);
     }
 
     /** A row of ours in the first empty slot, or on the end of a full menu. */
@@ -184,6 +185,15 @@ public final class ChatHiding {
                 if (target != null) ChatExport.menuTapped(target, menu);
             } catch (Throwable error) {
                 Settings.hookFailed(ChatExport.KEY, "Can't export this chat", error);
+            }
+            return true;
+        }
+        if (id == CallRecordingLists.ROW_ID) {
+            try {
+                Route target = route();
+                if (target != null) CallRecordingLists.menuTapped(target, menu);
+            } catch (Throwable error) {
+                Settings.hookFailed(CallRecording.KEY, "Can't open the chat's recordings", error);
             }
             return true;
         }

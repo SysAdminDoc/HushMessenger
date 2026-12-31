@@ -185,6 +185,21 @@ call_recording_saved_channel	Zapisane nagrania połączeń
 call_recording_saved_title	Nagranie połączenia zapisane
 call_recording_share	Udostępnij
 call_recording_send	Wyślij w czacie
+call_recording_lists	Znajdź nagrania w Połączeniach i czatach
+call_recording_lists_help	Dotknij na liście Połączenia połączenia, które nagrałeś, a jego panel pokaże przycisk Odtwórz nagranie. Czat z nagraniami ma Nagrania połączeń na stronie szczegółów i w menu, które pojawia się po przytrzymaniu czatu na liście. Z kim było każde połączenie, zapisuje się na liście tylko na tym telefonie. Nagrania zrobione przed włączeniem tej opcji są rozpoznawane po nazwie pliku.
+call_recording_see_all	Zobacz nagrania
+call_recording_play	Odtwórz nagranie
+call_recording_list_row	Nagrania połączeń
+call_recording_list_count	Nagrania połączeń (%d)
+call_recording_list_for	Połączenia z: %s, od najnowszych.
+call_recording_list_all	Wszystkie połączenia nagrane na tym telefonie, od najnowszych.
+call_recording_list_empty	Brak nagrań do pokazania.
+call_recording_list_play	Odtwórz
+call_recording_list_delete	Usuń
+call_recording_list_deleted	Nagranie usunięte
+call_recording_list_gone	Tego nagrania już nie ma
+call_recording_list_cant_open	Nie udało się otworzyć nagrania
+call_recording_list_cant_delete	Nie udało się usunąć nagrania
 call_captions_unsupported	To wymaga Androida 13 lub nowszego. Twój wybór jest zapisany.
 call_captions_speak	Czytaj napisy na głos
 call_captions_speak_help	Czyta każdy gotowy napis na głos głosem telefonu. Używaj słuchawek, żeby inni rozmówcy też tego nie słyszeli.

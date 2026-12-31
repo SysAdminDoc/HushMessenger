@@ -191,6 +191,21 @@ call_recording_saved_channel	Registrazioni delle chiamate salvate
 call_recording_saved_title	Registrazione della chiamata salvata
 call_recording_share	Condividi
 call_recording_send	Invia in una chat
+call_recording_lists	Trova le registrazioni in Chiamate e chat
+call_recording_lists_help	Tocca nell'elenco Chiamate una chiamata che hai registrato e il suo pannello mostra il pulsante Riproduci registrazione. Una chat con registrazioni mostra Registrazioni delle chiamate nella sua pagina dei dettagli e nel menu che compare tenendo premuta la chat nell'elenco. Con chi era ogni chiamata resta in un elenco solo su questo telefono. Le registrazioni fatte prima di attivarlo si riconoscono dal nome del file.
+call_recording_see_all	Vedi le registrazioni
+call_recording_play	Riproduci registrazione
+call_recording_list_row	Registrazioni delle chiamate
+call_recording_list_count	Registrazioni delle chiamate (%d)
+call_recording_list_for	Chiamate con %s, dalla più recente.
+call_recording_list_all	Ogni chiamata registrata su questo telefono, dalla più recente.
+call_recording_list_empty	Nessuna registrazione da mostrare.
+call_recording_list_play	Riproduci
+call_recording_list_delete	Elimina
+call_recording_list_deleted	Registrazione eliminata
+call_recording_list_gone	Quella registrazione non c'è più
+call_recording_list_cant_open	Impossibile aprire la registrazione
+call_recording_list_cant_delete	Impossibile eliminare la registrazione
 call_captions_unsupported	Serve Android 13 o versioni successive. La tua scelta è salvata.
 call_captions_speak	Leggi i sottotitoli ad alta voce
 call_captions_speak_help	Legge ad alta voce ogni sottotitolo con la voce del telefono appena è completo. Usa gli auricolari, così gli altri non lo sentono.

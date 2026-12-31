@@ -191,6 +191,21 @@ call_recording_saved_channel	Kaydedilmiş arama kayıtları
 call_recording_saved_title	Arama kaydı kaydedildi
 call_recording_share	Paylaş
 call_recording_send	Bir sohbete gönder
+call_recording_lists	Kayıtları Aramalar'da ve sohbetlerde bul
+call_recording_lists_help	Aramalar listesinde kaydettiğin bir aramaya dokun, panelinde Kaydı oynat düğmesi çıkar. Kaydı olan bir sohbette, ayrıntılar sayfasında ve sohbet listesinde basılı tuttuğunda açılan menüde Arama kayıtları çıkar. Her aramanın kiminle yapıldığı yalnızca bu telefondaki bir listede tutulur. Bu açılmadan önce yapılan kayıtlar dosya adlarından eşleştirilir.
+call_recording_see_all	Kayıtları gör
+call_recording_play	Kaydı oynat
+call_recording_list_row	Arama kayıtları
+call_recording_list_count	Arama kayıtları (%d)
+call_recording_list_for	%s ile aramalar, en yenisi önce.
+call_recording_list_all	Bu telefonda kaydedilen tüm aramalar, en yenisi önce.
+call_recording_list_empty	Gösterilecek kayıt yok.
+call_recording_list_play	Oynat
+call_recording_list_delete	Sil
+call_recording_list_deleted	Kayıt silindi
+call_recording_list_gone	O kayıt artık yok
+call_recording_list_cant_open	Kayıt açılamadı
+call_recording_list_cant_delete	Kayıt silinemedi
 call_captions_unsupported	Bunun için Android 13 veya daha yenisi gerekir. Seçimin kaydedildi.
 call_captions_speak	Altyazıları sesli oku
 call_captions_speak_help	Her altyazı bitince telefonun sesiyle okunur. Karşı taraf da duymasın diye kulaklık kullan.

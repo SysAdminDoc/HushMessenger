@@ -650,6 +650,7 @@ public final class Settings {
         owners.put(CallRecordings.HIDE_BUTTONS, CallRecording.KEY);
         owners.put(CallRecordings.FOLD_BUTTONS, CallRecording.KEY);
         owners.put(CallRecordings.VIDEO, CallRecording.KEY);
+        owners.put(CallRecordings.LISTS, CallRecording.KEY);
         owners.put(CallRecordings.HEVC, CallRecording.KEY);
         owners.put(CallCaptions.SPEAK, CallCaptions.KEY);
         owners.put(CallCaptions.DUCK, CallCaptions.KEY);

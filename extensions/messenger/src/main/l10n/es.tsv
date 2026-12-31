@@ -191,6 +191,21 @@ call_recording_saved_channel	Grabaciones de llamadas guardadas
 call_recording_saved_title	Grabación de llamada guardada
 call_recording_share	Compartir
 call_recording_send	Enviar a un chat
+call_recording_lists	Buscar grabaciones en Llamadas y chats
+call_recording_lists_help	Toca en la lista de Llamadas una llamada que grabaste y su hoja muestra un botón Reproducir grabación. Un chat con grabaciones muestra Grabaciones de llamadas en su página de detalles y en el menú que aparece al mantener pulsado el chat en la lista. Con quién fue cada llamada se guarda en una lista solo en este teléfono. Las grabaciones hechas antes de activar esto se reconocen por el nombre de su archivo.
+call_recording_see_all	Ver grabaciones
+call_recording_play	Reproducir grabación
+call_recording_list_row	Grabaciones de llamadas
+call_recording_list_count	Grabaciones de llamadas (%d)
+call_recording_list_for	Llamadas con %s, de la más reciente a la más antigua.
+call_recording_list_all	Todas las llamadas grabadas en este teléfono, de la más reciente a la más antigua.
+call_recording_list_empty	No hay grabaciones que mostrar.
+call_recording_list_play	Reproducir
+call_recording_list_delete	Eliminar
+call_recording_list_deleted	Grabación eliminada
+call_recording_list_gone	Esa grabación ya no está
+call_recording_list_cant_open	No se pudo abrir la grabación
+call_recording_list_cant_delete	No se pudo eliminar la grabación
 call_captions_unsupported	Esto necesita Android 13 o posterior. Tu elección queda guardada.
 call_captions_speak	Leer los subtítulos en voz alta
 call_captions_speak_help	Lee cada subtítulo en voz alta con la voz del teléfono cuando termina. Usa auriculares para que los demás no lo oigan también.

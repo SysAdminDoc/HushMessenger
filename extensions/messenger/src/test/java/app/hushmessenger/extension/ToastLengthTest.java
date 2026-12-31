@@ -45,6 +45,7 @@ public class ToastLengthTest {
         "own_chat_sounds_unreadable", "own_chat_sounds_not_saved", "own_chat_sounds_busy", "own_chat_sounds_timeout",
         "own_chat_sounds_silenced", "own_chat_sounds_silence_failed",
         "app_lock_failed",
+        "call_recording_list_deleted", "call_recording_list_gone", "call_recording_list_cant_open", "call_recording_list_cant_delete",
         "emoji_font_saved", "emoji_font_removed", "emoji_font_remove_failed", "emoji_font_no_emoji",
         "scheduled_messages_no_text", "scheduled_messages_too_soon", "scheduled_messages_full", "scheduled_messages_failed",
         "scheduled_messages_cancel_failed", "scheduled_messages_canceled", "scheduled_messages_removed", "scheduled_messages_exact_missing",

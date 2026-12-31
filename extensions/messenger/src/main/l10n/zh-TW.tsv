@@ -191,6 +191,21 @@ call_recording_saved_channel	已存的通話錄音
 call_recording_saved_title	通話錄音已存好
 call_recording_share	分享
 call_recording_send	傳到聊天室
+call_recording_lists	在通話和聊天室中找到錄音
+call_recording_lists_help	在通話清單中點一通你錄過的通話，它的面板會出現播放錄音按鈕。有錄音的聊天室，在詳細資料頁面和在聊天清單中按住它時出現的選單裡，會出現通話錄音檔。每通電話是和誰通話的，只記在這支手機上的清單裡。開啟這個選項前錄的錄音，會依檔名比對。
+call_recording_see_all	查看錄音
+call_recording_play	播放錄音
+call_recording_list_row	通話錄音檔
+call_recording_list_count	通話錄音檔（%d）
+call_recording_list_for	與%s的通話，最新的在前。
+call_recording_list_all	這支手機錄下的所有通話，最新的在前。
+call_recording_list_empty	沒有可顯示的錄音。
+call_recording_list_play	播放
+call_recording_list_delete	刪除
+call_recording_list_deleted	錄音已刪除
+call_recording_list_gone	那段錄音已經不在了
+call_recording_list_cant_open	無法開啟那段錄音
+call_recording_list_cant_delete	無法刪除那段錄音
 call_captions_unsupported	此功能需要 Android 13 或更新版本。你的選擇已儲存。
 call_captions_speak	朗讀字幕
 call_captions_speak_help	每句字幕說完後，以手機的語音朗讀出來。請戴耳機，以免對方也聽到。

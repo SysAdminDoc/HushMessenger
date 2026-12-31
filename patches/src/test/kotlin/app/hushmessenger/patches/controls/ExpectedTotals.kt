@@ -57,9 +57,10 @@ internal object ExpectedTotals {
      * exact times hook writes it in (#422), and one hands the push token registration's notifications answers to Log
      * chats that don't notify (#377), and one hands the SDK text binder's send params to Send every message with an
      * effect (#438), and one more hands the chat list's time to the extension where the chat row writes it itself, when
-     * Messenger's flag skips the timestamp plugin (#372).
+     * Messenger's flag skips the timestamp plugin (#372), and one hands the Calls list's call sheet to the extension as
+     * its view is made, for Find recordings in Calls and chats (#443).
      */
-    const val HOOKS_591 = 433
+    const val HOOKS_591 = 434
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 394
+    const val DISCOVERY_FIXTURE_HOOKS = 395
 }

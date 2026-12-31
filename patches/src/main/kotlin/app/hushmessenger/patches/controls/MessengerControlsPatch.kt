@@ -341,6 +341,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         LOCAL_CHAT_SEARCH -> validateLocalChatSearch()
         CHAT_JUMP, SECURE_CHAT, INVISIBLE_BUTTONS, IOS_BARS, CHAT_BAR_PLUS, PINNED_BAR -> validateChatJump()
         CALL_RECORDING -> validateCallRecording()
+        CALL_RECORDING_CALLS -> validateCallRecordingCalls()
         HOME_HEADER -> validateHomeHeader()
         TEXT_STYLE -> validateTextStyleField()
         MESSAGE_LOG, AUTO_REPLY -> validateMessageLog()
@@ -570,6 +571,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             FORWARD_SEVERAL -> method.injectForwardSeveral()
             OLD_ICONS -> method.injectOldIcons()
             CALL_RECORDING -> method.injectCallRecording()
+            CALL_RECORDING_CALLS -> method.injectCallRecordingCalls()
             HOME_HEADER -> method.injectHomeHeader()
             TEXT_STYLE -> method.injectTextStyleField()
             MESSAGE_LOG -> method.injectMessageLog()
@@ -1228,7 +1230,7 @@ val quickReactionPatch = controlPatch("quick_reaction", "Hide the quick reaction
 @Suppress("unused")
 val callRecordingPatch = controlPatch("call_recording", "Record calls",
     "Adds a Record button over Messenger during a call. The call goes into one sound file in Recordings/Messenger Calls on your phone (Music/Messenger Calls on Android 10 and 11). While it's on, calls use Android's regular audio path instead of Messenger's own, and Messenger needs a restart after you change it. Messenger doesn't tell the other people, and recording laws differ from place to place, so get everyone's OK first.", "Calls",
-    manifest = { addCallVideo() })
+    CALL_RECORDING, CALL_RECORDING_CALLS, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP, manifest = { addCallVideo() })
 @Suppress("unused")
 val callCaptionsPatch = controlPatch("call_captions", "Live captions on calls",
     "Shows what the other people say during a call as captions over Messenger. Your phone makes them itself, and it can translate them into your language and read them aloud. It needs Android 13 or newer with speech recognition on the phone. While it's on, calls use Android's regular audio path instead of Messenger's own, and Messenger needs a restart after you change it.", "Calls",

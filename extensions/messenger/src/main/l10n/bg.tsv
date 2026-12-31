@@ -191,6 +191,21 @@ call_recording_saved_channel	Запазени записи на обаждани
 call_recording_saved_title	Записът на обаждането е запазен
 call_recording_share	Споделяне
 call_recording_send	Изпращане в чат
+call_recording_lists	Намиране на записи в Обаждания и чатове
+call_recording_lists_help	Докоснете в списъка Обаждания обаждане, което сте записали, и панелът му показва бутон Пускане на записа. Чат със записи показва Записи на обаждания на страницата с подробности и в менюто, което се отваря, когато задържите чата в списъка. С кого е било всяко обаждане се пази в списък само на този телефон. Записите отпреди включването се разпознават по името на файла.
+call_recording_see_all	Преглед на записите
+call_recording_play	Пускане на записа
+call_recording_list_row	Записи на обаждания
+call_recording_list_count	Записи на обаждания (%d)
+call_recording_list_for	Обаждания с %s, най-новите първо.
+call_recording_list_all	Всички обаждания, записани на този телефон, най-новите първо.
+call_recording_list_empty	Няма записи за показване.
+call_recording_list_play	Пускане
+call_recording_list_delete	Изтриване
+call_recording_list_deleted	Записът е изтрит
+call_recording_list_gone	Този запис вече го няма
+call_recording_list_cant_open	Записът не можа да се отвори
+call_recording_list_cant_delete	Записът не можа да се изтрие
 call_captions_unsupported	Нужен е Android 13 или по-нов. Изборът ви е запазен.
 call_captions_speak	Четене на надписите на глас
 call_captions_speak_help	Чете всеки надпис на глас с гласа на телефона, щом надписът е завършен. Използвайте слушалки, за да не го чуват и другите.
