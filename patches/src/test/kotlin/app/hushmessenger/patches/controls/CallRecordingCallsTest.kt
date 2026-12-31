@@ -43,6 +43,9 @@ private const val LOOPING_BODY = """
 private fun sheet(body: String = SHEET_BODY, id: String = CALL_LOG_SHEET_CREATED, flags: Int = AccessFlags.PUBLIC.value) =
     fixtureMethod(id, body.trimIndent(), 9, flags)
 
+/** The call sheet as a class of its own, for a fixture APK that patches the whole of Record calls. */
+internal fun callLogSheetClass(): MutableClass = fixtureClass(CALL_LOG_SHEET, listOf(sheet()))
+
 private fun classes(vararg methods: MutableMethod): List<MutableClass> =
     methods.groupBy { it.definingClass }.map { (type, group) -> fixtureClass(type, group) }
 
