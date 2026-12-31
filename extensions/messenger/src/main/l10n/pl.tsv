@@ -1657,3 +1657,56 @@ forward_several_stopped	Przerwano na %1$d z %2$d
 risk_short	Meta widzi przełączniki z czerwonym !, więc zostaw je wyłączone, jeśli się martwisz.
 # context: see_them, a button on that card, before Got it, that searches the settings for the switches marked with a red !
 see_them	Pokaż je
+# context: chat_tags_row, the row Chat tags adds to the menu you get when you press and hold a chat in the chat list. It opens a sheet where you pick that chat's tags. Keep the trailing three dots.
+chat_tags_row	Etykiety…
+# context: chat_tags_title, the title of that sheet
+chat_tags_title	Etykiety
+# context: chat_tags_for, the line under that sheet's title. %1$s is the chat's name.
+chat_tags_for	Etykiety czatu: %1$s
+# context: chat_tags_none, shown in settings under the Chat tags switch while there are no tags. Tags is the menu row's name.
+chat_tags_none	Nie ma jeszcze etykiet. Utwórz etykietę tutaj albo przytrzymaj czat na liście czatów i stuknij Etykiety.
+# context: chat_tags_none_yet, shown in the Tags sheet while there are no tags yet
+chat_tags_none_yet	Nie ma jeszcze etykiet. Nazwij etykietę poniżej, a ten czat ją dostanie.
+# context: chat_tags_new_hint, the placeholder in the field where you type a tag's name. Work and Family are only examples: use common ones.
+chat_tags_new_hint	Nazwa etykiety, np. Praca albo Rodzina
+# context: chat_tags_new, the button next to that field that makes a new tag with the name typed
+chat_tags_new	Nowa etykieta
+# context: chat_tags_made, the toast after a new tag was made
+chat_tags_made	Etykieta utworzona
+# context: chat_tags_count_one, the line under a tag in settings: how many chats have it, when %d is 1
+chat_tags_count_one	%d czat
+# context: chat_tags_count_many, the same line for any other number (%d)
+chat_tags_count_many	%d czatów
+# context: chat_tags_count_few, the same line for the numbers that take the few form (%d)
+chat_tags_count_few	%d czaty
+# context: chat_tags_color, a button under a tag in settings that gives the tag the next of a few colors. It shares a row with two other buttons: keep it short.
+chat_tags_color	Kolor
+# context: chat_tags_recolored, the toast after that button. %1$s is the tag's name.
+chat_tags_recolored	Nowy kolor: %1$s
+# context: chat_tags_rename, a button under a tag in settings that opens the Rename tag sheet. Keep it short.
+chat_tags_rename	Zmień nazwę
+# context: chat_tags_rename_title, the title of the sheet that renames a tag
+chat_tags_rename_title	Zmień nazwę etykiety
+# context: chat_tags_delete, a button under a tag in settings that deletes the tag at once and takes it off every chat. Keep it short.
+chat_tags_delete	Usuń
+# context: chat_tags_deleted, the toast after a tag was deleted. %1$s is the tag's name.
+chat_tags_deleted	Usunięto %1$s
+# context: chat_tags_name_blank, a toast when New tag or Save is tapped with no name typed
+chat_tags_name_blank	Wpisz nazwę etykiety
+# context: chat_tags_name_taken, a toast when the name typed is another tag's already
+chat_tags_name_taken	Etykieta o tej nazwie już istnieje
+# context: chat_tags_full, a toast when there are as many tags as there can be
+chat_tags_full	Nie możesz mieć więcej etykiet
+# context: chat_tags_failed, a toast when a tag couldn't be saved because Messenger hasn't shown which account is signed in yet
+chat_tags_failed	Nie zapisano. Najpierw otwórz listę czatów.
+# context: chat_tags_in_place, a switch under Chat tags. The preview is the last message's text a chat shows under its name in the chat list.
+chat_tags_in_place	Etykiety zamiast podglądu
+# context: chat_tags_in_place_help, the line under that switch
+chat_tags_in_place_help	Czat z etykietami pokazuje w wierszu pod nazwą tylko swoje etykiety, bez ostatniej wiadomości. Czaty bez etykiet dalej pokazują ostatnią wiadomość.
+# context: chat_tags_folders, a switch under Chat tags that lists the tags next to the folders Chat folders makes
+chat_tags_folders	Etykiety działają jak foldery
+# context: chat_tags_folders_help, the line under that switch. Chat folders is the name of that other switch: use its translated name.
+chat_tags_folders_help	Po przytrzymaniu logo Messengera twoje etykiety pojawiają się obok folderów, więc jednym stuknięciem widzisz tylko czaty z daną etykietą. Wymaga włączonych Folderów czatów.
+# context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
+chat_tags.title	Etykiety czatów
+chat_tags.description	Dodaje Etykiety do menu, które otwierasz przytrzymaniem czatu, żeby oznaczać czaty po swojemu, np. Praca czy Rodzina, każdą etykietą w innym kolorze. Etykiety czatu widać jako małe kolorowe znaczki przed jego ostatnią wiadomością na liście czatów. Etykiety zostają na tym telefonie. Twórz etykiety, zmieniaj ich nazwy i kolory oraz usuwaj je poniżej.

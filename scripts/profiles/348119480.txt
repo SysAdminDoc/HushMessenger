@@ -114,6 +114,7 @@ hook chat_preview_size Lcom/facebook/messaging/threadlist/threaditemmenu/preview
 hook chat_promotions LX/KGP;->A0D()Z
 hook chat_promotions LX/KGP;->A0E()Z
 hook chat_read_state LX/5qS;-><init>(LX/5q3;)V
+hook chat_tags LX/2n1;->A02(Lcom/facebook/messaging/model/threads/ThreadSummary;LX/2n1;)LX/3HX;
 hook community_inbox LX/2FX;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 hook confirm_strangers LX/75a;->A0L(LX/75a;)V
 hook delivery_receipt LX/J9b;->A02(Lcom/facebook/auth/usersession/FbUserSession;LX/JTO;Lcom/google/common/base/Optional;Ljava/lang/String;)V

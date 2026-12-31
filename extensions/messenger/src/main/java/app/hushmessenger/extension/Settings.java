@@ -666,6 +666,8 @@ public final class Settings {
         owners.put(LocalPins.SORT, LocalPins.KEY);
         owners.put(ExactTime.FULL, ExactTime.KEY);
         owners.put(FolderChips.KEY, ChatFolders.KEY);
+        owners.put(ChatTags.IN_PLACE, ChatTags.KEY);
+        owners.put(ChatTags.AS_FOLDERS, ChatTags.KEY);
         SUB_SWITCHES = Collections.unmodifiableMap(owners);
     }
 

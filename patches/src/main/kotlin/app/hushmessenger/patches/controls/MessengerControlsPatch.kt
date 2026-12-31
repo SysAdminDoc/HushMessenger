@@ -401,6 +401,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         FOLDER_CHIPS -> validateFolderChips()
         FOLDER_CHIP_TAP -> validateFolderChipTap()
         FOLDER_CHIP_SHOWN -> validateFolderChipShown()
+        CHAT_TAGS -> validateChatTags()
         THEME_HISTORY -> validateThemeHistory()
         THEME_HISTORY_PICKER -> validateThemeHistoryPicker()
         FORWARD_SEVERAL -> validateForwardSeveral()
@@ -575,6 +576,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             FOLDER_CHIPS -> method.injectFolderChips()
             FOLDER_CHIP_TAP -> method.injectFolderChipTap()
             FOLDER_CHIP_SHOWN -> method.injectFolderChipShown()
+            CHAT_TAGS -> method.injectChatTags()
             THEME_HISTORY -> method.injectThemeHistory()
             THEME_HISTORY_PICKER -> method.injectThemeHistoryPicker()
             FORWARD_SEVERAL -> method.injectForwardSeveral()
@@ -970,6 +972,9 @@ val inboxTypingPatch = controlPatch("inbox_typing", "Typing in your chat list",
 @Suppress("unused")
 val exactTimePatch = controlPatch("exact_time", "Exact times in your chat list",
     "Shows the time each chat's last message came in your chat list, like 3:42 PM, instead of how long ago it was. Chats from the last week add the day, and older ones the date.", "Inbox", EXACT_TIME)
+@Suppress("unused")
+val chatTagsPatch = controlPatch("chat_tags", "Chat tags",
+    "Adds Tags to the menu you get when you press and hold a chat, so you can label chats your own way, like Work or Family, each tag in a color. A chat's tags show as small colored labels in front of its last message in your chat list, or in its place if you pick that. Tags stay on this phone.", "Inbox", CHAT_TAGS, HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
 /**
  * #433: the long press on Chats comes from Swipe between tabs' frame, the chats it marks from Hide chosen chats' list
  * hook, and Clear the unread number from the badge hook the read-here switches use. The marks themselves are Messenger's

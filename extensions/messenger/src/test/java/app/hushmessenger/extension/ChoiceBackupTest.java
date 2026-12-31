@@ -1346,6 +1346,8 @@ public class ChoiceBackupTest {
         assertEquals(0, OwnFont.shift(Settings.preferences));
         assertEquals(-10, ChoiceCodec.clean(ChoiceCodec.value(OwnFont.SHIFT_KEY), -10));
         assertEquals(0xFF123456, ChoiceCodec.clean(ChoiceCodec.value(HomeHeader.COLOR), 0x00123456));
+        assertEquals("Chat tags come back through their own reader", "t\t1\t3\tWork\nc\tana\t1\tAna",
+            ChoiceCodec.clean(ChoiceCodec.value(ChatTags.SAVED + "100"), "t\t1\t11\tWork\nnonsense\nc\tana\t1,9\tAna"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(InvisibleButtons.LEVELS), "999\tReply"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(InvisibleButtons.LEVELS), "bad line without tab"));
         assertNull(ChoiceCodec.clean(ChoiceCodec.value(InvisibleButtons.LEVELS), "-1\tReply"));

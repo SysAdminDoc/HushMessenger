@@ -1644,3 +1644,54 @@ forward_several_stopped	已停在第 %1$d/%2$d 則
 risk_short	Meta 看得到帶有紅色 ! 的開關，如果擔心就讓它們維持關閉。
 # context: see_them, a button on that card, before Got it, that searches the settings for the switches marked with a red !
 see_them	查看
+# context: chat_tags_row, the row Chat tags adds to the menu you get when you press and hold a chat in the chat list. It opens a sheet where you pick that chat's tags. Keep the trailing three dots.
+chat_tags_row	標籤…
+# context: chat_tags_title, the title of that sheet
+chat_tags_title	標籤
+# context: chat_tags_for, the line under that sheet's title. %1$s is the chat's name.
+chat_tags_for	%1$s 的標籤
+# context: chat_tags_none, shown in settings under the Chat tags switch while there are no tags. Tags is the menu row's name.
+chat_tags_none	還沒有標籤。在這裡建立一個，或在聊天清單中長按聊天室，然後點選「標籤」。
+# context: chat_tags_none_yet, shown in the Tags sheet while there are no tags yet
+chat_tags_none_yet	還沒有標籤。在下方為標籤命名，這個聊天室就會加上它。
+# context: chat_tags_new_hint, the placeholder in the field where you type a tag's name. Work and Family are only examples: use common ones.
+chat_tags_new_hint	標籤名稱，例如工作或家人
+# context: chat_tags_new, the button next to that field that makes a new tag with the name typed
+chat_tags_new	新增標籤
+# context: chat_tags_made, the toast after a new tag was made
+chat_tags_made	已建立標籤
+# context: chat_tags_count_one, the line under a tag in settings: how many chats have it, when %d is 1
+chat_tags_count_one	%d 個聊天室
+# context: chat_tags_count_many, the same line for any other number (%d)
+chat_tags_count_many	%d 個聊天室
+# context: chat_tags_color, a button under a tag in settings that gives the tag the next of a few colors. It shares a row with two other buttons: keep it short.
+chat_tags_color	顏色
+# context: chat_tags_recolored, the toast after that button. %1$s is the tag's name.
+chat_tags_recolored	已為「%1$s」換顏色
+# context: chat_tags_rename, a button under a tag in settings that opens the Rename tag sheet. Keep it short.
+chat_tags_rename	重新命名
+# context: chat_tags_rename_title, the title of the sheet that renames a tag
+chat_tags_rename_title	重新命名標籤
+# context: chat_tags_delete, a button under a tag in settings that deletes the tag at once and takes it off every chat. Keep it short.
+chat_tags_delete	刪除
+# context: chat_tags_deleted, the toast after a tag was deleted. %1$s is the tag's name.
+chat_tags_deleted	已刪除「%1$s」
+# context: chat_tags_name_blank, a toast when New tag or Save is tapped with no name typed
+chat_tags_name_blank	請輸入標籤名稱
+# context: chat_tags_name_taken, a toast when the name typed is another tag's already
+chat_tags_name_taken	已經有同名的標籤
+# context: chat_tags_full, a toast when there are as many tags as there can be
+chat_tags_full	標籤數量已達上限
+# context: chat_tags_failed, a toast when a tag couldn't be saved because Messenger hasn't shown which account is signed in yet
+chat_tags_failed	無法儲存，請先開啟聊天清單。
+# context: chat_tags_in_place, a switch under Chat tags. The preview is the last message's text a chat shows under its name in the chat list.
+chat_tags_in_place	以標籤取代預覽
+# context: chat_tags_in_place_help, the line under that switch
+chat_tags_in_place_help	有標籤的聊天室在名稱下方那一行只顯示標籤，不顯示最後一則訊息。沒有標籤的聊天室照樣顯示最後一則訊息。
+# context: chat_tags_folders, a switch under Chat tags that lists the tags next to the folders Chat folders makes
+chat_tags_folders	把標籤當成資料夾
+# context: chat_tags_folders_help, the line under that switch. Chat folders is the name of that other switch: use its translated name.
+chat_tags_folders_help	長按 Messenger 標誌時，你的標籤會顯示在資料夾旁邊，點一下就只顯示有該標籤的聊天室。需要開啟「聊天室資料夾」。
+# context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
+chat_tags.title	聊天室標籤
+chat_tags.description	在長按聊天室所顯示的選單中加入「標籤」，讓你用自己的方式標記聊天室，例如「工作」或「家人」，每個標籤各有顏色。聊天室的標籤會以彩色小標示顯示在聊天清單中最後一則訊息的前面。標籤只保存在這支手機上。可在下方建立、重新命名、換顏色和刪除標籤。

@@ -170,6 +170,7 @@ internal fun sharedChecks(): List<WalkCheck> = listOf(
     inboxTypingReaders,
     bubbleKeyboardClasses,
     photoDetailsSaves,
+    chatTagSnippetMakers,
 )
 
 /** Match semantics first, then require the exact set the build's profile records. */
@@ -419,6 +420,7 @@ private fun findControlsIn(classes: Iterable<ClassDef>, community: CommunityInbo
     found.getValue(FOLDER_CHIP_SHOWN).addAll(folderChipShown)
     found.getValue(FOLDER_CHIP_TAP).addAll(findFolderChipTap(classes, folderChipShown))
     found.getValue(FOLDER_CHIPS).addAll(findFolderChips(classes))
+    found.getValue(CHAT_TAGS).addAll(findChatTags(classes))
     // The launcher shortcut writers aren't a control, but they're found while the walk can say who may write one.
     keepShortcutWriters(classes)
     return found

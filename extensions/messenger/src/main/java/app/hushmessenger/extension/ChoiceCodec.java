@@ -113,6 +113,7 @@ final class ChoiceCodec {
         texts(MessageActions.HIDDEN, MessageActions.KEY),
         texts(ChatHiding.SAVED, ChatHiding.KEY),
         texts(ChatFolders.SAVED, ChatFolders.KEY),
+        texts(ChatTags.SAVED, ChatTags.KEY),
         texts(LocalPins.SAVED, LocalPins.KEY),
         bools(QuietCalls.CHAT_PREFIX, QuietCalls.KEY),
         text(ReadReceiptChats.SCOPE, ReadReceiptChats.KEY),
@@ -292,6 +293,7 @@ final class ChoiceCodec {
                 if (OwnChatSounds.VOLUME.equals(spec.key)) return Arrays.asList(OwnChatSounds.VOLUMES).contains(text) ? text : null;
                 if (OwnChatSounds.LEVEL.equals(spec.key)) return Arrays.asList(OwnChatSounds.LEVELS).contains(text) ? text : null;
                 if (HomeHeader.TEXT.equals(spec.key)) return HomeHeader.clean(text);
+                if (ChatTags.SAVED.equals(spec.key)) return ChatTags.Shelf.parse(text).encode();
                 if (HiddenWords.WORDS.equals(spec.key)) return cut(text, HiddenWords.MAX_LENGTH);
                 if (MaterialYouTheme.STYLE_KEY.equals(spec.key))
                     return Arrays.asList(TonePalette.STYLES).contains(text) ? text : null;

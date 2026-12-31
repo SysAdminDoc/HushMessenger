@@ -1644,3 +1644,54 @@ forward_several_stopped	Đã dừng ở %1$d/%2$d
 risk_short	Meta có thể thấy các công tắc có dấu ! màu đỏ, nên hãy để chúng tắt nếu bạn lo lắng.
 # context: see_them, a button on that card, before Got it, that searches the settings for the switches marked with a red !
 see_them	Xem
+# context: chat_tags_row, the row Chat tags adds to the menu you get when you press and hold a chat in the chat list. It opens a sheet where you pick that chat's tags. Keep the trailing three dots.
+chat_tags_row	Nhãn…
+# context: chat_tags_title, the title of that sheet
+chat_tags_title	Nhãn
+# context: chat_tags_for, the line under that sheet's title. %1$s is the chat's name.
+chat_tags_for	Nhãn cho %1$s
+# context: chat_tags_none, shown in settings under the Chat tags switch while there are no tags. Tags is the menu row's name.
+chat_tags_none	Chưa có nhãn nào. Hãy tạo ở đây, hoặc nhấn giữ một phòng chat trong danh sách trò chuyện rồi chọn Nhãn.
+# context: chat_tags_none_yet, shown in the Tags sheet while there are no tags yet
+chat_tags_none_yet	Chưa có nhãn nào. Đặt tên cho một nhãn bên dưới và phòng chat này sẽ có nhãn đó.
+# context: chat_tags_new_hint, the placeholder in the field where you type a tag's name. Work and Family are only examples: use common ones.
+chat_tags_new_hint	Tên nhãn, như Công việc hay Gia đình
+# context: chat_tags_new, the button next to that field that makes a new tag with the name typed
+chat_tags_new	Nhãn mới
+# context: chat_tags_made, the toast after a new tag was made
+chat_tags_made	Đã tạo nhãn
+# context: chat_tags_count_one, the line under a tag in settings: how many chats have it, when %d is 1
+chat_tags_count_one	%d phòng chat
+# context: chat_tags_count_many, the same line for any other number (%d)
+chat_tags_count_many	%d phòng chat
+# context: chat_tags_color, a button under a tag in settings that gives the tag the next of a few colors. It shares a row with two other buttons: keep it short.
+chat_tags_color	Màu
+# context: chat_tags_recolored, the toast after that button. %1$s is the tag's name.
+chat_tags_recolored	Màu mới cho %1$s
+# context: chat_tags_rename, a button under a tag in settings that opens the Rename tag sheet. Keep it short.
+chat_tags_rename	Đổi tên
+# context: chat_tags_rename_title, the title of the sheet that renames a tag
+chat_tags_rename_title	Đổi tên nhãn
+# context: chat_tags_delete, a button under a tag in settings that deletes the tag at once and takes it off every chat. Keep it short.
+chat_tags_delete	Xóa
+# context: chat_tags_deleted, the toast after a tag was deleted. %1$s is the tag's name.
+chat_tags_deleted	Đã xóa %1$s
+# context: chat_tags_name_blank, a toast when New tag or Save is tapped with no name typed
+chat_tags_name_blank	Hãy nhập tên cho nhãn
+# context: chat_tags_name_taken, a toast when the name typed is another tag's already
+chat_tags_name_taken	Đã có nhãn mang tên này
+# context: chat_tags_full, a toast when there are as many tags as there can be
+chat_tags_full	Bạn đã có số nhãn tối đa
+# context: chat_tags_failed, a toast when a tag couldn't be saved because Messenger hasn't shown which account is signed in yet
+chat_tags_failed	Không lưu được. Hãy mở danh sách trò chuyện trước.
+# context: chat_tags_in_place, a switch under Chat tags. The preview is the last message's text a chat shows under its name in the chat list.
+chat_tags_in_place	Hiện nhãn thay cho bản xem trước
+# context: chat_tags_in_place_help, the line under that switch
+chat_tags_in_place_help	Phòng chat có nhãn chỉ hiện nhãn ở dòng dưới tên, không có tin nhắn cuối. Phòng chat không có nhãn vẫn hiện tin nhắn cuối.
+# context: chat_tags_folders, a switch under Chat tags that lists the tags next to the folders Chat folders makes
+chat_tags_folders	Dùng nhãn như thư mục
+# context: chat_tags_folders_help, the line under that switch. Chat folders is the name of that other switch: use its translated name.
+chat_tags_folders_help	Nhãn của bạn hiện cạnh các thư mục khi bạn nhấn giữ logo Messenger, nên chỉ một chạm là chỉ thấy các phòng chat có nhãn đó. Cần bật Thư mục phòng chat.
+# context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
+chat_tags.title	Nhãn phòng chat
+chat_tags.description	Thêm mục Nhãn vào menu hiện ra khi bạn nhấn giữ một phòng chat, để bạn gắn nhãn cho phòng chat theo cách của mình, như Công việc hay Gia đình, mỗi nhãn một màu. Nhãn của phòng chat hiện thành những nhãn màu nhỏ trước tin nhắn cuối trong danh sách trò chuyện. Nhãn chỉ lưu trên điện thoại này. Tạo, đổi tên, đổi màu và xóa nhãn ở bên dưới.

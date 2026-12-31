@@ -1644,3 +1644,54 @@ forward_several_stopped	หยุดที่ %1$d จาก %2$d
 risk_short	Meta มองเห็นสวิตช์ที่มีเครื่องหมาย ! สีแดงได้ ถ้ากังวลก็ปิดไว้
 # context: see_them, a button on that card, before Got it, that searches the settings for the switches marked with a red !
 see_them	ดูรายการ
+# context: chat_tags_row, the row Chat tags adds to the menu you get when you press and hold a chat in the chat list. It opens a sheet where you pick that chat's tags. Keep the trailing three dots.
+chat_tags_row	แท็ก…
+# context: chat_tags_title, the title of that sheet
+chat_tags_title	แท็ก
+# context: chat_tags_for, the line under that sheet's title. %1$s is the chat's name.
+chat_tags_for	แท็กของ %1$s
+# context: chat_tags_none, shown in settings under the Chat tags switch while there are no tags. Tags is the menu row's name.
+chat_tags_none	ยังไม่มีแท็ก สร้างได้ที่นี่ หรือกดค้างที่แชทในรายการแชทแล้วแตะ "แท็ก"
+# context: chat_tags_none_yet, shown in the Tags sheet while there are no tags yet
+chat_tags_none_yet	ยังไม่มีแท็ก ตั้งชื่อแท็กด้านล่าง แล้วแชทนี้จะได้แท็กนั้น
+# context: chat_tags_new_hint, the placeholder in the field where you type a tag's name. Work and Family are only examples: use common ones.
+chat_tags_new_hint	ชื่อแท็ก เช่น งาน หรือ ครอบครัว
+# context: chat_tags_new, the button next to that field that makes a new tag with the name typed
+chat_tags_new	แท็กใหม่
+# context: chat_tags_made, the toast after a new tag was made
+chat_tags_made	สร้างแท็กแล้ว
+# context: chat_tags_count_one, the line under a tag in settings: how many chats have it, when %d is 1
+chat_tags_count_one	%d แชท
+# context: chat_tags_count_many, the same line for any other number (%d)
+chat_tags_count_many	%d แชท
+# context: chat_tags_color, a button under a tag in settings that gives the tag the next of a few colors. It shares a row with two other buttons: keep it short.
+chat_tags_color	สี
+# context: chat_tags_recolored, the toast after that button. %1$s is the tag's name.
+chat_tags_recolored	เปลี่ยนสี %1$s แล้ว
+# context: chat_tags_rename, a button under a tag in settings that opens the Rename tag sheet. Keep it short.
+chat_tags_rename	เปลี่ยนชื่อ
+# context: chat_tags_rename_title, the title of the sheet that renames a tag
+chat_tags_rename_title	เปลี่ยนชื่อแท็ก
+# context: chat_tags_delete, a button under a tag in settings that deletes the tag at once and takes it off every chat. Keep it short.
+chat_tags_delete	ลบ
+# context: chat_tags_deleted, the toast after a tag was deleted. %1$s is the tag's name.
+chat_tags_deleted	ลบ %1$s แล้ว
+# context: chat_tags_name_blank, a toast when New tag or Save is tapped with no name typed
+chat_tags_name_blank	พิมพ์ชื่อแท็ก
+# context: chat_tags_name_taken, a toast when the name typed is another tag's already
+chat_tags_name_taken	มีแท็กชื่อนี้อยู่แล้ว
+# context: chat_tags_full, a toast when there are as many tags as there can be
+chat_tags_full	มีแท็กครบจำนวนสูงสุดแล้ว
+# context: chat_tags_failed, a toast when a tag couldn't be saved because Messenger hasn't shown which account is signed in yet
+chat_tags_failed	บันทึกไม่ได้ เปิดรายการแชทก่อน
+# context: chat_tags_in_place, a switch under Chat tags. The preview is the last message's text a chat shows under its name in the chat list.
+chat_tags_in_place	แสดงแท็กแทนตัวอย่างข้อความ
+# context: chat_tags_in_place_help, the line under that switch
+chat_tags_in_place_help	แชทที่มีแท็กจะแสดงเฉพาะแท็กในบรรทัดใต้ชื่อ โดยไม่แสดงข้อความล่าสุด แชทที่ไม่มีแท็กยังแสดงข้อความล่าสุดตามเดิม
+# context: chat_tags_folders, a switch under Chat tags that lists the tags next to the folders Chat folders makes
+chat_tags_folders	ใช้แท็กเป็นโฟลเดอร์
+# context: chat_tags_folders_help, the line under that switch. Chat folders is the name of that other switch: use its translated name.
+chat_tags_folders_help	เมื่อกดโลโก้ Messenger ค้างไว้ แท็กของคุณจะแสดงถัดจากโฟลเดอร์ แตะครั้งเดียวก็แสดงเฉพาะแชทที่มีแท็กนั้น ต้องเปิด "โฟลเดอร์แชท" ไว้
+# context: chat_tags, the switch that lets you put your own colored labels on chats in the chat list
+chat_tags.title	แท็กแชท
+chat_tags.description	เพิ่มตัวเลือก "แท็ก" ในเมนูที่ขึ้นเมื่อกดแชทค้างไว้ เพื่อให้คุณติดป้ายแชทในแบบของคุณเอง เช่น งาน หรือ ครอบครัว แต่ละแท็กมีสีของตัวเอง แท็กของแชทจะแสดงเป็นป้ายสีเล็กๆ หน้าข้อความล่าสุดในรายการแชท แท็กจะอยู่เฉพาะในโทรศัพท์เครื่องนี้ สร้าง เปลี่ยนชื่อ เปลี่ยนสี และลบแท็กได้ด้านล่าง
