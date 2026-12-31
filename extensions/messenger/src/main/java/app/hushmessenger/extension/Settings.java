@@ -1788,6 +1788,27 @@ public final class Settings {
         }
     }
 
+    /**
+     * An encrypted chat's notification, just handed to Messenger's translator, which holds the account it translates
+     * for (#239). A voice clip's comes with no attachment on it, so this is where the log asks for that message's
+     * attachments before the chat is ever opened.
+     */
+    public static void encryptedNotification(Object translator, Object participant, Object notification) {
+        try {
+            if (wouldUse(MessageLog.KEY)) MessageLogAttachment.notificationTranslated(translator, notification);
+        } catch (Throwable unreadable) {
+            hookFailedPrivately(MessageLog.KEY, "Can't ask for an encrypted chat's attachments", unreadable);
+        }
+    }
+
+    /**
+     * Replaced by the message log's patch (#239) with Messenger's media prefetcher, made for [session], asked for the
+     * attachments of the message the crypto layer knows by [messageKey]. True once it asked; false as shipped.
+     */
+    public static boolean encryptedPrefetchAsk(Object session, String messageKey) {
+        return false;
+    }
+
     static MessageLogAttachment.Found takeIncomingMessageMedia() {
         MessageLogAttachment.Found found = INCOMING_MEDIA.get();
         INCOMING_MEDIA.remove();

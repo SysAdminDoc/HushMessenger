@@ -1075,6 +1075,58 @@ public class MessageLogAttachmentTest {
         assertTrue(Settings.hookErrors.isEmpty());
     }
 
+    /** Messenger's notification translator, cut down: the account it translates for, in the field 591 keeps it in. */
+    static final class Translator {
+        final com.facebook.auth.usersession.FbUserSession A01;
+
+        Translator(com.facebook.auth.usersession.FbUserSession session) {
+            A01 = session;
+        }
+    }
+
+    /** An encrypted chat's notification, cut down to what 591's MsysNotification prints. */
+    static final class Notification {
+        final String attachment;
+
+        Notification(String attachment) {
+            this.attachment = attachment;
+        }
+
+        @Override public String toString() {
+            return "MsysNotification(messageTimeStampMs=1700000000000, consistentThreadFbid=42, , messagePk=123456, "
+                + "senderId=7, attachment=" + attachment + ", viewerLastSentTsMs=0)";
+        }
+    }
+
+    /**
+     * #239: an encrypted voice clip's notification comes with no attachment on it, so the log asks Messenger's prefetcher
+     * for that message's attachments with the translator's account, once per message. A notification that brought its
+     * attachment, or one while voice messages aren't kept, asks for nothing.
+     */
+    @Test public void anEncryptedNotificationWithNoAttachmentAsksForTheMessagesFiles() {
+        java.util.function.BiPredicate<Object, String> stock = MessageLogAttachment.askForAttachments;
+        List<Object[]> asks = new java.util.ArrayList<>();
+        MessageLogAttachment.askForAttachments = (session, key) -> asks.add(new Object[] {session, key});
+        try {
+            com.facebook.auth.usersession.FbUserSession account = new com.facebook.auth.usersession.FbUserSession("7");
+            Translator translator = new Translator(account);
+            Settings.encryptedNotification(translator, null, new Notification("MsysAttachment(fbid=9)"));
+            assertTrue(asks.isEmpty());
+            Settings.preferences.edit().putBoolean(MessageLog.KEEP_VOICE, false).commit();
+            Settings.encryptedNotification(translator, null, new Notification("null"));
+            assertTrue(asks.isEmpty());
+            Settings.preferences.edit().putBoolean(MessageLog.KEEP_VOICE, true).commit();
+            Settings.encryptedNotification(translator, null, new Notification("null"));
+            Settings.encryptedNotification(translator, null, new Notification("null"));
+            assertEquals(1, asks.size());
+            assertSame(account, asks.get(0)[0]);
+            assertEquals("123456", asks.get(0)[1]);
+            assertTrue(Settings.hookErrors.isEmpty());
+        } finally {
+            MessageLogAttachment.askForAttachments = stock;
+        }
+    }
+
     /** The base every thread view message model shares, cut down: the message's id behind getId() and when it was sent. */
     abstract static class ThreadMessage {
         final String id;

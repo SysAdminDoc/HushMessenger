@@ -5,6 +5,7 @@ import app.hushmessenger.patches.controls.AUTO_REPLY_PICTURES
 import app.hushmessenger.patches.controls.AUTO_REPLY_PICTURE_MESSAGES
 import app.hushmessenger.patches.controls.AUTO_REPLY_SEND_MESSAGE
 import app.hushmessenger.patches.controls.BUNDLED_CONTROLS
+import app.hushmessenger.patches.controls.ENCRYPTED_PREFETCH_ASK
 import app.hushmessenger.patches.controls.HIDDEN_CHAT_ROUTE
 import app.hushmessenger.patches.controls.INBOX_REFRESH_ROUTE
 import app.hushmessenger.patches.controls.JOINED_COMMUNITY_ROW
@@ -101,7 +102,7 @@ class WholePatchTest {
         SAVE_VOICE_MENU_IS_VOICE, SAVE_VOICE_MENU_ROW, SAVE_VOICE_MENU_ROW_ID, SAVE_VOICE_MENU_SESSION,
         SAVE_VOICE_MENU_SHEET_SESSION, SAVE_VOICE_MENU_VOICE_URI, SAVE_VOICE_MENU_TRANSCRIPT,
         AUTO_REPLY_PICTURES, AUTO_REPLY_PICTURE_MESSAGES, AUTO_REPLY_SEND_MESSAGE, LEGACY_SECTION, SEARCH_ICON_STUB,
-        REMOVE_CONTACT_START, SCHEDULED_SENDS, SCHEDULED_SEND_TEXT,
+        REMOVE_CONTACT_START, SCHEDULED_SENDS, SCHEDULED_SEND_TEXT, ENCRYPTED_PREFETCH_ASK,
     ) + PINNED_BAR_STUBS + UNSEND_MORE_STUBS + UNSEND_PICKING_STUBS + FORWARD_SEVERAL_STUBS
 
     @Tag("native") @Test fun theDefaultPatchesLeaveTheExtensionAsBuilt(@TempDir temporary: Path) =

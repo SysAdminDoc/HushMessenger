@@ -739,8 +739,22 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
                 val idReader = stub(MESSAGE_LOG_BUTTON_ID_OF)
                 val built = listOfNotNull(if (key == MESSAGE_LOG) stub(MESSAGE_LOG_BUTTON_BUILD).let { it to messageLogButtonBuilder(it, recipe) } else null,
                     if (idReader.isMessageLogIdReader(recipe)) null else idReader to messageLogButtonIdReader(idReader, recipe))
+                // #239: the log asks for an encrypted voice clip's file itself. A prefetcher the extension can't make leaves
+                // the stub as shipped, and the log keeps such a clip once its chat shows it, as before.
+                val askHost = if (key == MESSAGE_LOG) mutableClassDefBy(SETTINGS) else null
+                val ask = askHost?.let { settings ->
+                    val stub = settings.methods.singleOrNull { it.hookId() == ENCRYPTED_PREFETCH_ASK }
+                        ?: throw PatchException("Messenger controls: the encrypted chat prefetch's extension stub is missing")
+                    val prefetch = methods[MESSAGE_LOG_PREFETCH]?.singleOrNull()
+                    val made = prefetch?.let { encryptedPrefetchAskBuilder(stub, it, classDefByOrNull(it.definingClass)) }
+                        ?: stub.validateEncryptedPrefetchAskStub().let { null }
+                    made?.let { stub to it }
+                }
                 injectControl(key, methods)
                 for ((old, new) in built) host.replaceDirectMethod(old, new)
+                if (ask != null) askHost!!.replaceDirectMethod(ask.first, ask.second)
+                else if (askHost != null) java.util.logging.Logger.getLogger("").warning(
+                    "Keep voice messages: this Messenger's media prefetcher can't be made from HushMessenger, so a voice message unsent before its encrypted chat opens isn't kept")
             } else if (SAVE_VOICE_MENU in selected) {
                 // Save button for voice messages and Copy voice message transcripts (#399) share the hooks and the stubs:
                 // whichever control comes second finds both written already and adds nothing.
