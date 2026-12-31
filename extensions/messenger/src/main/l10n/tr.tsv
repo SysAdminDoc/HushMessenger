@@ -1398,7 +1398,7 @@ external_browser.title	Web bağlantılarını dışarıda aç
 external_browser.description	Web bağlantılarını (http ve https) varsayılan tarayıcında açar. Diğer bağlantı türleri eskisi gibi çalışır.
 link_player.title	Video bağlantılarını sohbette oynat
 link_player.description	Paylaşılan bir YouTube, TikTok, Instagram veya Facebook videosu seni uygulamaya ya da tarayıcıya göndermek yerine sohbetin üstündeki bir pencerede oynar. Video sitenin kendi oynatıcısından gelir ve pencere hiçbir çerez saklamaz. Kısaltılmış bağlantılar (youtu.be hariç), Facebook hikâyeleri ve video sayfası olmayan her şey eskisi gibi açılır.
-facebook_links_app.title	Facebook bağlantılarını Facebook uygulamasında aç
+facebook_links_app.title	Facebook linklerini Facebook'ta aç
 facebook_links_app.description	Facebook bağlantılarını (facebook.com, fb.com ve fb.watch) Messenger'ın kendi tarayıcısı yerine Facebook uygulamasında açar. Yamalı bir Messenger, Facebook'ta hesabına giriş yapıldığını göremez, bu yüzden bu ayar olmadan her Facebook bağlantısını kendi tarayıcısında açar. Facebook uygulaması yoksa bağlantılar her zamanki gibi açılır.
 bubbles.title	Sohbet baloncuklarına izin ver
 bubbles.description	Aşağıdan Standart, Sohbet balonları veya Android baloncukları seç. Android baloncukları için Android 11 veya daha yenisi, desteklenen bir hesap ve bildirim izni gerekir. Değiştirdikten sonra Messenger'ı yeniden başlat.

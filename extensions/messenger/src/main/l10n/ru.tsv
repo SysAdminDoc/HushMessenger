@@ -1398,7 +1398,7 @@ external_browser.title	Открывать ссылки в браузере
 external_browser.description	Открывает веб-ссылки (http и https) в браузере по умолчанию. Другие типы ссылок работают как раньше.
 link_player.title	Видео по ссылкам в чате
 link_player.description	Видео с YouTube, TikTok, Instagram или Facebook, которым поделились, воспроизводится в окне поверх чата, а не переводит вас в приложение или браузер. Видео идёт из собственного плеера сайта, а окно не хранит файлы cookie. Короткие ссылки (кроме youtu.be), истории Facebook и всё, что не является страницей видео, открываются как всегда.
-facebook_links_app.title	Открывать ссылки Facebook в приложении Facebook
+facebook_links_app.title	Ссылки Facebook в приложении Facebook
 facebook_links_app.description	Открывает ссылки на Facebook (facebook.com, fb.com и fb.watch) в приложении Facebook, а не во встроенном браузере Messenger. Пропатченный Messenger не может понять, что в Facebook выполнен вход в ваш аккаунт, поэтому без этой настройки открывает каждую ссылку на Facebook в своём браузере. Без приложения Facebook ссылки открываются как обычно.
 bubbles.title	Разрешить всплывающие окна чатов
 bubbles.description	Выберите ниже «Как в Messenger», «Всплывающие чаты» или «Всплывающие окна Android». Для всплывающих окон Android нужен Android 11 или новее, поддерживаемый аккаунт и разрешение на уведомления. После изменения перезапустите Messenger.

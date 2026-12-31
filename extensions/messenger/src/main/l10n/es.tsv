@@ -1398,7 +1398,7 @@ external_browser.title	Abrir enlaces fuera de Messenger
 external_browser.description	Abre los enlaces web (http y https) en tu navegador predeterminado. Los demás tipos de enlaces funcionan como antes.
 link_player.title	Reproducir los enlaces de vídeo en el chat
 link_player.description	Un vídeo de YouTube, TikTok, Instagram o Facebook que te compartan se reproduce en una ventana sobre el chat, en lugar de llevarte a la aplicación o al navegador. El vídeo viene del reproductor del propio sitio y la ventana no guarda cookies. Los enlaces acortados (salvo youtu.be), las historias de Facebook y todo lo que no sea una página de vídeo se abren como siempre.
-facebook_links_app.title	Abrir los enlaces de Facebook en la aplicación de Facebook
+facebook_links_app.title	Abrir enlaces en la app de Facebook
 facebook_links_app.description	Abre los enlaces de Facebook (facebook.com, fb.com y fb.watch) en la aplicación de Facebook en lugar del navegador propio de Messenger. Un Messenger parcheado no puede saber que tienes la sesión iniciada en Facebook, así que sin esto abre todos los enlaces de Facebook en su navegador. Sin la aplicación de Facebook, los enlaces se abren como siempre.
 bubbles.title	Permitir burbujas
 bubbles.description	Elige Original, Burbujas de chat o Burbujas de Android abajo. Las burbujas de Android necesitan Android 11 o posterior, una cuenta compatible y permiso de notificaciones. Reinicia Messenger después de cambiarlo.
