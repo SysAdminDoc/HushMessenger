@@ -422,6 +422,9 @@ chat_folders_name_taken	มีโฟลเดอร์ชื่อนี้อ�
 chat_folders_full	มีโฟลเดอร์ครบจำนวนสูงสุดแล้ว
 # context: chat_folders_failed, the toast when a folder change couldn't be saved, mostly because HushMessenger doesn't know yet which account is signed in. Opening the chat list once tells it.
 chat_folders_failed	บันทึกไม่ได้ เปิดรายการแชทก่อน
+# context: chat_folder_chips, chat_folder_chips_help, a switch under Chat folders and its help. It adds a tab for each folder to Messenger's own All / Unread / Groups row above the chat list. Hide inbox tabs is the subtabs switch, so use its translated name.
+chat_folder_chips	แสดงโฟลเดอร์ในแท็บกล่องข้อความ
+chat_folder_chips_help	แต่ละโฟลเดอร์จะมีแท็บของตัวเองต่อจากแท็บ ทั้งหมด, ยังไม่ได้อ่าน และ กลุ่ม ของ Messenger เหนือรายการแชท แตะครั้งเดียวก็แสดงโฟลเดอร์นั้น การแตะแท็บของ Messenger เองจะแสดงทุกแชทอีกครั้ง ถ้าเปิด ซ่อนแท็บในกล่องข้อความ อยู่จะไม่มีแท็บ ให้กดค้างที่โลโก้แทน
 # context: chat_folders, the Chat menu switch that adds Add to folder to the menu you get when you press and hold a chat, and lets a long press on the Messenger logo at the top of the chat list show one folder. Use the same words for Add to folder, All chats, Family and Work as the rows above.
 chat_folders.title	โฟลเดอร์แชท
 chat_folders.description	เพิ่มตัวเลือก "เพิ่มลงโฟลเดอร์" ในเมนูที่ขึ้นเมื่อกดแชทค้างไว้ เพื่อให้คุณจัดแชทลงโฟลเดอร์ของคุณเอง เช่น ครอบครัว หรือ งาน กดค้างที่โลโก้ Messenger ด้านบนของรายการแชทเพื่อแสดงโฟลเดอร์เดียว แล้วชื่อโฟลเดอร์จะแสดงแทนโลโก้จนกว่าคุณจะเลือก "แชททั้งหมด" โฟลเดอร์จะอยู่เฉพาะในโทรศัพท์เครื่องนี้ ส่วนการค้นหาและการแจ้งเตือนยังครอบคลุมทุกแชท สร้าง เปลี่ยนชื่อ และลบโฟลเดอร์ได้ด้านล่าง

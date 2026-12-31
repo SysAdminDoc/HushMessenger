@@ -665,6 +665,7 @@ public final class Settings {
         owners.put(TabFollow.KEY, TabSwipe.KEY);
         owners.put(LocalPins.SORT, LocalPins.KEY);
         owners.put(ExactTime.FULL, ExactTime.KEY);
+        owners.put(FolderChips.KEY, ChatFolders.KEY);
         SUB_SWITCHES = Collections.unmodifiableMap(owners);
     }
 

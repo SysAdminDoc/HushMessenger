@@ -422,6 +422,9 @@ chat_folders_name_taken	Вече има папка с това име
 chat_folders_full	Не можете да имате повече папки
 # context: chat_folders_failed, the toast when a folder change couldn't be saved, mostly because HushMessenger doesn't know yet which account is signed in. Opening the chat list once tells it.
 chat_folders_failed	Не се запази. Първо отворете списъка с чатове.
+# context: chat_folder_chips, chat_folder_chips_help, a switch under Chat folders and its help. It adds a tab for each folder to Messenger's own All / Unread / Groups row above the chat list. Hide inbox tabs is the subtabs switch, so use its translated name.
+chat_folder_chips	Показване на папките в разделите
+chat_folder_chips_help	Всяка папка получава свой раздел след разделите Всички, Непрочетени и Групи на Messenger над чатовете ви, така че едно докосване я показва. Докосването на някой от разделите на Messenger отново показва всички чатове. Когато „Скриване на разделите в чатовете“ е включено, разделите ги няма, затова задръжте логото.
 # context: chat_folders, the Chat menu switch that adds Add to folder to the menu you get when you press and hold a chat, and lets a long press on the Messenger logo at the top of the chat list show one folder. Use the same words for Add to folder, All chats, Family and Work as the rows above.
 chat_folders.title	Папки за чатове
 chat_folders.description	Добавя „Добавяне в папка“ в менюто, което се отваря, когато докоснете и задържите чат, за да подреждате чатовете в свои папки, например Семейство или Работа. Задръжте логото на Messenger горе в списъка с чатове, за да покажете една папка, и името ѝ заема мястото на логото, докато не изберете „Всички чатове“. Папките остават на този телефон, а търсенето и известията пак обхващат всички чатове. Създавайте, преименувайте и изтривайте папки по-долу.

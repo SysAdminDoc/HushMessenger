@@ -195,6 +195,9 @@ internal val PROFILE_348119500 = ControlProfile(
         "facebook_profile_header" to setOf("LX/A42;->A0q(LX/1Wa;)LX/1HM;"),
         "floating_pill" to setOf("LX/1rh;->A0d(LX/1rh;Z)V"),
         "floating_tab_bar" to setOf("LX/1rh;->A0A(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Z)LX/4bL;"),
+        "folder_chip_shown" to setOf("Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;->A00(Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;LX/24n;)I"),
+        "folder_chip_tap" to setOf("LX/5Ug;->Fjp(I)V"),
+        "folder_chips" to setOf("LX/5Uh;->A06(LX/VkA;LX/2Zw;LX/2Zw;ZZ)LX/1HM;"),
         "font_by_name" to setOf("LX/Vym;->A00(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Typeface;"),
         "font_input" to setOf(
             "LX/9V2;->A0B(Landroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;Landroid/graphics/Typeface;Landroid/graphics/drawable/Drawable;Landroid/text/TextUtils\$TruncateAt;Landroid/text/method/MovementMethod;Landroid/widget/EditText;LX/3E6;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;[Ljava/lang/String;FIIIIIIIIIIIZZZZZ)V",
@@ -694,6 +697,9 @@ internal val PROFILE_348119478 = ControlProfile(
         "facebook_profile_header" to setOf("LX/A4p;->A0p(LX/1X0;)LX/1Hm;"),
         "floating_pill" to setOf("LX/4dz;->A0S(Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Ljava/util/List;IZ)V"),
         "floating_tab_bar" to setOf("LX/1s7;->A0A(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Z)LX/4dr;"),
+        "folder_chip_shown" to setOf("Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;->A00(Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;LX/25D;)I"),
+        "folder_chip_tap" to setOf("LX/5Wd;->Fjw(I)V"),
+        "folder_chips" to setOf("LX/5We;->A06(LX/PYv;LX/2aM;LX/2aM;ZZ)LX/1Hm;"),
         "font_by_name" to setOf("LX/ZRx;->A00(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Typeface;"),
         "font_input" to setOf(
             "LX/9Vp;->A0B(Landroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;Landroid/graphics/Typeface;Landroid/graphics/drawable/Drawable;Landroid/text/TextUtils\$TruncateAt;Landroid/text/method/MovementMethod;Landroid/widget/EditText;LX/3EX;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;[Ljava/lang/String;FIIIIIIIIIIIZZZZZ)V",
@@ -1195,6 +1201,9 @@ internal val PROFILE_348119480 = ControlProfile(
         "facebook_profile_header" to setOf("LX/A5N;->A0q(LX/1Wa;)LX/1HM;"),
         "floating_pill" to setOf("LX/1rh;->A0d(LX/1rh;Z)V"),
         "floating_tab_bar" to setOf("LX/1rh;->A0A(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Z)LX/4d0;"),
+        "folder_chip_shown" to setOf("Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;->A00(Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;LX/24n;)I"),
+        "folder_chip_tap" to setOf("LX/5WF;->Fjp(I)V"),
+        "folder_chips" to setOf("LX/5WG;->A06(LX/VlT;LX/2Zw;LX/2Zw;ZZ)LX/1HM;"),
         "font_by_name" to setOf("LX/W03;->A00(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Typeface;"),
         "font_input" to setOf(
             "LX/9WN;->A0B(Landroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;Landroid/graphics/Typeface;Landroid/graphics/drawable/Drawable;Landroid/text/TextUtils\$TruncateAt;Landroid/text/method/MovementMethod;Landroid/widget/EditText;LX/3E7;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;[Ljava/lang/String;FIIIIIIIIIIIZZZZZ)V",
@@ -1695,6 +1704,9 @@ internal val PROFILE_348119485 = ControlProfile(
         "facebook_profile_header" to setOf("LX/A5Q;->A0q(LX/1Wa;)LX/1HM;"),
         "floating_pill" to setOf("LX/1rh;->A0d(LX/1rh;Z)V"),
         "floating_tab_bar" to setOf("LX/1rh;->A0A(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Z)LX/4cy;"),
+        "folder_chip_shown" to setOf("Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;->A00(Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;LX/24n;)I"),
+        "folder_chip_tap" to setOf("LX/5WD;->Fjp(I)V"),
+        "folder_chips" to setOf("LX/5WE;->A06(LX/VlA;LX/2Zw;LX/2Zw;ZZ)LX/1HM;"),
         "font_by_name" to setOf("LX/Vzo;->A00(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Typeface;"),
         "font_input" to setOf(
             "LX/9WQ;->A0B(Landroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;Landroid/graphics/Typeface;Landroid/graphics/drawable/Drawable;Landroid/text/TextUtils\$TruncateAt;Landroid/text/method/MovementMethod;Landroid/widget/EditText;LX/3E7;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;[Ljava/lang/String;FIIIIIIIIIIIZZZZZ)V",
@@ -2193,6 +2205,9 @@ internal val PROFILE_348119494 = ControlProfile(
         "facebook_profile_header" to setOf("LX/A36;->A0p(LX/1X0;)LX/1Hm;"),
         "floating_pill" to setOf("LX/4c7;->A0S(Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Ljava/util/List;IZ)V"),
         "floating_tab_bar" to setOf("LX/1s7;->A0A(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Z)LX/4bz;"),
+        "folder_chip_shown" to setOf("Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;->A00(Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;LX/25D;)I"),
+        "folder_chip_tap" to setOf("LX/5Uo;->Fjv(I)V"),
+        "folder_chips" to setOf("LX/5Up;->A06(LX/PWl;LX/2aM;LX/2aM;ZZ)LX/1Hm;"),
         "font_by_name" to setOf("LX/ZQt;->A00(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Typeface;"),
         "font_input" to setOf(
             "LX/9U6;->A0B(Landroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;Landroid/graphics/Typeface;Landroid/graphics/drawable/Drawable;Landroid/text/TextUtils\$TruncateAt;Landroid/text/method/MovementMethod;Landroid/widget/EditText;LX/3EW;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;[Ljava/lang/String;FIIIIIIIIIIIZZZZZ)V",
@@ -2693,6 +2708,9 @@ internal val PROFILE_348119501 = ControlProfile(
         "facebook_profile_header" to setOf("LX/A49;->A0q(LX/1Wa;)LX/1HM;"),
         "floating_pill" to setOf("LX/1rh;->A0d(LX/1rh;Z)V"),
         "floating_tab_bar" to setOf("LX/1rh;->A0A(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Z)LX/4bJ;"),
+        "folder_chip_shown" to setOf("Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;->A00(Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;LX/24n;)I"),
+        "folder_chip_tap" to setOf("LX/5Uh;->Fjp(I)V"),
+        "folder_chips" to setOf("LX/5Ui;->A06(LX/Vjs;LX/2Zw;LX/2Zw;ZZ)LX/1HM;"),
         "font_by_name" to setOf("LX/VyX;->A00(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Typeface;"),
         "font_input" to setOf(
             "LX/9V9;->A0B(Landroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;Landroid/graphics/Typeface;Landroid/graphics/drawable/Drawable;Landroid/text/TextUtils\$TruncateAt;Landroid/text/method/MovementMethod;Landroid/widget/EditText;LX/3E6;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;[Ljava/lang/String;FIIIIIIIIIIIZZZZZ)V",

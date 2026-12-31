@@ -422,6 +422,9 @@ chat_folders_name_taken	已經有同名的資料夾
 chat_folders_full	資料夾數量已達上限
 # context: chat_folders_failed, the toast when a folder change couldn't be saved, mostly because HushMessenger doesn't know yet which account is signed in. Opening the chat list once tells it.
 chat_folders_failed	無法儲存，請先開啟聊天清單。
+# context: chat_folder_chips, chat_folder_chips_help, a switch under Chat folders and its help. It adds a tab for each folder to Messenger's own All / Unread / Groups row above the chat list. Hide inbox tabs is the subtabs switch, so use its translated name.
+chat_folder_chips	在收件匣分頁顯示資料夾
+chat_folder_chips_help	每個資料夾都會在聊天清單上方 Messenger 的「全部」、「未讀」與「群組」分頁後面有自己的分頁，點一下就能顯示。點 Messenger 自己的分頁會再次顯示所有聊天室。開啟「隱藏收件匣分頁」時就沒有分頁，請改為長按標誌。
 # context: chat_folders, the Chat menu switch that adds Add to folder to the menu you get when you press and hold a chat, and lets a long press on the Messenger logo at the top of the chat list show one folder. Use the same words for Add to folder, All chats, Family and Work as the rows above.
 chat_folders.title	聊天室資料夾
 chat_folders.description	在長按聊天室所顯示的選單中加入「加入資料夾」，讓你把聊天室分到自己的資料夾，例如「家人」或「工作」。長按聊天清單頂端的 Messenger 標誌即可只顯示一個資料夾，資料夾名稱會取代標誌，直到你選擇「所有聊天室」。資料夾只保存在這支手機上，搜尋和通知仍涵蓋所有聊天室。可在下方建立、重新命名和刪除資料夾。

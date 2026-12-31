@@ -396,6 +396,9 @@ internal fun MutableMethod.validateHook(hook: String) {
         SEARCH_QR -> validateSearchQr()
         BUBBLE_CORNERS -> validateBubbleCorners()
         EXACT_TIME -> validateExactTime()
+        FOLDER_CHIPS -> validateFolderChips()
+        FOLDER_CHIP_TAP -> validateFolderChipTap()
+        FOLDER_CHIP_SHOWN -> validateFolderChipShown()
         THEME_HISTORY -> validateThemeHistory()
         THEME_HISTORY_PICKER -> validateThemeHistoryPicker()
         FORWARD_SEVERAL -> validateForwardSeveral()
@@ -566,6 +569,9 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             SEARCH_QR -> method.injectSearchQr()
             BUBBLE_CORNERS -> method.injectBubbleCorners()
             EXACT_TIME -> method.injectExactTime()
+            FOLDER_CHIPS -> method.injectFolderChips()
+            FOLDER_CHIP_TAP -> method.injectFolderChipTap()
+            FOLDER_CHIP_SHOWN -> method.injectFolderChipShown()
             THEME_HISTORY -> method.injectThemeHistory()
             THEME_HISTORY_PICKER -> method.injectThemeHistoryPicker()
             FORWARD_SEVERAL -> method.injectForwardSeveral()
@@ -1001,9 +1007,13 @@ val previewTapsPatch = controlPatch("chat_preview_taps", "Keep taps in the chat 
 val pinMoreChatsPatch = controlPatch("pinned_chats", "Pin more chats", "Lets you pin chats past Messenger's limit and puts Pin back on chats that don't offer it. Pins past the limit stay on this phone, so they won't show on your other devices.", "Chat menu", PINNED_CHATS, PIN_ROWS, PIN_ASK, PIN_DROP, PIN_FULL, PIN_LIST, PIN_TIME)
 @Suppress("unused")
 val hideChosenChatsPatch = controlPatch("hidden_chats", "Hide chosen chats", "Adds Hide from chat list to the menu you get when you press and hold a chat. A hidden chat stays off your chat list when new messages come in, and search still finds it. Hiding stays on this phone, and you can unhide chats in HushMessenger settings. It doesn't stop notifications, so mute the chat in Messenger for that.", "Chat menu", HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
-/** No hook of its own: the menu row and the list ride Hide chosen chats' hooks, the logo's long press the settings one. */
+/**
+ * The menu row and the list ride Hide chosen chats' hooks, the logo's long press the settings one. Its own three put the
+ * folders in Messenger's All, Unread and Groups row for its choice Folders in the inbox tabs (#447, FolderChips.kt).
+ */
 @Suppress("unused")
-val chatFoldersPatch = controlPatch("chat_folders", "Chat folders", "Adds Add to folder to the menu you get when you press and hold a chat, so you can sort chats into folders of your own, like Family or Work. Press and hold the Messenger logo at the top of the chat list to show one folder or all chats. Folders stay on this phone, and search and notifications still reach every chat.", "Chat menu", HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP)
+val chatFoldersPatch = controlPatch("chat_folders", "Chat folders", "Adds Add to folder to the menu you get when you press and hold a chat, so you can sort chats into folders of your own, like Family or Work. Press and hold the Messenger logo at the top of the chat list to show one folder or all chats. Folders stay on this phone, and search and notifications still reach every chat.", "Chat menu", HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP,
+    FOLDER_CHIPS, FOLDER_CHIP_TAP, FOLDER_CHIP_SHOWN)
 @Suppress("unused")
 val scheduledMessagesPatch = controlPatch("scheduled_messages", "Scheduled messages", "Adds Schedule a message to the menu you get when you press and hold a chat. Write the message and pick a day and time, and HushMessenger sends it from this phone then, through Messenger's own notification reply, so encrypted chats work too. The phone has to be on, and you can see or cancel what's waiting in HushMessenger settings.", "Chat menu", HIDDEN_CHAT_LIST, HIDDEN_CHAT_ROW, HIDDEN_CHAT_TAP,
     manifest = { addScheduledSends() })

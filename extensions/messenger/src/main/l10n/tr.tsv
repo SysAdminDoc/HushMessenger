@@ -422,6 +422,9 @@ chat_folders_name_taken	Bu adda bir klasör zaten var
 chat_folders_full	En fazla klasör sayısına ulaştın
 # context: chat_folders_failed, the toast when a folder change couldn't be saved, mostly because HushMessenger doesn't know yet which account is signed in. Opening the chat list once tells it.
 chat_folders_failed	Kaydedilemedi. Önce sohbet listeni aç.
+# context: chat_folder_chips, chat_folder_chips_help, a switch under Chat folders and its help. It adds a tab for each folder to Messenger's own All / Unread / Groups row above the chat list. Hide inbox tabs is the subtabs switch, so use its translated name.
+chat_folder_chips	Klasörleri gelen kutusu sekmelerinde göster
+chat_folder_chips_help	Her klasör, sohbetlerinin üstünde Messenger'ın Tümü, Okunmamış ve Gruplar sekmelerinden sonra kendi sekmesini alır, böylece tek dokunuşla açılır. Messenger'ın kendi sekmelerinden birine dokunmak yine tüm sohbetleri gösterir. Gelen kutusu sekmelerini gizle açıkken sekme olmaz, bunun yerine logoya uzun bas.
 # context: chat_folders, the Chat menu switch that adds Add to folder to the menu you get when you press and hold a chat, and lets a long press on the Messenger logo at the top of the chat list show one folder. Use the same words for Add to folder, All chats, Family and Work as the rows above.
 chat_folders.title	Sohbet klasörleri
 chat_folders.description	Bir sohbete basılı tuttuğunda açılan menüye Klasöre ekle seçeneğini ekler, böylece sohbetleri Aile veya İş gibi kendi klasörlerine ayırabilirsin. Bir klasörü göstermek için sohbet listenin üstündeki Messenger logosuna uzun bas; Tüm sohbetler'i seçene kadar logonun yerinde o klasörün adı durur. Klasörler bu telefonda kalır, arama ve bildirimler yine tüm sohbetleri kapsar. Klasörleri aşağıda oluştur, yeniden adlandır ve sil.

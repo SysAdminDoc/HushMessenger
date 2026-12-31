@@ -418,6 +418,9 @@ chat_folders_name_taken	Folder o tej nazwie już istnieje
 chat_folders_full	Nie możesz mieć więcej folderów
 # context: chat_folders_failed, the toast when a folder change couldn't be saved, mostly because HushMessenger doesn't know yet which account is signed in. Opening the chat list once tells it.
 chat_folders_failed	Nie zapisano. Najpierw otwórz listę czatów.
+# context: chat_folder_chips, chat_folder_chips_help, a switch under Chat folders and its help. It adds a tab for each folder to Messenger's own All / Unread / Groups row above the chat list. Hide inbox tabs is the subtabs switch, so use its translated name.
+chat_folder_chips	Pokaż foldery na kartach skrzynki
+chat_folder_chips_help	Każdy folder dostaje własną kartę za kartami Wszystkie, Nieprzeczytane i Grupy Messengera nad czatami, więc jedno dotknięcie go pokazuje. Dotknięcie jednej z kart Messengera znowu pokazuje wszystkie czaty. Przy włączonym Ukryj karty skrzynki kart nie ma, więc przytrzymaj logo.
 # context: chat_folders, the Chat menu switch that adds Add to folder to the menu you get when you press and hold a chat, and lets a long press on the Messenger logo at the top of the chat list show one folder. Use the same words for Add to folder, All chats, Family and Work as the rows above.
 chat_folders.title	Foldery czatów
 chat_folders.description	Dodaje Dodaj do folderu do menu, które otwierasz przytrzymaniem czatu, żeby układać czaty we własnych folderach, takich jak Rodzina czy Praca. Przytrzymaj logo Messengera u góry listy czatów, żeby pokazać jeden folder, a jego nazwa zajmie miejsce logo, dopóki nie wybierzesz Wszystkie czaty. Foldery zostają na tym telefonie, a wyszukiwanie i powiadomienia dalej obejmują wszystkie czaty. Twórz foldery, zmieniaj ich nazwy i usuwaj je poniżej.

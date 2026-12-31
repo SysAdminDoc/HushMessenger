@@ -422,6 +422,9 @@ chat_folders_name_taken	C'è già una cartella con questo nome
 chat_folders_full	Hai già il numero massimo di cartelle
 # context: chat_folders_failed, the toast when a folder change couldn't be saved, mostly because HushMessenger doesn't know yet which account is signed in. Opening the chat list once tells it.
 chat_folders_failed	Impossibile salvare. Apri prima l'elenco delle chat.
+# context: chat_folder_chips, chat_folder_chips_help, a switch under Chat folders and its help. It adds a tab for each folder to Messenger's own All / Unread / Groups row above the chat list. Hide inbox tabs is the subtabs switch, so use its translated name.
+chat_folder_chips	Mostra le cartelle nelle schede delle chat
+chat_folder_chips_help	Ogni cartella ha una sua scheda dopo le schede Tutte, Non lette e Gruppi di Messenger sopra le chat, così basta un tocco per mostrarla. Toccando una delle schede di Messenger torni a vedere tutte le chat. Con Nascondi le schede delle chat attivo le schede non ci sono, quindi tieni premuto il logo.
 # context: chat_folders, the Chat menu switch that adds Add to folder to the menu you get when you press and hold a chat, and lets a long press on the Messenger logo at the top of the chat list show one folder. Use the same words for Add to folder, All chats, Family and Work as the rows above.
 chat_folders.title	Cartelle delle chat
 chat_folders.description	Aggiunge Aggiungi a cartella al menu che compare quando tieni premuta una chat, così puoi ordinare le chat in cartelle tue, come Famiglia o Lavoro. Tieni premuto il logo di Messenger in cima all'elenco delle chat per mostrare una sola cartella, e il suo nome prende il posto del logo finché non scegli Tutte le chat. Le cartelle restano su questo telefono, e ricerca e notifiche continuano a includere tutte le chat. Crea, rinomina ed elimina le cartelle qui sotto.

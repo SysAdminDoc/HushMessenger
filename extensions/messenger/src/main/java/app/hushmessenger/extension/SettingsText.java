@@ -522,6 +522,8 @@ final class SettingsText {
         ENGLISH.put("chat_folders_name_taken", "There's already a folder with that name");
         ENGLISH.put("chat_folders_full", "That's as many folders as you can have");
         ENGLISH.put("chat_folders_failed", "Couldn't save. Open your chat list first.");
+        ENGLISH.put("chat_folder_chips", "Show folders in the inbox tabs");
+        ENGLISH.put("chat_folder_chips_help", "Each folder gets its own tab after Messenger's All, Unread and Groups tabs above your chats, so one tap shows it. Tapping one of Messenger's own tabs shows every chat again. With Hide inbox tabs on there are no tabs, so press and hold the logo instead.");
         ENGLISH.put("message_actions_sent", "Messages you sent");
         ENGLISH.put("message_actions_got", "Messages you got");
         ENGLISH.put("message_actions_empty_sent", "Press and hold a message you sent, and its actions show up here.");

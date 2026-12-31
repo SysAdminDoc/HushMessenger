@@ -422,6 +422,9 @@ chat_folders_name_taken	Ya hay una carpeta con ese nombre
 chat_folders_full	Ya tienes el máximo de carpetas
 # context: chat_folders_failed, the toast when a folder change couldn't be saved, mostly because HushMessenger doesn't know yet which account is signed in. Opening the chat list once tells it.
 chat_folders_failed	No se pudo guardar. Abre antes tu lista de chats.
+# context: chat_folder_chips, chat_folder_chips_help, a switch under Chat folders and its help. It adds a tab for each folder to Messenger's own All / Unread / Groups row above the chat list. Hide inbox tabs is the subtabs switch, so use its translated name.
+chat_folder_chips	Mostrar carpetas en las pestañas de la bandeja
+chat_folder_chips_help	Cada carpeta tiene su propia pestaña después de las pestañas Todos, No leídos y Grupos de Messenger encima de tus chats, así que un toque la muestra. Al tocar una de las pestañas de Messenger vuelves a ver todos los chats. Con Ocultar pestañas de la bandeja activado no hay pestañas, así que mantén presionado el logo.
 # context: chat_folders, the Chat menu switch that adds Add to folder to the menu you get when you press and hold a chat, and lets a long press on the Messenger logo at the top of the chat list show one folder. Use the same words for Add to folder, All chats, Family and Work as the rows above.
 chat_folders.title	Carpetas de chats
 chat_folders.description	Añade Añadir a carpeta al menú que aparece al mantener presionado un chat, para que ordenes tus chats en carpetas propias, como Familia o Trabajo. Mantén presionado el logo de Messenger en la parte superior de la lista de chats para mostrar una carpeta, y su nombre ocupa el lugar del logo hasta que elijas Todos los chats. Las carpetas se quedan en este teléfono, y la búsqueda y las notificaciones siguen incluyendo todos los chats. Crea carpetas, cámbiales el nombre y elimínalas aquí abajo.

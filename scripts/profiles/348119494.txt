@@ -167,6 +167,9 @@ hook facebook_profile LX/LYS;->A06()Z
 hook facebook_profile_header LX/A36;->A0p(LX/1X0;)LX/1Hm;
 hook floating_pill LX/4c7;->A0S(Lcom/facebook/mig/scheme/interfaces/MigColorScheme;Ljava/util/List;IZ)V
 hook floating_tab_bar LX/1s7;->A0A(Landroid/content/Context;Lcom/facebook/auth/usersession/FbUserSession;Z)LX/4bz;
+hook folder_chip_shown Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;->A00(Lcom/facebook/messaging/inboxsubtabs/plugins/subtabs/itemviewbinder/InboxSubtabsItemViewBinderImplementation;LX/25D;)I
+hook folder_chip_tap LX/5Uo;->Fjv(I)V
+hook folder_chips LX/5Up;->A06(LX/PWl;LX/2aM;LX/2aM;ZZ)LX/1Hm;
 hook font_by_name LX/ZQt;->A00(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Typeface;
 hook font_input LX/9U6;->A0B(Landroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;Landroid/graphics/Typeface;Landroid/graphics/drawable/Drawable;Landroid/text/TextUtils$TruncateAt;Landroid/text/method/MovementMethod;Landroid/widget/EditText;LX/3EW;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;[Ljava/lang/String;FIIIIIIIIIIIZZZZZ)V
 hook font_input LX/QQk;->A08(Landroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;Landroid/graphics/Typeface;Landroid/text/Layout$Alignment;Landroid/text/TextUtils$TruncateAt;Landroid/widget/EditText;Landroid/widget/TextView$OnEditorActionListener;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/util/List;FFFFIIIIIIIIIIIIIIZZ)V

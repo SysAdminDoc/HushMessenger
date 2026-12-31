@@ -33,7 +33,8 @@ import java.util.WeakHashMap;
  * mode show every chat and keep the folders for later.
  *
  * <p>It has no hooks of its own. The menu row and the list ride Hide chosen chats' hooks, the logo's long press rides
- * the one that opens settings, and the name rides Your own home header's wordmark call.
+ * the one that opens settings, and the name rides Your own home header's wordmark call. Its choice Folders in the inbox
+ * tabs ({@link FolderChips}, #447) has three, on Messenger's All, Unread and Groups row.
  */
 public final class ChatFolders {
     static final String KEY = "chat_folders";
@@ -254,6 +255,23 @@ public final class ChatFolders {
     static String shown() {
         synchronized (ChatFolders.class) {
             return asked().shown;
+        }
+    }
+
+    /**
+     * This account's folders, for the reads that come with each draw of Messenger's inbox tabs (#447): like the chat list's
+     * own reads, they ask for the account at most every RELOAD_MILLIS.
+     */
+    static List<Folder> listedFolders() {
+        synchronized (ChatFolders.class) {
+            return new ArrayList<>(saved().folders);
+        }
+    }
+
+    /** The folder the chat list shows, read the way {@link #listedFolders} reads, or null for every chat. */
+    static String listedShown() {
+        synchronized (ChatFolders.class) {
+            return saved().shown;
         }
     }
 

@@ -58,9 +58,10 @@ internal object ExpectedTotals {
      * chats that don't notify (#377), and one hands the SDK text binder's send params to Send every message with an
      * effect (#438), and one more hands the chat list's time to the extension where the chat row writes it itself, when
      * Messenger's flag skips the timestamp plugin (#372), and one hands the Calls list's call sheet to the extension as
-     * its view is made, for Find recordings in Calls and chats (#443).
+     * its view is made, for Find recordings in Calls and chats (#443), and three put the chat folders in the inbox tabs:
+     * the row's chip list, its tap listener and the binder's lookup of the chip to light (#447).
      */
-    const val HOOKS_591 = 434
+    const val HOOKS_591 = 437
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 395
+    const val DISCOVERY_FIXTURE_HOOKS = 398
 }

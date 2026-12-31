@@ -422,6 +422,9 @@ chat_folders_name_taken	Đã có thư mục mang tên này
 chat_folders_full	Bạn đã có số thư mục tối đa
 # context: chat_folders_failed, the toast when a folder change couldn't be saved, mostly because HushMessenger doesn't know yet which account is signed in. Opening the chat list once tells it.
 chat_folders_failed	Không lưu được. Hãy mở danh sách trò chuyện trước.
+# context: chat_folder_chips, chat_folder_chips_help, a switch under Chat folders and its help. It adds a tab for each folder to Messenger's own All / Unread / Groups row above the chat list. Hide inbox tabs is the subtabs switch, so use its translated name.
+chat_folder_chips	Hiện thư mục trong tab hộp thư đến
+chat_folder_chips_help	Mỗi thư mục có tab riêng sau các tab 'Tất cả', 'Chưa đọc' và 'Nhóm' của Messenger phía trên các đoạn chat, nên chỉ cần chạm một lần là hiện thư mục đó. Chạm vào một tab của Messenger sẽ hiện lại mọi phòng chat. Khi bật Ẩn tab hộp thư đến thì không có tab nào, hãy nhấn giữ logo thay vào đó.
 # context: chat_folders, the Chat menu switch that adds Add to folder to the menu you get when you press and hold a chat, and lets a long press on the Messenger logo at the top of the chat list show one folder. Use the same words for Add to folder, All chats, Family and Work as the rows above.
 chat_folders.title	Thư mục phòng chat
 chat_folders.description	Thêm mục Đưa vào thư mục vào menu hiện ra khi bạn nhấn giữ một phòng chat, để bạn xếp các phòng chat vào thư mục của riêng mình, như Gia đình hay Công việc. Nhấn giữ logo Messenger ở đầu danh sách trò chuyện để hiện một thư mục, và tên thư mục sẽ thế chỗ logo cho đến khi bạn chọn Tất cả phòng chat. Thư mục chỉ lưu trên điện thoại này, còn tìm kiếm và thông báo vẫn áp dụng cho mọi phòng chat. Tạo, đổi tên và xóa thư mục ở bên dưới.
