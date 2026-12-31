@@ -221,6 +221,7 @@ hook inbox_typing LX/2nm;->A03(Ljava/util/List;)V
 hook instant_gallery LX/Uqu;->A00(LX/34A;LX/OdG;LX/ULC;LX/Wwa;JZZZ)LX/Wpv;
 hook instant_gallery LX/Xul;->A09(LX/ULC;LX/XZQ;Z)V
 hook instant_gallery LX/Xul;->A0A(Landroid/graphics/Bitmap;LX/XZQ;)Z
+hook instant_gallery Lcom/facebook/messaging/quicksnap/creation/ui/ImmersiveCenterRing;->onLayout(ZIIII)V
 hook instant_seen Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4GM;)Ljava/lang/Object;
 hook instants_button LX/24H;->A0I(LX/24H;)V
 hook instants_button LX/VmO;->A0Y(LX/VmO;)V

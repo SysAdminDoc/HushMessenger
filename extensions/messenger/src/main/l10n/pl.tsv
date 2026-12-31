@@ -245,6 +245,9 @@ pinned_chats_by_activity	Sortuj przypięte czaty według ostatniej wiadomości
 pinned_chats_by_activity_help	Układa przypięte czaty według ich ostatniej wiadomości, od najnowszej, zarówno te, które trzyma Messenger, jak i te przypięte na tym telefonie. Pozostałe czaty zostają na swoim miejscu. Działa też przy wyłączonej opcji Przypinaj więcej czatów i wtedy układa te, które trzyma Messenger.
 exact_time_full	Zawsze pokazuj datę i godzinę
 exact_time_full_help	Każdy czat na liście pokazuje datę z rokiem i godzinę ostatniej wiadomości, w kolejności daty używanej przez telefon, zamiast samej godziny dla dzisiejszych i dnia tygodnia dla tego tygodnia. Zajmuje więcej miejsca, więc widać mniej ostatniej wiadomości.
+instant_gallery_button	Przycisk galerii obok migawki
+instant_gallery_button_help	Migawka znowu robi zdjęcia, a przycisk galerii obok niej otwiera galerię. Wybrane zdjęcie wychodzi jako Instant. Wyjdź, a nic nie zostanie wysłane.
+instant_gallery_button_label	Wyślij Instant z galerii
 hidden_chats_hide	Ukryj na liście czatów
 hidden_chats_show	Pokaż na liście czatów
 hidden_chats_hidden	Ukryty na Twojej liście czatów

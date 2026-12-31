@@ -61,9 +61,10 @@ internal object ExpectedTotals {
      * its view is made, for Find recordings in Calls and chats (#443), and three put the chat folders in the inbox tabs:
      * the row's chip list, its tap listener and the binder's lookup of the chip to light (#447), and one asks the
      * extension at the top of the in-app browser strategy whether the Facebook app takes a Facebook link (#450), and one
-     * hands each chat row's snippet and its thread to Chat tags right after the snippet plugins answer (#448).
+     * hands each chat row's snippet and its thread to Chat tags right after the snippet plugins answer (#448), and one
+     * hands the Instants shutter ring to the extension as it's laid out, for the gallery button beside it (#427).
      */
-    const val HOOKS_591 = 439
+    const val HOOKS_591 = 440
     /** The complete synthetic discovery fixture, one method per expected hook. */
-    const val DISCOVERY_FIXTURE_HOOKS = 400
+    const val DISCOVERY_FIXTURE_HOOKS = 401
 }

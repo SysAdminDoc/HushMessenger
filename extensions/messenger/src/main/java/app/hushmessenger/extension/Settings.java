@@ -668,6 +668,7 @@ public final class Settings {
         owners.put(FolderChips.KEY, ChatFolders.KEY);
         owners.put(ChatTags.IN_PLACE, ChatTags.KEY);
         owners.put(ChatTags.AS_FOLDERS, ChatTags.KEY);
+        owners.put(InstantGalleryButton.KEY, InstantGallery.KEY);
         SUB_SWITCHES = Collections.unmodifiableMap(owners);
     }
 

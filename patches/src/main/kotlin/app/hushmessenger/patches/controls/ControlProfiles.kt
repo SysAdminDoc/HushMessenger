@@ -254,6 +254,7 @@ internal val PROFILE_348119500 = ControlProfile(
         "instant_gallery" to setOf(
             "LX/Ur8;->A00(LX/34A;LX/OdB;LX/ULO;LX/Wwa;JZZZ)LX/Wpw;", "LX/Xuk;->A09(LX/ULO;LX/XZP;Z)V",
             "LX/Xuk;->A0A(Landroid/graphics/Bitmap;LX/XZP;)Z",
+            "Lcom/facebook/messaging/quicksnap/creation/ui/ImmersiveCenterRing;->onLayout(ZIIII)V",
         ),
         "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4GO;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/Vmf;->A0Y(LX/Vmf;)V"),
@@ -758,6 +759,7 @@ internal val PROFILE_348119478 = ControlProfile(
         "instant_gallery" to setOf(
             "LX/Uhv;->A0A(LX/O0T;LX/ULs;Z)V", "LX/Uhv;->A0B(Landroid/graphics/Bitmap;LX/ULs;)Z",
             "LX/UiQ;->A00(LX/34a;LX/UZq;LX/O0T;LX/Tl9;JZZZ)LX/Tdy;",
+            "Lcom/facebook/messaging/quicksnap/creation/ui/ImmersiveCenterRing;->onLayout(ZIIII)V",
         ),
         "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4It;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24h;->A0I(LX/24h;)V", "LX/g5I;->A0b(LX/g5I;)V"),
@@ -1264,6 +1266,7 @@ internal val PROFILE_348119480 = ControlProfile(
         "instant_gallery" to setOf(
             "LX/UsT;->A00(LX/34A;LX/Oer;LX/UMh;LX/Wxn;JZZZ)LX/WrB;", "LX/Xvv;->A09(LX/UMh;LX/Xab;Z)V",
             "LX/Xvv;->A0A(Landroid/graphics/Bitmap;LX/Xab;)Z",
+            "Lcom/facebook/messaging/quicksnap/creation/ui/ImmersiveCenterRing;->onLayout(ZIIII)V",
         ),
         "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4I3;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/Vny;->A0Y(LX/Vny;)V"),
@@ -1769,6 +1772,7 @@ internal val PROFILE_348119485 = ControlProfile(
         "instant_gallery" to setOf(
             "LX/UsA;->A00(LX/34A;LX/Of1;LX/UMU;LX/Wxn;JZZZ)LX/WrA;", "LX/Xvw;->A09(LX/UMU;LX/Xac;Z)V",
             "LX/Xvw;->A0A(Landroid/graphics/Bitmap;LX/Xac;)Z",
+            "Lcom/facebook/messaging/quicksnap/creation/ui/ImmersiveCenterRing;->onLayout(ZIIII)V",
         ),
         "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4I0;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/Vng;->A0Y(LX/Vng;)V"),
@@ -2272,6 +2276,7 @@ internal val PROFILE_348119494 = ControlProfile(
         "instant_gallery" to setOf(
             "LX/UgV;->A0A(LX/NyC;LX/UKK;Z)V", "LX/UgV;->A0B(Landroid/graphics/Bitmap;LX/UKK;)Z",
             "LX/Uh0;->A00(LX/34a;LX/UYO;LX/NyC;LX/Tja;JZZZ)LX/TcN;",
+            "Lcom/facebook/messaging/quicksnap/creation/ui/ImmersiveCenterRing;->onLayout(ZIIII)V",
         ),
         "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4H8;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24h;->A0I(LX/24h;)V", "LX/g4o;->A0b(LX/g4o;)V"),
@@ -2777,6 +2782,7 @@ internal val PROFILE_348119501 = ControlProfile(
         "instant_gallery" to setOf(
             "LX/Uqu;->A00(LX/34A;LX/OdG;LX/ULC;LX/Wwa;JZZZ)LX/Wpv;", "LX/Xul;->A09(LX/ULC;LX/XZQ;Z)V",
             "LX/Xul;->A0A(Landroid/graphics/Bitmap;LX/XZQ;)Z",
+            "Lcom/facebook/messaging/quicksnap/creation/ui/ImmersiveCenterRing;->onLayout(ZIIII)V",
         ),
         "instant_seen" to setOf("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;->A00(Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;LX/4GM;)Ljava/lang/Object;"),
         "instants_button" to setOf("LX/24H;->A0I(LX/24H;)V", "LX/VmO;->A0Y(LX/VmO;)V"),

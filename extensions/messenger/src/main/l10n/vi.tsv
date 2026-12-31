@@ -251,6 +251,9 @@ pinned_chats_by_activity	Sắp xếp cuộc trò chuyện đã ghim theo tin nh�
 pinned_chats_by_activity_help	Xếp các cuộc trò chuyện đã ghim theo tin nhắn mới nhất, mới nhất lên đầu, cả những cuộc Messenger giữ lẫn những cuộc ghim trên điện thoại này. Các cuộc trò chuyện khác vẫn ở nguyên chỗ. Tính năng này vẫn chạy khi Ghim nhiều cuộc trò chuyện hơn đang tắt, và khi đó xếp những cuộc Messenger giữ.
 exact_time_full	Luôn hiện ngày và giờ
 exact_time_full_help	Mỗi đoạn chat trong danh sách hiện ngày, kèm năm, và giờ tin nhắn cuối đến, theo thứ tự ngày của điện thoại, thay vì chỉ giờ cho hôm nay và thứ trong tuần cho tuần này. Cách này chiếm nhiều chỗ hơn nên tin nhắn cuối hiện ít hơn.
+instant_gallery_button	Nút thư viện cạnh nút chụp
+instant_gallery_button_help	Nút chụp lại chụp ảnh như thường, còn nút thư viện bên cạnh sẽ mở thư viện của bạn. Ảnh bạn chọn sẽ được gửi dưới dạng Instant. Thoát ra thì không có gì được gửi.
+instant_gallery_button_label	Gửi Instant từ thư viện
 hidden_chats_hide	Ẩn khỏi danh sách trò chuyện
 hidden_chats_show	Hiện trong danh sách trò chuyện
 hidden_chats_hidden	Đã ẩn khỏi danh sách trò chuyện
